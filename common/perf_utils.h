@@ -34,4 +34,19 @@ static inline int perf_setup()
   ////
     return fd;
 }
+
+// Start counting
+static inline void perf_start(int fd)
+{
+    ioctl(fd, PERF_EVENT_IOC_RESET, 0);
+    ioctl(fd, PERF_EVENT_IOC_ENABLE, 0);
+}
+// Stop counting and collect results
+static inline long long perf_stop(int fd)
+{
+  ioctl(fd, PERF_EVENT_IOC_DISABLE, 0);
+  long long count;
+  read(fd, &count, sizeof(long long));
+  return count;
+}
 #endif // __PERF_UTILS_H
