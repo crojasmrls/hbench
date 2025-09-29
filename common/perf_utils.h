@@ -36,8 +36,10 @@ static long perf_event_open(struct perf_event_attr *hw_event,
 // Initialize perf counters
 static inline perf_handles_t perf_setup()
 {
+    // cycles (group leader)
     perf_handles_t h;
-    struct perf_event_attr pe = {0};
+    struct perf_event_attr pe;
+    memset(&pe, 0, sizeof(struct perf_event_attr));
     pe.type = PERF_TYPE_HARDWARE;
     pe.size = sizeof(struct perf_event_attr);
     pe.config = PERF_COUNT_HW_CPU_CYCLES;
@@ -51,6 +53,33 @@ static inline perf_handles_t perf_setup()
       fprintf(stderr, "Error opening cycles: %s\n", strerror(errno));
       exit(EXIT_FAILURE);
     }
+   // ---- instructions (in same group as cycles) ----
+    memset(&pe, 0, sizeof(struct perf_event_attr));
+    pe.type = PERF_TYPE_HARDWARE;
+    pe.size = sizeof(struct perf_event_attr);
+    pe.config = PERF_COUNT_HW_INSTRUCTIONS;
+    pe.exclude_kernel = 1;
+    pe.exclude_hv = 1;
+
+    h.fd_insts = perf_event_open(&pe, 0, -1, h.fd_cycles, 0);
+    if (h.fd_insts == -1) {
+        fprintf(stderr, "Error opening instructions: %s\n", strerror(errno));
+        exit(EXIT_FAILURE);
+    }
+    // ---- task-clock (time in ns) ----
+    memset(&pe, 0, sizeof(struct perf_event_attr));
+    pe.type = PERF_TYPE_SOFTWARE;
+    pe.size = sizeof(struct perf_event_attr);
+    pe.config = PERF_COUNT_SW_TASK_CLOCK;
+    pe.exclude_kernel = 1;
+    pe.exclude_hv = 1;
+
+    h.fd_time = perf_event_open(&pe, 0, -1, h.fd_cycles, 0);
+    if (h.fd_time == -1) {
+        fprintf(stderr, "Error opening task-clock: %s\n", strerror(errno));
+        exit(EXIT_FAILURE);
+    }
+
   ////
     return h;
 }
@@ -58,17 +87,22 @@ static inline perf_handles_t perf_setup()
 // Start counting
 static inline void perf_start(perf_handles_t *h)
 {
-    ioctl(h->fd_cycles, PERF_EVENT_IOC_RESET, 0);
-    ioctl(h->fd_cycles, PERF_EVENT_IOC_ENABLE, 0);
+    ioctl(h->fd_cycles, PERF_EVENT_IOC_RESET, PERF_IOC_FLAG_GROUP);
+    ioctl(h->fd_cycles, PERF_EVENT_IOC_ENABLE, PERF_IOC_FLAG_GROUP);
 }
 // Stop counting and collect results
 static inline perf_result_t perf_stop(perf_handles_t *h)
 {
-  ioctl(h->fd_cycles, PERF_EVENT_IOC_DISABLE, 0);
-  long long count;
-  read(h->fd_cycles, &count, sizeof(long long));
+  ioctl(h->fd_cycles, PERF_EVENT_IOC_DISABLE, PERF_IOC_FLAG_GROUP);
+  long long values[3];
+ if (read(h->fd_cycles, values, sizeof(values)) == -1) {
+      perror("read");
+      exit(EXIT_FAILURE);
+  }
   perf_result_t r = {0};
-  r.cycles = count;
+  r.cycles = values[0];
+  r.instructions = values[1];
+  r.time_ns = values[2];
   return r;
 }
 #endif // __PERF_UTILS_H
