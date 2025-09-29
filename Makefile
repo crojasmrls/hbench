@@ -29,6 +29,7 @@ DEFINES ?= $(ARCH)\
 
 GCC_OPTS ?= \
 	-O3 \
+	-lm \
 	$(foreach DEFINE, $(DEFINES), -D$(DEFINE))
 
 LINK ?=
@@ -48,8 +49,9 @@ endef
 
 define asm_template
 $(build_dir)/$(1).s: $(wildcard $(src_dir)/$(1)/*) $(wildcard $(src_dir)/common/*) $(build_dir)/$(1)
-	@mkdir -p $$(dir $$@)
 	$$(GCC) $$(incs) $$(GCC_OPTS) -S $(wildcard $(src_dir)/$(1)/*.c) $(wildcard $(src_dir)/$(1)/*.S) $(wildcard $(src_dir)/common/*.c) $(wildcard $(src_dir)/common/*.S) $$(LINK_OPTS)
+	@mkdir -p $$(dir $$@)
+	mv $(1).s $$@
 endef
 
 $(foreach bmark,$(bmarks),$(eval $(call compile_template,$(bmark))))
