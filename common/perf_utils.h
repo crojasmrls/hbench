@@ -112,4 +112,12 @@ static inline perf_result_t perf_stop(perf_handles_t *h) {
       .cycles = cycles, .instructions = instructions, .time_ns = time_ns};
   return res;
 }
+
+// Cleanup
+static inline void perf_close(perf_handles_t *h) {
+  close(h->fd_cycles);
+  close(h->fd_insts);
+  close(h->fd_time);
+}
+
 #endif // __PERF_UTILS_H
