@@ -88,15 +88,28 @@ static inline void perf_start(perf_handles_t *h) {
 // Stop counting and collect results
 static inline perf_result_t perf_stop(perf_handles_t *h) {
   ioctl(h->fd_cycles, PERF_EVENT_IOC_DISABLE, PERF_IOC_FLAG_GROUP);
-  long long values[3];
-  if (read(h->fd_cycles, values, sizeof(values)) == -1) {
-    perror("read");
+  long long cycles = 0, instructions = 0, time_ns = 0;
+  ssize_t r;
+  r = read(h->fd_cycles, &cycles, sizeof(cycles));
+  if (r != sizeof(cycles)) {
+    perror("read cycles");
     exit(EXIT_FAILURE);
   }
-  perf_result_t r = {0};
-  r.cycles = values[0];
-  r.instructions = values[1];
-  r.time_ns = values[2];
-  return r;
+
+  r = read(h->fd_insts, &instructions, sizeof(instructions));
+  if (r != sizeof(instructions)) {
+    perror("read instructions");
+    exit(EXIT_FAILURE);
+  }
+
+  r = read(h->fd_time, &time_ns, sizeof(time_ns));
+  if (r != sizeof(time_ns)) {
+    perror("read time");
+    exit(EXIT_FAILURE);
+  }
+
+  perf_result_t res = {
+      .cycles = cycles, .instructions = instructions, .time_ns = time_ns};
+  return res;
 }
 #endif // __PERF_UTILS_H
