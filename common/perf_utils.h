@@ -40,7 +40,7 @@ static int open_perf_event(uint32_t type, uint64_t config, int group_fd,
   pe.type = type;
   pe.size = sizeof(struct perf_event_attr);
   pe.config = config;
-  pe.disabled = (unsigned char)disabled;
+  pe.disabled = disabled;
   pe.exclude_kernel = 1;
   pe.exclude_hv = 1;
 
@@ -77,33 +77,26 @@ static inline void perf_start(perf_handles_t *h) {
   ioctl(h->fd_cycles, PERF_EVENT_IOC_ENABLE, PERF_IOC_FLAG_GROUP);
 }
 // Stop counting and collect results
-static inline perf_result_t perf_stop(perf_handles_t *h) {
-  ioctl(h->fd_cycles, PERF_EVENT_IOC_DISABLE, PERF_IOC_FLAG_GROUP);
-  long long cycles = 0, instructions = 0, time_ns = 0;
-  ssize_t r;
-  r = read(h->fd_cycles, &cycles, sizeof(cycles));
-  if (r != sizeof(cycles)) {
-    perror("read cycles");
+static long long read_counter(int fd, const char *name) {
+  long long val = 0;
+  ssize_t r = read(fd, &val, sizeof(val));
+  if (r != sizeof(val)) {
+    fprintf(stderr, "Error reading %s: %s\n", name, strerror(errno));
     exit(EXIT_FAILURE);
   }
-
-  r = read(h->fd_insts, &instructions, sizeof(instructions));
-  if (r != sizeof(instructions)) {
-    perror("read instructions");
-    exit(EXIT_FAILURE);
-  }
-
-  r = read(h->fd_time, &time_ns, sizeof(time_ns));
-  if (r != sizeof(time_ns)) {
-    perror("read time");
-    exit(EXIT_FAILURE);
-  }
-
-  perf_result_t res = {
-      .cycles = cycles, .instructions = instructions, .time_ns = time_ns};
-  return res;
+  return val;
 }
 
+static inline perf_result_t perf_stop(perf_handles_t *h) {
+  ioctl(h->fd_cycles, PERF_EVENT_IOC_DISABLE, PERF_IOC_FLAG_GROUP);
+
+  perf_result_t res = {.cycles = read_counter(h->fd_cycles, "cycles"),
+                       .instructions =
+                           read_counter(h->fd_insts, "instructions"),
+                       .time_ns = read_counter(h->fd_time, "task-clock")};
+
+  return res;
+}
 // Cleanup
 static inline void perf_close(perf_handles_t *h) {
   close(h->fd_cycles);
