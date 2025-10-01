@@ -30,6 +30,14 @@ DEFINES ?= $(ARCH)\
 GCC_OPTS ?= \
 	-O3 \
 	-lm \
+	-Wall \
+	-Wextra \
+	-Wshadow \
+	-Wconversion \
+	-Wsign-conversion \
+	-Wuninitialized \
+	-Werror \
+	-fanalyzer \
 	$(foreach DEFINE, $(DEFINES), -D$(DEFINE))
 
 LINK ?=

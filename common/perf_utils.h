@@ -6,6 +6,7 @@
 #include <linux/perf_event.h>
 #include <math.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
@@ -32,53 +33,41 @@ static long perf_event_open(struct perf_event_attr *hw_event, pid_t pid,
   return syscall(__NR_perf_event_open, hw_event, pid, cpu, group_fd, flags);
 }
 
+static int open_perf_event(uint32_t type, uint64_t config, int group_fd,
+                           bool disabled, const char *name) {
+  struct perf_event_attr pe;
+  memset(&pe, 0, sizeof(pe));
+  pe.type = type;
+  pe.size = sizeof(struct perf_event_attr);
+  pe.config = config;
+  pe.disabled = (unsigned char)disabled;
+  pe.exclude_kernel = 1;
+  pe.exclude_hv = 1;
+
+  int fd = (int)perf_event_open(&pe, 0, -1, group_fd, 0);
+  if (fd == -1) {
+    fprintf(stderr, "Error opening %s: %s\n", name, strerror(errno));
+    exit(EXIT_FAILURE);
+  }
+  return fd;
+}
+
 // Initialize perf counters
 static inline perf_handles_t perf_setup() {
-  // cycles (group leader)
   perf_handles_t h;
-  struct perf_event_attr pe;
-  memset(&pe, 0, sizeof(struct perf_event_attr));
-  pe.type = PERF_TYPE_HARDWARE;
-  pe.size = sizeof(struct perf_event_attr);
-  pe.config = PERF_COUNT_HW_CPU_CYCLES;
-  pe.disabled = 1;
-  pe.exclude_kernel = 1;
-  pe.exclude_hv = 1;
 
-  h.fd_cycles = perf_event_open(&pe, 0, -1, -1, 0);
+  // group leader: cycles
+  h.fd_cycles = open_perf_event(PERF_TYPE_HARDWARE, PERF_COUNT_HW_CPU_CYCLES,
+                                -1, true, "cycles");
 
-  if (h.fd_cycles == -1) {
-    fprintf(stderr, "Error opening cycles: %s\n", strerror(errno));
-    exit(EXIT_FAILURE);
-  }
-  // ---- instructions (in same group as cycles) ----
-  memset(&pe, 0, sizeof(struct perf_event_attr));
-  pe.type = PERF_TYPE_HARDWARE;
-  pe.size = sizeof(struct perf_event_attr);
-  pe.config = PERF_COUNT_HW_INSTRUCTIONS;
-  pe.exclude_kernel = 1;
-  pe.exclude_hv = 1;
+  // instructions (same group as cycles)
+  h.fd_insts = open_perf_event(PERF_TYPE_HARDWARE, PERF_COUNT_HW_INSTRUCTIONS,
+                               h.fd_cycles, false, "instructions");
 
-  h.fd_insts = perf_event_open(&pe, 0, -1, h.fd_cycles, 0);
-  if (h.fd_insts == -1) {
-    fprintf(stderr, "Error opening instructions: %s\n", strerror(errno));
-    exit(EXIT_FAILURE);
-  }
-  // ---- task-clock (time in ns) ----
-  memset(&pe, 0, sizeof(struct perf_event_attr));
-  pe.type = PERF_TYPE_SOFTWARE;
-  pe.size = sizeof(struct perf_event_attr);
-  pe.config = PERF_COUNT_SW_TASK_CLOCK;
-  pe.exclude_kernel = 1;
-  pe.exclude_hv = 1;
+  // task-clock (same group)
+  h.fd_time = open_perf_event(PERF_TYPE_SOFTWARE, PERF_COUNT_SW_TASK_CLOCK,
+                              h.fd_cycles, false, "task-clock");
 
-  h.fd_time = perf_event_open(&pe, 0, -1, h.fd_cycles, 0);
-  if (h.fd_time == -1) {
-    fprintf(stderr, "Error opening task-clock: %s\n", strerror(errno));
-    exit(EXIT_FAILURE);
-  }
-
-  ////
   return h;
 }
 
@@ -129,7 +118,7 @@ static void print_counters(perf_result_t *r) {
   printf("Instructions: %lld\n", r->instructions);
   printf("Cycles:       %lld\n", r->cycles);
   printf("IPC:          %.2f\n", ipc);
-  printf("Time:         %.2f ms\n", r->time_ns / 1e6);
+  printf("Time:         %.2f ms\n", (double)r->time_ns / 1e6);
   printf("Avg. Freq:    %.2f GHz\n", avg_freq);
 }
 
@@ -172,12 +161,12 @@ static void print_avg_efficiency(perf_result_t *r, long n_operations,
   printf("Elements per %s operation: %ld\n", operation, vector_elements);
   if (FP) {
     printf("Avg. %s GFLOPS:            %.2f\n", operation, avg_gops);
-    printf("%s GFLOPS efficiency:      %.2f%\n", operation, gops_efficiency);
+    printf("%s GFLOPS efficiency:      %.2f%%\n", operation, gops_efficiency);
   } else {
     printf("Avg. %s GOPS:              %.2f\n", operation, avg_gops);
-    printf("%s GOPS efficiency:        %.2f%\n", operation, gops_efficiency);
+    printf("%s GOPS efficiency:        %.2f%%\n", operation, gops_efficiency);
   }
-  printf("%s Per cycle efficiency:   %.2f%\n", operation,
+  printf("%s Per cycle efficiency:   %.2f%%\n", operation,
          ops_per_cycle_efficiency);
 }
 
