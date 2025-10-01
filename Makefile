@@ -30,7 +30,6 @@ DEFINES ?= $(ARCH)\
 GCC_OPTS ?= \
 	-O3 \
 	-lm \
-	-Wall \
 	-Wextra \
 	-Wshadow \
 	-Wconversion \
