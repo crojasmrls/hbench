@@ -120,4 +120,14 @@ static inline void perf_close(perf_handles_t *h) {
   close(h->fd_time);
 }
 
+static void print_counters(perf_result_t *r) {
+  double ipc = r->cycles ? (double)r->instructions / (double)r->cycles : 0.0;
+  double avg_freq = r->time_ns ? (double)r->cycles / (double)r->time_ns : 0.0;
+  printf("\nPerf Metrics:\n");
+  printf("Instructions: %lld\n", r->instructions);
+  printf("Cycles: %lld\n", r->cycles);
+  printf("IPC:          %.2f\n", ipc);
+  printf("Time:         %.2f ms\n", r->time_ns / 1e6);
+  printf("Avg. Freq:    %.2f GHz\n", avg_freq);
+}
 #endif // __PERF_UTILS_H
