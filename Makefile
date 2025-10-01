@@ -22,6 +22,13 @@ bmarks =        \
 GCC ?= gcc
 #Select architecture, X86 or ARM or RISC-V
 ARCH ?= X86
+
+ifeq ($(ARCH), X86)
+	VEC_GCC_FLAGS = -mavx -mfma
+else
+	VEC_GCC_FLAGS =
+endif
+
 DEFINES ?= $(ARCH)\
  PREALLOCATE \
  _PERF_ \
@@ -37,7 +44,8 @@ GCC_OPTS ?= \
 	-Wuninitialized \
 	-Werror \
 	-fanalyzer \
-	$(foreach DEFINE, $(DEFINES), -D$(DEFINE))
+	$(VEC_GCC_FLAGS) \
+	$(foreach DEFINE, $(DEFINES), -D$(DEFINE)) \
 
 LINK ?=
 LINK_OPTS ?=
