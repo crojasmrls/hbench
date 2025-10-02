@@ -23,11 +23,11 @@ bmarks =        \
 #--------------------------------------------------------------------
 #All custom defines start with double underscore
 #Select architecture, __X86 or __ARM or __RISC-V
-ARCH ?= __RISCV
+ARCH ?= __X86
 #Select the method to count metrics, __PERF or __GEM5 or __SPIKE
-PERF ?= __GEM5 # __SPIKE __PERF
+PERF ?= __PERF # __SPIKE __PERF
 
-DEFINES ?= $(ARCH) $(SIM)\
+DEFINES ?= $(ARCH) $(PERF)\
  PREALLOCATE \
  #	VERIFY \
 
@@ -61,11 +61,11 @@ else ifeq ($(ARCH), __RISCV)
 	GCC = $(RISCV_PREFIX)gcc
 	VEC_GCC_FLAGS = -march=rv64gc -static
 	OBJDUMP = $(RISCV_PREFIX)objdump
-	ifeq ($(SIM), SPIKE)
+	ifeq ($(PERF), SPIKE)
 		RUN = spike -l --log=$(SPIKE_LOGFILE) pk
 		LINK =
 		LINK_OPTS =
-	else ifeq ($(SIM), __GEM5)
+	else ifeq ($(PERF), __GEM5)
 		RUN =
 		LINK =
 		LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5

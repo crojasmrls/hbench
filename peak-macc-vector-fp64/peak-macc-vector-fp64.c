@@ -11,8 +11,6 @@
 #include "gem5/m5ops.h"
 #endif //__PERF
 
-#define ITERATIONS 10000
-
 int main() {
   printf("\n   *** PEAK MACC BENCHMARK TEST ***\n\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
@@ -31,9 +29,8 @@ int main() {
 #endif
 #ifdef __PERF
   r = perf_stop(&h);
-  har avx2_fp64_macc_operation[] = "AVX2 FP64-MACC";
-  print_peak_operations(&r, n_asms * (long)ITERATIONS, fp32_macc_operation,
-                        true, 1);
+  char op_name[] = "AVX2 FP64-MACC";
+  print_peak_operations(&r, n_asms * (long)ITERATIONS, op_name, true, 1);
   perf_close(&h);
 #elif defined __GEM5
   m5_dump_stats(0, 0);
