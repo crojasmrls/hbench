@@ -51,15 +51,18 @@ ifeq ($(ARCH), X86)
 	GCC = gcc
 	VEC_GCC_FLAGS = -mavx -mfma
 	OBJDUMP = objdump
+	SIM =
 else ifeq ($(ARCH), RISCV)
 	RISCV_PREFIX ?= riscv$(XLEN)-unknown-elf-
 	GCC = $(RISCV_PREFIX)gcc
 	VEC_GCC_FLAGS = -march=rv64gc -static
 	OBJDUMP = $(RISCV_PREFIX)objdump
+	SIM = spike -l --log=$(SPIKE_LOGFILE) pk
 else
 	GCC = gcc
 	GCC = objdump
 	VEC_GCC_FLAGS =
+	SIM =
 endif
 
 
@@ -90,8 +93,9 @@ bmarks_out  = $(addprefix $(build_dir)/, $(addsuffix .out,  $(bmarks)))
 $(bmarks_dump): %.dump: %
 	$(OBJDUMP) $(OBJDUMP_OPTS) $< > $@
 
+%.out: SPIKE_LOGFILE = $*.ref.sig
 $(bmarks_out): %.out: %
-	time ./$^ > $@
+	time $(SIM) ./$< > $@
 	@(echo "$(notdir ) finished")
 
 exe: $(bmarks_dump)
