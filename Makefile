@@ -11,19 +11,24 @@ build_dir = $(src_dir)/build
 #--------------------------------------------------------------------
 
 bmarks =        \
-	peak-macc \
+	peak-macc-scalar-fp64 \
+	peak-macc-scalar-fp32 \
+	peak-macc-vector-fp64 \
+	peak-macc-vector-fp32 \
 #	int-matmul \
 	int-matmul-block \
 
 #--------------------------------------------------------------------
 # Build rules
 #--------------------------------------------------------------------
-#Select architecture, X86 or ARM or RISC-V
-ARCH ?= RISCV
+#All custom defines start with double underscore
+#Select architecture, __X86 or __ARM or __RISC-V
+ARCH ?= __RISCV
+#Select the method to count metrics, __PERF or __GEM5 or __SPIKE
+PERF ?= __GEM5 # __SPIKE __PERF
 
-DEFINES ?= $(ARCH)\
+DEFINES ?= $(ARCH) $(SIM)\
  PREALLOCATE \
- #_PERF_ \
  #	VERIFY \
 
 GCC_OPTS ?= \
@@ -39,30 +44,45 @@ GCC_OPTS ?= \
 	$(VEC_GCC_FLAGS) \
 	$(foreach DEFINE, $(DEFINES), -D$(DEFINE)) \
 
-LINK ?=
-LINK_OPTS ?=
-
 OBJDUMP_OPTS ?= --disassemble-all --disassemble-zeroes --section=.text --section=.text.startup \
 --section=.text.init --section=.data --section=.rodata --section=.sdata
 incs  += -I$(src_dir)/common $(addprefix -I$(src_dir)/, $(bmarks))
 
 
-ifeq ($(ARCH), X86)
+ifeq ($(ARCH), __X86)
 	GCC = gcc
 	VEC_GCC_FLAGS = -mavx -mfma
 	OBJDUMP = objdump
-	SIM =
-else ifeq ($(ARCH), RISCV)
+	RUN =
+	LINK ?=
+	LINK_OPTS ?=
+else ifeq ($(ARCH), __RISCV)
 	RISCV_PREFIX ?= riscv$(XLEN)-unknown-elf-
 	GCC = $(RISCV_PREFIX)gcc
 	VEC_GCC_FLAGS = -march=rv64gc -static
 	OBJDUMP = $(RISCV_PREFIX)objdump
-	SIM = spike -l --log=$(SPIKE_LOGFILE) pk
+	ifeq ($(SIM), SPIKE)
+		RUN = spike -l --log=$(SPIKE_LOGFILE) pk
+		LINK =
+		LINK_OPTS =
+	else ifeq ($(SIM), __GEM5)
+		RUN =
+		LINK =
+		LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5
+		incs += -I$(src_dir)/common/gem5/riscv/include
+	else
+		RUN =
+		LINK =
+		LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5
+		incs += -I$(src_dir)/common/gem5/riscv/include
+	endif
 else
 	GCC = gcc
 	GCC = objdump
 	VEC_GCC_FLAGS =
-	SIM =
+	RUN =
+	LINK =
+	LINK_OPTS =
 endif
 
 
@@ -95,7 +115,7 @@ $(bmarks_dump): %.dump: %
 
 %.out: SPIKE_LOGFILE = $*.ref.sig
 $(bmarks_out): %.out: %
-	time $(SIM) ./$< > $@
+	time $(RUN) ./$< > $@
 	@(echo "$(notdir ) finished")
 
 exe: $(bmarks_dump)
