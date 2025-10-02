@@ -1,6 +1,6 @@
 XLEN ?= 64
 
-default: all
+default: exe
 
 src_dir = .
 
@@ -18,20 +18,12 @@ bmarks =        \
 #--------------------------------------------------------------------
 # Build rules
 #--------------------------------------------------------------------
-
-GCC ?= gcc
 #Select architecture, X86 or ARM or RISC-V
-ARCH ?= X86
-
-ifeq ($(ARCH), X86)
-	VEC_GCC_FLAGS = -mavx -mfma
-else
-	VEC_GCC_FLAGS =
-endif
+ARCH ?= RISCV
 
 DEFINES ?= $(ARCH)\
  PREALLOCATE \
- _PERF_ \
+ #_PERF_ \
  #	VERIFY \
 
 GCC_OPTS ?= \
@@ -50,10 +42,25 @@ GCC_OPTS ?= \
 LINK ?=
 LINK_OPTS ?=
 
-OBJDUMP ?= objdump --disassemble-all --disassemble-zeroes --section=.text --section=.text.startup \
+OBJDUMP_OPTS ?= --disassemble-all --disassemble-zeroes --section=.text --section=.text.startup \
 --section=.text.init --section=.data --section=.rodata --section=.sdata
-
 incs  += -I$(src_dir)/common $(addprefix -I$(src_dir)/, $(bmarks))
+
+
+ifeq ($(ARCH), X86)
+	GCC = gcc
+	VEC_GCC_FLAGS = -mavx -mfma
+	OBJDUMP = objdump
+else ifeq ($(ARCH), RISCV)
+	RISCV_PREFIX ?= riscv$(XLEN)-unknown-elf-
+	GCC = $(RISCV_PREFIX)gcc
+	VEC_GCC_FLAGS = -march=rv64gc -static
+	OBJDUMP = $(RISCV_PREFIX)objdump
+else
+	GCC = gcc
+	GCC = objdump
+	VEC_GCC_FLAGS =
+endif
 
 
 define compile_template
@@ -81,7 +88,7 @@ bmarks_dump = $(addprefix $(build_dir)/, $(addsuffix .dump, $(bmarks)))
 bmarks_out  = $(addprefix $(build_dir)/, $(addsuffix .out,  $(bmarks)))
 
 $(bmarks_dump): %.dump: %
-	$(OBJDUMP) $< > $@
+	$(OBJDUMP) $(OBJDUMP_OPTS) $< > $@
 
 $(bmarks_out): %.out: %
 	time ./$^ > $@
