@@ -116,7 +116,10 @@ $(bmarks_dump): %.dump: %
 %.out: SPIKE_LOGFILE = $*.ref.sig
 $(bmarks_out): %.out: %
 	time $(RUN) ./$< > $@
+	mkdir -p $(dir $@)/ouputs
+	mv $@ $(dir $@)/ouputs
 	@(echo "$(notdir ) finished")
+.PHONY: $(bmarks_out)
 
 exe: $(bmarks_dump)
 asm: $(bmarks_asm)
