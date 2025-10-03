@@ -25,14 +25,16 @@ int main() {
   _sim_magic_1_();
 #endif //__PERF
 #ifdef __X86
+  long vector_elements = 4;
   n_asms = peak_avx2_macc_double(ITERATIONS);
 #elif defined(__RISCV)
   n_asms = 0;
-#endif
+#endif //__X86
 #ifdef __PERF
   r = perf_stop(&h);
   char op_name[] = "AVX2 FP64-MACC";
-  print_peak_operations(&r, n_asms * (long)ITERATIONS, op_name, true, 4);
+  print_peak_operations(&r, n_asms * (long)ITERATIONS, op_name, true,
+                        vector_elements);
   perf_close(&h);
 #elif defined __GEM5
   m5_dump_stats(0, 0);
