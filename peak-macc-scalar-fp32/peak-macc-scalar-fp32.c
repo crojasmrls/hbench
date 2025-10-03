@@ -21,6 +21,8 @@ int main() {
   perf_start(&h);
 #elif defined(__GEM5)
   m5_reset_stats(0, 0);
+#elif defined(__RISCV)
+  _sim_magic_1_();
 #endif //__PERF
   n_asms = peak_macc_single(ITERATIONS);
 #ifdef __PERF
@@ -30,6 +32,8 @@ int main() {
   perf_close(&h);
 #elif defined __GEM5
   m5_dump_stats(0, 0);
+#elif defined(__RISCV)
+  _sim_magic_2_();
 #endif //__PERF
   return 0;
 }
