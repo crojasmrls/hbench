@@ -30,7 +30,7 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   char op_name[] = "AVX2 FP64-MACC";
-  print_peak_operations(&r, n_asms * (long)ITERATIONS, op_name, true, 1);
+  print_peak_operations(&r, n_asms * (long)ITERATIONS, op_name, true, 4);
   perf_close(&h);
 #elif defined __GEM5
   m5_dump_stats(0, 0);
