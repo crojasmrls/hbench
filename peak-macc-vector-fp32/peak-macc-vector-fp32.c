@@ -15,6 +15,7 @@ int main() {
   printf("\n   *** PEAK MACC BENCHMARK TEST ***\n\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
+  long vector_elements = 1;
 #ifdef __PERF
   perf_result_t r;
   perf_handles_t h = perf_setup();
@@ -25,7 +26,7 @@ int main() {
   _sim_magic_1_();
 #endif //__PERF
 #ifdef __X86
-  long vector_elements = 8;
+  vector_elements = 8;
   n_asms = peak_avx2_macc_single(ITERATIONS);
 #elif defined(__RISCV)
   n_asms = 0;

@@ -27,7 +27,7 @@ bmarks =        \
 #Select architecture, __X86 or __ARM or __RISC-V
 ARCH ?= __RISCV
 #Select the method to count metrics, __PERF or __GEM5 or __SPIKE
-PERF ?= __SPIKE
+PERF ?= __GEM5
 
 DEFINES ?= $(ARCH) $(PERF)\
  PREALLOCATE \
@@ -90,7 +90,7 @@ endif
 define compile_template
 $(build_dir)/$(1): $(wildcard $(src_dir)/$(1)/*) $(wildcard $(src_dir)/common/*)
 	@mkdir -p $$(dir $$@)
-	$$(GCC) $$(incs) $$(GCC_OPTS) -o $$@ $(wildcard $(src_dir)/$(1)/*.c) $(wildcard $(src_dir)/$(1)/*.S) $(wildcard $(src_dir)/common/*.c) $(wildcard $(src_dir)/common/*.S) $$(LINK_OPTS)
+	$$(GCC) $$(incs) -o $$@ $(wildcard $(src_dir)/$(1)/*.c) $(wildcard $(src_dir)/$(1)/*.S) $(wildcard $(src_dir)/common/*.c) $(wildcard $(src_dir)/common/*.S) $$(LINK_OPTS) $$(GCC_OPTS)
 endef
 
 define asm_template
