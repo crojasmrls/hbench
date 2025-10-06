@@ -14,7 +14,7 @@
 #define _macc_fp_single_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmadd.s %[dest], %[src1], %[src2], %[dest]\n\t"                       \
+        "fmadd.s %[dest], %[src1], %[src2], %[src2]\n\t"                       \
         : [dest] "+fp"(destination) /* output    */                            \
         : [src1] "fp"(source_1),                                               \
           [src2] "fp"(source_2) /* [src3] "fp"  (source_3)*/ /* input     */   \
@@ -24,7 +24,7 @@
 #define _mul_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmul.s %[dest], %[src1], %[dest] \n\t"                                \
+        "fmul.s %[dest], %[src1], %[src1] \n\t"                                \
         : [dest] "+fp"(destination)                          /* output    */   \
         : [src1] "fp"(source_1) /* [src3] "fp"  (source_3)*/ /* input     */   \
         :);                                                  /* clobbered */   \
@@ -33,7 +33,7 @@
 #define _add_int_(destination, source_1)                                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "add %[dest], %[src1], %[dest] \n\t"                                   \
+        "add %[dest], %[src1], %[src1] \n\t"                                   \
         : [dest] "+r"(destination)                          /* output    */    \
         : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input     */    \
         :);                                                 /* clobbered */    \
