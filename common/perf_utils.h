@@ -115,6 +115,18 @@ static void print_counters(perf_result_t *r) {
   printf("Avg. Freq:    %.2f GHz\n", avg_freq);
 }
 
+static void print_latency_operation(perf_result_t *r, long n_operations,
+                                    const char *operation, bool FP,
+                                    long vector_elements) {
+  long latency =
+      lround(n_operations ? (double)r->cycles / (double)n_operations : 0.0);
+  double avg_latency =
+      n_operations ? (double)r->cycles / (double)n_operations : 0.0;
+  printf("\n   *** Peak %s operations metrics ***\n\n", operation);
+  printf("Executed %ss:               %ld\n", operation, n_operations);
+  printf("%s excution latency:        %ld cyles\n", operation, latency);
+}
+
 static void print_peak_operations(perf_result_t *r, long n_operations,
                                   const char *operation, bool FP,
                                   long vector_elements) {

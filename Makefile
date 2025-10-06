@@ -15,6 +15,7 @@ bmarks =        \
 	peak-macc-scalar-fp32 \
 	peak-macc-vector-fp64 \
 	peak-macc-vector-fp32 \
+	lat-macc-scalar-fp64 \
 #	int-matmul \
 	int-matmul-block \
 
@@ -25,7 +26,7 @@ bmarks =        \
 #Select architecture, __X86 or __ARM or __RISC-V
 ARCH ?= __X86
 #Select the method to count metrics, __PERF or __GEM5 or __SPIKE
-PERF ?= __PERF # __SPIKE __PERF
+PERF ?= __PERF
 
 DEFINES ?= $(ARCH) $(PERF)\
  PREALLOCATE \
