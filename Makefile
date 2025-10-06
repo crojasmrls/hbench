@@ -11,11 +11,12 @@ build_dir = $(src_dir)/build
 #--------------------------------------------------------------------
 
 bmarks =        \
+	lat-macc-scalar-fp64 \
 	peak-macc-scalar-fp64 \
 	peak-macc-scalar-fp32 \
 	peak-macc-vector-fp64 \
 	peak-macc-vector-fp32 \
-	lat-macc-scalar-fp64 \
+
 #	int-matmul \
 	int-matmul-block \
 
@@ -62,7 +63,7 @@ else ifeq ($(ARCH), __RISCV)
 	GCC = $(RISCV_PREFIX)gcc
 	VEC_GCC_FLAGS = -march=rv64gc -static
 	OBJDUMP = $(RISCV_PREFIX)objdump
-	ifeq ($(PERF), SPIKE)
+	ifeq ($(PERF), __SPIKE)
 		RUN = spike -l --log=$(SPIKE_LOGFILE) pk
 		LINK =
 		LINK_OPTS =
@@ -74,8 +75,7 @@ else ifeq ($(ARCH), __RISCV)
 	else
 		RUN =
 		LINK =
-		LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5
-		incs += -I$(src_dir)/common/gem5/riscv/include
+		LINK_OPTS =
 	endif
 else
 	GCC = gcc
