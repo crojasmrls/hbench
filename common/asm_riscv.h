@@ -4,8 +4,8 @@
 #define _macc_fp_double_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmadd.d %[dest], %[src1], %[src2], %[dest]\n\t"                       \
-        : [dest] "+fp"(destination) /* output    */                            \
+        "fmadd.d %[dest], %[src1], %[src2], %[src2]\n\t"                       \
+        : [dest] "=fp"(destination) /* output    */                            \
         : [src1] "fp"(source_1),                                               \
           [src2] "fp"(source_2) /* [src3] "fp"  (source_3)*/ /* input     */   \
         :);                                                  /* clobbered */   \
