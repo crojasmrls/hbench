@@ -1,6 +1,6 @@
 <h2 align="center">H-MAT Becnhmark suite</h2>
 
-_H-MAT Benchmark_ is a repository containing test to be used for General Matrix Multiplication (GeMM) Caracterization and other linear algebra applications.
+_HMAT Benchmark_ is a repository containing test to be used for General Matrix Multiplication (GeMM) Caracterization and other linear algebra applications.
 
 
 ## Installation and usage
