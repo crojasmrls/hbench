@@ -27,7 +27,7 @@ bmarks =        \
 #Select architecture, __X86 or __ARM or __RISC-V
 ARCH ?= __RISCV
 #Select the method to count metrics, __PERF or __GEM5 or __SPIKE
-PERF ?= __GEM5
+PERF ?= __SPIKE
 
 DEFINES ?= $(ARCH) $(PERF)\
  PREALLOCATE \
