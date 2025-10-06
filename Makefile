@@ -25,9 +25,9 @@ bmarks =        \
 #--------------------------------------------------------------------
 #All custom defines start with double underscore
 #Select architecture, __X86 or __ARM or __RISC-V
-ARCH ?= __X86
+ARCH ?= __RISCV
 #Select the method to count metrics, __PERF or __GEM5 or __SPIKE
-PERF ?= __PERF
+PERF ?= __SPIKE
 
 DEFINES ?= $(ARCH) $(PERF)\
  PREALLOCATE \
@@ -59,7 +59,7 @@ ifeq ($(ARCH), __X86)
 	LINK ?=
 	LINK_OPTS ?=
 else ifeq ($(ARCH), __RISCV)
-	RISCV_PREFIX ?= riscv$(XLEN)-unknown-elf-
+	RISCV_PREFIX ?= riscv$(XLEN)-unknown-linux-gnu-
 	GCC = $(RISCV_PREFIX)gcc
 	VEC_GCC_FLAGS = -march=rv64gc -static
 	OBJDUMP = $(RISCV_PREFIX)objdump
@@ -119,6 +119,7 @@ $(bmarks_out): %.out: %
 	time $(RUN) ./$< > $@
 	mkdir -p $(dir $@)/ouputs
 	mv $@ $(dir $@)/ouputs
+	mv $(SPIKE_LOGFILE) $(dir $@)/ouputs
 	@(echo "$(notdir ) finished")
 .PHONY: $(bmarks_out)
 
@@ -126,7 +127,7 @@ exe: $(bmarks_dump)
 asm: $(bmarks_asm)
 run: $(bmarks_out)
 
-junk += $(bmarks_exe) $(bmarks_asm) $(bmarks_dump) $(bmarks_out)
+junk += $(bmarks_exe) $(bmarks_asm) $(bmarks_dump)
 
 #------------------------------------------------------------
 # Default
@@ -139,3 +140,6 @@ all: $(bmarks_asm) $(bmarks_dump) $(bmarks_out)
 
 clean:
 	rm -rf $(junk)
+
+clean-all:
+	rm -rf $(junk) build/
