@@ -12,7 +12,7 @@ build_dir = $(src_dir)/build
 
 bmarks =        \
 	lat-cache-irregular \
-	lat-l1-cache \
+	lat-cache-regular \
 	lat-macc-scalar-fp64 \
 	peak-macc-scalar-fp64 \
 	peak-macc-scalar-fp32 \

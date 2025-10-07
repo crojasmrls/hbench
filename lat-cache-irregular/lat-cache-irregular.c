@@ -20,11 +20,8 @@ int main() {
   if (a) {
     return a;
   }
-  printf("Nodes created\n!!");
   init_indices(ARRAY_SIZE, ptr);
-  printf("Inidices initiatd\n!!");
   assign_address(ARRAY_SIZE, ptr, results_data);
-  printf("linked list ready\n!!");
 #ifdef __PERF
   perf_result_t r;
   perf_handles_t h = perf_setup();
