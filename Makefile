@@ -11,6 +11,7 @@ build_dir = $(src_dir)/build
 #--------------------------------------------------------------------
 
 bmarks =        \
+	lat-l1-cache \
 	lat-macc-scalar-fp64 \
 	peak-macc-scalar-fp64 \
 	peak-macc-scalar-fp32 \
@@ -114,12 +115,11 @@ bmarks_out  = $(addprefix $(build_dir)/, $(addsuffix .out,  $(bmarks)))
 $(bmarks_dump): %.dump: %
 	$(OBJDUMP) $(OBJDUMP_OPTS) $< > $@
 
-%.out: SPIKE_LOGFILE = $*.ref.sig
+%.out: SPIKE_LOGFILE = ./$(dir $*)outputs/$(notdir $*).ref.sig
 $(bmarks_out): %.out: %
+	mkdir -p $(dir $@)outputs
 	time $(RUN) ./$< > $@
-	mkdir -p $(dir $@)/ouputs
-	mv $@ $(dir $@)/ouputs
-	mv $(SPIKE_LOGFILE) $(dir $@)/ouputs
+	mv $@ $(dir $@)/outputs
 	@(echo "$(notdir ) finished")
 .PHONY: $(bmarks_out)
 
