@@ -1,6 +1,15 @@
 #ifndef __ASM_RISCV_H
 #define __ASM_RISCV_H
 
+#define _ld_8_bytes_(destination, source_1)                                    \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "ld %[dest], 0(%[src1]) \n\t"                                          \
+        : [dest] "=r"(destination)                          /* output    */    \
+        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input     */    \
+        :);                                                 /* clobbered */    \
+  })
+
 #define _macc_fp_double_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
