@@ -7,7 +7,7 @@
 #include "asm_riscv.h"
 #endif //__X86
 #ifdef __PERF
-#define ITERATIONS 100000000
+#define ITERATIONS 10000000
 #else
 #define ITERATIONS 10000
 #endif //__PERF
