@@ -5,7 +5,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fld %[dest], 0(%[src1]) \n\t"                                         \
-        : [dest] "=fp"(destination)                         /* output    */    \
+        : [dest] "+fp"(destination)                         /* output    */    \
         : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input     */    \
         :);                                                 /* clobbered */    \
   })
@@ -14,7 +14,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "ld %[dest], 0(%[src1]) \n\t"                                          \
-        : [dest] "=r"(destination)                          /* output    */    \
+        : [dest] "+r"(destination)                          /* output    */    \
         : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input     */    \
         :);                                                 /* clobbered */    \
   })
