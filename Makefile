@@ -11,6 +11,9 @@ build_dir = $(src_dir)/build
 #--------------------------------------------------------------------
 
 bmarks =        \
+	peak-cache-loads-mixed \
+	peak-cache-loads-int64 \
+	peak-cache-loads-fp64 \
 	lat-cache-irregular \
 	lat-cache-regular \
 	lat-macc-scalar-fp64 \
@@ -120,7 +123,7 @@ $(bmarks_dump): %.dump: %
 $(bmarks_out): %.out: %
 	mkdir -p $(dir $@)outputs
 	time $(RUN) ./$< > $@
-	mv $@ $(dir $@)/outputs
+	mv $@ $(dir $@)outputs
 	@(echo "$(notdir ) finished")
 .PHONY: $(bmarks_out)
 
