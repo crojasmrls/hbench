@@ -32,7 +32,7 @@ bmarks =        \
 #Select architecture, __X86 or __ARM or __RISC-V
 ARCH ?= __RISCV
 #Select the method to count metrics, __PERF or __GEM5 or __SPIKE
-PERF ?= __SPIKE
+PERF ?= __PERF#__SPIKE
 
 DEFINES ?= $(ARCH) $(PERF)\
  PREALLOCATE \
@@ -47,7 +47,6 @@ GCC_OPTS ?= \
 	-Wsign-conversion \
 	-Wuninitialized \
 	-Werror \
-	-fanalyzer \
 	$(VEC_GCC_FLAGS) \
 	$(foreach DEFINE, $(DEFINES), -D$(DEFINE)) \
 
@@ -64,10 +63,14 @@ ifeq ($(ARCH), __X86)
 	LINK ?=
 	LINK_OPTS ?=
 else ifeq ($(ARCH), __RISCV)
-	RISCV_PREFIX ?= riscv$(XLEN)-unknown-linux-gnu-
-	GCC = $(RISCV_PREFIX)gcc
 	VEC_GCC_FLAGS = -march=rv64gc -static
 	OBJDUMP = $(RISCV_PREFIX)objdump
+        ifeq ($(PERF), __PERF)
+                GCC = gcc
+        else
+                RISCV_PREFIX ?= riscv$(XLEN)-unknown-linux-gnu-
+                GCC = $(RISCV_PREFIX)gcc
+        endif
 	ifeq ($(PERF), __SPIKE)
 		RUN = spike -l --log=$(SPIKE_LOGFILE) pk
 		LINK =
@@ -122,7 +125,7 @@ $(bmarks_dump): %.dump: %
 %.out: SPIKE_LOGFILE = ./$(dir $*)outputs/$(notdir $*).ref.sig
 $(bmarks_out): %.out: %
 	mkdir -p $(dir $@)outputs
-	time $(RUN) ./$< > $@
+	$(RUN) ./$< > $@
 	mv $@ $(dir $@)outputs
 	@(echo "$(notdir ) finished")
 .PHONY: $(bmarks_out)
