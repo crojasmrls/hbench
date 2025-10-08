@@ -118,11 +118,10 @@ static void print_counters(perf_result_t *r) {
 static void print_latency_operation(perf_result_t *r, long n_operations,
                                     const char *operation, bool FP,
                                     long vector_elements) {
-  long latency =
-      lround(n_operations ? (double)r->cycles / (double)n_operations : 0.0);
+  double avg_freq = r->time_ns ? (double)r->cycles / (double)r->time_ns : 0.0;
   double avg_latency =
       n_operations ? (double)r->cycles / (double)n_operations : 0.0;
-  double avg_freq = r->time_ns ? (double)r->cycles / (double)r->time_ns : 0.0;
+  long latency = lround(avg_latency);
   printf("\n   *** Peak %s operations metrics ***\n\n", operation);
   printf("Avg. Freq:    %.2f GHz\n", avg_freq);
   printf("Executed %ss:                       %ld\n", operation, n_operations);
@@ -134,15 +133,17 @@ static void print_latency_operation(perf_result_t *r, long n_operations,
 static void print_peak_operations(perf_result_t *r, long n_operations,
                                   const char *operation, bool FP,
                                   long vector_elements) {
-  long peak_ops_per_cycle =
-      lround(r->cycles ? (double)n_operations / (double)r->cycles : 0.0);
   double avg_freq = r->time_ns ? (double)r->cycles / (double)r->time_ns : 0.0;
+  double avg_ops_per_cycle =
+      r->cycles ? (double)n_operations / (double)r->cycles : 0.0;
+  long peak_ops_per_cycle = lround(avg_ops_per_cycle);
   double peak_gops =
       (double)peak_ops_per_cycle * avg_freq * (double)vector_elements;
   printf("\n   *** Peak %s operations metrics ***\n\n", operation);
-  printf("Executed %ss:              %ld\n", operation, n_operations);
-  printf("Peak %ss per cycle:        %ld\n", operation, peak_ops_per_cycle);
-  printf("Elements per %s operation: %ld\n", operation, vector_elements);
+  printf("Executed %ss:               %ld\n", operation, n_operations);
+  printf("Rounded peak %ss per cycle: %ld\n", operation, peak_ops_per_cycle);
+  printf("Avg. peak %ss per cycle:    %.2f\n", operation, avg_ops_per_cycle);
+  printf("Elements per %s operation:  %ld\n", operation, vector_elements);
   printf("Avg. Freq:    %.2f GHz\n", avg_freq);
   if (FP) {
     printf("Peak %s GFLOPS:            %.2f\n", operation, peak_gops);
