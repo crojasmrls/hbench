@@ -17,6 +17,7 @@ bmarks =        \
 	lat-cache-irregular \
 	lat-cache-regular \
 	lat-macc-scalar-fp64 \
+	lat-macc-scalar-fp32 \
 	peak-macc-scalar-fp64 \
 	peak-macc-scalar-fp32 \
 	peak-macc-vector-fp64 \
@@ -32,7 +33,7 @@ bmarks =        \
 #Select architecture, __X86 or __ARM or __RISC-V
 ARCH ?= __RISCV
 #Select the method to count metrics, __PERF or __GEM5 or __SPIKE
-PERF ?= __PERF#__SPIKE
+PERF ?= __PERF
 
 DEFINES ?= $(ARCH) $(PERF)\
  PREALLOCATE \

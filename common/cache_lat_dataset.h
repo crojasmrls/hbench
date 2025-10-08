@@ -1,7 +1,8 @@
 #ifndef __DATASET_H
 #define __DATASET_H
 #define ARRAY_SIZE                                                             \
-  256 // Use a data size about 4× larger than the cache level you want to test
+  256000 // Use a data size about 4× larger than the cache level you want to
+         // test
 #include <stdint.h>
 
 typedef uint64_t data_t;
