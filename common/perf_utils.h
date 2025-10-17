@@ -18,6 +18,8 @@ typedef struct {
   long long cycles;
   long long instructions;
   long long time_ns;
+  long long llc_ref;
+  long long llc_miss;
 } perf_result_t;
 
 // Handles for perf events
@@ -25,6 +27,8 @@ typedef struct {
   int fd_cycles;
   int fd_insts;
   int fd_time;
+  int fd_llc_ref;
+  int fd_llc_miss;
 } perf_handles_t;
 
 // Internal wrapper for syscall
@@ -68,6 +72,16 @@ static inline perf_handles_t perf_setup() {
   h.fd_time = open_perf_event(PERF_TYPE_SOFTWARE, PERF_COUNT_SW_TASK_CLOCK,
                               h.fd_cycles, false, "task-clock");
 
+  // llc-references (same group)
+  h.fd_llc_ref =
+      open_perf_event(PERF_TYPE_SOFTWARE, PERF_COUNT_HW_CACHE_REFERENCES,
+                      h.fd_cycles, false, "LLC references");
+
+  // llc misses (same group)
+  h.fd_llc_miss =
+      open_perf_event(PERF_TYPE_SOFTWARE, PERF_COUNT_HW_CACHE_MISSES,
+                      h.fd_cycles, false, "LLC misses");
+
   return h;
 }
 
@@ -93,7 +107,9 @@ static inline perf_result_t perf_stop(perf_handles_t *h) {
   perf_result_t res = {.cycles = read_counter(h->fd_cycles, "cycles"),
                        .instructions =
                            read_counter(h->fd_insts, "instructions"),
-                       .time_ns = read_counter(h->fd_time, "task-clock")};
+                       .time_ns = read_counter(h->fd_time, "task-clock"),
+                       .llc_ref = read_counter(h->fd_llc_ref, "LLC references"),
+                       .llc_miss = read_counter(h->fd_llc_miss, "LLC misses")};
 
   return res;
 }
@@ -107,10 +123,15 @@ static inline void perf_close(perf_handles_t *h) {
 static void print_counters(perf_result_t *r) {
   double ipc = r->cycles ? (double)r->instructions / (double)r->cycles : 0.0;
   double avg_freq = r->time_ns ? (double)r->cycles / (double)r->time_ns : 0.0;
+  double llc_hit_rate =
+      (r->llc_ref > 0) ? 1.0 - ((double)r->llc_miss / (double)r->llc_ref) : 0.0;
   printf("\n   *** Perf metrics ***\n\n");
   printf("Instructions: %lld\n", r->instructions);
   printf("Cycles:       %lld\n", r->cycles);
   printf("IPC:          %.2f\n", ipc);
+  printf("LLC refs:     %lld\n", r->llc_ref);
+  printf("LLC misses:   %lld\n", r->llc_miss);
+  printf("LLC hit rate: %.2f%%\n", llc_hit_rate * 100.0);
   printf("Time:         %.2f ms\n", (double)r->time_ns / 1e6);
   printf("Avg. Freq:    %.2f GHz\n", avg_freq);
 }
@@ -150,7 +171,7 @@ static void print_peak_operations(perf_result_t *r, long n_operations,
   }
 }
 
-static void print_avg_efficiency(perf_result_t *r, long n_operations,
+static void print_avg_efficiency(perf_result_t *r, size_t n_operations,
                                  long peak_ops_per_cycle, const char *operation,
                                  bool FP, long vector_elements) {
   double avg_freq = r->time_ns ? (double)r->cycles / (double)r->time_ns : 0.0;
