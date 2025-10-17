@@ -35,6 +35,7 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   char op_name[] = "LOAD";
+  print_counters(&r);
   print_peak_operations(&r, n_asms * (long)ITERATIONS, op_name, false,
                         vector_elements);
   perf_close(&h);

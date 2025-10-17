@@ -30,6 +30,7 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   char op_name[] = "REGULAR-LOAD";
+  print_counters(&r);
   print_latency_operation(&r, n_asms * (long)ITERATIONS, op_name, false,
                           vector_elements);
   perf_close(&h);

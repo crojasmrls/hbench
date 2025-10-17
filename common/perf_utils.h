@@ -123,7 +123,6 @@ static void print_latency_operation(perf_result_t *r, long n_operations,
       n_operations ? (double)r->cycles / (double)n_operations : 0.0;
   long latency = lround(avg_latency);
   printf("\n   *** Peak %s operations metrics ***\n\n", operation);
-  printf("Avg. Freq:    %.2f GHz\n", avg_freq);
   printf("Executed %ss:                       %ld\n", operation, n_operations);
   printf("%s excution rounded latency:        %ld cyles\n", operation, latency);
   printf("%s excution avg. latency:           %.2f cyles\n", operation,
@@ -144,7 +143,6 @@ static void print_peak_operations(perf_result_t *r, long n_operations,
   printf("Rounded peak %ss per cycle: %ld\n", operation, peak_ops_per_cycle);
   printf("Avg. peak %ss per cycle:    %.2f\n", operation, avg_ops_per_cycle);
   printf("Elements per %s operation:  %ld\n", operation, vector_elements);
-  printf("Avg. Freq:    %.2f GHz\n", avg_freq);
   if (FP) {
     printf("Peak %s GFLOPS:            %.2f\n", operation, peak_gops);
   } else {
@@ -170,7 +168,6 @@ static void print_avg_efficiency(perf_result_t *r, long n_operations,
   printf("Executed %ss:              %ld\n", operation, n_operations);
   printf("Avg. %ss per cycle:        %.2f\n", operation, avg_ops_per_cycle);
   printf("Elements per %s operation: %ld\n", operation, vector_elements);
-  printf("Avg. Freq:    %.2f GHz\n", avg_freq);
   if (FP) {
     printf("Avg. %s GFLOPS:            %.2f\n", operation, avg_gops);
     printf("%s GFLOPS efficiency:      %.2f%%\n", operation, gops_efficiency);

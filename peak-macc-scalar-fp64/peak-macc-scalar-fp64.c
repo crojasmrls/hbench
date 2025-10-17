@@ -29,6 +29,7 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   char op_name[] = "FP64-MACC";
+  print_counters(&r);
   print_peak_operations(&r, n_asms * (long)ITERATIONS, op_name, true,
                         vector_elements);
   perf_close(&h);
