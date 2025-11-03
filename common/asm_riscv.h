@@ -1,6 +1,15 @@
 #ifndef __ASM_RISCV_H
 #define __ASM_RISCV_H
 
+#define _add_fp_single_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fadd.s %[dest], %[src1], %[src1] \n\t"                                \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
 #define _ld_fp_double_(destination, source_1)                                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \

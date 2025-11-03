@@ -22,6 +22,9 @@ bmarks =        \
 	peak-macc-scalar-fp32 \
 	peak-macc-vector-fp64 \
 	peak-macc-vector-fp32 \
+# ----------------- New Instructions -----------------------
+bmarks +=	\
+	peak-add-scalar-fp32 \
 
 #	int-matmul \
 	int-matmul-block \
