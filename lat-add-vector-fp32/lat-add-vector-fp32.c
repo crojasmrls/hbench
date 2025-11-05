@@ -48,11 +48,11 @@ int main() {
   #endif
 
   print_counters(&r);
-  print_peak_operations(&r,
-                        n_asms * (long)ITERATIONS,
-                        op_name,
-                        true,
-                        vector_elements);
+  print_latency_operation(&r,
+                          n_asms * (long)ITERATIONS,
+                          op_name,
+                          true,
+                          vector_elements);
   perf_close(&h);
 #elif defined __GEM5
   m5_dump_stats(0, 0);
