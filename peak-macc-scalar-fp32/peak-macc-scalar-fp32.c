@@ -13,9 +13,12 @@
 
 int main() {
   printf("\n   *** PEAK MACC BENCHMARK TEST ***\n\n");
+  printf("Inst = PEAK MACC FP32\n");
+  printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
   long vector_elements = 1;
+
 #ifdef __PERF
   perf_result_t r;
   perf_handles_t h = perf_setup();
@@ -25,12 +28,23 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_macc_single(ITERATIONS);
+  n_asms = peak_macc_single(ITERATIONS); // X86 & RISCV
+
 #ifdef __PERF
   r = perf_stop(&h);
-  char op_name[] = "FP32-MACC";
+  #ifdef __X86
+    char op_name[] = "Scalar (X86) FP32-MACC";
+  #elif defined(__RISCV)
+    char op_name[] = "Scalar (RV) FP32-MACC";
+  #else
+    char op_name[] = "FP32-MACC";
+  #endif
+
   print_counters(&r);
-  print_peak_operations(&r, n_asms * (long)ITERATIONS, op_name, true,
+  print_peak_operations(&r,
+                        n_asms * (long)ITERATIONS,
+                        op_name,
+                        true,
                         vector_elements);
   perf_close(&h);
 #elif defined __GEM5
@@ -38,5 +52,6 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_2_();
 #endif //__PERF
+
   return 0;
 }
