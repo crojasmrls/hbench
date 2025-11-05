@@ -32,7 +32,8 @@ int main() {
   vector_elements = 8;
   n_asms = peak_avx2_macc_single(ITERATIONS);// X86
 #elif defined(__RISCV)
-  n_asms = 0;
+  vector_elements = 8;
+  n_asms = peak_rvv_add_single(ITERATIONS); // RISCV
 #endif
 
 #ifdef __PERF

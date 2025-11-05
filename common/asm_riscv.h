@@ -1,7 +1,7 @@
 #ifndef __ASM_RISCV_H
 #define __ASM_RISCV_H
 
-// ******** Add (scalar implementation): dest = src1 + src1 ********************
+// ******** add (scalar implementation): dest = src1 + src1 ********************
 #define _add_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -11,7 +11,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ********** Add (vector implementation): dest = src1 + src1 ******************
+// ********** add (vector implementation): dest = src1 + src1 ******************
 #define _RVV_add_fp_single_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -19,6 +19,28 @@
         : [dest] "+vr"(destination)         /* vector destination register*/   \
         : [src1] "vr"(source_1)             /* vector source register     */   \
         :);                                                  /* clobbered */   \
+  })
+
+// ******** macc (scalar implementation): dest = dest + src1 * src2 ************
+#define _macc_fp_single_(destination, source_1, source_2)                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fmadd.s %[dest], %[src1], %[src2], %[src2]\n\t"                       \
+        : [dest] "+fp"(destination) /* output    */                            \
+        : [src1] "fp"(source_1),                                               \
+          [src2] "fp"(source_2) /* [src3] "fp"  (source_3)*/ /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ********* macc (vector implementation): dest = dest + src1 * src2 ***********
+#define _RVV_macc_fp_single_(destination, source_1, source_2)          \
+  ({                                                                   \
+    __asm__ __volatile__(                                              \
+        "vfmacc.vv %[dest], %[src1], %[src2] \n\t"                     \
+        : [dest] "+vr"(destination)    /* vector destino (acumulador) */ \
+        : [src1] "vr"(source_1),       /* vector multiplicando 1      */ \
+          [src2] "vr"(source_2)        /* vector multiplicando 2      */ \
+        :);                                                             \
   })
 
 #define _ld_fp_double_(destination, source_1)                                  \
@@ -44,16 +66,6 @@
     __asm__ __volatile__(                                                      \
         "fmadd.d %[dest], %[src1], %[src2], %[src2]\n\t"                       \
         : [dest] "=fp"(destination) /* output    */                            \
-        : [src1] "fp"(source_1),                                               \
-          [src2] "fp"(source_2) /* [src3] "fp"  (source_3)*/ /* input     */   \
-        :);                                                  /* clobbered */   \
-  })
-
-#define _macc_fp_single_(destination, source_1, source_2)                      \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "fmadd.s %[dest], %[src1], %[src2], %[src2]\n\t"                       \
-        : [dest] "+fp"(destination) /* output    */                            \
         : [src1] "fp"(source_1),                                               \
           [src2] "fp"(source_2) /* [src3] "fp"  (source_3)*/ /* input     */   \
         :);                                                  /* clobbered */   \
