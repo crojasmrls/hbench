@@ -1,12 +1,23 @@
 #ifndef __ASM_RISCV_H
 #define __ASM_RISCV_H
 
+// ******** Add (scalar implementation): dest = src1 + src1 ********************
 #define _add_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fadd.s %[dest], %[src1], %[src1] \n\t"                                \
         : [dest] "+fp"(destination)                          /* output    */   \
         : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ********** Add (vector implementation): dest = src1 + src1 ******************
+#define _RVV_add_fp_single_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfadd.vv %[dest], %[src1], %[src1] \n\t"                              \
+        : [dest] "+vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1)             /* vector source register     */   \
         :);                                                  /* clobbered */   \
   })
 

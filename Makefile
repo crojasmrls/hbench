@@ -10,22 +10,28 @@ build_dir = $(src_dir)/build
 # Sources
 #--------------------------------------------------------------------
 
-bmarks =        \
+#bmarks =        \
 	peak-cache-loads-mixed \
 	peak-cache-loads-int64 \
-	peak-cache-loads-fp64 \
-	lat-cache-irregular \
-	lat-cache-regular \
-	lat-macc-scalar-fp64 \
-	lat-macc-scalar-fp32 \
-	peak-macc-scalar-fp64 \
-	peak-macc-scalar-fp32 \
-	peak-macc-vector-fp64 \
-	peak-macc-vector-fp32 \
+	peak-cache-loads-fp64  \
+	lat-cache-irregular    \
+	lat-cache-regular      \
+	lat-macc-scalar-fp64   \
+	lat-macc-scalar-fp32   \
+	peak-macc-scalar-fp64  \
+	peak-macc-scalar-fp32  \
+	peak-macc-vector-fp64  \
+	
+bmarks +=       \
+	peak-macc-scalar-fp32  \
+        peak-macc-vector-fp32  \
+
 # ----------------- New Instructions -----------------------
 bmarks +=	\
-	peak-add-scalar-fp32 \
-
+	peak-add-scalar-fp32  \
+        peak-add-vector-fp32  \
+        lat-add-scalar-fp32   \
+        lat-add-vector-fp32   \
 #	int-matmul \
 	int-matmul-block \
 
@@ -67,7 +73,8 @@ ifeq ($(ARCH), __X86)
 	LINK ?=
 	LINK_OPTS ?=
 else ifeq ($(ARCH), __RISCV)
-	VEC_GCC_FLAGS = -march=rv64gc -static
+        VEC_GCC_FLAGS = -march=rv64gcv -mabi=lp64d -static
+        DEFINES += USE_RVV 
 	OBJDUMP = $(RISCV_PREFIX)objdump
         ifeq ($(PERF), __PERF)
                 GCC = gcc
@@ -115,6 +122,13 @@ endef
 $(foreach bmark,$(bmarks),$(eval $(call compile_template,$(bmark))))
 $(foreach bmark,$(bmarks),$(eval $(call asm_template,$(bmark))))
 
+#$(build_dir)/peak-add-vector-fp32: GCC_OPTS += -DUSE_RVV
+#$(build_dir)/lat-add-vector-fp32: GCC_OPTS += -DUSE_RVV
+
+# Select all benchmarks whose names contain "-vector-"
+rvv_bmarks := $(filter %-vector-%,$(bmarks))
+# add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
+$(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_OPTS += -DUSE_RVV
 #------------------------------------------------------------
 # Build
 
@@ -137,6 +151,7 @@ $(bmarks_out): %.out: %
 exe: $(bmarks_dump)
 asm: $(bmarks_asm)
 run: $(bmarks_out)
+	@$(MAKE) results
 
 junk += $(bmarks_exe) $(bmarks_asm) $(bmarks_dump)
 
@@ -154,3 +169,11 @@ clean:
 
 clean-all:
 	rm -rf $(junk) build/
+
+#------------------------------------------------------------
+.PHONY: results
+
+results:
+	@echo "== Resultados en build/outputs/ =="
+	@awk -f common/parse_outputs.awk build/outputs/*.out | tee build/outputs/results.csv
+

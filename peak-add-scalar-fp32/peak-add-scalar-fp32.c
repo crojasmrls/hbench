@@ -1,4 +1,5 @@
 //**************************************************************************
+// ************************** New Instruction ******************************
 // Maximum FP32 addition throughput benchmark
 //--------------------------------------------------------------------------
 #include "peak-fus.h"
@@ -13,6 +14,8 @@
 
 int main() {
   printf("\n   *** PEAK ADD BENCHMARK TEST ***\n\n");
+  printf("Inst = PEAK ADD FP32\n");
+  printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
   long vector_elements = 1;
@@ -26,11 +29,18 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_add_single(ITERATIONS);
+  n_asms = peak_add_single(ITERATIONS); // X86 & RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  char op_name[] = "FP32-ADD";  // <-- add instruction
+  #ifdef __X86
+    char op_name[] = "Scalar (X86) FP32-ADD";
+  #elif defined(__RISCV)
+    char op_name[] = "Scalar (RV) FP32-ADD";
+  #else
+    char op_name[] = "FP32-ADD";
+  #endif
+
   print_counters(&r);
   print_peak_operations(&r,
                         n_asms * (long)ITERATIONS,
