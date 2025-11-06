@@ -49,6 +49,26 @@
 // *****************************************************************************
 // ********************************* FP64 **************************************
 
+// ******** add (scalar implementation, fp64): dest = src1 + src1 **************
+#define _add_fp_double_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fadd.d %[dest], %[src1], %[src1] \n\t"                                \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ********** add (vector implementation, fp64): dest = src1 + src1 ************
+#define _RVV_add_fp_double_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfadd.vv %[dest], %[src1], %[src1] \n\t"                              \
+        : [dest] "+vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1)             /* vector source register     */   \
+        :);                                                  /* clobbered */   \
+  })
+
 // ********* macc (scalar implementation): dest = dest + src1 * src2 ***********
 #define _macc_fp_double_(destination, source_1, source_2)                      \
   ({                                                                           \
