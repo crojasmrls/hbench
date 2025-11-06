@@ -13,7 +13,7 @@
 
 int main() {
   printf("\n   *** LAT MACC BENCHMARK TEST ***\n\n");
-  printf("Inst = LAT MACC FP32\n");
+  printf("Inst = LAT MACC FP64\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
@@ -33,11 +33,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "Scalar (X86) FP32-MACC";
+    char op_name[] = "Scalar (X86) FP64-MACC";
   #elif defined(__RISCV)
-    char op_name[] = "Scalar (RV) FP32-MACC";
+    char op_name[] = "Scalar (RV) FP64-MACC";
   #else
-    char op_name[] = "FP32-MACC";
+    char op_name[] = "FP64-MACC";
   #endif
 
   print_counters(&r);
