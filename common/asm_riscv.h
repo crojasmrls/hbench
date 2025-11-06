@@ -1,6 +1,9 @@
 #ifndef __ASM_RISCV_H
 #define __ASM_RISCV_H
 
+// *****************************************************************************
+// ********************************* FP32 **************************************
+
 // ******** add (scalar implementation): dest = src1 + src1 ********************
 #define _add_fp_single_(destination, source_1)                                 \
   ({                                                                           \
@@ -33,34 +36,20 @@
   })
 
 // ********* macc (vector implementation): dest = dest + src1 * src2 ***********
-#define _RVV_macc_fp_single_(destination, source_1, source_2)          \
-  ({                                                                   \
-    __asm__ __volatile__(                                              \
-        "vfmacc.vv %[dest], %[src1], %[src2] \n\t"                     \
-        : [dest] "+vr"(destination)    /* vector destino (acumulador) */ \
-        : [src1] "vr"(source_1),       /* vector multiplicando 1      */ \
-          [src2] "vr"(source_2)        /* vector multiplicando 2      */ \
-        :);                                                             \
-  })
-
-#define _ld_fp_double_(destination, source_1)                                  \
+#define _RVV_macc_fp_single_(destination, source_1, source_2)                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fld %[dest], 0(%[src1]) \n\t"                                         \
-        : [dest] "+fp"(destination)                         /* output    */    \
-        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input     */    \
-        :);                                                 /* clobbered */    \
+        "vfmacc.vv %[dest], %[src1], %[src2] \n\t"                             \
+        : [dest] "+vr"(destination)        /* vector destino (acumulador) */   \
+        : [src1] "vr"(source_1),           /* vector multiplicando 1      */   \
+          [src2] "vr"(source_2)            /* vector multiplicando 2      */   \
+        :);                                                                    \
   })
 
-#define _ld_8_bytes_(destination, source_1)                                    \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "ld %[dest], 0(%[src1]) \n\t"                                          \
-        : [dest] "+r"(destination)                          /* output    */    \
-        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input     */    \
-        :);                                                 /* clobbered */    \
-  })
+// *****************************************************************************
+// ********************************* FP64 **************************************
 
+// ********* macc (scalar implementation): dest = dest + src1 * src2 ***********
 #define _macc_fp_double_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -69,6 +58,35 @@
         : [src1] "fp"(source_1),                                               \
           [src2] "fp"(source_2) /* [src3] "fp"  (source_3)*/ /* input     */   \
         :);                                                  /* clobbered */   \
+  })
+
+// ********* macc (vector implementation): dest = dest + src1 * src2 ***********
+#define _RVV_macc_fp_double_(destination, source_1, source_2)                  \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmacc.vv %[dest], %[src1], %[src2]\n\t"                              \
+        : [dest] "+vr"(destination)                          /* output    */   \
+        : [src1] "vr"(source_1),                                               \
+          [src2] "vr"(source_2) /* [src3] "fp"  (source_3)*/ /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+#define _ld_fp_double_(destination, source_1)                                  \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fld %[dest], 0(%[src1]) \n\t"                                         \
+        : [dest] "+fp"(destination)                         /* output     */   \
+        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
+        :);                                                 /* clobbered  */   \
+  })
+
+#define _ld_8_bytes_(destination, source_1)                                    \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "ld %[dest], 0(%[src1]) \n\t"                                          \
+        : [dest] "+r"(destination)                          /* output     */   \
+        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
+        :);                                                 /* clobbered  */   \
   })
 
 #define _mul_fp_single_(destination, source_1)                                 \
@@ -84,9 +102,9 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "add %[dest], %[src1], %[src1] \n\t"                                   \
-        : [dest] "+r"(destination)                          /* output    */    \
-        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input     */    \
-        :);                                                 /* clobbered */    \
+        : [dest] "+r"(destination)                          /* output     */   \
+        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
+        :);                                                 /* clobbered  */   \
   })
 
 #define _mul_int_(destination, destination_hi, source_1, source_2)             \
@@ -94,10 +112,10 @@
     __asm__ __volatile__(                                                      \
         "mul  %[dest], %[src1], %[src2] \n\t"                                  \
         "mulh  %[dest_hi], %[src1], %[src2] \n\t"                              \
-        : [dest] "=r"(destination),                  /* output    */           \
-          [dest_hi] "=r"(destination)                /* output    */           \
-        : [src1] "r"(source_1), [src2] "r"(source_2) /* input     */           \
-        :);                                          /* clobbered */           \
+        : [dest] "=r"(destination),                          /* output    */   \
+          [dest_hi] "=r"(destination)                        /* output    */   \
+        : [src1] "r"(source_1), [src2] "r"(source_2)         /* input     */   \
+        :);                                                  /* clobbered */   \
   })
 
 #ifndef __MAGICS_H
@@ -106,17 +124,17 @@
 #define _sim_magic_1_()                                                        \
   ({                                                                           \
     __asm__ __volatile__("addi zero, zero, 1\n\t"                              \
-                         :   /* output    */                                   \
-                         :   /* input     */                                   \
-                         :); /* clobbered */                                   \
+                         :                                   /* output    */   \
+                         :                                   /* input     */   \
+                         :);                                 /* clobbered */   \
   })
 
 #define _sim_magic_2_()                                                        \
   ({                                                                           \
     __asm__ __volatile__("addi zero, zero, 2\n\t"                              \
-                         :   /* output    */                                   \
-                         :   /* input     */                                   \
-                         :); /* clobbered */                                   \
+                         :                                   /* output    */   \
+                         :                                   /* input     */   \
+                         :);                                 /* clobbered */   \
   })
 
 #endif //__MAGICS_H
