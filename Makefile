@@ -16,7 +16,6 @@ build_dir = $(src_dir)/build
 	peak-cache-loads-fp64  \
 	lat-cache-irregular    \
 	lat-cache-regular      \
-	lat-macc-scalar-fp64   \
 
 bmarks +=       \
 	peak-macc-scalar-fp32  \
@@ -27,6 +26,7 @@ bmarks +=       \
 bmarks +=       \
         peak-macc-scalar-fp64  \
         peak-macc-vector-fp64  \
+	lat-macc-scalar-fp64   \
 
 # ----------------- New Instructions -----------------------
 bmarks +=	\
