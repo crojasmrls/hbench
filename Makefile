@@ -24,6 +24,7 @@ bmarks +=       \
 	peak-macc-scalar-fp32  \
         peak-macc-vector-fp32  \
         lat-macc-scalar-fp32   \
+        lat-macc-vector-fp32   \
 
 # ----------------- New Instructions -----------------------
 bmarks +=	\
