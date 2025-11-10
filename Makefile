@@ -17,7 +17,7 @@ build_dir = $(src_dir)/build
 	lat-cache-irregular    \
 	lat-cache-regular      \
 
-bmarks +=       \
+#bmarks +=       \
 	peak-macc-scalar-fp32  \
         peak-macc-vector-fp32  \
         lat-macc-scalar-fp32   \
@@ -37,7 +37,7 @@ bmarks +=	\
         lat-add-scalar-fp64   \
         lat-add-vector-fp64   \
 
-bmarks +=	\
+#bmarks +=	\
 	peak-max-scalar-fp32  \
         peak-max-vector-fp32  \
         lat-max-scalar-fp32   \
@@ -47,7 +47,7 @@ bmarks +=	\
         lat-max-scalar-fp64   \
         lat-max-vector-fp64   \
 
-bmarks +=	\
+#bmarks +=	\
 	peak-vdiv-scalar-fp32  \
         peak-vdiv-vector-fp32  \
         lat-vdiv-scalar-fp32   \

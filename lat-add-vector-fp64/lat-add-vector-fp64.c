@@ -15,7 +15,7 @@
 int main() {
   printf("\n   *** LAT ADD BENCHMARK TEST ***\n\n");
   printf("Inst = LAT ADD FP64\n");
-  printf("type = SIMDADDOP\n");
+  printf("type = SIMDFLOATADDOP\n");
   printf("implementation = Vector\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
