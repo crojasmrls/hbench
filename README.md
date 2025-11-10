@@ -44,7 +44,7 @@ The harness prints a table and writes a CSV via `common/parse_outputs.awk`. Outp
 Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exec Ops, PeakCyc/Cycles, AvgPeakCyc/AvgCycles, Elem/op, GFLOPS/GOPS
 ```
 
-- **Type** identifies the math operation family (e.g., `SIMDFLOATADDOP`, `SIMDFLOATMULTACCOP`, `SIMDALUOP`, `SIMDFLOATDIVOP`, `SIMDCMPOP`, `SIMDCONFIGOP`).
+- **Type** identifies the math operation family (e.g., `SIMDFLOATADDOP`, `SIMDFLOATMULTACCOP`, `SIMDALUOP`, `SIMDFLOATDIVOP`, `SIMDFLOATCMPOP`, `SIMDCONFIGOP`).
 - **Instruction** conveys the benchmark (e.g., `LAT ADD FP32`, `PEAK MACC FP64`).
 - **Implementation** shows scalar vs. vector kernel flavor.
 - **Arch** tags the ISA path actually exercised (Scalar, AVX2, RVV, etc.).

@@ -15,7 +15,7 @@
 int main() {
   printf("\n   *** LAT VMAX BENCHMARK TEST ***\n\n");
   printf("Inst = LAT VMAX FP64\n");
-  printf("type = SIMDCMPOP\n");
+  printf("type = SIMDFLOATCMPOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;

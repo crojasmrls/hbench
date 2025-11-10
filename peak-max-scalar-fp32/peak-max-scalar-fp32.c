@@ -15,7 +15,7 @@
 int main() {
   printf("\n   *** PEAK VMAX BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VMAX FP32\n");
-  printf("type = SIMDCMPOP\n");
+  printf("type = SIMDFLOATCMPOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;

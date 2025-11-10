@@ -27,7 +27,7 @@ build_dir = $(src_dir)/build
 	lat-macc-scalar-fp64   \
         lat-macc-vector-fp64   \
 
-bmarks +=	\
+#bmarks +=	\
 	peak-add-scalar-fp32  \
         peak-add-vector-fp32  \
         lat-add-scalar-fp32   \
@@ -37,7 +37,7 @@ bmarks +=	\
         lat-add-scalar-fp64   \
         lat-add-vector-fp64   \
 
-#bmarks +=	\
+bmarks +=	\
 	peak-max-scalar-fp32  \
         peak-max-vector-fp32  \
         lat-max-scalar-fp32   \
