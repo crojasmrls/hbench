@@ -4,7 +4,7 @@ HMAT Benchmark is a collection of micro-kernels that stress add, multiply-accumu
 
 ## Key Capabilities
 
-- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD, MACC, and AND loops.
+- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD, MACC, AND, and VMAX loops.
 - Supports multiple ISA back ends (x86 scalar, AVX2, and RISC-V vector as the default targets).
 - Uses `perf` to capture architectural counters (instructions, cycles, IPC, LLC activity, runtime, avg frequency).
 - Ships an AWK post-processing script (`common/parse_outputs.awk`) that converts raw console logs into a CSV, making it easy to ingest results in spreadsheet or plotting tools.
@@ -44,7 +44,7 @@ The harness prints a table and writes a CSV via `common/parse_outputs.awk`. Outp
 Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exec Ops, PeakCyc/Cycles, AvgPeakCyc/AvgCycles, Elem/op, GFLOPS/GOPS
 ```
 
-- **Type** identifies the math operation family (e.g., `SIMDADDOP`, `SIMDFLOATMULTACCOP`, `SIMDALUOP`).
+- **Type** identifies the math operation family (e.g., `SIMDADDOP`, `SIMDFLOATMULTACCOP`, `SIMDALUOP`, `SIMDCMPOP`).
 - **Instruction** conveys the benchmark (e.g., `LAT ADD FP32`, `PEAK MACC FP64`).
 - **Implementation** shows scalar vs. vector kernel flavor.
 - **Arch** tags the ISA path actually exercised (Scalar, AVX2, RVV, etc.).
