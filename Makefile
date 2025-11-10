@@ -42,6 +42,18 @@ bmarks +=	\
         lat-add-scalar-fp64   \
         lat-add-vector-fp64   \
 
+bmarks +=	\
+	peak-and-scalar-fp32  \
+        peak-and-vector-fp32  \
+        lat-and-scalar-fp32   \
+        lat-and-vector-fp32   \
+
+bmarks +=	\
+	peak-and-scalar-fp64  \
+        peak-and-vector-fp64  \
+        lat-and-scalar-fp64   \
+        lat-and-vector-fp64   \
+
 #	int-matmul \
 	int-matmul-block \
 
@@ -186,4 +198,3 @@ clean-all:
 results:
 	@echo "== Resultados en build/outputs/ =="
 	@awk -f common/parse_outputs.awk build/outputs/*.out | tee build/outputs/results.csv
-

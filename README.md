@@ -4,7 +4,7 @@ HMAT Benchmark is a collection of micro-kernels that stress add, multiply-accumu
 
 ## Key Capabilities
 
-- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD and MACC loops.
+- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD, MACC, and AND loops.
 - Supports multiple ISA back ends (x86 scalar, AVX2, and RISC-V vector as the default targets).
 - Uses `perf` to capture architectural counters (instructions, cycles, IPC, LLC activity, runtime, avg frequency).
 - Ships an AWK post-processing script (`common/parse_outputs.awk`) that converts raw console logs into a CSV, making it easy to ingest results in spreadsheet or plotting tools.
@@ -41,10 +41,10 @@ Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-mac
 The harness prints a table and writes a CSV via `common/parse_outputs.awk`. Output columns are:
 
 ```
-Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exec Ops, PeakCyc/Cycles, AvgPeakCyc/AvgCycles, Elem/op, GFLOPS
+Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exec Ops, PeakCyc/Cycles, AvgPeakCyc/AvgCycles, Elem/op, GFLOPS/GOPS
 ```
 
-- **Type** identifies the math operation family (e.g., `SIMDADDOP`, `SIMDFLOATMULTACCOP`).
+- **Type** identifies the math operation family (e.g., `SIMDADDOP`, `SIMDFLOATMULTACCOP`, `SIMDALUOP`).
 - **Instruction** conveys the benchmark (e.g., `LAT ADD FP32`, `PEAK MACC FP64`).
 - **Implementation** shows scalar vs. vector kernel flavor.
 - **Arch** tags the ISA path actually exercised (Scalar, AVX2, RVV, etc.).
@@ -57,7 +57,7 @@ Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exe
 - **PeakCyc/Cycles** represents either the rounded peak ops-per-cycle (for `PEAK` tests) or the rounded latency in cycles (for `LAT` tests), mirroring the banner line in the raw output.
 - **AvgPeakCyc/AvgCycles** mirrors the averaged value reported by the benchmark: average ops-per-cycle for `PEAK`, or average latency in cycles for `LAT`, highlighting real pipeline utilization or dependency costs.
 - **Elem/op** states how many data elements feed each math instruction (1 for scalar, >1 for SIMD lanes).
-- **GFLOPS** converts the measured throughput into billions of floating-point operations per second, the classic roofline axis.
+- **GFLOPS/GOPS** captures the sustained throughput converted into billions of operations per second—GFLOPS for floating-point kernels and GOPS for logical/integer kernels (e.g., AND).
 
 Because the AWK script sorts rows by `Type`, the CSV groups similar workloads, enabling quick comparison between scalar and SIMD realizations. You can further post-process `build/outputs/*.csv` in Python, R, or spreadsheet tools to plot roofline-style graphs or track regressions.
 

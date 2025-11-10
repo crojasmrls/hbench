@@ -118,6 +118,42 @@
         :);                                                  /* clobbered */   \
   })
 
+#define _and_int32_(destination, source_1)                                     \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "and %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                          /* output     */   \
+        : [src1] "r"(source_1)                               /* input      */   \
+        :);                                                  /* clobbered */   \
+  })
+
+#define _and_int64_(destination, source_1)                                     \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "and %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                          /* output     */   \
+        : [src1] "r"(source_1)                               /* input      */   \
+        :);                                                  /* clobbered */   \
+  })
+
+#define _RVV_and_int32_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vand.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                          /* output     */   \
+        : [src1] "vr"(source_1)                               /* input      */   \
+        :);                                                  /* clobbered */   \
+  })
+
+#define _RVV_and_int64_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vand.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                          /* output     */   \
+        : [src1] "vr"(source_1)                               /* input      */   \
+        :);                                                  /* clobbered */   \
+  })
+
 #define _add_int_(destination, source_1)                                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
