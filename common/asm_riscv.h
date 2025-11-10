@@ -24,6 +24,26 @@
         :);                                                  /* clobbered */   \
   })
 
+// ******** div (scalar implementation): dest = dest / src1 ********************
+#define _div_fp_single_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fdiv.s %[dest], %[dest], %[src1] \n\t"                                \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ******** div (vector implementation): dest = dest / src1 ********************
+#define _RVV_div_fp_single_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfdiv.vv %[dest], %[dest], %[src1] \n\t"                              \
+        : [dest] "+vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1)             /* vector source register     */   \
+        :);                                                  /* clobbered */   \
+  })
+
 // ******** config (scalar implementation): vsetvl e32 ************************
 #define _config_vsetvl_fp32_(destination, source_1)                             \
   ({                                                                           \
@@ -98,6 +118,26 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfadd.vv %[dest], %[src1], %[src1] \n\t"                              \
+        : [dest] "+vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1)             /* vector source register     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ******** div (scalar implementation, fp64): dest = dest / src1 **************
+#define _div_fp_double_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fdiv.d %[dest], %[dest], %[src1] \n\t"                                \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ******** div (vector implementation, fp64): dest = dest / src1 **************
+#define _RVV_div_fp_double_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfdiv.vv %[dest], %[dest], %[src1] \n\t"                              \
         : [dest] "+vr"(destination)         /* vector destination register*/   \
         : [src1] "vr"(source_1)             /* vector source register     */   \
         :);                                                  /* clobbered */   \

@@ -48,6 +48,16 @@ bmarks +=	\
         lat-max-vector-fp64   \
 
 bmarks +=	\
+	peak-vdiv-scalar-fp32  \
+        peak-vdiv-vector-fp32  \
+        lat-vdiv-scalar-fp32   \
+        lat-vdiv-vector-fp32   \
+	peak-vdiv-scalar-fp64  \
+        peak-vdiv-vector-fp64  \
+        lat-vdiv-scalar-fp64   \
+        lat-vdiv-vector-fp64   \
+
+#bmarks +=	\
 	peak-vsetvl-scalar-fp32  \
         peak-vsetvl-vector-fp32  \
         lat-vsetvl-scalar-fp32   \
@@ -57,7 +67,7 @@ bmarks +=	\
         lat-vsetvl-scalar-fp64   \
         lat-vsetvl-vector-fp64   \
 
-bmarks +=	\
+#bmarks +=	\
 	peak-and-scalar-fp32  \
         peak-and-vector-fp32  \
         lat-and-scalar-fp32   \
