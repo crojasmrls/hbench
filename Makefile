@@ -22,21 +22,16 @@ bmarks +=       \
         peak-macc-vector-fp32  \
         lat-macc-scalar-fp32   \
         lat-macc-vector-fp32   \
-
-bmarks +=       \
         peak-macc-scalar-fp64  \
         peak-macc-vector-fp64  \
 	lat-macc-scalar-fp64   \
         lat-macc-vector-fp64   \
 
-# ----------------- New Instructions -----------------------
 bmarks +=	\
 	peak-add-scalar-fp32  \
         peak-add-vector-fp32  \
         lat-add-scalar-fp32   \
         lat-add-vector-fp32   \
-
-bmarks +=	\
 	peak-add-scalar-fp64  \
         peak-add-vector-fp64  \
         lat-add-scalar-fp64   \
@@ -47,20 +42,26 @@ bmarks +=	\
         peak-max-vector-fp32  \
         lat-max-scalar-fp32   \
         lat-max-vector-fp32   \
-
-bmarks +=	\
 	peak-max-scalar-fp64  \
         peak-max-vector-fp64  \
         lat-max-scalar-fp64   \
         lat-max-vector-fp64   \
 
 bmarks +=	\
+	peak-vsetvl-scalar-fp32  \
+        peak-vsetvl-vector-fp32  \
+        lat-vsetvl-scalar-fp32   \
+        lat-vsetvl-vector-fp32   \
+	peak-vsetvl-scalar-fp64  \
+        peak-vsetvl-vector-fp64  \
+        lat-vsetvl-scalar-fp64   \
+        lat-vsetvl-vector-fp64   \
+
+bmarks +=	\
 	peak-and-scalar-fp32  \
         peak-and-vector-fp32  \
         lat-and-scalar-fp32   \
         lat-and-vector-fp32   \
-
-bmarks +=	\
 	peak-and-scalar-fp64  \
         peak-and-vector-fp64  \
         lat-and-scalar-fp64   \

@@ -24,6 +24,20 @@
         :);                                                  /* clobbered */   \
   })
 
+// ******** config (scalar implementation): vsetvl e32 ************************
+#define _config_vsetvl_fp32_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vsetvli %[dest], %[src], e32, m1 \n\t"                               \
+        : [dest] "+r"(destination)                          /* output    */   \
+        : [src] "r"(source_1)                                /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ******** config (vector implementation): vsetvl e32 ************************
+#define _RVV_config_vsetvl_fp32_(destination, source_1)                         \
+  _config_vsetvl_fp32_(destination, source_1)
+
 // ******** max (scalar implementation): dest = max(dest, src1) ***************
 #define _max_fp_single_(destination, source_1)                                 \
   ({                                                                           \
@@ -88,6 +102,20 @@
         : [src1] "vr"(source_1)             /* vector source register     */   \
         :);                                                  /* clobbered */   \
   })
+
+// ******** config (scalar implementation, fp64): vsetvl e64 ******************
+#define _config_vsetvl_fp64_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vsetvli %[dest], %[src], e64, m1 \n\t"                               \
+        : [dest] "+r"(destination)                          /* output    */   \
+        : [src] "r"(source_1)                                /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ******** config (vector implementation, fp64): vsetvl e64 ******************
+#define _RVV_config_vsetvl_fp64_(destination, source_1)                         \
+  _config_vsetvl_fp64_(destination, source_1)
 
 // ******** max (scalar implementation, fp64): dest = max(dest, src1) *********
 #define _max_fp_double_(destination, source_1)                                 \
