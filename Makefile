@@ -40,6 +40,7 @@ bmarks +=	\
 	peak-add-scalar-fp64  \
         peak-add-vector-fp64  \
         lat-add-scalar-fp64   \
+        lat-add-vector-fp64   \
 
 #	int-matmul \
 	int-matmul-block \
