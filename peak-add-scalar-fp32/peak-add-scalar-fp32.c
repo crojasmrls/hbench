@@ -15,6 +15,7 @@
 int main() {
   printf("\n   *** PEAK ADD BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK ADD FP32\n");
+  printf("type = SIMDADDOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
