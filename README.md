@@ -1,28 +1,76 @@
-<h2 align="center">H-MAT Becnhmark suite</h2>
+<h2 align="center">HMAT Benchmark Suite</h2>
 
-_HMAT Benchmark_ is a repository containing test to be used for General Matrix Multiplication (GeMM) Caracterization and other linear algebra applications.
+HMAT Benchmark is a collection of micro-kernels that stress add, multiply-accumulate, and cache workloads for FP32/FP64 data types across scalar and SIMD execution. The suite is intended for computer-architecture analysis: it exposes latency-vs-throughput behavior, highlights ISA utilization (e.g., AVX2 vs. scalar x86), and reports peak rates in architectural terms (operations per cycle, GFLOPS, element width).
 
+## Key Capabilities
 
-## Installation and usage
+- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD and MACC loops.
+- Supports multiple ISA back ends (x86 scalar, AVX2, and RISC-V vector as the default targets).
+- Uses `perf` to capture architectural counters (instructions, cycles, IPC, LLC activity, runtime, avg frequency).
+- Ships an AWK post-processing script (`common/parse_outputs.awk`) that converts raw console logs into a CSV, making it easy to ingest results in spreadsheet or plotting tools.
 
-### Installation of riscv-v toolchain
+## Requirements
 
-#### Prerequisites
-Perf is used to implement the cycles and instruction counting.
+- GNU make, GCC/Clang, and an RVV toolchain when targeting RISC-V.
+- `perf` for cycle/instruction attribution.
 
-On Ubuntu and Debian derivates:
+Install `perf` on Ubuntu/Debian:
 
-    sudo apt install linux-tools-$(uname -r) linux-tools-common
+```bash
+sudo apt install linux-tools-$(uname -r) linux-tools-common
+```
 
-On Fedora/CentOS/RHEL OS:
+Install `perf` on Fedora/CentOS/RHEL:
 
-    sudo dnf install perf
+```bash
+sudo dnf install perf
+```
 
+## Building and Running
 
+Compile every benchmark and run the harness:
 
-### Compile and Execute the kernels
+```bash
+make -j"$(nproc)"
+```
 
-    make -j$(nproc)
+Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder mirrors the kernel name and contains a `main` with the same basename. Invoking `make` builds all variants and executes them, generating raw log files under `build/outputs/`.
 
+## Output and Analysis Workflow
 
-To add more programs, create a folder with the name of the new program and put all the necessary source code inside it; the main function file should have the same name as the folder. Then append the new program's name into the `bmarks` variable inside the `$TOP/c_implementations/Makefile`, and finally, use the `make` command to compile and run the new program.
+The harness prints a table and writes a CSV via `common/parse_outputs.awk`. Output columns are:
+
+```
+Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exec Ops, Peak/cyc, AvgPeak/cyc, Elem/op, GFLOPS
+```
+
+- **Type** identifies the math operation family (e.g., `SIMDADDOP`, `SIMDFLOATMULTACCOP`).
+- **Instruction** conveys the benchmark (e.g., `LAT ADD FP32`, `PEAK MACC FP64`).
+- **Implementation** shows scalar vs. vector kernel flavor.
+- **Arch** tags the ISA path actually exercised (Scalar, AVX2, RVV, etc.).
+- **Inst** counts retired instructions, sourced from `perf`’s `instructions` event; useful for correlating compiler/code structure with IPC.
+- **Cycles** captures total core cycles, enabling CPI/IPC derivations and frequency-sensitive comparisons.
+- **IPC** is `Inst/Cycles`, a first-order indicator of how well the kernel keeps the backend busy (<= issue width).
+- **Time** reports wall-clock duration of the measured section (milliseconds).
+- **Avg. Freq** divides cycles by time to expose effective operating frequency, highlighting turbo or throttling.
+- **Exec Ops** records the number of floating-point operations the kernel claims to have executed (e.g., elements processed).
+- **Peak/cyc** is the rounded peak operations-per-cycle figure derived from the benchmark’s theoretical scheduling model.
+- **AvgPeak/cyc** gives the measured average ops-per-cycle over the run, exposing pipeline bubbles or data dependencies.
+- **Elem/op** states how many data elements feed each math instruction (1 for scalar, >1 for SIMD lanes).
+- **GFLOPS** converts the measured throughput into billions of floating-point operations per second, the classic roofline axis.
+
+Because the AWK script sorts rows by `Type`, the CSV groups similar workloads, enabling quick comparison between scalar and SIMD realizations. You can further post-process `build/outputs/*.csv` in Python, R, or spreadsheet tools to plot roofline-style graphs or track regressions.
+
+To regenerate the CSV manually for additional logs:
+
+```bash
+awk -f common/parse_outputs.awk build/outputs/*.log > build/outputs/hmat-results.csv
+```
+
+## Extending the Suite
+
+1. Create a new directory named after the benchmark (e.g., `lat-dot-vector-fp32/`) and place the sources inside. Ensure the main translation unit shares the directory name.
+2. Append the new directory name to the `bmarks` variable inside `Makefile`.
+3. Run `make` again to build, execute, and capture perf data for the new kernel.
+
+Follow the existing kernels as templates: keep the loop structure explicit, expose iteration counts, and print the banner fields (`Inst = ...`, `type = ...`, `implementation = ...`) so the parser and CSV stay consistent.
