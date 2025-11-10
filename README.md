@@ -41,7 +41,7 @@ Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-mac
 The harness prints a table and writes a CSV via `common/parse_outputs.awk`. Output columns are:
 
 ```
-Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exec Ops, Peak/cyc, AvgPeak/cyc, Elem/op, GFLOPS
+Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exec Ops, PeakCyc/Cycles, AvgPeakCyc/AvgCycles, Elem/op, GFLOPS
 ```
 
 - **Type** identifies the math operation family (e.g., `SIMDADDOP`, `SIMDFLOATMULTACCOP`).
@@ -54,8 +54,8 @@ Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exe
 - **Time** reports wall-clock duration of the measured section (milliseconds).
 - **Avg. Freq** divides cycles by time to expose effective operating frequency, highlighting turbo or throttling.
 - **Exec Ops** records the number of floating-point operations the kernel claims to have executed (e.g., elements processed).
-- **Peak/cyc** is the rounded peak operations-per-cycle figure derived from the benchmark’s theoretical scheduling model.
-- **AvgPeak/cyc** gives the measured average ops-per-cycle over the run, exposing pipeline bubbles or data dependencies.
+- **PeakCyc/Cycles** represents either the rounded peak ops-per-cycle (for `PEAK` tests) or the rounded latency in cycles (for `LAT` tests), mirroring the banner line in the raw output.
+- **AvgPeakCyc/AvgCycles** mirrors the averaged value reported by the benchmark: average ops-per-cycle for `PEAK`, or average latency in cycles for `LAT`, highlighting real pipeline utilization or dependency costs.
 - **Elem/op** states how many data elements feed each math instruction (1 for scalar, >1 for SIMD lanes).
 - **GFLOPS** converts the measured throughput into billions of floating-point operations per second, the classic roofline axis.
 
