@@ -10,7 +10,7 @@ build_dir = $(src_dir)/build
 # Sources
 #--------------------------------------------------------------------
 
-#bmarks =        \
+bmarks =        \
 	peak-cache-loads-mixed \
 	peak-cache-loads-int64 \
 	peak-cache-loads-fp64  \
@@ -46,6 +46,16 @@ bmarks +=	\
         peak-vfmul-vector-fp64  \
         lat-vfmul-scalar-fp64   \
         lat-vfmul-vector-fp64   \
+
+bmarks +=	\
+	peak-vfredosum-scalar-fp32  \
+        peak-vfredosum-vector-fp32  \
+        lat-vfredosum-scalar-fp32   \
+        lat-vfredosum-vector-fp32   \
+	peak-vfredosum-scalar-fp64  \
+        peak-vfredosum-vector-fp64  \
+        lat-vfredosum-scalar-fp64   \
+        lat-vfredosum-vector-fp64   \
 
 bmarks +=	\
 	peak-max-scalar-fp32  \

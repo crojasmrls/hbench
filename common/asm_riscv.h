@@ -24,6 +24,26 @@
         :);                                                  /* clobbered */   \
   })
 
+// ******** reduce (scalar implementation): dest += src1 **********************
+#define _redosum_fp_single_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fadd.s %[dest], %[dest], %[src1] \n\t"                                \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ******** reduce (vector implementation): vfredosum *************************
+#define _RVV_redosum_fp_single_(destination, source_1)                         \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfredosum.vs %[dest], %[src1], %[dest] \n\t"                         \
+        : [dest] "+vr"(destination)                                           \
+        : [src1] "vr"(source_1)                                              \
+        :);                                                                   \
+  })
+
 // ******** div (scalar implementation): dest = dest / src1 ********************
 #define _div_fp_single_(destination, source_1)                                 \
   ({                                                                           \
@@ -121,6 +141,24 @@
         : [dest] "+vr"(destination)         /* vector destination register*/   \
         : [src1] "vr"(source_1)             /* vector source register     */   \
         :);                                                  /* clobbered */   \
+  })
+
+#define _redosum_fp_double_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fadd.d %[dest], %[dest], %[src1] \n\t"                                \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+#define _RVV_redosum_fp_double_(destination, source_1)                         \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfredosum.vs %[dest], %[src1], %[dest] \n\t"                         \
+        : [dest] "+vr"(destination)                                           \
+        : [src1] "vr"(source_1)                                              \
+        :);                                                                   \
   })
 
 // ******** mul (scalar implementation, fp64): dest = dest * src1 *************
