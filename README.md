@@ -54,8 +54,8 @@ Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exe
 - **Time** reports wall-clock duration of the measured section (milliseconds).
 - **Avg. Freq** divides cycles by time to expose effective operating frequency, highlighting turbo or throttling.
 - **Exec Ops** records the number of floating-point operations the kernel claims to have executed (e.g., elements processed).
-- **PeakCyc/Cycles** represents either the rounded peak ops-per-cycle (for `PEAK` tests) or the rounded latency in cycles (for `LAT` tests), mirroring the banner line in the raw output.
-- **AvgPeakCyc/AvgCycles** mirrors the averaged value reported by the benchmark: average ops-per-cycle for `PEAK`, or average latency in cycles for `LAT`, highlighting real pipeline utilization or dependency costs.
+- **RndPeakCyc/RndLat** represents either the rounded peak ops-per-cycle (for `PEAK` tests) or the rounded latency in cycles (for `LAT` tests), mirroring the banner line in the raw output.
+- **AvgPeakCyc/AvgLat** mirrors the averaged value reported by the benchmark: average ops-per-cycle for `PEAK`, or average latency in cycles for `LAT`, highlighting real pipeline utilization or dependency costs.
 - **Elem/op** states how many data elements feed each math instruction (1 for scalar, >1 for SIMD lanes).
 - **GFLOPS/GOPS** captures the sustained throughput converted into billions of operations per second—GFLOPS for floating-point kernels and GOPS for logical/integer kernels (e.g., AND).
 
