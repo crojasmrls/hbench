@@ -332,6 +332,26 @@
 // *****************************************************************************
 // ********************************* INT32 *************************************
 
+// *********** VSLL (scalar implementation, int32): dest <<= src ***********
+#define _vsll_int32_(destination, source_1)                                   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "sllw %[dest], %[dest], %[src1] \n\t"                                  \
+        : [dest] "+r"(destination)                                             \
+        : [src1] "r"(source_1)                                                 \
+        :);                                                                    \
+  })
+
+// ********** VSLL (vector implementation, int32): dest <<= src ***********
+#define _RVV_vsll_int32_(destination, source_1)                               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vsll.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1)                                                \
+        :);                                                                    \
+  })
+
 // *************** AND (scalar implementation, int32): dest &= src *************
 #define _and_int32_(destination, source_1)                                     \
   ({                                                                           \
@@ -354,6 +374,26 @@
 
 // *****************************************************************************
 // ********************************* INT64 *************************************
+
+// *********** VSLL (scalar implementation, int64): dest <<= src ***********
+#define _vsll_int64_(destination, source_1)                                   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "sll %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                                             \
+        : [src1] "r"(source_1)                                                 \
+        :);                                                                    \
+  })
+
+// ********** VSLL (vector implementation, int64): dest <<= src ***********
+#define _RVV_vsll_int64_(destination, source_1)                               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vsll.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1)                                                \
+        :);                                                                    \
+  })
 
 // ************* AND (scalar implementation, int64): dest &= src ***************
 #define _and_int64_(destination, source_1)                                     \

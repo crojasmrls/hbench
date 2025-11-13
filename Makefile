@@ -107,6 +107,16 @@ bmarks +=	\
         lat-vmv-v-v-scalar-fp64   \
         lat-vmv-v-v-vector-fp64   \
 
+bmarks +=	\
+	peak-vsll-scalar-fp32  \
+        peak-vsll-vector-fp32  \
+        lat-vsll-scalar-fp32   \
+        lat-vsll-vector-fp32   \
+	peak-vsll-scalar-fp64  \
+        peak-vsll-vector-fp64  \
+        lat-vsll-scalar-fp64   \
+        lat-vsll-vector-fp64   \
+
 #	int-matmul \
 	int-matmul-block \
 
