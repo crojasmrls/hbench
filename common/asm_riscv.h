@@ -78,6 +78,26 @@
 #define _RVV_config_vsetvl_fp32_(destination, source_1)                        \
   _config_vsetvl_fp32_(destination, source_1)
 
+// ************ Load stride (scalar implementation, fp32): dest = *src *********
+#define _vle_fp_single_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "flw %[dest], 0(%[src]) \n\t"                                          \
+        : [dest] "=f"(destination)                                             \
+        : [src] "r"(source_1)                                                  \
+        : "memory");                                                           \
+  })
+
+// ************ Load stride (vector implementation, fp32): dest = *src *********
+#define _RVV_vle_fp_single_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vle32.v %[dest], (%[src]) \n\t"                                       \
+        : [dest] "=vr"(destination)                                            \
+        : [src] "r"(source_1)                                                  \
+        : "memory");                                                           \
+  })
+
 // ************* Move (scalar implementation, fp32): dest = src1 ***************
 #define _vmv_fp_single_(destination, source_1)                                 \
   ({                                                                           \
@@ -236,6 +256,26 @@
 // *********** Config (vector implementation, fp64) ****************************
 #define _RVV_config_vsetvl_fp64_(destination, source_1)                        \
   _config_vsetvl_fp64_(destination, source_1)
+
+// *********** Load stride (scalar implementation, fp64): dest = *src **********
+#define _vle_fp_double_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fld %[dest], 0(%[src]) \n\t"                                          \
+        : [dest] "=f"(destination)                                             \
+        : [src] "r"(source_1)                                                  \
+        : "memory");                                                           \
+  })
+
+// *********** Load stride (vector implementation, fp64): dest = *src **********
+#define _RVV_vle_fp_double_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vle64.v %[dest], (%[src]) \n\t"                                       \
+        : [dest] "=vr"(destination)                                            \
+        : [src] "r"(source_1)                                                  \
+        : "memory");                                                           \
+  })
 
 // ************* Move (scalar implementation, fp64): dest = src1 ***************
 #define _vmv_fp_double_(destination, source_1)                                 \

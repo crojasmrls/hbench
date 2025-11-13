@@ -17,17 +17,19 @@ build_dir = $(src_dir)/build
 	lat-cache-irregular    \
 	lat-cache-regular      \
 
-bmarks +=       \
+# SIMDFLOATMULTACCOP
+#bmarks +=       \
 	peak-macc-scalar-fp32  \
         peak-macc-vector-fp32  \
         lat-macc-scalar-fp32   \
         lat-macc-vector-fp32   \
         peak-macc-scalar-fp64  \
         peak-macc-vector-fp64  \
-	lat-macc-scalar-fp64   \
+		lat-macc-scalar-fp64   \
         lat-macc-vector-fp64   \
 
-bmarks +=	\
+# SIMDFLOATADDOP
+#bmarks +=	\
 	peak-add-scalar-fp32  \
         peak-add-vector-fp32  \
         lat-add-scalar-fp32   \
@@ -37,7 +39,8 @@ bmarks +=	\
         lat-add-scalar-fp64   \
         lat-add-vector-fp64   \
 
-bmarks +=	\
+# SIMDFLOATMULTOP
+#bmarks +=	\
 	peak-vfmul-scalar-fp32  \
         peak-vfmul-vector-fp32  \
         lat-vfmul-scalar-fp32   \
@@ -47,7 +50,8 @@ bmarks +=	\
         lat-vfmul-scalar-fp64   \
         lat-vfmul-vector-fp64   \
 
-bmarks +=	\
+# SIMDFLOATREDUCEADDOP
+#bmarks +=	\
 	peak-vfredosum-scalar-fp32  \
         peak-vfredosum-vector-fp32  \
         lat-vfredosum-scalar-fp32   \
@@ -57,7 +61,8 @@ bmarks +=	\
         lat-vfredosum-scalar-fp64   \
         lat-vfredosum-vector-fp64   \
 
-bmarks +=	\
+# SIMDFLOATCMPOP
+#bmarks +=	\
 	peak-max-scalar-fp32  \
         peak-max-vector-fp32  \
         lat-max-scalar-fp32   \
@@ -67,7 +72,8 @@ bmarks +=	\
         lat-max-scalar-fp64   \
         lat-max-vector-fp64   \
 
-bmarks +=	\
+# SIMDFLOATDIVOP
+#bmarks +=	\
 	peak-vdiv-scalar-fp32  \
         peak-vdiv-vector-fp32  \
         lat-vdiv-scalar-fp32   \
@@ -77,7 +83,8 @@ bmarks +=	\
         lat-vdiv-scalar-fp64   \
         lat-vdiv-vector-fp64   \
 
-bmarks +=	\
+# SIMDCONFIGOP
+#bmarks +=	\
 	peak-vsetvl-scalar-fp32  \
         peak-vsetvl-vector-fp32  \
         lat-vsetvl-scalar-fp32   \
@@ -87,7 +94,8 @@ bmarks +=	\
         lat-vsetvl-scalar-fp64   \
         lat-vsetvl-vector-fp64   \
 
-bmarks +=	\
+# SIMDALUOP
+#bmarks +=	\
 	peak-and-scalar-fp32  \
         peak-and-vector-fp32  \
         lat-and-scalar-fp32   \
@@ -97,7 +105,8 @@ bmarks +=	\
         lat-and-scalar-fp64   \
         lat-and-vector-fp64   \
 
-bmarks +=	\
+# SIMDMISCOP
+#bmarks +=	\
 	peak-vmv-v-v-scalar-fp32  \
         peak-vmv-v-v-vector-fp32  \
         lat-vmv-v-v-scalar-fp32   \
@@ -107,7 +116,8 @@ bmarks +=	\
         lat-vmv-v-v-scalar-fp64   \
         lat-vmv-v-v-vector-fp64   \
 
-bmarks +=	\
+# SIMDSHIFTOP
+#bmarks +=	\
 	peak-vsll-scalar-fp32  \
         peak-vsll-vector-fp32  \
         lat-vsll-scalar-fp32   \
@@ -116,6 +126,17 @@ bmarks +=	\
         peak-vsll-vector-fp64  \
         lat-vsll-scalar-fp64   \
         lat-vsll-vector-fp64   \
+
+# SIMDUNITSTRIDELOADOP
+bmarks +=	\
+	peak-vle-scalar-fp32  \
+        peak-vle-vector-fp32  \
+        lat-vle-scalar-fp32   \
+        lat-vle-vector-fp32   \
+	peak-vle-scalar-fp64  \
+        peak-vle-vector-fp64  \
+        lat-vle-scalar-fp64   \
+        lat-vle-vector-fp64   \
 
 #	int-matmul \
 	int-matmul-block \
