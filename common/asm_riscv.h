@@ -4,7 +4,7 @@
 // *****************************************************************************
 // ********************************* FP32 **************************************
 
-// ******** add (scalar implementation): dest = src1 + src1 ********************
+// *********** Add (scalar implementation, fp32): dest = src1 + src1 ***********
 #define _add_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -14,7 +14,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ********** add (vector implementation): dest = src1 + src1 ******************
+// ********** Add (vector implementation, fp32): dest = src1 + src1 ************
 #define _RVV_add_fp_single_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -24,7 +24,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ******** reduce (scalar implementation): dest += src1 **********************
+// ************* Reduce (scalar implementation, fp32): dest += src1 ************
 #define _redosum_fp_single_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -34,17 +34,17 @@
         :);                                                  /* clobbered */   \
   })
 
-// ******** reduce (vector implementation): vfredosum *************************
+// ************ Reduce (vector implementation, fp32): dest += src1 *************
 #define _RVV_redosum_fp_single_(destination, source_1)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfredosum.vs %[dest], %[src1], %[dest] \n\t"                         \
-        : [dest] "+vr"(destination)                                           \
-        : [src1] "vr"(source_1)                                              \
-        :);                                                                   \
+        "vfredosum.vs %[dest], %[src1], %[dest] \n\t"                          \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1)                                                \
+        :);                                                                    \
   })
 
-// ******** div (scalar implementation): dest = dest / src1 ********************
+// *********** Div (scalar implementation, fp32): dest = dest / src1 ***********
 #define _div_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -54,7 +54,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ******** div (vector implementation): dest = dest / src1 ********************
+// ********** Div (vector implementation, fp32): dest = dest / src1 ************
 #define _RVV_div_fp_single_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -64,21 +64,41 @@
         :);                                                  /* clobbered */   \
   })
 
-// ******** config (scalar implementation): vsetvl e32 ************************
-#define _config_vsetvl_fp32_(destination, source_1)                             \
+// ************ Config (scalar implementation, fp32) ***************************
+#define _config_vsetvl_fp32_(destination, source_1)                            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vsetvli %[dest], %[src], e32, m1 \n\t"                               \
-        : [dest] "+r"(destination)                          /* output    */   \
+        "vsetvli %[dest], %[src], e32, m1 \n\t"                                \
+        : [dest] "+r"(destination)                          /* output    */    \
         : [src] "r"(source_1)                                /* input     */   \
         :);                                                  /* clobbered */   \
   })
 
-// ******** config (vector implementation): vsetvl e32 ************************
-#define _RVV_config_vsetvl_fp32_(destination, source_1)                         \
+// ************ Config (vector implementation, fp32) ***************************
+#define _RVV_config_vsetvl_fp32_(destination, source_1)                        \
   _config_vsetvl_fp32_(destination, source_1)
 
-// ******** max (scalar implementation): dest = max(dest, src1) ***************
+// ************* Move (scalar implementation, fp32): dest = src1 ***************
+#define _vmv_fp_single_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fsgnj.s %[dest], %[src1], %[src1] \n\t"                               \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ************* Move (vector implementation, fp32): dest = src1 ***************
+#define _RVV_vmv_fp_single_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmv.v.v %[dest], %[src1] \n\t"                                        \
+        : [dest] "+vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1)             /* vector source register     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ********* Max (scalar implementation, fp32): dest = max(dest, src1) *********
 #define _max_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -88,7 +108,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ********** max (vector implementation): dest = max(dest, src1) *************
+// ******** Max (vector implementation, fp32): dest = max(dest, src1) **********
 #define _RVV_max_fp_single_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -98,7 +118,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ******** macc (scalar implementation): dest = dest + src1 * src2 ************
+// ********** MACC (scalar implementation, fp32): dest += src1 * src2 **********
 #define _macc_fp_single_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -109,7 +129,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ********* macc (vector implementation): dest = dest + src1 * src2 ***********
+// ********** MACC (vector implementation, fp32): dest += src1 * src2 **********
 #define _RVV_macc_fp_single_(destination, source_1, source_2)                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -120,10 +140,30 @@
         :);                                                                    \
   })
 
+// *********** Mul (scalar implementation, fp32): dest = dest * src1 ***********
+#define _mul_fp_single_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fmul.s %[dest], %[src1], %[src1] \n\t"                                \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1) /* [src3] "fp"  (source_3)*/ /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ********** Mul (vector implementation, fp32): dest = dest * src1 ************
+#define _RVV_mul_fp_single_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmul.vv %[dest], %[dest], %[src1] \n\t"                              \
+        : [dest] "+vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1)             /* vector source register     */   \
+        :);                                                  /* clobbered */   \
+  })
+
 // *****************************************************************************
 // ********************************* FP64 **************************************
 
-// ******** add (scalar implementation, fp64): dest = src1 + src1 **************
+// *********** Add (scalar implementation, fp64): dest = src1 + src1 ***********
 #define _add_fp_double_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -133,7 +173,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ********** add (vector implementation, fp64): dest = src1 + src1 ************
+// ********** Add (vector implementation, fp64): dest = src1 + src1 ************
 #define _RVV_add_fp_double_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -143,6 +183,7 @@
         :);                                                  /* clobbered */   \
   })
 
+// ************* Reduce (scalar implementation, fp64): dest += src1 ************
 #define _redosum_fp_double_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -152,36 +193,17 @@
         :);                                                  /* clobbered */   \
   })
 
+// ************ Reduce (vector implementation, fp64): dest += src1 *************
 #define _RVV_redosum_fp_double_(destination, source_1)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfredosum.vs %[dest], %[src1], %[dest] \n\t"                         \
-        : [dest] "+vr"(destination)                                           \
-        : [src1] "vr"(source_1)                                              \
-        :);                                                                   \
+        "vfredosum.vs %[dest], %[src1], %[dest] \n\t"                          \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1)                                                \
+        :);                                                                    \
   })
 
-// ******** mul (scalar implementation, fp64): dest = dest * src1 *************
-#define _mul_fp_double_(destination, source_1)                                 \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "fmul.d %[dest], %[src1], %[src1] \n\t"                                \
-        : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
-        :);                                                  /* clobbered */   \
-  })
-
-// ******** mul (vector implementation, fp64): dest = dest * src1 *************
-#define _RVV_mul_fp_double_(destination, source_1)                             \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vfmul.vv %[dest], %[dest], %[src1] \n\t"                              \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
-  })
-
-// ******** div (scalar implementation, fp64): dest = dest / src1 **************
+// *********** Div (scalar implementation, fp64): dest = dest / src1 ***********
 #define _div_fp_double_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -191,7 +213,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ******** div (vector implementation, fp64): dest = dest / src1 **************
+// ********** Div (vector implementation, fp64): dest = dest / src1 ************
 #define _RVV_div_fp_double_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -201,41 +223,21 @@
         :);                                                  /* clobbered */   \
   })
 
-// ******** config (scalar implementation, fp64): vsetvl e64 ******************
-#define _config_vsetvl_fp64_(destination, source_1)                             \
+// ************ Config (scalar implementation, fp64) ***************************
+#define _config_vsetvl_fp64_(destination, source_1)                            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vsetvli %[dest], %[src], e64, m1 \n\t"                               \
-        : [dest] "+r"(destination)                          /* output    */   \
+        "vsetvli %[dest], %[src], e64, m1 \n\t"                                \
+        : [dest] "+r"(destination)                          /* output    */    \
         : [src] "r"(source_1)                                /* input     */   \
         :);                                                  /* clobbered */   \
   })
 
-// ******** config (vector implementation, fp64): vsetvl e64 ******************
-#define _RVV_config_vsetvl_fp64_(destination, source_1)                         \
+// *********** Config (vector implementation, fp64) ****************************
+#define _RVV_config_vsetvl_fp64_(destination, source_1)                        \
   _config_vsetvl_fp64_(destination, source_1)
 
-// ******** move (scalar implementation, fp32): dest = src1 *******************
-#define _vmv_fp_single_(destination, source_1)                                 \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "fsgnj.s %[dest], %[src1], %[src1] \n\t"                               \
-        : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
-        :);                                                  /* clobbered */   \
-  })
-
-// ******** move (vector implementation, fp32): dest = src1 *******************
-#define _RVV_vmv_fp_single_(destination, source_1)                             \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vmv.v.v %[dest], %[src1] \n\t"                                        \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
-  })
-
-// ******** move (scalar implementation, fp64): dest = src1 *******************
+// ************* Move (scalar implementation, fp64): dest = src1 ***************
 #define _vmv_fp_double_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -245,7 +247,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ******** move (vector implementation, fp64): dest = src1 *******************
+// ************* Move (vector implementation, fp64): dest = src1 ***************
 #define _RVV_vmv_fp_double_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -255,7 +257,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ******** max (scalar implementation, fp64): dest = max(dest, src1) *********
+// ********* Max (scalar implementation, fp64): dest = max(dest, src1) *********
 #define _max_fp_double_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -265,7 +267,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ********** max (vector implementation, fp64): dest = max(dest, src1) *******
+// ********* Max (vector implementation, fp64): dest = max(dest, src1) *********
 #define _RVV_max_fp_double_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -275,7 +277,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ********* macc (scalar implementation): dest = dest + src1 * src2 ***********
+// ********** MACC (scalar implementation, fp64): dest += src1 * src2 **********
 #define _macc_fp_double_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -286,7 +288,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// ********* macc (vector implementation): dest = dest + src1 * src2 ***********
+// ********** MACC (vector implementation, fp64): dest += src1 * src2 **********
 #define _RVV_macc_fp_double_(destination, source_1, source_2)                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -297,6 +299,7 @@
         :);                                                  /* clobbered */   \
   })
 
+// ************* Load (scalar implementation, fp64): dest = *src ***************
 #define _ld_fp_double_(destination, source_1)                                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -306,6 +309,73 @@
         :);                                                 /* clobbered  */   \
   })
 
+// *********** Mul (scalar implementation, fp64): dest = dest * src1 ***********
+#define _mul_fp_double_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fmul.d %[dest], %[src1], %[src1] \n\t"                                \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ********** Mul (vector implementation, fp64): dest = dest * src1 ************
+#define _RVV_mul_fp_double_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmul.vv %[dest], %[dest], %[src1] \n\t"                              \
+        : [dest] "+vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1)             /* vector source register     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// *****************************************************************************
+// ********************************* INT32 *************************************
+
+// *************** AND (scalar implementation, int32): dest &= src *************
+#define _and_int32_(destination, source_1)                                     \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "and %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                          /* output     */   \
+        : [src1] "r"(source_1)                               /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ************* AND (vector implementation, int32): dest &= src ***************
+#define _RVV_and_int32_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vand.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                          /* output    */   \
+        : [src1] "vr"(source_1)                               /* input    */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// *****************************************************************************
+// ********************************* INT64 *************************************
+
+// ************* AND (scalar implementation, int64): dest &= src ***************
+#define _and_int64_(destination, source_1)                                     \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "and %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                          /* output     */   \
+        : [src1] "r"(source_1)                               /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ************* AND (vector implementation, int64): dest &= src ***************
+#define _RVV_and_int64_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vand.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                          /* output    */   \
+        : [src1] "vr"(source_1)                               /* input    */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ************* Load (scalar implementation, int64): dest = *src **************
 #define _ld_8_bytes_(destination, source_1)                                    \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -315,79 +385,7 @@
         :);                                                 /* clobbered  */   \
   })
 
-#define _mul_fp_single_(destination, source_1)                                 \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "fmul.s %[dest], %[src1], %[src1] \n\t"                                \
-        : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1) /* [src3] "fp"  (source_3)*/ /* input     */   \
-        :);                                                  /* clobbered */   \
-  })
-
-#define _RVV_mul_fp_single_(destination, source_1)                             \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vfmul.vv %[dest], %[dest], %[src1] \n\t"                              \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
-  })
-
-#define _and_int32_(destination, source_1)                                     \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "and %[dest], %[dest], %[src1] \n\t"                                   \
-        : [dest] "+r"(destination)                          /* output     */   \
-        : [src1] "r"(source_1)                               /* input      */   \
-        :);                                                  /* clobbered */   \
-  })
-
-#define _and_int64_(destination, source_1)                                     \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "and %[dest], %[dest], %[src1] \n\t"                                   \
-        : [dest] "+r"(destination)                          /* output     */   \
-        : [src1] "r"(source_1)                               /* input      */   \
-        :);                                                  /* clobbered */   \
-  })
-
-#define _RVV_and_int32_(destination, source_1)                                 \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vand.vv %[dest], %[dest], %[src1] \n\t"                               \
-        : [dest] "+vr"(destination)                          /* output     */   \
-        : [src1] "vr"(source_1)                               /* input      */   \
-        :);                                                  /* clobbered */   \
-  })
-
-#define _RVV_and_int64_(destination, source_1)                                 \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vand.vv %[dest], %[dest], %[src1] \n\t"                               \
-        : [dest] "+vr"(destination)                          /* output     */   \
-        : [src1] "vr"(source_1)                               /* input      */   \
-        :);                                                  /* clobbered */   \
-  })
-
-#define _add_int_(destination, source_1)                                       \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "add %[dest], %[src1], %[src1] \n\t"                                   \
-        : [dest] "+r"(destination)                          /* output     */   \
-        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
-        :);                                                 /* clobbered  */   \
-  })
-
-#define _mul_int_(destination, destination_hi, source_1, source_2)             \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "mul  %[dest], %[src1], %[src2] \n\t"                                  \
-        "mulh  %[dest_hi], %[src1], %[src2] \n\t"                              \
-        : [dest] "=r"(destination),                          /* output    */   \
-          [dest_hi] "=r"(destination)                        /* output    */   \
-        : [src1] "r"(source_1), [src2] "r"(source_2)         /* input     */   \
-        :);                                                  /* clobbered */   \
-  })
+// *****************************************************************************
 
 #ifndef __MAGICS_H
 #define __MAGICS_H
