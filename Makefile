@@ -149,6 +149,17 @@ bmarks +=	\
         lat-vfcvt-f-x-v-scalar-fp64   \
         lat-vfcvt-f-x-v-vector-fp64   \
 
+# SIMDFLOATSQRTOP
+bmarks +=	\
+	peak-vfsqrt-v-scalar-fp32  \
+        peak-vfsqrt-v-vector-fp32  \
+        lat-vfsqrt-v-scalar-fp32   \
+        lat-vfsqrt-v-vector-fp32   \
+	peak-vfsqrt-v-scalar-fp64  \
+        peak-vfsqrt-v-vector-fp64  \
+        lat-vfsqrt-v-scalar-fp64   \
+        lat-vfsqrt-v-vector-fp64   \
+
 #	int-matmul \
 	int-matmul-block \
 

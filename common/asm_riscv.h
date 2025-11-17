@@ -64,6 +64,26 @@
         :);                                                  /* clobbered */   \
   })
 
+// *********** Sqrt (scalar implementation, fp32): dest = sqrt(dest) ***********
+#define _sqrt_fp_single_(destination)                                          \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fsqrt.s %[dest], %[dest] \n\t"                                        \
+        : [dest] "+fp"(destination)                                            \
+        :                                                                      \
+        :);                                                                    \
+  })
+
+// ********** Sqrt (vector implementation, fp32): dest = sqrt(dest) ***********
+#define _RVV_sqrt_fp_single_(destination)                                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfsqrt.v %[dest], %[dest] \n\t"                                       \
+        : [dest] "+vr"(destination)                                            \
+        :                                                                      \
+        :);                                                                    \
+  })
+
 // ************ Config (scalar implementation, fp32) ***************************
 #define _config_vsetvl_fp32_(destination, source_1)                            \
   ({                                                                           \
@@ -261,6 +281,26 @@
         : [dest] "+vr"(destination)         /* vector destination register*/   \
         : [src1] "vr"(source_1)             /* vector source register     */   \
         :);                                                  /* clobbered */   \
+  })
+
+// *********** Sqrt (scalar implementation, fp64): dest = sqrt(dest) ***********
+#define _sqrt_fp_double_(destination)                                          \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fsqrt.d %[dest], %[dest] \n\t"                                        \
+        : [dest] "+fp"(destination)                                            \
+        :                                                                      \
+        :);                                                                    \
+  })
+
+// ********** Sqrt (vector implementation, fp64): dest = sqrt(dest) ***********
+#define _RVV_sqrt_fp_double_(destination)                                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfsqrt.v %[dest], %[dest] \n\t"                                       \
+        : [dest] "+vr"(destination)                                            \
+        :                                                                      \
+        :);                                                                    \
   })
 
 // ************ Config (scalar implementation, fp64) ***************************
