@@ -98,6 +98,26 @@
         : "memory");                                                           \
   })
 
+// **** Convert (scalar implementation, fp32): dest = float(source_int) ********
+#define _vfcvt_fp_single_from_int_(destination, source_1)                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fcvt.s.w %[dest], %[src] \n\t"                                        \
+        : [dest] "+fp"(destination)                                            \
+        : [src] "r"(source_1)                                                  \
+        :);                                                                    \
+  })
+
+// *** Convert (vector implementation, fp32): dest = float(source_int) *********
+#define _RVV_vfcvt_fp_single_from_int_(destination, source_1)                  \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfcvt.f.x.v %[dest], %[src] \n\t"                                     \
+        : [dest] "+vr"(destination)                                            \
+        : [src] "vr"(source_1)                                                 \
+        :);                                                                    \
+  })
+
 // ************* Move (scalar implementation, fp32): dest = src1 ***************
 #define _vmv_fp_single_(destination, source_1)                                 \
   ({                                                                           \
@@ -275,6 +295,26 @@
         : [dest] "=vr"(destination)                                            \
         : [src] "r"(source_1)                                                  \
         : "memory");                                                           \
+  })
+
+// **** Convert (scalar implementation, fp64): dest = float(source_int) ********
+#define _vfcvt_fp_double_from_int_(destination, source_1)                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fcvt.d.l %[dest], %[src] \n\t"                                        \
+        : [dest] "+fp"(destination)                                            \
+        : [src] "r"(source_1)                                                  \
+        :);                                                                    \
+  })
+
+// *** Convert (vector implementation, fp64): dest = float(source_int) *********
+#define _RVV_vfcvt_fp_double_from_int_(destination, source_1)                  \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfcvt.f.x.v %[dest], %[src] \n\t"                                     \
+        : [dest] "+vr"(destination)                                            \
+        : [src] "vr"(source_1)                                                 \
+        :);                                                                    \
   })
 
 // ************* Move (scalar implementation, fp64): dest = src1 ***************

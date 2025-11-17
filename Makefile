@@ -138,6 +138,17 @@ bmarks +=	\
         lat-vle-scalar-fp64   \
         lat-vle-vector-fp64   \
 
+# SIMDFLOATCVTOP
+bmarks +=	\
+	peak-vfcvt-f-x-v-scalar-fp32  \
+        peak-vfcvt-f-x-v-vector-fp32  \
+        lat-vfcvt-f-x-v-scalar-fp32   \
+        lat-vfcvt-f-x-v-vector-fp32   \
+	peak-vfcvt-f-x-v-scalar-fp64  \
+        peak-vfcvt-f-x-v-vector-fp64  \
+        lat-vfcvt-f-x-v-scalar-fp64   \
+        lat-vfcvt-f-x-v-vector-fp64   \
+
 #	int-matmul \
 	int-matmul-block \
 
