@@ -34,7 +34,7 @@ Compile every benchmark and run the harness:
 make -j"$(nproc)"
 ```
 
-Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder mirrors the kernel name and contains a `main` with the same basename. Invoking `make` builds all variants and executes them, generating raw log files under `build/outputs/`.
+Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder mirrors the kernel name and contains a `main` with the same basename. Invoking `make` builds all variants, emits an ELF plus an `.dump` disassembly (e.g., `build/lat-add-scalar-fp32` and `build/lat-add-scalar-fp32.dump`), and executes them, generating raw log files under `build/outputs/`.
 
 ## Output and Analysis Workflow
 
@@ -74,3 +74,44 @@ awk -f common/parse_outputs.awk build/outputs/*.log > build/outputs/hmat-results
 3. Run `make` again to build, execute, and capture perf data for the new kernel.
 
 Follow the existing kernels as templates: keep the loop structure explicit, expose iteration counts, and print the banner fields (`Inst = ...`, `type = ...`, `implementation = ...`) so the parser and CSV stay consistent.
+
+## Implemented Instructions
+
+The suite currently exercises the following instruction families (each available in LAT/PEAK × scalar/vector × FP32/FP64 form unless noted):
+
+- `SIMDFLOATADDOP`: ADD (scalar + AVX2 + RVV).
+- `SIMDFLOATMULTACCOP`: MACC (multiply-accumulate kernels).
+- `SIMDALUOP`: AND logical ops.
+- `SIMDFLOATMULTOP`: VFMUL (vector floating multiply).
+- `SIMDFLOATREDUCEADDOP`: VFREDOSUM (vector reduction sum).
+- `SIMDFLOATDIVOP`: VDIV (floating divide).
+- `SIMDFLOATCMPOP`: VMAX comparisons.
+- `SIMDCONFIGOP`: VSETVL (vector-length configuration helper).
+- `SIMDMISCOP`: VMV.V.V register moves.
+- `SIMDSHIFTOP`: VSLL shift-left logical loops.
+- `SIMDUNITSTRIDELOADOP`: VLE stride-1 loads.
+- `SIMDFLOATCVTOP`: VFCVT.F.X.V integer-to-float conversions.
+- `SIMDFLOATSQRTOP`: VFSQRT.V square roots.
+
+Each workload prints `Type = …` and `Instruction = …` so you can filter CSV output by family when comparing architectures.
+
+## Repository Layout
+
+```
+hmat-benchmark/
+├─ common/                 # Shared kernels, asm shims, perf utilities
+│  ├─ asm_x86.h            # x86 scalar + AVX2 intrinsics/macros
+│  ├─ asm_riscv.h          # RISC-V scalar + RVV macros
+│  ├─ peak-fus.h           # Scalar helper loops for PEAK tests
+│  ├─ latency-fus.h        # Scalar helper loops for LAT tests
+│  ├─ peak-avx2-fus.h      # AVX2 PEAK helpers
+│  ├─ latency-avx2-fus.h   # AVX2 LAT helpers
+│  ├─ peak-rvv-fus.h       # RVV PEAK helpers
+│  └─ latency-rvv-fus.h    # RVV LAT helpers
+├─ peak-*/                 # Each PEAK benchmark (one directory per instruction/flavor)
+├─ lat-*/                  # Each LAT benchmark (mirrors PEAK layout)
+├─ build/                  # Generated binaries, dumps, outputs, CSVs
+└─ common/parse_outputs.awk# AWK script that converts logs → CSV
+```
+
+Use the `peak-*` and `lat-*` directories as templates when adding new instructions: they show how to include `peak-fus.h`/`latency-fus.h`, emit banner strings, and hook into `perf`.
