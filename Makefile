@@ -18,7 +18,7 @@ build_dir = $(src_dir)/build
 	lat-cache-regular      \
 
 # SIMDFLOATMULTACCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-macc-scalar-fp32  \
         peak-macc-vector-fp32  \
         lat-macc-scalar-fp32   \
@@ -29,7 +29,7 @@ bmarks +=       \
         lat-macc-vector-fp64   \
 
 # SIMDFLOATADDOP
-bmarks +=	\
+#bmarks +=	\
 	peak-add-scalar-fp32  \
         peak-add-vector-fp32  \
         lat-add-scalar-fp32   \
@@ -40,7 +40,7 @@ bmarks +=	\
         lat-add-vector-fp64   \
 
 # SIMDFLOATMULTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfmul-scalar-fp32  \
         peak-vfmul-vector-fp32  \
         lat-vfmul-scalar-fp32   \
@@ -51,7 +51,7 @@ bmarks +=	\
         lat-vfmul-vector-fp64   \
 
 # SIMDFLOATREDUCEADDOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfredosum-scalar-fp32  \
         peak-vfredosum-vector-fp32  \
         lat-vfredosum-scalar-fp32   \
@@ -62,7 +62,7 @@ bmarks +=	\
         lat-vfredosum-vector-fp64   \
 
 # SIMDFLOATCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-max-scalar-fp32  \
         peak-max-vector-fp32  \
         lat-max-scalar-fp32   \
@@ -73,7 +73,7 @@ bmarks +=	\
         lat-max-vector-fp64   \
 
 # SIMDFLOATDIVOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vdiv-scalar-fp32  \
         peak-vdiv-vector-fp32  \
         lat-vdiv-scalar-fp32   \
@@ -84,7 +84,7 @@ bmarks +=	\
         lat-vdiv-vector-fp64   \
 
 # SIMDCONFIGOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vsetvl-scalar-fp32  \
         peak-vsetvl-vector-fp32  \
         lat-vsetvl-scalar-fp32   \
@@ -95,7 +95,7 @@ bmarks +=	\
         lat-vsetvl-vector-fp64   \
 
 # SIMDALUOP
-bmarks +=	\
+#bmarks +=	\
 	peak-and-scalar-fp32  \
         peak-and-vector-fp32  \
         lat-and-scalar-fp32   \
@@ -106,7 +106,7 @@ bmarks +=	\
         lat-and-vector-fp64   \
 
 # SIMDMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vmv-v-v-scalar-fp32  \
         peak-vmv-v-v-vector-fp32  \
         lat-vmv-v-v-scalar-fp32   \
@@ -117,7 +117,7 @@ bmarks +=	\
         lat-vmv-v-v-vector-fp64   \
 
 # SIMDSHIFTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vsll-scalar-fp32  \
         peak-vsll-vector-fp32  \
         lat-vsll-scalar-fp32   \
@@ -128,7 +128,7 @@ bmarks +=	\
         lat-vsll-vector-fp64   \
 
 # SIMDUNITSTRIDELOADOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vle-scalar-fp32  \
         peak-vle-vector-fp32  \
         lat-vle-scalar-fp32   \
@@ -238,6 +238,7 @@ define compile_template
 $(build_dir)/$(1): $(wildcard $(src_dir)/$(1)/*) $(wildcard $(src_dir)/common/*)
 	@mkdir -p $$(dir $$@)
 	$$(GCC) $$(incs) -o $$@ $(wildcard $(src_dir)/$(1)/*.c) $(wildcard $(src_dir)/$(1)/*.S) $(wildcard $(src_dir)/common/*.c) $(wildcard $(src_dir)/common/*.S) $$(LINK_OPTS) $$(GCC_OPTS)
+	$$(OBJDUMP) $$(OBJDUMP_OPTS) $$@ > $$@.dump
 endef
 
 define asm_template
