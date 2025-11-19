@@ -18,7 +18,7 @@ build_dir = $(src_dir)/build
 	lat-cache-regular      \
 
 # SIMDFLOATMULTACCOP
-#bmarks +=       \
+bmarks +=       \
 	peak-macc-scalar-fp32  \
         peak-macc-vector-fp32  \
         lat-macc-scalar-fp32   \
@@ -139,7 +139,7 @@ build_dir = $(src_dir)/build
         lat-vle-vector-fp64   \
 
 # SIMDFLOATCVTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfcvt-f-x-v-scalar-fp32  \
         peak-vfcvt-f-x-v-vector-fp32  \
         lat-vfcvt-f-x-v-scalar-fp32   \
@@ -150,7 +150,7 @@ bmarks +=	\
         lat-vfcvt-f-x-v-vector-fp64   \
 
 # SIMDFLOATSQRTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfsqrt-v-scalar-fp32  \
         peak-vfsqrt-v-vector-fp32  \
         lat-vfsqrt-v-scalar-fp32   \
@@ -171,6 +171,9 @@ bmarks +=	\
 ARCH ?= __RISCV
 #Select the method to count metrics, __PERF or __GEM5 or __SPIKE
 PERF ?= __PERF
+ifeq ($(strip $(PERF)),)
+PERF := __PERF
+endif
 
 DEFINES ?= $(ARCH) $(PERF)\
  PREALLOCATE \
@@ -279,7 +282,8 @@ $(bmarks_out): %.out: %
 
 exe: $(bmarks_dump)
 asm: $(bmarks_asm)
-run: $(bmarks_out)
+.PHONY: run
+run: clean exe $(bmarks_out)
 	@$(MAKE) results
 
 junk += $(bmarks_exe) $(bmarks_asm) $(bmarks_dump)

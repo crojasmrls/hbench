@@ -14,6 +14,7 @@
 int main() {
   printf("\n   *** LAT MACC BENCHMARK TEST ***\n\n");
   printf("Inst = LAT MACC FP64\n");
+  printf("intrinsic = _mm256_fmadd_pd/vfmadd132pd\n");
   printf("type = SIMDFLOATMULTACCOP\n");
   printf("implementation = Vector\n");
   printf("ITERATIONS = %d\n", ITERATIONS);

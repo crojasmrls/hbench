@@ -34,18 +34,21 @@ Compile every benchmark and run the harness:
 make -j"$(nproc)"
 ```
 
-Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder mirrors the kernel name and contains a `main` with the same basename. Invoking `make` builds all variants, emits an ELF plus an `.dump` disassembly (e.g., `build/lat-add-scalar-fp32` and `build/lat-add-scalar-fp32.dump`), and executes them, generating raw log files under `build/outputs/`.
+Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder mirrors the kernel name and contains a `main` with the same basename. Benchmarks now print both the instruction label and the exact intrinsic invoked (e.g., `_mm256_fmadd_ps`). Invoking `make` builds all variants, emits an ELF plus an `.dump` disassembly (e.g., `build/lat-add-scalar-fp32` and `build/lat-add-scalar-fp32.dump`), and executes them, generating raw log files under `build/outputs/`.
 
 ## Output and Analysis Workflow
 
 The harness prints a table and writes a CSV via `common/parse_outputs.awk`. Output columns are:
 
 ```
-Type, Instruction, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exec Ops, PeakCyc/Cycles, AvgPeakCyc/AvgCycles, Elem/op, GFLOPS/GOPS
+Type, Instruction, Intrinsic, Implementation, Arch, Inst, Cycles, IPC,
+Time, Avg. Freq, Exec Ops, PeakCyc/Cycles, AvgPeakCyc/AvgCycles,
+Elem/op, GFLOPS/GOPS
 ```
 
 - **Type** identifies the math operation family (e.g., `SIMDFLOATADDOP`, `SIMDFLOATMULTACCOP`, `SIMDALUOP`, `SIMDFLOATMULTOP`, `SIMDFLOATREDUCEADDOP`, `SIMDFLOATDIVOP`, `SIMDFLOATCMPOP`, `SIMDCONFIGOP`).
 - **Instruction** conveys the benchmark (e.g., `LAT ADD FP32`, `PEAK MACC FP64`).
+- **Intrinsic** records the exact intrinsic or helper used in that run (e.g., `_mm_fmadd_ss`, `_mm256_fmadd_pd`) so you can cross-reference the emitted opcode in the `.dump`.
 - **Implementation** shows scalar vs. vector kernel flavor.
 - **Arch** tags the ISA path actually exercised (Scalar, AVX2, RVV, etc.).
 - **Inst** counts retired instructions, sourced from `perf`’s `instructions` event; useful for correlating compiler/code structure with IPC.

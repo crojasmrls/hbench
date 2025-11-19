@@ -14,6 +14,7 @@
 int main() {
   printf("\n   *** PEAK MACC BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK MACC FP64\n");
+  printf("intrinsic = _mm_fmadd_sd/vfmadd213sd\n");
   printf("type = SIMDFLOATMULTACCOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
