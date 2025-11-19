@@ -15,6 +15,7 @@
 int main() {
   printf("\n   *** PEAK ADD BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK ADD FP32\n");
+  printf("intrinsic = _mm256_add_ps/vaddps\n");
   printf("type = SIMDFLOATADDOP\n");
   printf("implementation = Vector\n");
   printf("ITERATIONS = %d\n", ITERATIONS);

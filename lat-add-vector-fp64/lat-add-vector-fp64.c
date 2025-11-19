@@ -15,6 +15,7 @@
 int main() {
   printf("\n   *** LAT ADD BENCHMARK TEST ***\n\n");
   printf("Inst = LAT ADD FP64\n");
+  printf("intrinsic = _mm256_add_pd/vaddpd\n");
   printf("type = SIMDFLOATADDOP\n");
   printf("implementation = Vector\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
