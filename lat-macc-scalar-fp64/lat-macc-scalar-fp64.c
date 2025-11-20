@@ -14,7 +14,13 @@
 int main() {
   printf("\n   *** LAT MACC BENCHMARK TEST ***\n\n");
   printf("Inst = LAT MACC FP64\n");
+#ifdef __X86
   printf("intrinsic = _mm_fmadd_sd/vfmadd132sd\n");
+#elif defined(__RISCV)
+  printf("intrinsic = fmadd.d\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
   printf("type = SIMDFLOATMULTACCOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);

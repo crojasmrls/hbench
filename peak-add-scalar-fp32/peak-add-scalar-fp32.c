@@ -15,7 +15,13 @@
 int main() {
   printf("\n   *** PEAK ADD BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK ADD FP32\n");
+#ifdef __X86
   printf("intrinsic = addss\n");
+#elif defined(__RISCV)
+  printf("intrinsic = fadd.s\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
   printf("type = SIMDFLOATADDOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);

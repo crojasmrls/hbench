@@ -15,7 +15,13 @@
 int main() {
   printf("\n   *** LAT ADD BENCHMARK TEST ***\n\n");
   printf("Inst = LAT ADD FP64\n");
+#ifdef __X86
   printf("intrinsic = addsd\n");
+#elif defined(__RISCV)
+  printf("intrinsic = fadd.d\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
   printf("type = SIMDFLOATADDOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
