@@ -16,7 +16,7 @@ int main() {
   printf("\n   *** LAT REDOSUM BENCHMARK TEST ***\n\n");
   printf("Inst = LAT REDOSUM FP32\n");
 #ifdef __X86
-  printf("intrinsic = vhaddps\n");
+  printf("intrinsic = vaddps\n");
 #elif defined(__RISCV)
   printf("intrinsic = vfredsum.vs\n");
 #else

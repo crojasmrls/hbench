@@ -16,7 +16,7 @@ int main() {
   printf("\n   *** PEAK REDOSUM BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK REDOSUM FP64\n");
 #ifdef __X86
-  printf("intrinsic = addsd\n");
+  printf("intrinsic = haddpd\n");
 #elif defined(__RISCV)
   printf("intrinsic = vfredsum.vs\n");
 #else
