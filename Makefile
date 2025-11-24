@@ -29,7 +29,7 @@ bmarks +=       \
         lat-macc-vector-fp64   \
 
 # SIMDFLOATADDOP
-#bmarks +=	\
+bmarks +=	\
 	peak-add-scalar-fp32  \
         peak-add-vector-fp32  \
         lat-add-scalar-fp32   \
@@ -51,15 +51,15 @@ bmarks +=       \
         lat-vfmul-vector-fp64   \
 
 # SIMDFLOATREDUCEADDOP
-#bmarks +=	\
-	peak-vfredosum-scalar-fp32  \
-        peak-vfredosum-vector-fp32  \
-        lat-vfredosum-scalar-fp32   \
-        lat-vfredosum-vector-fp32   \
-	peak-vfredosum-scalar-fp64  \
-        peak-vfredosum-vector-fp64  \
-        lat-vfredosum-scalar-fp64   \
-        lat-vfredosum-vector-fp64   \
+bmarks +=	\
+	peak-redosum-scalar-fp32  \
+        peak-redosum-vector-fp32  \
+        lat-redosum-scalar-fp32   \
+        lat-redosum-vector-fp32   \
+	peak-redosum-scalar-fp64  \
+        peak-redosum-vector-fp64  \
+        lat-redosum-scalar-fp64   \
+        lat-redosum-vector-fp64   \
 
 # SIMDFLOATCMPOP
 #bmarks +=	\
@@ -95,7 +95,7 @@ bmarks +=       \
         lat-vsetvl-vector-fp64   \
 
 # SIMDALUOP
-#bmarks +=	\
+bmarks +=	\
 	peak-and-scalar-fp32  \
         peak-and-vector-fp32  \
         lat-and-scalar-fp32   \

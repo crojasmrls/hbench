@@ -1,0 +1,72 @@
+//**************************************************************************
+// ************************** New Instruction ******************************
+// Maximum FP32 addition throughput benchmark
+//--------------------------------------------------------------------------
+#include "latency-fus.h"
+#include <stdio.h>
+
+// PERF
+#ifdef __PERF
+#include "perf_utils.h"
+#elif defined(__GEM5)
+#include "gem5/m5ops.h"
+#endif //__PERF
+
+int main() {
+  printf("\n   *** LAT REDOSUM BENCHMARK TEST ***\n\n");
+  printf("Inst = LAT REDOSUM FP64\n");
+#ifdef __X86
+  printf("intrinsic = vhaddpd\n");
+#elif defined(__RISCV)
+  printf("intrinsic = vfredsum.vs\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
+  printf("type = SIMDFLOATREDUCEADDOP\n");
+  printf("implementation = Vector\n");
+  printf("ITERATIONS = %d\n", ITERATIONS);
+  long n_asms;
+  long vector_elements = 1;
+
+#ifdef __PERF
+  perf_result_t r;
+  perf_handles_t h = perf_setup();
+  perf_start(&h);
+#elif defined(__GEM5)
+  m5_reset_stats(0, 0);
+#elif defined(__RISCV)
+  _sim_magic_1_();
+#endif //__PERF
+#ifdef __X86
+  vector_elements = 8;
+  n_asms = lat_avx2_redosum_double(ITERATIONS);// X86
+#elif defined(__RISCV)
+  vector_elements = 8;
+  n_asms = lat_rvv_redosum_double(ITERATIONS); // RISCV
+#endif
+
+#ifdef __PERF
+  r = perf_stop(&h);
+  #ifdef __X86
+    char op_name[] = "AVX2 REDOSUM";
+  #elif defined(__RISCV)
+    char op_name[] = "RVV REDOSUM";
+  #else
+    char op_name[] = "FP64-REDOSUM";
+  #endif
+
+  print_counters(&r);
+  print_latency_operation(&r,
+                          n_asms * (long)ITERATIONS,
+                          op_name,
+                          true,
+                          vector_elements);
+  perf_close(&h);
+#elif defined __GEM5
+  m5_dump_stats(0, 0);
+#elif defined(__RISCV)
+  _sim_magic_2_();
+#endif //__PERF
+
+  return 0;
+}
