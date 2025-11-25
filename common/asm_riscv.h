@@ -4,22 +4,22 @@
 // *****************************************************************************
 // ********************************* FP32 **************************************
 
-// *********** Add (scalar implementation, fp32): dest = dest + src1 ***********
-#define _add_fp_single_(destination, source_1)                                 \
+// *********** Add (scalar implementation, fp32): dest = src1 + src2 ***********
+#define _add_fp_single_(destination, source_1, source_2)                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fadd.s %[dest], %[dest], %[src1] \n\t"                                \
-        : [dest] "+fp"(destination)                                            \
-        : [src1] "fp"(source_1));                                              \
+        "fadd.s %[dest], %[src1], %[src2] \n\t"                                \
+        : [dest] "=fp"(destination)                                            \
+        : [src1] "fp"(source_1), [src2] "fp"(source_2));                       \
   })
 
-// ********** Add (vector implementation, fp32): dest = dest + src1 ************
-#define _RVV_add_fp_single_(destination, source_1)                             \
+// ********** Add (vector implementation, fp32): dest = src1 + src2 ************
+#define _RVV_add_fp_single_(destination, source_1, source_2)                   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfadd.vv %[dest], %[dest], %[src1] \n\t"                              \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1));                                              \
+        "vfadd.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
 // ************* Reduce (scalar implementation, fp32): dest += src1 ************
@@ -218,22 +218,22 @@
 // *****************************************************************************
 // ********************************* FP64 **************************************
 
-// *********** Add (scalar implementation, fp64): dest = dest + src1 ***********
-#define _add_fp_double_(destination, source_1)                                 \
+// *********** Add (scalar implementation, fp64): dest = src1 + src2 ***********
+#define _add_fp_double_(destination, source_1, source_2)                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fadd.d %[dest], %[dest], %[src1] \n\t"                                \
-        : [dest] "+fp"(destination)                                            \
-        : [src1] "fp"(source_1));                                              \
+        "fadd.d %[dest], %[src1], %[src2] \n\t"                                \
+        : [dest] "=fp"(destination)                                            \
+        : [src1] "fp"(source_1), [src2] "fp"(source_2));                       \
   })
 
-// ********** Add (vector implementation, fp64): dest = dest + src1 ************
-#define _RVV_add_fp_double_(destination, source_1)                             \
+// ********** Add (vector implementation, fp64): dest = src1 + src2 ************
+#define _RVV_add_fp_double_(destination, source_1, source_2)                   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfadd.vv %[dest], %[dest], %[src1] \n\t"                              \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1));                                              \
+        "vfadd.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
 // ************* Reduce (scalar implementation, fp64): dest += src1 ************
