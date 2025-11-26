@@ -40,15 +40,15 @@ bmarks +=	\
         lat-add-vector-fp64   \
 
 # SIMDFLOATMULTOP
-#bmarks +=	\
-	peak-vfmul-scalar-fp32  \
-        peak-vfmul-vector-fp32  \
-        lat-vfmul-scalar-fp32   \
-        lat-vfmul-vector-fp32   \
-	peak-vfmul-scalar-fp64  \
-        peak-vfmul-vector-fp64  \
-        lat-vfmul-scalar-fp64   \
-        lat-vfmul-vector-fp64   \
+bmarks +=	\
+	peak-mul-scalar-fp32  \
+        peak-mul-vector-fp32  \
+        lat-mul-scalar-fp32   \
+        lat-mul-vector-fp32   \
+	peak-mul-scalar-fp64  \
+        peak-mul-vector-fp64  \
+        lat-mul-scalar-fp64   \
+        lat-mul-vector-fp64   \
 
 # SIMDFLOATREDUCEADDOP
 bmarks +=	\
@@ -191,8 +191,7 @@ GCC_OPTS ?= \
 	$(VEC_GCC_FLAGS) \
 	$(foreach DEFINE, $(DEFINES), -D$(DEFINE)) \
 
-OBJDUMP_OPTS ?= --disassemble-all --disassemble-zeroes --section=.text --section=.text.startup \
---section=.text.init --section=.data --section=.rodata --section=.sdata
+OBJDUMP_OPTS ?= -d -w --no-show-raw-insn --section=.text
 incs  += -I$(src_dir)/common $(addprefix -I$(src_dir)/, $(bmarks))
 
 
