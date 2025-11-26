@@ -18,7 +18,7 @@ int main() {
 #ifdef __X86
   printf("intrinsic = haddpd\n");
 #elif defined(__RISCV)
-  printf("intrinsic = vfredsum.vs\n");
+  printf("intrinsic = fadd.d\n");
 #else
   printf("intrinsic = n/a\n");
 #endif
