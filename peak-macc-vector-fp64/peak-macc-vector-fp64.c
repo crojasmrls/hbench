@@ -51,7 +51,7 @@ int main() {
   #elif defined(__RISCV)
     char op_name[] = "RVV FP64-MACC";
   #else
-    char op_name[] = "FP64-ADD";
+    char op_name[] = "FP64-MACC";
   #endif
 
   print_counters(&r);

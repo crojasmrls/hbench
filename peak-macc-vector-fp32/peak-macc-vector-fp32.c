@@ -41,7 +41,7 @@ int main() {
   n_asms = peak_avx2_macc_single(ITERATIONS);// X86
 #elif defined(__RISCV)
   vector_elements = 8;
-  n_asms = peak_rvv_add_single(ITERATIONS); // RISCV
+  n_asms = peak_rvv_macc_single(ITERATIONS); // RISCV
 #endif
 
 #ifdef __PERF
@@ -51,7 +51,7 @@ int main() {
   #elif defined(__RISCV)
     char op_name[] = "RVV FP32-MACC";
   #else
-    char op_name[] = "FP32-ADD";
+    char op_name[] = "FP32-MACC";
   #endif
 
   print_counters(&r);
