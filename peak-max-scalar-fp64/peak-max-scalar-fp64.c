@@ -13,8 +13,15 @@
 #endif //__PERF
 
 int main() {
-  printf("\n   *** PEAK VMAX BENCHMARK TEST ***\n\n");
-  printf("Inst = PEAK VMAX FP64\n");
+  printf("\n   *** PEAK MAX BENCHMARK TEST ***\n\n");
+  printf("Inst = PEAK MAX FP64\n");
+#ifdef __X86
+  printf("intrinsic = maxsd\n");
+#elif defined(__RISCV)
+  printf("intrinsic = fmax.d\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
   printf("type = SIMDFLOATCMPOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
@@ -35,11 +42,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "Scalar (X86) FP64-VMAX";
+    char op_name[] = "Scalar (X86) FP64-MAX";
   #elif defined(__RISCV)
-    char op_name[] = "Scalar (RV) FP64-VMAX";
+    char op_name[] = "Scalar (RV) FP64-MAX";
   #else
-    char op_name[] = "FP64-VMAX";
+    char op_name[] = "FP64-MAX";
   #endif
 
   print_counters(&r);

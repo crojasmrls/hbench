@@ -13,8 +13,15 @@
 #endif //__PERF
 
 int main() {
-  printf("\n   *** LAT VMAX BENCHMARK TEST ***\n\n");
-  printf("Inst = LAT VMAX FP64\n");
+  printf("\n   *** LAT MAX BENCHMARK TEST ***\n\n");
+  printf("Inst = LAT MAX FP64\n");
+#ifdef __X86
+  printf("intrinsic = vmaxpd\n");
+#elif defined(__RISCV)
+  printf("intrinsic = vfmax.vv\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
   printf("type = SIMDFLOATCMPOP\n");
   printf("implementation = Vector\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
@@ -41,11 +48,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "AVX2 FP64-VMAX";
+    char op_name[] = "AVX2 FP64-MAX";
   #elif defined(__RISCV)
-    char op_name[] = "RVV FP64-VMAX";
+    char op_name[] = "RVV FP64-MAX";
   #else
-    char op_name[] = "FP64-VMAX";
+    char op_name[] = "FP64-MAX";
   #endif
 
   print_counters(&r);

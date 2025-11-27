@@ -13,8 +13,15 @@
 #endif //__PERF
 
 int main() {
-  printf("\n   *** PEAK VMAX BENCHMARK TEST ***\n\n");
-  printf("Inst = PEAK VMAX FP32\n");
+  printf("\n   *** PEAK MAX BENCHMARK TEST ***\n\n");
+  printf("Inst = PEAK MAX FP32\n");
+#ifdef __X86
+  printf("intrinsic = vmaxps\n");
+#elif defined(__RISCV)
+  printf("intrinsic = vfmax.vv\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
   printf("type = SIMDFLOATCMPOP\n");
   printf("implementation = Vector\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
@@ -41,11 +48,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "AVX2 FP32-VMAX";
+    char op_name[] = "AVX2 FP32-MAX";
   #elif defined(__RISCV)
-    char op_name[] = "RVV FP32-VMAX";
+    char op_name[] = "RVV FP32-MAX";
   #else
-    char op_name[] = "FP32-VMAX";
+    char op_name[] = "FP32-MAX";
   #endif
 
   print_counters(&r);
