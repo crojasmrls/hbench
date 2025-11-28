@@ -4,7 +4,7 @@ HMAT Benchmark is a collection of micro-kernels that stress add, multiply-accumu
 
 ## Key Capabilities
 
-- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD, MACC, AND, VFMUL, REDOSUM, VDIV, VMAX, and VSETVL loops.
+- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD, MACC, AND, VFMUL, REDOSUM, DIV, VMAX, and VSETVL loops.
 - Supports multiple ISA back ends (x86 scalar, AVX2, and RISC-V vector as the default targets).
 - Uses `perf` to capture architectural counters (instructions, cycles, IPC, LLC activity, runtime, avg frequency).
 - Ships an AWK post-processing script (`common/parse_outputs.awk`) that converts raw console logs into a CSV, making it easy to ingest results in spreadsheet or plotting tools.
@@ -87,7 +87,7 @@ The suite currently exercises the following instruction families (each available
 - `SIMDALUOP`: AND logical ops.
 - `SIMDFLOATMULTOP`: VFMUL (vector floating multiply).
 - `SIMDFLOATREDUCEADDOP`: REDOSUM (vector reduction sum).
-- `SIMDFLOATDIVOP`: VDIV (floating divide).
+- `SIMDFLOATDIVOP`: DIV (floating divide).
 - `SIMDFLOATCMPOP`: VMAX comparisons.
 - `SIMDCONFIGOP`: VSETVL (vector-length configuration helper).
 - `SIMDMISCOP`: VMV.V.V register moves.
