@@ -13,6 +13,16 @@
 
 int main() {
   printf("\n   *** PEAK LOAD FP64 OPERATIONS PER CYCLE TEST ***\n\n");
+  printf("Inst = PEAK LOAD FP64\n");
+#ifdef __X86
+  printf("intrinsic = movq\n");
+#elif defined(__RISCV)
+  printf("intrinsic = ld\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
+  printf("type = SIMDMISCOP\n");
+  printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
   long vector_elements = 1;
@@ -22,6 +32,7 @@ int main() {
   }
   init_indices(ARRAY_SIZE, ptr);
   assign_address(ARRAY_SIZE, ptr, results_data);
+
 #ifdef __PERF
   perf_result_t r;
   perf_handles_t h = perf_setup();
@@ -31,12 +42,23 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_loads_fp64(ITERATIONS, results_data);
+  n_asms = peak_loads_fp64(ITERATIONS, results_data); // X86 & RISCV
+
 #ifdef __PERF
   r = perf_stop(&h);
-  char op_name[] = "LOAD";
+ #ifdef __X86
+   char op_name[] = "Scalar (X86) PF64-LOAD";
+ #elif defined(__RISCV)
+   char op_name[] = "Scalar (RV) FP64-LOAD";
+ #else
+   char op_name[] = "FP64-LOAD";
+ #endif
+
   print_counters(&r);
-  print_peak_operations(&r, n_asms * (long)ITERATIONS, op_name, false,
+  print_peak_operations(&r,
+                        n_asms * (long)ITERATIONS,
+                        op_name,
+                        false,
                         vector_elements);
   perf_close(&h);
 #elif defined __GEM5
@@ -44,5 +66,6 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_2_();
 #endif //__PERF
+
   return 0;
 }

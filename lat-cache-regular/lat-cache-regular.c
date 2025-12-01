@@ -13,10 +13,21 @@
 
 int main() {
   printf("\n   *** LATENCIES CACHES WITH REGULAR PATTERN TEST ***\n\n");
+  printf("Inst = LAT REGULAR-LOAD INT64\n");
+#ifdef __X86
+  printf("intrinsic = movq\n");
+#elif defined(__RISCV)
+  printf("intrinsic = ld\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
+  printf("type = SIMDMISCOP\n");
+  printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
   long vector_elements = 1;
   init_array(ARRAY_SIZE, results_data);
+
 #ifdef __PERF
   perf_result_t r;
   perf_handles_t h = perf_setup();
@@ -27,11 +38,22 @@ int main() {
   _sim_magic_1_();
 #endif //__PERF
   n_asms = lat_cache(ITERATIONS, results_data);
+
 #ifdef __PERF
   r = perf_stop(&h);
-  char op_name[] = "REGULAR-LOAD";
+  #ifdef __X86
+    char op_name[] = "Scalar (X86) REGULAR-LOAD";
+  #elif defined(__RISCV)
+    char op_name[] = "Scalar (RV) REGULAR-LOAD";
+  #else
+    char op_name[] = "REGULAR-LOAD";
+  #endif
+
   print_counters(&r);
-  print_latency_operation(&r, n_asms * (long)ITERATIONS, op_name, false,
+  print_latency_operation(&r,
+                          n_asms * (long)ITERATIONS,
+                          op_name,
+                          false,
                           vector_elements);
   perf_close(&h);
 #elif defined __GEM5
@@ -39,5 +61,6 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_2_();
 #endif //__PERF
+
   return 0;
 }

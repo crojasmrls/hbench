@@ -10,14 +10,14 @@ build_dir = $(src_dir)/build
 # Sources
 #--------------------------------------------------------------------
 
-#bmarks =        \
+bmarks =        \
 	peak-cache-loads-mixed \
 	peak-cache-loads-int64 \
 	peak-cache-loads-fp64  \
 	lat-cache-irregular    \
 	lat-cache-regular      \
 
-# SIMDFLOATMULTACCOP
+# SIMDFLOATMULTACCOP (ok)
 #bmarks +=       \
 	peak-macc-scalar-fp32  \
         peak-macc-vector-fp32  \
@@ -28,7 +28,7 @@ build_dir = $(src_dir)/build
 		lat-macc-scalar-fp64   \
         lat-macc-vector-fp64   \
 
-# SIMDFLOATADDOP
+# SIMDFLOATADDOP (ok)
 #bmarks +=	\
 	peak-add-scalar-fp32  \
         peak-add-vector-fp32  \
@@ -39,7 +39,7 @@ build_dir = $(src_dir)/build
         lat-add-scalar-fp64   \
         lat-add-vector-fp64   \
 
-# SIMDFLOATMULTOP
+# SIMDFLOATMULTOP (ok)
 #bmarks +=	\
 	peak-mul-scalar-fp32  \
         peak-mul-vector-fp32  \
@@ -50,7 +50,7 @@ build_dir = $(src_dir)/build
         lat-mul-scalar-fp64   \
         lat-mul-vector-fp64   \
 
-# SIMDFLOATREDUCEADDOP
+# SIMDFLOATREDUCEADDOP (ok)
 #bmarks +=	\
 	peak-redosum-scalar-fp32  \
         peak-redosum-vector-fp32  \
@@ -61,7 +61,7 @@ build_dir = $(src_dir)/build
         lat-redosum-scalar-fp64   \
         lat-redosum-vector-fp64   \
 
-# SIMDFLOATCMPOP
+# SIMDFLOATCMPOP (ok)
 #bmarks +=	\
 	peak-max-scalar-fp32  \
         peak-max-vector-fp32  \
@@ -72,7 +72,7 @@ build_dir = $(src_dir)/build
         lat-max-scalar-fp64   \
         lat-max-vector-fp64   \
 
-# SIMDFLOATDIVOP
+# SIMDFLOATDIVOP (ok)
 #bmarks +=	\
 	peak-div-scalar-fp32  \
         peak-div-vector-fp32  \
@@ -94,7 +94,7 @@ build_dir = $(src_dir)/build
         lat-vsetvl-scalar-fp64   \
         lat-vsetvl-vector-fp64   \
 
-# SIMDALUOP
+# SIMDALUOP (ok)
 #bmarks +=	\
 	peak-and-scalar-fp32  \
         peak-and-vector-fp32  \
@@ -105,8 +105,8 @@ build_dir = $(src_dir)/build
         lat-and-scalar-fp64   \
         lat-and-vector-fp64   \
 
-# SIMDMISCOP
-bmarks +=	\
+# SIMDMISCOP (ok)
+#bmarks +=	\
 	peak-vmv-scalar-fp32  \
         peak-vmv-vector-fp32  \
         lat-vmv-scalar-fp32   \
