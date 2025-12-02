@@ -442,6 +442,26 @@
 // *****************************************************************************
 // ********************************* INT32 *************************************
 
+// *********** SLLI (scalar implementation, int32): dest <<= imm ***********
+#define _slli_int32_(destination, source_1)                                    \
+  ({                                                                            \
+    __asm__ __volatile__(                                                       \
+        "slli %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                                              \
+        : [src1] "i"(source_1)                                                  \
+        :);                                                                     \
+  })
+
+// ******** SLLI (vector implementation, int32): dest <<= imm ************
+#define _RVV_slli_int32_(destination, source_1)                                \
+  ({                                                                            \
+    __asm__ __volatile__(                                                       \
+        "vsll.vi %[dest], %[dest], %[src1] \n\t"                                \
+        : [dest] "+vr"(destination)         /* vector destination register*/    \
+        : [src1] "i"(source_1)              /* immediate shift amount      */   \
+        :);                                                                     \
+  })
+
 // *********** VSLL (scalar implementation, int32): dest <<= src ***********
 #define _vsll_int32_(destination, source_1)                                   \
   ({                                                                           \
@@ -484,6 +504,26 @@
 
 // *****************************************************************************
 // ********************************* INT64 *************************************
+
+// *********** SLLI (scalar implementation, int64): dest <<= imm ***********
+#define _slli_int64_(destination, source_1)                                    \
+  ({                                                                            \
+    __asm__ __volatile__(                                                       \
+        "slli %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                                              \
+        : [src1] "i"(source_1)                                                  \
+        :);                                                                     \
+  })
+
+// ******** SLLI (vector implementation, int64): dest <<= imm ************
+#define _RVV_slli_int64_(destination, source_1)                                \
+  ({                                                                            \
+    __asm__ __volatile__(                                                       \
+        "vsll.vi %[dest], %[dest], %[src1] \n\t"                                \
+        : [dest] "+vr"(destination)         /* vector destination register*/    \
+        : [src1] "i"(source_1)              /* immediate shift amount      */   \
+        :);                                                                     \
+  })
 
 // *********** VSLL (scalar implementation, int64): dest <<= src ***********
 #define _vsll_int64_(destination, source_1)                                   \
