@@ -127,7 +127,7 @@ build_dir = $(src_dir)/build
         lat-vsll-scalar-fp64   \
         lat-vsll-vector-fp64   \
 
-bmarks +=       \
+#bmarks +=       \
 	peak-slli-scalar-fp32  \
         peak-slli-vector-fp32  \
         lat-slli-scalar-fp32   \
@@ -147,6 +147,16 @@ bmarks +=       \
         peak-vle-vector-fp64  \
         lat-vle-scalar-fp64   \
         lat-vle-vector-fp64   \
+
+bmarks  +=      \
+	peak-flw-scalar-fp32  \
+        peak-flw-vector-fp32  \
+        lat-flw-scalar-fp32   \
+        lat-flw-vector-fp32   \
+	peak-flw-scalar-fp64  \
+        peak-flw-vector-fp64  \
+        lat-flw-scalar-fp64   \
+        lat-flw-vector-fp64   \
 
 # SIMDFLOATCVTOP
 #bmarks +=	\
