@@ -10,12 +10,12 @@ build_dir = $(src_dir)/build
 # Sources
 #--------------------------------------------------------------------
 
-#bmarks =        \
-	peak-cache-loads-mixed \
+bmarks =        \
+	lat-cache-irregular \
+	lat-cache-regular   \
+	#peak-cache-loads-mixed \
 	peak-cache-loads-int64 \
 	peak-cache-loads-fp64  \
-	lat-cache-irregular    \
-	lat-cache-regular      \
 
 # SIMDFLOATMULTACCOP (ok)
 #bmarks +=       \
@@ -29,9 +29,9 @@ build_dir = $(src_dir)/build
         lat-macc-vector-fp64   \
 
 # SIMDFLOATADDOP (ok)
-#bmarks +=	\
+bmarks +=	\
 	peak-add-scalar-fp32  \
-        peak-add-vector-fp32  \
+        #peak-add-vector-fp32  \
         lat-add-scalar-fp32   \
         lat-add-vector-fp32   \
 	peak-add-scalar-fp64  \
@@ -148,7 +148,7 @@ build_dir = $(src_dir)/build
         lat-vle-scalar-fp64   \
         lat-vle-vector-fp64   \
 
-bmarks  +=      \
+#bmarks  +=      \
 	peak-flw-scalar-fp32  \
         peak-flw-vector-fp32  \
         lat-flw-scalar-fp32   \
@@ -214,12 +214,12 @@ GCC_OPTS ?= \
 OBJDUMP_OPTS ?= -d -w --no-show-raw-insn --section=.text
 incs  += -I$(src_dir)/common $(addprefix -I$(src_dir)/, $(bmarks))
 
-
 ifeq ($(ARCH), __X86)
 	GCC = gcc
 	VEC_GCC_FLAGS = -mavx -mfma
 	OBJDUMP = objdump
 	RUN =
+        PERF_STAT_CMD := perf stat -e L1-dcache-load-misses,L1-dcache-loads,LLC-load-misses,LLC-loads
 	LINK ?=
 	LINK_OPTS ?=
 else ifeq ($(ARCH), __RISCV)
@@ -228,6 +228,8 @@ else ifeq ($(ARCH), __RISCV)
 	OBJDUMP = $(RISCV_PREFIX)objdump
         ifeq ($(PERF), __PERF)
                 GCC = gcc
+                RUN =
+                PERF_STAT_CMD := perf stat -e l1d_load_miss,l1d_load_access,l2_miss,l2_access
         else
                 RISCV_PREFIX ?= riscv$(XLEN)-unknown-linux-gnu-
                 GCC = $(RISCV_PREFIX)gcc
@@ -294,7 +296,14 @@ $(bmarks_dump): %.dump: %
 %.out: SPIKE_LOGFILE = ./$(dir $*)outputs/$(notdir $*).ref.sig
 $(bmarks_out): %.out: %
 	mkdir -p $(dir $@)outputs
+ifneq ($(strip $(PERF_STAT_CMD)),)
+	tmp=$@.tmp perf=$@.perf; \
+	$(PERF_STAT_CMD) ./$< > $$tmp 2> $$perf; \
+	cat $$tmp $$perf > $@; \
+	rm -f $$tmp $$perf
+else
 	$(RUN) ./$< > $@
+endif
 	mv $@ $(dir $@)outputs
 	@(echo "$(notdir ) finished")
 .PHONY: $(bmarks_out)
