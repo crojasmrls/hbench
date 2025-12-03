@@ -74,12 +74,12 @@ static inline perf_handles_t perf_setup() {
 
   // llc-references (same group)
   h.fd_llc_ref =
-      open_perf_event(PERF_TYPE_SOFTWARE, PERF_COUNT_HW_CACHE_REFERENCES,
+      open_perf_event(PERF_TYPE_HARDWARE, PERF_COUNT_HW_CACHE_REFERENCES,
                       h.fd_cycles, false, "LLC references");
 
   // llc misses (same group)
   h.fd_llc_miss =
-      open_perf_event(PERF_TYPE_SOFTWARE, PERF_COUNT_HW_CACHE_MISSES,
+      open_perf_event(PERF_TYPE_HARDWARE, PERF_COUNT_HW_CACHE_MISSES,
                       h.fd_cycles, false, "LLC misses");
 
   return h;
