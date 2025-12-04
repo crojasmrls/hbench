@@ -294,11 +294,13 @@ $(bmarks_dump): %.dump: %
 	$(OBJDUMP) $(OBJDUMP_OPTS) $< > $@
 
 %.out: SPIKE_LOGFILE = ./$(dir $*)outputs/$(notdir $*).ref.sig
+$(build_dir)/lat-cache-%: RUN += $(PERF_STAT_CMD)
+
 $(bmarks_out): %.out: %
 	mkdir -p $(dir $@)outputs
 ifneq ($(strip $(PERF_STAT_CMD)),)
 	tmp=$@.tmp perf=$@.perf; \
-	$(PERF_STAT_CMD) ./$< > $$tmp 2> $$perf; \
+	$(RUN) ./$< > $$tmp 2> $$perf; \
 	cat $$tmp $$perf > $@; \
 	rm -f $$tmp $$perf
 else
