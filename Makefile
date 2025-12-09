@@ -10,10 +10,11 @@ build_dir = $(src_dir)/build
 # Sources
 #--------------------------------------------------------------------
 
-bmarks =        \
+# CACHE (ok)
+#bmarks =        \
 	lat-cache-irregular \
 	lat-cache-regular   \
-	#peak-cache-loads-mixed \
+	peak-cache-loads-mixed \
 	peak-cache-loads-int64 \
 	peak-cache-loads-fp64  \
 
@@ -25,11 +26,11 @@ bmarks =        \
         lat-macc-vector-fp32   \
         peak-macc-scalar-fp64  \
         peak-macc-vector-fp64  \
-		lat-macc-scalar-fp64   \
+	lat-macc-scalar-fp64   \
         lat-macc-vector-fp64   \
 
 # SIMDFLOATADDOP (ok)
-bmarks +=	\
+#bmarks +=	\
 	peak-add-scalar-fp32  \
         #peak-add-vector-fp32  \
         lat-add-scalar-fp32   \
@@ -148,7 +149,8 @@ bmarks +=	\
         lat-vle-scalar-fp64   \
         lat-vle-vector-fp64   \
 
-#bmarks  +=      \
+# SIMDSTRIDEDLOADOP
+bmarks  +=      \
 	peak-flw-scalar-fp32  \
         peak-flw-vector-fp32  \
         lat-flw-scalar-fp32   \
@@ -157,6 +159,17 @@ bmarks +=	\
         peak-flw-vector-fp64  \
         lat-flw-scalar-fp64   \
         lat-flw-vector-fp64   \
+
+# SIMDSTRIDEDSTOREOP
+bmarks  +=      \
+	peak-fsw-scalar-fp32  \
+        peak-fsw-vector-fp32  \
+        lat-fsw-scalar-fp32   \
+        lat-fsw-vector-fp32   \
+	peak-fsw-scalar-fp64  \
+        peak-fsw-vector-fp64  \
+        lat-fsw-scalar-fp64   \
+        lat-fsw-vector-fp64   \
 
 # SIMDFLOATCVTOP
 #bmarks +=	\
