@@ -97,7 +97,7 @@
   _config_vsetvl_fp32_(destination, source_1)
 
 // ************ Load stride (scalar implementation, fp32): dest = *src *********
-#define _vle_fp_single_(destination, source_1)                                 \
+#define _flw_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "flw %[dest], 0(%[src]) \n\t"                                          \
@@ -107,12 +107,32 @@
   })
 
 // ************ Load stride (vector implementation, fp32): dest = *src *********
-#define _RVV_vle_fp_single_(destination, source_1)                             \
+#define _RVV_flw_fp_single_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vle32.v %[dest], (%[src]) \n\t"                                       \
         : [dest] "=vr"(destination)                                            \
         : [src] "r"(source_1)                                                  \
+        : "memory");                                                           \
+  })
+
+// ************ Store stride (scalar implementation, fp32): *dest = src ********
+#define _fsw_fp_single_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fsw %[src], 0(%[dest]) \n\t"                                          \
+        :                                                                      \
+        : [dest] "r"(destination), [src] "f"(source_1)                         \
+        : "memory");                                                           \
+  })
+
+// ************ Store stride (vector implementation, fp32): *dest = src ********
+#define _RVV_fsw_fp_single_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vse32.v %[src1], (%[dest]) \n\t"                                      \
+        :                                                                      \
+        : [dest] "r"(destination), [src1] "vr"(source_1)                       \
         : "memory");                                                           \
   })
 
@@ -176,11 +196,11 @@
         :);                                                  /* clobbered */   \
   })
 
-// ********** MACC (scalar implementation, fp32): dest += src1 * src2 **********
+// ******** MACC (scalar implementation, fp32): dest = src1 * src2 + src2 ******
 #define _macc_fp_single_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmadd.s %[dest], %[src1], %[src2], %[dest]\n\t"                       \
+        "fmadd.s %[dest], %[src1], %[src2], %[src2]\n\t"                       \
         : [dest] "+fp"(destination)                                            \
         : [src1] "fp"(source_1), [src2] "fp"(source_2));                       \
   })
@@ -311,7 +331,7 @@
   _config_vsetvl_fp64_(destination, source_1)
 
 // *********** Load stride (scalar implementation, fp64): dest = *src **********
-#define _vle_fp_double_(destination, source_1)                                 \
+#define _flw_fp_double_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fld %[dest], 0(%[src]) \n\t"                                          \
@@ -321,12 +341,32 @@
   })
 
 // *********** Load stride (vector implementation, fp64): dest = *src **********
-#define _RVV_vle_fp_double_(destination, source_1)                             \
+#define _RVV_flw_fp_double_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vle64.v %[dest], (%[src]) \n\t"                                       \
         : [dest] "=vr"(destination)                                            \
         : [src] "r"(source_1)                                                  \
+        : "memory");                                                           \
+  })
+
+// *********** Store stride (scalar implementation, fp64): *dest = src *********
+#define _fsw_fp_double_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fsd %[src], 0(%[dest]) \n\t"                                          \
+        :                                                                      \
+        : [dest] "r"(destination), [src] "f"(source_1)                         \
+        : "memory");                                                           \
+  })
+
+// *********** Store stride (vector implementation, fp64): *dest = src *********
+#define _RVV_fsw_fp_double_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vse64.v %[src1], (%[dest]) \n\t"                                      \
+        :                                                                      \
+        : [dest] "r"(destination), [src1] "vr"(source_1)                       \
         : "memory");                                                           \
   })
 
@@ -390,11 +430,11 @@
         :);                                                  /* clobbered */   \
   })
 
-// ********** MACC (scalar implementation, fp64): dest += src1 * src2 **********
+// ****** MACC (scalar implementation, fp64): dest += src1 * src2 + src2 ********
 #define _macc_fp_double_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmadd.d %[dest], %[src1], %[src2], %[dest]\n\t"                       \
+        "fmadd.d %[dest], %[src1], %[src2], %[src2]\n\t"                       \
         : [dest] "+fp"(destination)                                            \
         : [src1] "fp"(source_1), [src2] "fp"(source_2));                       \
   })
