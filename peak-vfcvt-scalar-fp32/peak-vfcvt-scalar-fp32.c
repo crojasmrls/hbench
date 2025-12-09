@@ -1,0 +1,59 @@
+//**************************************************************************
+// ************************** New Instruction ******************************
+// Maximum FP32 vfcvt.f.x.v throughput benchmark
+//--------------------------------------------------------------------------
+#include "peak-fus.h"
+#include <stdio.h>
+
+// PERF
+#ifdef __PERF
+#include "perf_utils.h"
+#elif defined(__GEM5)
+#include "gem5/m5ops.h"
+#endif //__PERF
+
+int main() {
+  printf("\n   *** PEAK VFCVT BENCHMARK TEST ***\n\n");
+  printf("Inst = PEAK VFCVT FP32\n");
+  printf("type = SIMDFLOATCVTOP\n");
+  printf("implementation = Scalar\n");
+  printf("ITERATIONS = %d\n", ITERATIONS);
+  long n_asms;
+  long vector_elements = 1;
+
+#ifdef __PERF
+  perf_result_t r;
+  perf_handles_t h = perf_setup();
+  perf_start(&h);
+#elif defined(__GEM5)
+  m5_reset_stats(0, 0);
+#elif defined(__RISCV)
+  _sim_magic_1_();
+#endif //__PERF
+  n_asms = peak_vfcvt_single(ITERATIONS); // X86 & RISCV
+
+#ifdef __PERF
+  r = perf_stop(&h);
+  #ifdef __X86
+    char op_name[] = "Scalar (X86) VFCVT";
+  #elif defined(__RISCV)
+    char op_name[] = "Scalar (RV) VFCVT";
+  #else
+    char op_name[] = "VFCVT";
+  #endif
+
+  print_counters(&r);
+  print_peak_operations(&r,
+                        n_asms * (long)ITERATIONS,
+                        op_name,
+                        true,
+                        vector_elements);
+  perf_close(&h);
+#elif defined __GEM5
+  m5_dump_stats(0, 0);
+#elif defined(__RISCV)
+  _sim_magic_2_();
+#endif //__PERF
+
+  return 0;
+}
