@@ -150,7 +150,7 @@ build_dir = $(src_dir)/build
         lat-vle-vector-fp64   \
 
 # SIMDSTRIDEDLOADOP
-bmarks  +=      \
+#bmarks  +=      \
 	peak-flw-scalar-fp32  \
         peak-flw-vector-fp32  \
         lat-flw-scalar-fp32   \
@@ -161,7 +161,7 @@ bmarks  +=      \
         lat-flw-vector-fp64   \
 
 # SIMDSTRIDEDSTOREOP
-bmarks  +=      \
+#bmarks  +=      \
 	peak-fsw-scalar-fp32  \
         peak-fsw-vector-fp32  \
         lat-fsw-scalar-fp32   \
@@ -172,7 +172,7 @@ bmarks  +=      \
         lat-fsw-vector-fp64   \
 
 # SIMDFLOATCVTOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vfcvt-scalar-fp32  \
         peak-vfcvt-vector-fp32  \
         lat-vfcvt-scalar-fp32   \
@@ -183,7 +183,7 @@ bmarks  +=      \
         lat-vfcvt-vector-fp64   \
 
 # SIMDFLOATSQRTOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vfsqrt-scalar-fp32  \
         peak-vfsqrt-vector-fp32  \
         lat-vfsqrt-scalar-fp32   \
