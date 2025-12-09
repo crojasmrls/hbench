@@ -173,25 +173,25 @@ bmarks  +=      \
 
 # SIMDFLOATCVTOP
 #bmarks +=	\
-	peak-vfcvt-f-x-v-scalar-fp32  \
-        peak-vfcvt-f-x-v-vector-fp32  \
-        lat-vfcvt-f-x-v-scalar-fp32   \
-        lat-vfcvt-f-x-v-vector-fp32   \
-	peak-vfcvt-f-x-v-scalar-fp64  \
-        peak-vfcvt-f-x-v-vector-fp64  \
-        lat-vfcvt-f-x-v-scalar-fp64   \
-        lat-vfcvt-f-x-v-vector-fp64   \
+	peak-vfcvt-scalar-fp32  \
+        peak-vfcvt-vector-fp32  \
+        lat-vfcvt-scalar-fp32   \
+        lat-vfcvt-vector-fp32   \
+	peak-vfcvt-scalar-fp64  \
+        peak-vfcvt-vector-fp64  \
+        lat-vfcvt-scalar-fp64   \
+        lat-vfcvt-vector-fp64   \
 
 # SIMDFLOATSQRTOP
 #bmarks +=	\
-	peak-vfsqrt-v-scalar-fp32  \
-        peak-vfsqrt-v-vector-fp32  \
-        lat-vfsqrt-v-scalar-fp32   \
-        lat-vfsqrt-v-vector-fp32   \
-	peak-vfsqrt-v-scalar-fp64  \
-        peak-vfsqrt-v-vector-fp64  \
-        lat-vfsqrt-v-scalar-fp64   \
-        lat-vfsqrt-v-vector-fp64   \
+	peak-vfsqrt-scalar-fp32  \
+        peak-vfsqrt-vector-fp32  \
+        lat-vfsqrt-scalar-fp32   \
+        lat-vfsqrt-vector-fp32   \
+	peak-vfsqrt-scalar-fp64  \
+        peak-vfsqrt-vector-fp64  \
+        lat-vfsqrt-scalar-fp64   \
+        lat-vfsqrt-vector-fp64   \
 
 #	int-matmul \
 	int-matmul-block \
