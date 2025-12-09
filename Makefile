@@ -19,179 +19,179 @@ build_dir = $(src_dir)/build
 	peak-cache-loads-fp64  \
 
 # SIMDFLOATMULTACCOP (ok)
-#bmarks +=       \
+bmarks +=       \
 	peak-macc-scalar-fp32  \
-        peak-macc-vector-fp32  \
-        lat-macc-scalar-fp32   \
-        lat-macc-vector-fp32   \
-        peak-macc-scalar-fp64  \
-        peak-macc-vector-fp64  \
+	peak-macc-vector-fp32  \
+	lat-macc-scalar-fp32   \
+	lat-macc-vector-fp32   \
+	peak-macc-scalar-fp64  \
+	peak-macc-vector-fp64  \
 	lat-macc-scalar-fp64   \
-        lat-macc-vector-fp64   \
+	lat-macc-vector-fp64   \
 
 # SIMDFLOATADDOP (ok)
 #bmarks +=	\
 	peak-add-scalar-fp32  \
-        #peak-add-vector-fp32  \
-        lat-add-scalar-fp32   \
-        lat-add-vector-fp32   \
+	#peak-add-vector-fp32  \
+	lat-add-scalar-fp32   \
+	lat-add-vector-fp32   \
 	peak-add-scalar-fp64  \
-        peak-add-vector-fp64  \
-        lat-add-scalar-fp64   \
-        lat-add-vector-fp64   \
+	peak-add-vector-fp64  \
+	lat-add-scalar-fp64   \
+	lat-add-vector-fp64   \
 
 # SIMDFLOATMULTOP (ok)
 #bmarks +=	\
 	peak-mul-scalar-fp32  \
-        peak-mul-vector-fp32  \
-        lat-mul-scalar-fp32   \
-        lat-mul-vector-fp32   \
+	peak-mul-vector-fp32  \
+	lat-mul-scalar-fp32   \
+	lat-mul-vector-fp32   \
 	peak-mul-scalar-fp64  \
-        peak-mul-vector-fp64  \
-        lat-mul-scalar-fp64   \
-        lat-mul-vector-fp64   \
+	peak-mul-vector-fp64  \
+	lat-mul-scalar-fp64   \
+	lat-mul-vector-fp64   \
 
 # SIMDFLOATREDUCEADDOP (ok)
 #bmarks +=	\
 	peak-redosum-scalar-fp32  \
-        peak-redosum-vector-fp32  \
-        lat-redosum-scalar-fp32   \
-        lat-redosum-vector-fp32   \
+	peak-redosum-vector-fp32  \
+	lat-redosum-scalar-fp32   \
+	lat-redosum-vector-fp32   \
 	peak-redosum-scalar-fp64  \
-        peak-redosum-vector-fp64  \
-        lat-redosum-scalar-fp64   \
-        lat-redosum-vector-fp64   \
+	peak-redosum-vector-fp64  \
+	lat-redosum-scalar-fp64   \
+	lat-redosum-vector-fp64   \
 
 # SIMDFLOATCMPOP (ok)
 #bmarks +=	\
 	peak-max-scalar-fp32  \
-        peak-max-vector-fp32  \
-        lat-max-scalar-fp32   \
-        lat-max-vector-fp32   \
+	peak-max-vector-fp32  \
+	lat-max-scalar-fp32   \
+	lat-max-vector-fp32   \
 	peak-max-scalar-fp64  \
-        peak-max-vector-fp64  \
-        lat-max-scalar-fp64   \
-        lat-max-vector-fp64   \
+	peak-max-vector-fp64  \
+	lat-max-scalar-fp64   \
+	lat-max-vector-fp64   \
 
 # SIMDFLOATDIVOP (ok)
 #bmarks +=	\
 	peak-div-scalar-fp32  \
-        peak-div-vector-fp32  \
-        lat-div-scalar-fp32   \
-        lat-div-vector-fp32   \
+	peak-div-vector-fp32  \
+	lat-div-scalar-fp32   \
+	lat-div-vector-fp32   \
 	peak-div-scalar-fp64  \
-        peak-div-vector-fp64  \
-        lat-div-scalar-fp64   \
-        lat-div-vector-fp64   \
+	peak-div-vector-fp64  \
+	lat-div-scalar-fp64   \
+	lat-div-vector-fp64   \
 
 # SIMDCONFIGOP
 #bmarks +=	\
 	peak-vsetvl-scalar-fp32  \
-        peak-vsetvl-vector-fp32  \
-        lat-vsetvl-scalar-fp32   \
-        lat-vsetvl-vector-fp32   \
+	peak-vsetvl-vector-fp32  \
+	lat-vsetvl-scalar-fp32   \
+	lat-vsetvl-vector-fp32   \
 	peak-vsetvl-scalar-fp64  \
-        peak-vsetvl-vector-fp64  \
-        lat-vsetvl-scalar-fp64   \
-        lat-vsetvl-vector-fp64   \
+	peak-vsetvl-vector-fp64  \
+	lat-vsetvl-scalar-fp64   \
+	lat-vsetvl-vector-fp64   \
 
 # SIMDALUOP (ok)
 #bmarks +=	\
 	peak-and-scalar-fp32  \
-        peak-and-vector-fp32  \
-        lat-and-scalar-fp32   \
-        lat-and-vector-fp32   \
+	peak-and-vector-fp32  \
+	lat-and-scalar-fp32   \
+	lat-and-vector-fp32   \
 	peak-and-scalar-fp64  \
-        peak-and-vector-fp64  \
-        lat-and-scalar-fp64   \
-        lat-and-vector-fp64   \
+	peak-and-vector-fp64  \
+	lat-and-scalar-fp64   \
+	lat-and-vector-fp64   \
 
 # SIMDMISCOP (ok)
 #bmarks +=	\
 	peak-vmv-scalar-fp32  \
-        peak-vmv-vector-fp32  \
-        lat-vmv-scalar-fp32   \
-        lat-vmv-vector-fp32   \
+	peak-vmv-vector-fp32  \
+	lat-vmv-scalar-fp32   \
+	lat-vmv-vector-fp32   \
 	peak-vmv-scalar-fp64  \
-        peak-vmv-vector-fp64  \
-        lat-vmv-scalar-fp64   \
-        lat-vmv-vector-fp64   \
+	peak-vmv-vector-fp64  \
+	lat-vmv-scalar-fp64   \
+	lat-vmv-vector-fp64   \
 
 # SIMDSHIFTOP
 #bmarks +=	\
 	peak-vsll-scalar-fp32  \
-        peak-vsll-vector-fp32  \
-        lat-vsll-scalar-fp32   \
-        lat-vsll-vector-fp32   \
-        peak-vsll-scalar-fp64  \
-        peak-vsll-vector-fp64  \
-        lat-vsll-scalar-fp64   \
-        lat-vsll-vector-fp64   \
+	peak-vsll-vector-fp32  \
+	lat-vsll-scalar-fp32   \
+	lat-vsll-vector-fp32   \
+	peak-vsll-scalar-fp64  \
+	peak-vsll-vector-fp64  \
+	lat-vsll-scalar-fp64   \
+	lat-vsll-vector-fp64   \
 
 #bmarks +=       \
 	peak-slli-scalar-fp32  \
-        peak-slli-vector-fp32  \
-        lat-slli-scalar-fp32   \
-        lat-slli-vector-fp32   \
+	peak-slli-vector-fp32  \
+	lat-slli-scalar-fp32   \
+	lat-slli-vector-fp32   \
 	peak-slli-scalar-fp64  \
-        peak-slli-vector-fp64  \
-        lat-slli-scalar-fp64   \
-        lat-slli-vector-fp64   \
+	peak-slli-vector-fp64  \
+	lat-slli-scalar-fp64   \
+	lat-slli-vector-fp64   \
 
 # SIMDUNITSTRIDELOADOP
 #bmarks +=	\
 	peak-vle-scalar-fp32  \
-        peak-vle-vector-fp32  \
-        lat-vle-scalar-fp32   \
-        lat-vle-vector-fp32   \
+	peak-vle-vector-fp32  \
+	lat-vle-scalar-fp32   \
+	lat-vle-vector-fp32   \
 	peak-vle-scalar-fp64  \
-        peak-vle-vector-fp64  \
-        lat-vle-scalar-fp64   \
-        lat-vle-vector-fp64   \
+	peak-vle-vector-fp64  \
+	lat-vle-scalar-fp64   \
+	lat-vle-vector-fp64   \
 
 # SIMDSTRIDEDLOADOP
 #bmarks  +=      \
 	peak-flw-scalar-fp32  \
-        peak-flw-vector-fp32  \
-        lat-flw-scalar-fp32   \
-        lat-flw-vector-fp32   \
+	peak-flw-vector-fp32  \
+	lat-flw-scalar-fp32   \
+	lat-flw-vector-fp32   \
 	peak-flw-scalar-fp64  \
-        peak-flw-vector-fp64  \
-        lat-flw-scalar-fp64   \
-        lat-flw-vector-fp64   \
+	peak-flw-vector-fp64  \
+	lat-flw-scalar-fp64   \
+	lat-flw-vector-fp64   \
 
 # SIMDSTRIDEDSTOREOP
 #bmarks  +=      \
 	peak-fsw-scalar-fp32  \
-        peak-fsw-vector-fp32  \
-        lat-fsw-scalar-fp32   \
-        lat-fsw-vector-fp32   \
+	peak-fsw-vector-fp32  \
+	lat-fsw-scalar-fp32   \
+	lat-fsw-vector-fp32   \
 	peak-fsw-scalar-fp64  \
-        peak-fsw-vector-fp64  \
-        lat-fsw-scalar-fp64   \
-        lat-fsw-vector-fp64   \
+	peak-fsw-vector-fp64  \
+	lat-fsw-scalar-fp64   \
+	lat-fsw-vector-fp64   \
 
 # SIMDFLOATCVTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfcvt-scalar-fp32  \
-        peak-vfcvt-vector-fp32  \
-        lat-vfcvt-scalar-fp32   \
-        lat-vfcvt-vector-fp32   \
+	peak-vfcvt-vector-fp32  \
+	lat-vfcvt-scalar-fp32   \
+	lat-vfcvt-vector-fp32   \
 	peak-vfcvt-scalar-fp64  \
-        peak-vfcvt-vector-fp64  \
-        lat-vfcvt-scalar-fp64   \
-        lat-vfcvt-vector-fp64   \
+	peak-vfcvt-vector-fp64  \
+	lat-vfcvt-scalar-fp64   \
+	lat-vfcvt-vector-fp64   \
 
 # SIMDFLOATSQRTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfsqrt-scalar-fp32  \
-        peak-vfsqrt-vector-fp32  \
-        lat-vfsqrt-scalar-fp32   \
-        lat-vfsqrt-vector-fp32   \
+	peak-vfsqrt-vector-fp32  \
+	lat-vfsqrt-scalar-fp32   \
+	lat-vfsqrt-vector-fp32   \
 	peak-vfsqrt-scalar-fp64  \
-        peak-vfsqrt-vector-fp64  \
-        lat-vfsqrt-scalar-fp64   \
-        lat-vfsqrt-vector-fp64   \
+	peak-vfsqrt-vector-fp64  \
+	lat-vfsqrt-scalar-fp64   \
+	lat-vfsqrt-vector-fp64   \
 
 #	int-matmul \
 	int-matmul-block \
@@ -229,15 +229,16 @@ incs  += -I$(src_dir)/common $(addprefix -I$(src_dir)/, $(bmarks))
 
 ifeq ($(ARCH), __X86)
 	GCC = gcc
+	GCC_FLAGS = -mavx -mfma
 	VEC_GCC_FLAGS = -mavx -mfma
 	OBJDUMP = objdump
 	RUN =
-        PERF_STAT_CMD := perf stat -e L1-dcache-load-misses,L1-dcache-loads,LLC-load-misses,LLC-loads
+	PERF_STAT_CMD := perf stat -e L1-dcache-load-misses,L1-dcache-loads,LLC-load-misses,LLC-loads
 	LINK ?=
 	LINK_OPTS ?=
 else ifeq ($(ARCH), __RISCV)
-        VEC_GCC_FLAGS = -march=rv64gcv -mabi=lp64d -static
-        DEFINES += USE_RVV 
+	GCC_FLAGS = -march=rv64gc -mabi=lp64d -static
+	VEC_GCC_FLAGS = -march=rv64gcv -mabi=lp64d -static -DUSE_RVV
 	OBJDUMP = $(RISCV_PREFIX)objdump
         ifeq ($(PERF), __PERF)
                 GCC = gcc
@@ -264,6 +265,7 @@ else ifeq ($(ARCH), __RISCV)
 else
 	GCC = gcc
 	GCC = objdump
+	GCC_FLAGS =
 	VEC_GCC_FLAGS =
 	RUN =
 	LINK =
@@ -285,16 +287,14 @@ $(build_dir)/$(1).s: $(wildcard $(src_dir)/$(1)/*) $(wildcard $(src_dir)/common/
 	mv $(1).s $$@
 endef
 
+# Select all benchmarks whose names contain "-vector-"
+rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks))
+
+# add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
+$(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)
 $(foreach bmark,$(bmarks),$(eval $(call compile_template,$(bmark))))
 $(foreach bmark,$(bmarks),$(eval $(call asm_template,$(bmark))))
 
-#$(build_dir)/peak-add-vector-fp32: GCC_OPTS += -DUSE_RVV
-#$(build_dir)/lat-add-vector-fp32: GCC_OPTS += -DUSE_RVV
-
-# Select all benchmarks whose names contain "-vector-"
-rvv_bmarks := $(filter %-vector-%,$(bmarks))
-# add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
-$(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_OPTS += -DUSE_RVV
 #------------------------------------------------------------
 # Build
 
