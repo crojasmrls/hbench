@@ -20,6 +20,12 @@ Install `perf` on Ubuntu/Debian:
 sudo apt install linux-tools-$(uname -r) linux-tools-common
 ```
 
+On Banana Pi F3, add the tools to your PATH before running cache benchmarks (needed for `perf`):
+
+```bash
+export PATH="/lib/linux-tools/6.6.63:$PATH"
+```
+
 Install `perf` on Fedora/CentOS/RHEL:
 
 ```bash
