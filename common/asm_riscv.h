@@ -202,7 +202,8 @@
     __asm__ __volatile__(                                                      \
         "fmadd.s %[dest], %[src1], %[src2], %[src2]\n\t"                       \
         : [dest] "+fp"(destination)                                            \
-        : [src1] "fp"(source_1), [src2] "fp"(source_2));                       \
+        : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
+        :);                                                                    \
   })
 
 // ********** MACC (vector implementation, fp32): dest += src1 * src2 **********
@@ -210,9 +211,9 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmacc.vv %[dest], %[src1], %[src2] \n\t"                             \
-        : [dest] "+vr"(destination)        /* vector destino (acumulador) */   \
-        : [src1] "vr"(source_1),           /* vector multiplicando 1      */   \
-          [src2] "vr"(source_2)            /* vector multiplicando 2      */   \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1),                                               \
+          [src2] "vr"(source_2)                                                \
         :);                                                                    \
   })
 
@@ -436,7 +437,8 @@
     __asm__ __volatile__(                                                      \
         "fmadd.d %[dest], %[src1], %[src2], %[src2]\n\t"                       \
         : [dest] "+fp"(destination)                                            \
-        : [src1] "fp"(source_1), [src2] "fp"(source_2));                       \
+        : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
+        :);                                                                    \
   })
 
 // ********** MACC (vector implementation, fp64): dest += src1 * src2 **********
