@@ -221,7 +221,7 @@ GCC_OPTS ?= \
 	-Wsign-conversion \
 	-Wuninitialized \
 	-Werror \
-	$(VEC_GCC_FLAGS) \
+	$(GCC_FLAGS) \
 	$(foreach DEFINE, $(DEFINES), -D$(DEFINE)) \
 
 OBJDUMP_OPTS ?= -d -w --no-show-raw-insn --section=.text
