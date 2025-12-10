@@ -82,8 +82,8 @@
         :);                                                                    \
   })
 
-// ************ Config (scalar implementation, fp32) ***************************
-#define _config_vsetvl_fp32_(destination, source_1)                            \
+// ************ Config (config implementation, e32) ***************************
+#define _config_vsetvl_e32_(destination, source_1)                            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vsetvli %[dest], %[src], e32, m1 \n\t"                                \
@@ -91,10 +91,6 @@
         : [src] "r"(source_1)                                /* input     */   \
         :);                                                  /* clobbered */   \
   })
-
-// ************ Config (vector implementation, fp32) ***************************
-#define _RVV_config_vsetvl_fp32_(destination, source_1)                        \
-  _config_vsetvl_fp32_(destination, source_1)
 
 // ************ Load stride (scalar implementation, fp32): dest = *src *********
 #define _flw_fp_single_(destination, source_1)                                 \
@@ -317,8 +313,8 @@
         :);                                                                    \
   })
 
-// ************ Config (scalar implementation, fp64) ***************************
-#define _config_vsetvl_fp64_(destination, source_1)                            \
+// ************ Config (config implementation, e64) ***************************
+#define _config_vsetvl_e64_(destination, source_1)                            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vsetvli %[dest], %[src], e64, m1 \n\t"                                \
@@ -326,10 +322,6 @@
         : [src] "r"(source_1)                                /* input     */   \
         :);                                                  /* clobbered */   \
   })
-
-// *********** Config (vector implementation, fp64) ****************************
-#define _RVV_config_vsetvl_fp64_(destination, source_1)                        \
-  _config_vsetvl_fp64_(destination, source_1)
 
 // *********** Load stride (scalar implementation, fp64): dest = *src **********
 #define _flw_fp_double_(destination, source_1)                                 \

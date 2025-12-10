@@ -19,7 +19,7 @@ build_dir = $(src_dir)/build
 	peak-cache-loads-fp64  \
 
 # SIMDFLOATMULTACCOP (ok)
-bmarks +=       \
+#bmarks +=       \
 	peak-macc-scalar-fp32  \
 	peak-macc-vector-fp32  \
 	lat-macc-scalar-fp32   \
@@ -85,15 +85,11 @@ bmarks +=       \
 	lat-div-vector-fp64   \
 
 # SIMDCONFIGOP
-#bmarks +=	\
-	peak-vsetvl-scalar-fp32  \
-	peak-vsetvl-vector-fp32  \
-	lat-vsetvl-scalar-fp32   \
-	lat-vsetvl-vector-fp32   \
-	peak-vsetvl-scalar-fp64  \
-	peak-vsetvl-vector-fp64  \
-	lat-vsetvl-scalar-fp64   \
-	lat-vsetvl-vector-fp64   \
+bmarks +=	\
+	peak-vsetvl-e32  \
+	lat-vsetvl-e32   \
+	peak-vsetvl-e64  \
+	lat-vsetvl-e64   \
 
 # SIMDALUOP (ok)
 #bmarks +=	\
@@ -287,8 +283,9 @@ $(build_dir)/$(1).s: $(wildcard $(src_dir)/$(1)/*) $(wildcard $(src_dir)/common/
 	mv $(1).s $$@
 endef
 
-# Select all benchmarks whose names contain "-vector-"
-rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks))
+# Select all benchmarks that need RVV vector flags
+rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)) \
+	peak-vsetvl-e32 lat-vsetvl-e32 peak-vsetvl-e64 lat-vsetvl-e64
 
 # add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
 $(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)
