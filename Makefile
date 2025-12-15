@@ -13,7 +13,7 @@ build_dir = $(src_dir)/build
 # CACHE (ok)
 #bmarks =        \
 	lat-cache-irregular \
-	lat-cache-regular   \
+	#lat-cache-regular   \
 	peak-cache-loads-mixed \
 	peak-cache-loads-int64 \
 	peak-cache-loads-fp64  \
@@ -39,6 +39,17 @@ build_dir = $(src_dir)/build
 	peak-add-vector-fp64  \
 	lat-add-scalar-fp64   \
 	lat-add-vector-fp64   \
+
+#SIMDADDOP (ok)
+bmarks +=	\
+	peak-add-scalar-int32  \
+	peak-add-vector-int32  \
+	lat-add-scalar-int32   \
+	lat-add-vector-int32   \
+	peak-add-scalar-int64  \
+	peak-add-vector-int64  \
+	lat-add-scalar-int64   \
+	lat-add-vector-int64   \
 
 # SIMDFLOATMULTOP (ok)
 #bmarks +=	\
@@ -85,7 +96,7 @@ build_dir = $(src_dir)/build
 	lat-div-vector-fp64   \
 
 # SIMDCONFIGOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vsetvl-e32  \
 	lat-vsetvl-e32   \
 	peak-vsetvl-e64  \

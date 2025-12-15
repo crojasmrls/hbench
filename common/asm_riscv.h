@@ -476,6 +476,24 @@
 // *****************************************************************************
 // ********************************* INT32 *************************************
 
+// *********** Add (scalar implementation, int32): dest = src1 + src2 **********
+#define _add_int32_(destination, source_1, source_2)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "addw %[dest], %[src1], %[src2] \n\t"                                  \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
+// ********** Add (vector implementation, int32): dest = src1 + src2 ***********
+#define _RVV_add_int32_(destination, source_1, source_2)                       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vadd.vv %[dest], %[src1], %[src2] \n\t"                               \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
 // *********** SLLI (scalar implementation, int32): dest <<= imm ***********
 #define _slli_int32_(destination, source_1)                                    \
   ({                                                                            \
@@ -538,6 +556,24 @@
 
 // *****************************************************************************
 // ********************************* INT64 *************************************
+
+// *********** Add (scalar implementation, int64): dest = src1 + src2 **********
+#define _add_int64_(destination, source_1, source_2)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "add %[dest], %[src1], %[src2] \n\t"                                   \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
+// ********** Add (vector implementation, int64): dest = src1 + src2 ***********
+#define _RVV_add_int64_(destination, source_1, source_2)                       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vadd.vv %[dest], %[src1], %[src2] \n\t"                               \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
 
 // *********** SLLI (scalar implementation, int64): dest <<= imm ***********
 #define _slli_int64_(destination, source_1)                                    \
