@@ -30,7 +30,7 @@ build_dir = $(src_dir)/build
 	lat-macc-vector-fp64   \
 
 # SIMDMULTACCOP
-#bmarks +=	\
+bmarks +=	\
 	peak-macc-scalar-int32  \
 	peak-macc-vector-int32  \
 	lat-macc-scalar-int32   \
@@ -114,7 +114,7 @@ build_dir = $(src_dir)/build
 	lat-vsetvl-e64   \
 
 # SIMDALUOP
-bmarks +=	\
+#bmarks +=	\
 	peak-and-scalar-int32  \
 	peak-and-vector-int32  \
 	lat-and-scalar-int32   \

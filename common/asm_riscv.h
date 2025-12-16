@@ -485,12 +485,32 @@
         : [src1] "r"(source_1), [src2] "r"(source_2));                         \
   })
 
+// ******** macc (scalar implementation, int32): dest += src1 * src2 **********
+#define _macc_int32_(destination, source_1, source_2)                          \
+  ({                                                                           \
+    register long _tmp;                                                        \
+    __asm__ __volatile__(                                                      \
+        "mulw %[tmp], %[src1], %[src2] \n\t"                                   \
+        "addw %[dest], %[dest], %[tmp] \n\t"                                   \
+        : [dest] "+r"(destination), [tmp] "=&r"(_tmp)                          \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
 // ********** Add (vector implementation, int32): dest = src1 + src2 ***********
 #define _RVV_add_int32_(destination, source_1, source_2)                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vadd.vv %[dest], %[src1], %[src2] \n\t"                               \
         : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ******** macc (vector implementation, int32): dest += src1 * src2 ***********
+#define _RVV_macc_int32_(destination, source_1, source_2)                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmacc.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "+vr"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
@@ -554,7 +574,7 @@
         :);                                                  /* clobbered */   \
   })
 
-// *****************************************************************************
+// ***************************************************************************** 
 // ********************************* INT64 *************************************
 
 // *********** Add (scalar implementation, int64): dest = src1 + src2 **********
@@ -566,12 +586,32 @@
         : [src1] "r"(source_1), [src2] "r"(source_2));                         \
   })
 
+// ******** macc (scalar implementation, int64): dest += src1 * src2 **********
+#define _macc_int64_(destination, source_1, source_2)                          \
+  ({                                                                           \
+    register long _tmp;                                                        \
+    __asm__ __volatile__(                                                      \
+        "mul %[tmp], %[src1], %[src2] \n\t"                                    \
+        "add %[dest], %[dest], %[tmp] \n\t"                                    \
+        : [dest] "+r"(destination), [tmp] "=&r"(_tmp)                          \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
 // ********** Add (vector implementation, int64): dest = src1 + src2 ***********
 #define _RVV_add_int64_(destination, source_1, source_2)                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vadd.vv %[dest], %[src1], %[src2] \n\t"                               \
         : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ******** macc (vector implementation, int64): dest += src1 * src2 ***********
+#define _RVV_macc_int64_(destination, source_1, source_2)                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmacc.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "+vr"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
