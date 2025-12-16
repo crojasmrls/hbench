@@ -296,6 +296,7 @@ endef
 
 # Select all benchmarks that need RVV vector flags
 rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)) \
+	$(filter %-vector-int32,$(bmarks)) $(filter %-vector-int64,$(bmarks)) \
 	peak-vsetvl-e32 lat-vsetvl-e32 peak-vsetvl-e64 lat-vsetvl-e64
 
 # add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
