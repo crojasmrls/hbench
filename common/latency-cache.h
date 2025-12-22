@@ -2,9 +2,11 @@
 #define __LAT_CACHE_H
 #include "cache_lat_dataset.h"
 #ifdef __X86
-#include "asm_x86.h"
+#include "asm_x86_fp.h"
+#include "asm_x86_int.h"
 #elif defined(__RISCV)
-#include "asm_riscv.h"
+#include "asm_riscv_fp.h"
+#include "asm_riscv_int.h"
 #endif //__X86
 #ifdef __PERF
 #define ITERATIONS 10000000

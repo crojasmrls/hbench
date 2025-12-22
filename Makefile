@@ -45,37 +45,43 @@ bmarks +=	\
 	lat-macc-vector-int64   \
 
 # ---------------------------ADD-------------------------------------
-# SIMDFLOATADDOP
+# FLOATADDOP
 #bmarks +=	\
 	peak-add-scalar-fp32  \
-	#peak-add-vector-fp32  \
 	lat-add-scalar-fp32   \
-	lat-add-vector-fp32   \
 	peak-add-scalar-fp64  \
-	peak-add-vector-fp64  \
 	lat-add-scalar-fp64   \
+# SIMDFLOATADDOP
+#bmarks +=	\
+	peak-add-vector-fp32  \
+	lat-add-vector-fp32   \
+	peak-add-vector-fp64  \
 	lat-add-vector-fp64   \
-
-#SIMDADDOP
+#ADDOP
 #bmarks +=	\
 	peak-add-scalar-int32  \
-	peak-add-vector-int32  \
 	lat-add-scalar-int32   \
-	lat-add-vector-int32   \
 	peak-add-scalar-int64  \
-	peak-add-vector-int64  \
 	lat-add-scalar-int64   \
+#SIMDADDOP
+#bmarks +=	\
+	peak-add-vector-int32  \
+	lat-add-vector-int32   \
+	peak-add-vector-int64  \
 	lat-add-vector-int64   \
 
-# SIMDFLOATMULTOP
+# ---------------------------MUL-------------------------------------
+# FLOATMULTOP
 #bmarks +=	\
 	peak-mul-scalar-fp32  \
-	peak-mul-vector-fp32  \
 	lat-mul-scalar-fp32   \
-	lat-mul-vector-fp32   \
 	peak-mul-scalar-fp64  \
-	peak-mul-vector-fp64  \
 	lat-mul-scalar-fp64   \
+# SIMDFLOATMULTOP
+#bmarks +=	\
+	peak-mul-vector-fp32  \
+	lat-mul-vector-fp32   \
+	peak-mul-vector-fp64  \
 	lat-mul-vector-fp64   \
 
 # SIMDFLOATREDUCEADDOP

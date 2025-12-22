@@ -1,0 +1,239 @@
+#ifndef __ASM_RISCV_INT_H
+#define __ASM_RISCV_INT_H
+
+// *****************************************************************************
+// ********************************* INT32 *************************************
+
+// *********** Add (scalar implementation, int32): dest = src1 + src2 **********
+#define _add_int32_(destination, source_1, source_2)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "addw %[dest], %[src1], %[src2] \n\t"                                  \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
+// ******** macc (scalar implementation, int32): dest += src1 * src2 **********
+#define _macc_int32_(destination, source_1, source_2)                          \
+  ({                                                                           \
+    register long _tmp;                                                        \
+    __asm__ __volatile__(                                                      \
+        "mulw %[tmp], %[src1], %[src2] \n\t"                                   \
+        "addw %[dest], %[dest], %[tmp] \n\t"                                   \
+        : [dest] "+r"(destination), [tmp] "=&r"(_tmp)                          \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
+// ********** Add (vector implementation, int32): dest = src1 + src2 ***********
+#define _RVV_add_int32_(destination, source_1, source_2)                       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vadd.vv %[dest], %[src1], %[src2] \n\t"                               \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ******** macc (vector implementation, int32): dest += src1 * src2 ***********
+#define _RVV_macc_int32_(destination, source_1, source_2)                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmacc.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// *********** SLLI (scalar implementation, int32): dest <<= imm ***********
+#define _slli_int32_(destination, source_1)                                    \
+  ({                                                                            \
+    __asm__ __volatile__(                                                       \
+        "slli %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                                              \
+        : [src1] "i"(source_1)                                                  \
+        :);                                                                     \
+  })
+
+// ******** SLLI (vector implementation, int32): dest <<= imm ************
+#define _RVV_slli_int32_(destination, source_1)                                \
+  ({                                                                            \
+    __asm__ __volatile__(                                                       \
+        "vsll.vi %[dest], %[dest], %[src1] \n\t"                                \
+        : [dest] "+vr"(destination)         /* vector destination register*/    \
+        : [src1] "i"(source_1)              /* immediate shift amount      */   \
+        :);                                                                     \
+  })
+
+// *********** VSLL (scalar implementation, int32): dest <<= src ***********
+#define _vsll_int32_(destination, source_1)                                   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "sllw %[dest], %[dest], %[src1] \n\t"                                  \
+        : [dest] "+r"(destination)                                             \
+        : [src1] "r"(source_1)                                                 \
+        :);                                                                    \
+  })
+
+// ********** VSLL (vector implementation, int32): dest <<= src ***********
+#define _RVV_vsll_int32_(destination, source_1)                               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vsll.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1)                                                \
+        :);                                                                    \
+  })
+
+// *************** AND (scalar implementation, int32): dest &= src *************
+#define _and_int32_(destination, source_1)                                     \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "and %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                          /* output     */   \
+        : [src1] "r"(source_1)                               /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ************* AND (vector implementation, int32): dest &= src ***************
+#define _RVV_and_int32_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vand.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                          /* output    */   \
+        : [src1] "vr"(source_1)                               /* input    */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ***************************************************************************** 
+// ********************************* INT64 *************************************
+
+// *********** Add (scalar implementation, int64): dest = src1 + src2 **********
+#define _add_int64_(destination, source_1, source_2)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "add %[dest], %[src1], %[src2] \n\t"                                   \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
+// ******** macc (scalar implementation, int64): dest += src1 * src2 **********
+#define _macc_int64_(destination, source_1, source_2)                          \
+  ({                                                                           \
+    register long _tmp;                                                        \
+    __asm__ __volatile__(                                                      \
+        "mul %[tmp], %[src1], %[src2] \n\t"                                    \
+        "add %[dest], %[dest], %[tmp] \n\t"                                    \
+        : [dest] "+r"(destination), [tmp] "=&r"(_tmp)                          \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
+// ********** Add (vector implementation, int64): dest = src1 + src2 ***********
+#define _RVV_add_int64_(destination, source_1, source_2)                       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vadd.vv %[dest], %[src1], %[src2] \n\t"                               \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ******** macc (vector implementation, int64): dest += src1 * src2 ***********
+#define _RVV_macc_int64_(destination, source_1, source_2)                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmacc.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// *********** SLLI (scalar implementation, int64): dest <<= imm ***********
+#define _slli_int64_(destination, source_1)                                    \
+  ({                                                                            \
+    __asm__ __volatile__(                                                       \
+        "slli %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                                              \
+        : [src1] "i"(source_1)                                                  \
+        :);                                                                     \
+  })
+
+// ******** SLLI (vector implementation, int64): dest <<= imm ************
+#define _RVV_slli_int64_(destination, source_1)                                \
+  ({                                                                            \
+    __asm__ __volatile__(                                                       \
+        "vsll.vi %[dest], %[dest], %[src1] \n\t"                                \
+        : [dest] "+vr"(destination)         /* vector destination register*/    \
+        : [src1] "i"(source_1)              /* immediate shift amount      */   \
+        :);                                                                     \
+  })
+
+// *********** VSLL (scalar implementation, int64): dest <<= src ***********
+#define _vsll_int64_(destination, source_1)                                   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "sll %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                                             \
+        : [src1] "r"(source_1)                                                 \
+        :);                                                                    \
+  })
+
+// ********** VSLL (vector implementation, int64): dest <<= src ***********
+#define _RVV_vsll_int64_(destination, source_1)                               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vsll.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1)                                                \
+        :);                                                                    \
+  })
+
+// ************* AND (scalar implementation, int64): dest &= src ***************
+#define _and_int64_(destination, source_1)                                     \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "and %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                          /* output     */   \
+        : [src1] "r"(source_1)                               /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ************* AND (vector implementation, int64): dest &= src ***************
+#define _RVV_and_int64_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vand.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                          /* output    */   \
+        : [src1] "vr"(source_1)                               /* input    */   \
+        :);                                                  /* clobbered */   \
+  })
+
+// ************* Load (scalar implementation, int64): dest = *src **************
+#define _ld_8_bytes_(destination, source_1)                                    \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "ld %[dest], 0(%[src1]) \n\t"                                          \
+        : [dest] "+r"(destination)                          /* output     */   \
+        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
+        :);                                                 /* clobbered  */   \
+  })
+
+// *****************************************************************************
+
+#ifndef __MAGICS_H
+#define __MAGICS_H
+
+#define _sim_magic_1_()                                                        \
+  ({                                                                           \
+    __asm__ __volatile__("addi zero, zero, 1\n\t"                              \
+                         :                                   /* output    */   \
+                         :                                   /* input     */   \
+                         :);                                 /* clobbered */   \
+  })
+
+#define _sim_magic_2_()                                                        \
+  ({                                                                           \
+    __asm__ __volatile__("addi zero, zero, 2\n\t"                              \
+                         :                                   /* output    */   \
+                         :                                   /* input     */   \
+                         :);                                 /* clobbered */   \
+  })
+
+#endif // __MAGICS_H
+
+#endif // __ASM_RISCV_INT_H
