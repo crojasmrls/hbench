@@ -1,7 +1,9 @@
 //**************************************************************************
 // Integer multiply-accumulate throughput benchmark (INT64 vector)
 //--------------------------------------------------------------------------
-#include "peak-fus.h"
+#include "peak_fus_int.h"
+#include "peak_rvv_fus_int.h"
+#include "peak_avx2_fus_int.h"
 #include <stdio.h>
 
 // PERF

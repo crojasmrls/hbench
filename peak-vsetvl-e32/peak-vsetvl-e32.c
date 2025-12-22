@@ -2,7 +2,12 @@
 // ************************** New Instruction ******************************
 // Maximum FP32 vsetvl throughput benchmark
 //--------------------------------------------------------------------------
-#include "peak-fus.h"
+#include "peak_fus_fp.h"
+#include "peak_fus_int.h"
+#include "peak_rvv_fus_fp.h"
+#include "peak_rvv_fus_int.h"
+#include "peak_avx2_fus_fp.h"
+#include "peak_avx2_fus_int.h"
 #include <stdio.h>
 
 // PERF

@@ -2,7 +2,9 @@
 // ************************** New Instruction ******************************
 // Maximum FP32 vfsqrt.v throughput benchmark
 //--------------------------------------------------------------------------
-#include "peak-fus.h"
+#include "peak_fus_fp.h"
+#include "peak_rvv_fus_fp.h"
+#include "peak_avx2_fus_fp.h"
 #include <stdio.h>
 
 // PERF

@@ -113,13 +113,16 @@ hmat-benchmark/
 │  ├─ asm_x86_int.h        # x86 scalar + AVX2 integer intrinsics/macros
 │  ├─ asm_riscv_fp.h       # RISC-V scalar + RVV FP macros
 │  ├─ asm_riscv_int.h      # RISC-V scalar + RVV integer macros
-│  ├─ peak-fus.h           # Scalar helper loops for PEAK tests
+│  ├─ peak_fus_fp.h        # Scalar FP helper loops for PEAK tests
+│  ├─ peak_fus_int.h       # Scalar integer helper loops for PEAK tests
 │  ├─ latency_fus_fp.h     # Scalar FP helper loops for LAT tests
 │  ├─ latency_fus_int.h    # Scalar integer helper loops for LAT tests
-│  ├─ peak-avx2-fus.h      # AVX2 PEAK helpers
+│  ├─ peak_avx2_fus_fp.h   # AVX2 FP helper loops for PEAK tests
+│  ├─ peak_avx2_fus_int.h  # AVX2 integer helper loops for PEAK tests
 │  ├─ latency_avx2_fus_fp.h# AVX2 FP helper loops for LAT tests
 │  ├─ latency_avx2_fus_int.h# AVX2 integer helper loops for LAT tests
-│  ├─ peak-rvv-fus.h       # RVV PEAK helpers
+│  ├─ peak_rvv_fus_fp.h    # RVV FP helper loops for PEAK tests
+│  ├─ peak_rvv_fus_int.h   # RVV integer helper loops for PEAK tests
 │  ├─ latency_rvv_fus_fp.h # RVV FP helper loops for LAT tests
 │  └─ latency_rvv_fus_int.h# RVV integer helper loops for LAT tests
 ├─ peak-*/                 # Each PEAK benchmark (one directory per instruction/flavor)
