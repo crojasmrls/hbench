@@ -21,7 +21,7 @@ int main() {
 #else
   printf("intrinsic = n/a\n");
 #endif
-  printf("type = SIMDFLOATMULTACCOP\n");
+  printf("type = FLOATMULTACCOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;

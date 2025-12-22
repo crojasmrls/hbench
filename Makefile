@@ -18,28 +18,33 @@ build_dir = $(src_dir)/build
 	peak-cache-loads-int64 \
 	peak-cache-loads-fp64  \
 
-# SIMDFLOATMULTACCOP
-#bmarks +=       \
+# --------------------------MACC-------------------------------------
+# FLOATMULTACCOP
+bmarks +=       \
 	peak-macc-scalar-fp32  \
-	peak-macc-vector-fp32  \
 	lat-macc-scalar-fp32   \
-	lat-macc-vector-fp32   \
 	peak-macc-scalar-fp64  \
-	peak-macc-vector-fp64  \
 	lat-macc-scalar-fp64   \
+# SIMDFLOATMULTACCOP
+bmarks +=       \
+	peak-macc-vector-fp32  \
+	lat-macc-vector-fp32   \
+	peak-macc-vector-fp64  \
 	lat-macc-vector-fp64   \
-
-# SIMDMULTACCOP
+# MULTACCOP
 bmarks +=	\
 	peak-macc-scalar-int32  \
-	peak-macc-vector-int32  \
 	lat-macc-scalar-int32   \
-	lat-macc-vector-int32   \
 	peak-macc-scalar-int64  \
-	peak-macc-vector-int64  \
 	lat-macc-scalar-int64   \
+# SIMDMULTACCOP
+bmarks +=	\
+	peak-macc-vector-int32  \
+	lat-macc-vector-int32   \
+	peak-macc-vector-int64  \
 	lat-macc-vector-int64   \
 
+# ---------------------------ADD-------------------------------------
 # SIMDFLOATADDOP
 #bmarks +=	\
 	peak-add-scalar-fp32  \
