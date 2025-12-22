@@ -1,7 +1,9 @@
 //**************************************************************************
 // Integer multiply-accumulate latency benchmark (INT32)
 //--------------------------------------------------------------------------
-#include "latency-fus.h"
+#include "latency_fus_int.h"
+#include "latency_rvv_fus_int.h"
+#include "latency_avx2_fus_int.h"
 #include <stdio.h>
 
 // PERF

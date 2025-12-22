@@ -2,7 +2,9 @@
 // ************************** New Instruction ******************************
 // Maximum FP32 mul latency benchmark
 //--------------------------------------------------------------------------
-#include "latency-fus.h"
+#include "latency_fus_fp.h"
+#include "latency_rvv_fus_fp.h"
+#include "latency_avx2_fus_fp.h"
 #include <stdio.h>
 
 // PERF

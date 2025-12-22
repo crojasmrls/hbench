@@ -46,25 +46,25 @@ bmarks +=	\
 
 # ---------------------------ADD-------------------------------------
 # FLOATADDOP
-#bmarks +=	\
+bmarks +=	\
 	peak-add-scalar-fp32  \
 	lat-add-scalar-fp32   \
 	peak-add-scalar-fp64  \
 	lat-add-scalar-fp64   \
 # SIMDFLOATADDOP
-#bmarks +=	\
+bmarks +=	\
 	peak-add-vector-fp32  \
 	lat-add-vector-fp32   \
 	peak-add-vector-fp64  \
 	lat-add-vector-fp64   \
 #ADDOP
-#bmarks +=	\
+bmarks +=	\
 	peak-add-scalar-int32  \
 	lat-add-scalar-int32   \
 	peak-add-scalar-int64  \
 	lat-add-scalar-int64   \
 #SIMDADDOP
-#bmarks +=	\
+bmarks +=	\
 	peak-add-vector-int32  \
 	lat-add-vector-int32   \
 	peak-add-vector-int64  \
@@ -84,39 +84,49 @@ bmarks +=	\
 	peak-mul-vector-fp64  \
 	lat-mul-vector-fp64   \
 
-# SIMDFLOATREDUCEADDOP
+# --------------------------REDOSUM----------------------------------
+# FLOATREDUCEADDOP
 #bmarks +=	\
 	peak-redosum-scalar-fp32  \
-	peak-redosum-vector-fp32  \
 	lat-redosum-scalar-fp32   \
-	lat-redosum-vector-fp32   \
 	peak-redosum-scalar-fp64  \
-	peak-redosum-vector-fp64  \
 	lat-redosum-scalar-fp64   \
+# SIMDFLOATREDUCEADDOP
+#bmarks +=	\
+	peak-redosum-vector-fp32  \
+	lat-redosum-vector-fp32   \
+	peak-redosum-vector-fp64  \
 	lat-redosum-vector-fp64   \
 
-# SIMDFLOATCMPOP
+# ---------------------------MAX-------------------------------------
+# FLOATCMPOP
 #bmarks +=	\
 	peak-max-scalar-fp32  \
-	peak-max-vector-fp32  \
 	lat-max-scalar-fp32   \
-	lat-max-vector-fp32   \
 	peak-max-scalar-fp64  \
-	peak-max-vector-fp64  \
 	lat-max-scalar-fp64   \
+# SIMDFLOATCMPOP
+#bmarks +=	\
+	peak-max-vector-fp32  \
+	lat-max-vector-fp32   \
+	peak-max-vector-fp64  \
 	lat-max-vector-fp64   \
 
-# SIMDFLOATDIVOP
+# ---------------------------DIV-------------------------------------
+# FLOATDIVOP
 #bmarks +=	\
 	peak-div-scalar-fp32  \
-	peak-div-vector-fp32  \
 	lat-div-scalar-fp32   \
-	lat-div-vector-fp32   \
 	peak-div-scalar-fp64  \
-	peak-div-vector-fp64  \
 	lat-div-scalar-fp64   \
+# SIMDFLOATDIVOP
+#bmarks +=	\
+	peak-div-vector-fp32  \
+	lat-div-vector-fp32   \
+	peak-div-vector-fp64  \
 	lat-div-vector-fp64   \
 
+# -------------------------VSETVL------------------------------------
 # SIMDCONFIGOP
 #bmarks +=	\
 	peak-vsetvl-e32  \
@@ -124,39 +134,49 @@ bmarks +=	\
 	peak-vsetvl-e64  \
 	lat-vsetvl-e64   \
 
-# SIMDALUOP
+# ---------------------------AND-------------------------------------
+# ALUOP
 #bmarks +=	\
 	peak-and-scalar-int32  \
-	peak-and-vector-int32  \
 	lat-and-scalar-int32   \
-	lat-and-vector-int32   \
 	peak-and-scalar-int64  \
-	peak-and-vector-int64  \
 	lat-and-scalar-int64   \
+# SIMDALUOP
+#bmarks +=	\
+	peak-and-vector-int32  \
+	lat-and-vector-int32   \
+	peak-and-vector-int64  \
 	lat-and-vector-int64   \
 
-# SIMDMISCOP
+# ---------------------------VMV-------------------------------------
+# MISCOP
 #bmarks +=	\
 	peak-vmv-scalar-fp32  \
-	peak-vmv-vector-fp32  \
 	lat-vmv-scalar-fp32   \
-	lat-vmv-vector-fp32   \
 	peak-vmv-scalar-fp64  \
-	peak-vmv-vector-fp64  \
 	lat-vmv-scalar-fp64   \
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vmv-vector-fp32  \
+	lat-vmv-vector-fp32   \
+	peak-vmv-vector-fp64  \
 	lat-vmv-vector-fp64   \
 
-# SIMDSHIFTOP
+# --------------------------VSLL-------------------------------------
+# SHIFTOP
 #bmarks +=	\
 	peak-vsll-scalar-fp32  \
-	peak-vsll-vector-fp32  \
 	lat-vsll-scalar-fp32   \
-	lat-vsll-vector-fp32   \
 	peak-vsll-scalar-fp64  \
-	peak-vsll-vector-fp64  \
 	lat-vsll-scalar-fp64   \
+# SIMDSHIFTOP
+#bmarks +=	\
+	peak-vsll-vector-fp32  \
+	lat-vsll-vector-fp32   \
+	peak-vsll-vector-fp64  \
 	lat-vsll-vector-fp64   \
 
+# --------------------------SLLI-------------------------------------
 #bmarks +=       \
 	peak-slli-scalar-fp32  \
 	peak-slli-vector-fp32  \

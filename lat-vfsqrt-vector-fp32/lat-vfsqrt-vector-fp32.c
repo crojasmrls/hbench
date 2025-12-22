@@ -2,7 +2,12 @@
 // ************************** New Instruction ******************************
 // Maximum FP32 vfsqrt.v latency benchmark (vector)
 //--------------------------------------------------------------------------
-#include "latency-fus.h"
+#include "latency_fus_fp.h"
+#include "latency_fus_int.h"
+#include "latency_rvv_fus_fp.h"
+#include "latency_rvv_fus_int.h"
+#include "latency_avx2_fus_fp.h"
+#include "latency_avx2_fus_int.h"
 #include <stdio.h>
 
 // PERF

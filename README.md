@@ -114,15 +114,18 @@ hmat-benchmark/
 │  ├─ asm_riscv_fp.h       # RISC-V scalar + RVV FP macros
 │  ├─ asm_riscv_int.h      # RISC-V scalar + RVV integer macros
 │  ├─ peak-fus.h           # Scalar helper loops for PEAK tests
-│  ├─ latency-fus.h        # Scalar helper loops for LAT tests
+│  ├─ latency_fus_fp.h     # Scalar FP helper loops for LAT tests
+│  ├─ latency_fus_int.h    # Scalar integer helper loops for LAT tests
 │  ├─ peak-avx2-fus.h      # AVX2 PEAK helpers
-│  ├─ latency-avx2-fus.h   # AVX2 LAT helpers
+│  ├─ latency_avx2_fus_fp.h# AVX2 FP helper loops for LAT tests
+│  ├─ latency_avx2_fus_int.h# AVX2 integer helper loops for LAT tests
 │  ├─ peak-rvv-fus.h       # RVV PEAK helpers
-│  └─ latency-rvv-fus.h    # RVV LAT helpers
+│  ├─ latency_rvv_fus_fp.h # RVV FP helper loops for LAT tests
+│  └─ latency_rvv_fus_int.h# RVV integer helper loops for LAT tests
 ├─ peak-*/                 # Each PEAK benchmark (one directory per instruction/flavor)
 ├─ lat-*/                  # Each LAT benchmark (mirrors PEAK layout)
 ├─ build/                  # Generated binaries, dumps, outputs, CSVs
 └─ common/parse_outputs.awk# AWK script that converts logs → CSV
 ```
 
-Use the `peak-*` and `lat-*` directories as templates when adding new instructions: they show how to include `peak-fus.h`/`latency-fus.h`, emit banner strings, and hook into `perf`.
+Use the `peak-*` and `lat-*` directories as templates when adding new instructions: they show how to include the appropriate `peak-*.h`/`latency_*_fus_*.h` helpers, emit banner strings, and hook into `perf`.
