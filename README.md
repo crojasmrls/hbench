@@ -113,7 +113,6 @@ hmat-benchmark/
 │  ├─ asm_x86_int.h        # x86 scalar + AVX2 integer intrinsics/macros
 │  ├─ asm_riscv_fp.h       # RISC-V scalar + RVV FP macros
 │  ├─ asm_riscv_int.h      # RISC-V scalar + RVV integer macros
-│  ├─ asm_x86.h / asm_riscv.h # Compatibility shims that include the split headers
 │  ├─ peak-fus.h           # Scalar helper loops for PEAK tests
 │  ├─ latency-fus.h        # Scalar helper loops for LAT tests
 │  ├─ peak-avx2-fus.h      # AVX2 PEAK helpers
