@@ -617,8 +617,6 @@ static long peak_rvv_slli_double(long iterations) {
   return 30;
 }
 
-#endif // __RISCV
-
-#endif // defined(__RISCV) && defined(USE_RVV)
+#endif // defined(__RISCV) && defined(__riscv_vector)
 
 #endif // __PEAK_RVV_FUS_INT_H

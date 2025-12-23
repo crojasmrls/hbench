@@ -24,7 +24,7 @@ int main() {
 #else
   printf("intrinsic = n/a\n");
 #endif
-  printf("type = SIMDADDOP\n");
+  printf("type = ADDOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
