@@ -1,7 +1,7 @@
 #ifndef __PEAK_RVV_FUS_INT_H
 #define __PEAK_RVV_FUS_INT_H
 
-#ifdef __RISCV
+#if defined(__RISCV) && defined(__riscv_vector)
 
 #include "asm_riscv_int.h"
 #include <riscv_vector.h>
@@ -618,5 +618,7 @@ static long peak_rvv_slli_double(long iterations) {
 }
 
 #endif // __RISCV
+
+#endif // defined(__RISCV) && defined(USE_RVV)
 
 #endif // __PEAK_RVV_FUS_INT_H

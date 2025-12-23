@@ -1,13 +1,11 @@
 #ifndef __LATENCY_RVV_FUS_INT_H
 #define __LATENCY_RVV_FUS_INT_H
 
-#ifdef __RISCV
+#if defined(__RISCV) && defined(USE_RVV)
+#if defined(__riscv_vector)
 
 #include "asm_riscv_int.h"
 #include <riscv_vector.h>
-
-#ifndef __LATENCY_RVV_FUS_H
-#define __LATENCY_RVV_FUS_H
 
 // **********************************************************
 // ***************** RISCV implementation *******************
@@ -415,7 +413,7 @@ static long lat_rvv_vsll_double(long iterations) {
   return 30;
 }
 
-#endif // __LATENCY_RVV_FUS_H
-#endif // __RISCV
+#endif // defined(__riscv_vector)
+#endif // defined(__RISCV) && defined(USE_RVV)
 
 #endif // __LATENCY_RVV_FUS_INT_H
