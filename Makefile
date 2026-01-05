@@ -20,25 +20,25 @@ build_dir = $(src_dir)/build
 
 # --------------------------MACC-------------------------------------
 # FLOATMULTACCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-macc-scalar-fp32  \
 	lat-macc-scalar-fp32   \
 	peak-macc-scalar-fp64  \
 	lat-macc-scalar-fp64   \
 # SIMDFLOATMULTACCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-macc-vector-fp32  \
 	lat-macc-vector-fp32   \
 	peak-macc-vector-fp64  \
 	lat-macc-vector-fp64   \
 # MULTACCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-macc-scalar-int32  \
 	lat-macc-scalar-int32   \
 	peak-macc-scalar-int64  \
 	lat-macc-scalar-int64   \
 # SIMDMULTACCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-macc-vector-int32  \
 	lat-macc-vector-int32   \
 	peak-macc-vector-int64  \
@@ -46,25 +46,25 @@ bmarks +=	\
 
 # ---------------------------ADD-------------------------------------
 # FLOATADDOP
-bmarks +=	\
+#bmarks +=	\
 	peak-add-scalar-fp32  \
 	lat-add-scalar-fp32   \
 	peak-add-scalar-fp64  \
 	lat-add-scalar-fp64   \
 # SIMDFLOATADDOP
-bmarks +=	\
+#bmarks +=	\
 	peak-add-vector-fp32  \
 	lat-add-vector-fp32   \
 	peak-add-vector-fp64  \
 	lat-add-vector-fp64   \
 #ADDOP
-bmarks +=	\
+#bmarks +=	\
 	peak-add-scalar-int32  \
 	lat-add-scalar-int32   \
 	peak-add-scalar-int64  \
 	lat-add-scalar-int64   \
 #SIMDADDOP
-bmarks +=	\
+#bmarks +=	\
 	peak-add-vector-int32  \
 	lat-add-vector-int32   \
 	peak-add-vector-int64  \
