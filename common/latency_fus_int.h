@@ -235,6 +235,49 @@ static long lat_mul_int32(long iterations) {
   return 30;
 }
 
+// redosum (INT32)
+static long lat_redosum_int32(long iterations) {
+  register uint32_t acc = 0x12345678u;
+  register uint32_t val = 0x01010101u;
+
+  for (long i = 0; i < iterations; ++i) {
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+    _redosum_int32_(acc, val);
+  }
+  volatile uint32_t sink = acc;
+  (void)sink;
+  return 30;
+}
+
 // add (INT64)
 static long lat_add_int64(long iterations) {
   register uint64_t src = 0x123456789ABCDEF0ULL;
@@ -273,6 +316,49 @@ static long lat_add_int64(long iterations) {
     _add_int64_(src, src, src);
   }
   volatile uint64_t sink = src;
+  (void)sink;
+  return 30;
+}
+
+// redosum (INT64)
+static long lat_redosum_int64(long iterations) {
+  register uint64_t acc = 0x123456789ABCDEF0ULL;
+  register uint64_t val = 0x0101010101010101ULL;
+
+  for (long i = 0; i < iterations; ++i) {
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+    _redosum_int64_(acc, val);
+  }
+  volatile uint64_t sink = acc;
   (void)sink;
   return 30;
 }

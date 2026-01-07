@@ -11,6 +11,90 @@
 // ***************** RISCV implementation *******************
 // ***************** vector implementation ******************
 
+// redosum (INT32)
+static long lat_rvv_redosum_int32(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vuint32m1_t src = __riscv_vmv_v_x_u32m1(0x12345678u, vl);
+  vuint32m1_t acc = __riscv_vmv_v_x_u32m1(0x0u, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+    _RVV_redosum_int32_(acc, src);
+  }
+  return 30;
+}
+
+// redosum (INT64)
+static long lat_rvv_redosum_int64(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vuint64m1_t src = __riscv_vmv_v_x_u64m1(0x123456789ABCDEF0ULL, vl);
+  vuint64m1_t acc = __riscv_vmv_v_x_u64m1(0x0ULL, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+    _RVV_redosum_int64_(acc, src);
+  }
+  return 30;
+}
+
 // mul (INT32)
 static long lat_rvv_mul_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

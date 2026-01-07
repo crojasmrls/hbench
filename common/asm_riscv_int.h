@@ -13,6 +13,15 @@
         : [src1] "r"(source_1), [src2] "r"(source_2));                         \
   })
 
+// ******** Reduce add (scalar implementation, int32): dest += src *********
+#define _redosum_int32_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "addw %[dest], %[dest], %[src1] \n\t"                                  \
+        : [dest] "+r"(destination)                                             \
+        : [src1] "r"(source_1));                                               \
+  })
+
 // *********** Mul (scalar implementation, int32): dest = src1 * src2 **********
 #define _mul_int32_(destination, source_1, source_2)                           \
   ({                                                                           \
@@ -40,6 +49,15 @@
         "vadd.vv %[dest], %[src1], %[src2] \n\t"                               \
         : [dest] "=vr"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ********** Reduce add (vector implementation, int32): dest += sum(src) *****
+#define _RVV_redosum_int32_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vredsum.vs %[dest], %[src1], %[dest] \n\t"                            \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1));                                              \
   })
 
 // ********** Mul (vector implementation, int32): dest = src1 * src2 ***********
@@ -132,6 +150,15 @@
         : [src1] "r"(source_1), [src2] "r"(source_2));                         \
   })
 
+// ******** Reduce add (scalar implementation, int64): dest += src *********
+#define _redosum_int64_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "add %[dest], %[dest], %[src1] \n\t"                                   \
+        : [dest] "+r"(destination)                                             \
+        : [src1] "r"(source_1));                                               \
+  })
+
 // *********** Mul (scalar implementation, int64): dest = src1 * src2 **********
 #define _mul_int64_(destination, source_1, source_2)                           \
   ({                                                                           \
@@ -159,6 +186,15 @@
         "vadd.vv %[dest], %[src1], %[src2] \n\t"                               \
         : [dest] "=vr"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ********** Reduce add (vector implementation, int64): dest += sum(src) *****
+#define _RVV_redosum_int64_(destination, source_1)                             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vredsum.vs %[dest], %[src1], %[dest] \n\t"                            \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1));                                              \
   })
 
 // ********** Mul (vector implementation, int64): dest = src1 * src2 ***********

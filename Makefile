@@ -84,13 +84,13 @@ build_dir = $(src_dir)/build
 	peak-mul-vector-fp64  \
 	lat-mul-vector-fp64   \
 # MULTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-mul-scalar-int32  \
 	lat-mul-scalar-int32   \
 	peak-mul-scalar-int64  \
 	lat-mul-scalar-int64   \
 # SIMDMULTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-mul-vector-int32  \
 	lat-mul-vector-int32   \
 	peak-mul-vector-int64  \
@@ -98,17 +98,37 @@ bmarks +=	\
 
 # --------------------------REDOSUM----------------------------------
 # FLOATREDUCEADDOP
-#bmarks +=	\
+bmarks +=	\
 	peak-redosum-scalar-fp32  \
 	lat-redosum-scalar-fp32   \
 	peak-redosum-scalar-fp64  \
 	lat-redosum-scalar-fp64   \
 # SIMDFLOATREDUCEADDOP
-#bmarks +=	\
+bmarks +=	\
 	peak-redosum-vector-fp32  \
 	lat-redosum-vector-fp32   \
 	peak-redosum-vector-fp64  \
 	lat-redosum-vector-fp64   \
+# REDUCEADDOP
+#bmarks +=	\
+	peak-redosum-scalar-int32  \
+	lat-redosum-scalar-int32   \
+	peak-redosum-scalar-int64  \
+	lat-redosum-scalar-int64   \
+# SIMDREDUCEADDOP
+#bmarks +=	\
+	peak-redosum-vector-int32  \
+	lat-redosum-vector-int32   \
+	peak-redosum-vector-int64  \
+	lat-redosum-vector-int64   \
+
+# -------------------------VSETVL------------------------------------
+# SIMDCONFIGOP
+#bmarks +=	\
+	peak-vsetvl-e32  \
+	lat-vsetvl-e32   \
+	peak-vsetvl-e64  \
+	lat-vsetvl-e64   \
 
 # ---------------------------MAX-------------------------------------
 # FLOATCMPOP
@@ -137,14 +157,6 @@ bmarks +=	\
 	lat-div-vector-fp32   \
 	peak-div-vector-fp64  \
 	lat-div-vector-fp64   \
-
-# -------------------------VSETVL------------------------------------
-# SIMDCONFIGOP
-#bmarks +=	\
-	peak-vsetvl-e32  \
-	lat-vsetvl-e32   \
-	peak-vsetvl-e64  \
-	lat-vsetvl-e64   \
 
 # ---------------------------AND-------------------------------------
 # ALUOP
