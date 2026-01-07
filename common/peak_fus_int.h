@@ -168,6 +168,116 @@ static long peak_macc_int64(long iterations) {
   return 30;
 }
 
+// mul (INT32)
+/* Intel only has 14 scalar integer registers*/
+static long peak_mul_int32(long iterations) {
+  register uint32_t src = 0x11111111u;
+
+  register uint32_t dest1  = 0x22222222u;
+  register uint32_t dest2  = 0x33333333u;
+  register uint32_t dest3  = 0x44444444u;
+  register uint32_t dest4  = 0x55555555u;
+  register uint32_t dest5  = 0x66666666u;
+  register uint32_t dest6  = 0x77777777u;
+  register uint32_t dest7  = 0x01234567u;
+  register uint32_t dest8  = 0x89ABCDEFu;
+  register uint32_t dest9  = 0x0F0F0F0Fu;
+  register uint32_t dest10 = 0xF0F0F0F0u;
+  register uint32_t dest11 = 0xCAFEBABEu;
+  register uint32_t dest12 = 0x13579BDFu;
+  register uint32_t dest13 = 0xAAAAAAAAu;
+  register uint32_t dest14 = 0x55555555u;
+
+  for (long i = 0; i < iterations; ++i) {
+    _mul_int32_(dest1,  src, src);
+    _mul_int32_(dest2,  src, src);
+    _mul_int32_(dest3,  src, src);
+    _mul_int32_(dest4,  src, src);
+    _mul_int32_(dest5,  src, src);
+    _mul_int32_(dest6,  src, src);
+    _mul_int32_(dest7,  src, src);
+    _mul_int32_(dest8,  src, src);
+    _mul_int32_(dest9,  src, src);
+    _mul_int32_(dest10, src, src);
+    _mul_int32_(dest11, src, src);
+    _mul_int32_(dest12, src, src);
+    _mul_int32_(dest13, src, src);
+    _mul_int32_(dest14, src, src);
+
+    _mul_int32_(dest1,  src, src);
+    _mul_int32_(dest2,  src, src);
+    _mul_int32_(dest3,  src, src);
+    _mul_int32_(dest4,  src, src);
+    _mul_int32_(dest5,  src, src);
+    _mul_int32_(dest6,  src, src);
+    _mul_int32_(dest7,  src, src);
+    _mul_int32_(dest8,  src, src);
+    _mul_int32_(dest9,  src, src);
+    _mul_int32_(dest10, src, src);
+    _mul_int32_(dest11, src, src);
+    _mul_int32_(dest12, src, src);
+    _mul_int32_(dest13, src, src);
+    _mul_int32_(dest14, src, src);
+  }
+
+  return 28;
+}
+
+// mul (INT64)
+/*Intel only has 14 scalar integer registers*/
+static long peak_mul_int64(long iterations) {
+  register uint64_t src = 0x1111111111111111ULL;
+
+  register uint64_t dest1  = 0x2222222222222222ULL;
+  register uint64_t dest2  = 0x3333333333333333ULL;
+  register uint64_t dest3  = 0x4444444444444444ULL;
+  register uint64_t dest4  = 0x5555555555555555ULL;
+  register uint64_t dest5  = 0x6666666666666666ULL;
+  register uint64_t dest6  = 0x7777777777777777ULL;
+  register uint64_t dest7  = 0x0123456789ABCDEFULL;
+  register uint64_t dest8  = 0x0FEDCBA987654321ULL;
+  register uint64_t dest9  = 0x0F0F0F0F0F0F0F0FULL;
+  register uint64_t dest10 = 0xF0F0F0F0F0F0F0F0ULL;
+  register uint64_t dest11 = 0xCAFEBABECAFEBABEULL;
+  register uint64_t dest12 = 0x13579BDF2468ACE0ULL;
+  register uint64_t dest13 = 0xAAAAAAAAAAAAAAAAULL;
+  register uint64_t dest14 = 0x5555555555555555ULL;
+
+  for (long i = 0; i < iterations; ++i) {
+    _mul_int64_(dest1,  src, src);
+    _mul_int64_(dest2,  src, src);
+    _mul_int64_(dest3,  src, src);
+    _mul_int64_(dest4,  src, src);
+    _mul_int64_(dest5,  src, src);
+    _mul_int64_(dest6,  src, src);
+    _mul_int64_(dest7,  src, src);
+    _mul_int64_(dest8,  src, src);
+    _mul_int64_(dest9,  src, src);
+    _mul_int64_(dest10, src, src);
+    _mul_int64_(dest11, src, src);
+    _mul_int64_(dest12, src, src);
+    _mul_int64_(dest13, src, src);
+    _mul_int64_(dest14, src, src);
+
+    _mul_int64_(dest1,  src, src);
+    _mul_int64_(dest2,  src, src);
+    _mul_int64_(dest3,  src, src);
+    _mul_int64_(dest4,  src, src);
+    _mul_int64_(dest5,  src, src);
+    _mul_int64_(dest6,  src, src);
+    _mul_int64_(dest7,  src, src);
+    _mul_int64_(dest8,  src, src);
+    _mul_int64_(dest9,  src, src);
+    _mul_int64_(dest10, src, src);
+    _mul_int64_(dest11, src, src);
+    _mul_int64_(dest12, src, src);
+    _mul_int64_(dest13, src, src);
+    _mul_int64_(dest14, src, src);
+  }
+
+  return 28;
+}
+
 // add (INT32)
 /* Intel only has 14 scalar integer registers*/
 static long peak_add_int32(long iterations) {

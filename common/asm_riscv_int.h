@@ -13,6 +13,15 @@
         : [src1] "r"(source_1), [src2] "r"(source_2));                         \
   })
 
+// *********** Mul (scalar implementation, int32): dest = src1 * src2 **********
+#define _mul_int32_(destination, source_1, source_2)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "mulw %[dest], %[src1], %[src2] \n\t"                                  \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
 // ******** macc (scalar implementation, int32): dest += src1 * src2 **********
 #define _macc_int32_(destination, source_1, source_2)                          \
   ({                                                                           \
@@ -29,6 +38,15 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vadd.vv %[dest], %[src1], %[src2] \n\t"                               \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ********** Mul (vector implementation, int32): dest = src1 * src2 ***********
+#define _RVV_mul_int32_(destination, source_1, source_2)                       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmul.vv %[dest], %[src1], %[src2] \n\t"                               \
         : [dest] "=vr"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
@@ -114,6 +132,15 @@
         : [src1] "r"(source_1), [src2] "r"(source_2));                         \
   })
 
+// *********** Mul (scalar implementation, int64): dest = src1 * src2 **********
+#define _mul_int64_(destination, source_1, source_2)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "mul %[dest], %[src1], %[src2] \n\t"                                   \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
 // ******** macc (scalar implementation, int64): dest += src1 * src2 **********
 #define _macc_int64_(destination, source_1, source_2)                          \
   ({                                                                           \
@@ -130,6 +157,15 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vadd.vv %[dest], %[src1], %[src2] \n\t"                               \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ********** Mul (vector implementation, int64): dest = src1 * src2 ***********
+#define _RVV_mul_int64_(destination, source_1, source_2)                       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmul.vv %[dest], %[src1], %[src2] \n\t"                               \
         : [dest] "=vr"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })

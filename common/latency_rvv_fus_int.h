@@ -11,6 +11,88 @@
 // ***************** RISCV implementation *******************
 // ***************** vector implementation ******************
 
+// mul (INT32)
+static long lat_rvv_mul_int32(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vuint32m1_t src = __riscv_vmv_v_x_u32m1(0x12345678u, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+    _RVV_mul_int32_(src, src, src);
+  }
+  return 30;
+}
+
+// mul (INT64)
+static long lat_rvv_mul_int64(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vuint64m1_t src = __riscv_vmv_v_x_u64m1(0x123456789ABCDEF0ULL, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+    _RVV_mul_int64_(src, src, src);
+  }
+  return 30;
+}
+
 // macc (INT32)
 static long lat_rvv_macc_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

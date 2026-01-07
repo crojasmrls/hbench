@@ -83,6 +83,18 @@ build_dir = $(src_dir)/build
 	lat-mul-vector-fp32   \
 	peak-mul-vector-fp64  \
 	lat-mul-vector-fp64   \
+# MULTOP
+bmarks +=	\
+	peak-mul-scalar-int32  \
+	lat-mul-scalar-int32   \
+	peak-mul-scalar-int64  \
+	lat-mul-scalar-int64   \
+# SIMDMULTOP
+bmarks +=	\
+	peak-mul-vector-int32  \
+	lat-mul-vector-int32   \
+	peak-mul-vector-int64  \
+	lat-mul-vector-int64   \
 
 # --------------------------REDOSUM----------------------------------
 # FLOATREDUCEADDOP
