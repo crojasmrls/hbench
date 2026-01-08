@@ -235,6 +235,49 @@ static long lat_mul_int32(long iterations) {
   return 30;
 }
 
+// max (INT32)
+static long lat_max_int32(long iterations) {
+  register uint32_t acc = 0x01234567u;
+  register uint32_t src = 0x89ABCDEFu;
+
+  for (long i = 0; i < iterations; ++i) {
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+    _max_int32_(acc, src);
+  }
+  volatile uint32_t sink = acc;
+  (void)sink;
+  return 30;
+}
+
 // redosum (INT32)
 static long lat_redosum_int32(long iterations) {
   register uint32_t acc = 0x12345678u;
@@ -401,6 +444,49 @@ static long lat_mul_int64(long iterations) {
     _mul_int64_(src, src, src);
   }
   volatile uint64_t sink = src;
+  (void)sink;
+  return 30;
+}
+
+// max (INT64)
+static long lat_max_int64(long iterations) {
+  register uint64_t acc = 0x0123456789ABCDEFULL;
+  register uint64_t src = 0xFEDCBA9876543210ULL;
+
+  for (long i = 0; i < iterations; ++i) {
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+    _max_int64_(acc, src);
+  }
+  volatile uint64_t sink = acc;
   (void)sink;
   return 30;
 }

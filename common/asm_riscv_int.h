@@ -128,6 +128,14 @@
         :);                                                  /* clobbered */   \
   })
 
+// ************* Max (scalar implementation, int32): dest = max(dest, src) ****
+#define _max_int32_(destination, source_1)                                     \
+  ({                                                                           \
+    int32_t _a = (int32_t)(destination);                                       \
+    int32_t _b = (int32_t)(source_1);                                          \
+    destination = (uint32_t)((_a >= _b) ? _a : _b);                            \
+  })
+
 // ************* AND (vector implementation, int32): dest &= src ***************
 #define _RVV_and_int32_(destination, source_1)                                 \
   ({                                                                           \
@@ -136,6 +144,15 @@
         : [dest] "+vr"(destination)                          /* output    */   \
         : [src1] "vr"(source_1)                               /* input    */   \
         :);                                                  /* clobbered */   \
+  })
+
+// ************* Max (vector implementation, int32): dest = max(dest, src) *****
+#define _RVV_max_int32_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmax.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1));                                              \
   })
 
 // ***************************************************************************** 
@@ -265,6 +282,14 @@
         :);                                                  /* clobbered */   \
   })
 
+// ************* Max (scalar implementation, int64): dest = max(dest, src) ****
+#define _max_int64_(destination, source_1)                                     \
+  ({                                                                           \
+    int64_t _a = (int64_t)(destination);                                       \
+    int64_t _b = (int64_t)(source_1);                                          \
+    destination = (uint64_t)((_a >= _b) ? _a : _b);                            \
+  })
+
 // ************* AND (vector implementation, int64): dest &= src ***************
 #define _RVV_and_int64_(destination, source_1)                                 \
   ({                                                                           \
@@ -273,6 +298,15 @@
         : [dest] "+vr"(destination)                          /* output    */   \
         : [src1] "vr"(source_1)                               /* input    */   \
         :);                                                  /* clobbered */   \
+  })
+
+// ************* Max (vector implementation, int64): dest = max(dest, src) *****
+#define _RVV_max_int64_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmax.vv %[dest], %[dest], %[src1] \n\t"                               \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1));                                              \
   })
 
 // ************* Load (scalar implementation, int64): dest = *src **************

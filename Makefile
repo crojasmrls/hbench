@@ -55,7 +55,7 @@ build_dir = $(src_dir)/build
 	lat-macc-vector-int64   \
 # --------------------------MACC_VF-------------------------------------
 # SIMDFLOATMULTACCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-macc_vf-vector-fp32  \
 	lat-macc_vf-vector-fp32   \
 	peak-macc_vf-vector-fp64  \
@@ -160,6 +160,18 @@ bmarks +=       \
 	lat-max-vector-fp32   \
 	peak-max-vector-fp64  \
 	lat-max-vector-fp64   \
+# CMPOP
+bmarks +=	\
+	peak-max-scalar-int32  \
+	lat-max-scalar-int32   \
+	peak-max-scalar-int64  \
+	lat-max-scalar-int64   \
+# SIMDCMPOP
+bmarks +=	\
+	peak-max-vector-int32  \
+	lat-max-vector-int32   \
+	peak-max-vector-int64  \
+	lat-max-vector-int64   \
 
 # ---------------------------DIV-------------------------------------
 # FLOATDIVOP
@@ -327,8 +339,14 @@ ifeq ($(ARCH), __X86)
 	LINK ?=
 	LINK_OPTS ?=
 else ifeq ($(ARCH), __RISCV)
-	GCC_FLAGS = -march=rv64gc -mabi=lp64d -static
-	VEC_GCC_FLAGS = -march=rv64gcv -mabi=lp64d -static -DUSE_RVV
+	# Enable Zbb (max/maxw, etc.) by setting ZBB=1 on the make command line.
+	ifeq ($(ZBB),1)
+		GCC_FLAGS = -march=rv64gc_zbb -mabi=lp64d -static
+		VEC_GCC_FLAGS = -march=rv64gcv_zbb -mabi=lp64d -static -DUSE_RVV
+	else
+		GCC_FLAGS = -march=rv64gc -mabi=lp64d -static
+		VEC_GCC_FLAGS = -march=rv64gcv -mabi=lp64d -static -DUSE_RVV
+	endif
 	OBJDUMP = $(RISCV_PREFIX)objdump
         ifeq ($(PERF), __PERF)
                 GCC = gcc

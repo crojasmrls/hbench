@@ -11,6 +11,92 @@
 // ***************** RISCV implementation *******************
 // ***************** vector implementation ******************
 
+// max (INT32)
+static long lat_rvv_max_int32(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vuint32m1_t src = __riscv_vmv_v_x_u32m1(0x89ABCDEFu, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+    _RVV_max_int32_(src, src);
+  }
+  volatile uint32_t sink = __riscv_vmv_x_s_u32m1_u32(src);
+  (void)sink;
+  return 30;
+}
+
+// max (INT64)
+static long lat_rvv_max_int64(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vuint64m1_t src = __riscv_vmv_v_x_u64m1(0x89ABCDEF01234567ULL, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+    _RVV_max_int64_(src, src);
+  }
+  volatile uint64_t sink = __riscv_vmv_x_s_u64m1_u64(src);
+  (void)sink;
+  return 30;
+}
+
 // redosum (INT32)
 static long lat_rvv_redosum_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

@@ -19,6 +19,114 @@
 // ***************** RISCV implementation *******************
 // ***************** vector implementation ******************
 
+// max (INT32)
+static long peak_rvv_max_int32(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vuint32m1_t src = __riscv_vmv_v_x_u32m1(0x89ABCDEFu, vl);
+
+  vuint32m1_t dest1  = __riscv_vmv_v_x_u32m1(0x22222222u, vl);
+  vuint32m1_t dest2  = __riscv_vmv_v_x_u32m1(0x33333333u, vl);
+  vuint32m1_t dest3  = __riscv_vmv_v_x_u32m1(0x44444444u, vl);
+  vuint32m1_t dest4  = __riscv_vmv_v_x_u32m1(0x55555555u, vl);
+  vuint32m1_t dest5  = __riscv_vmv_v_x_u32m1(0x66666666u, vl);
+  vuint32m1_t dest6  = __riscv_vmv_v_x_u32m1(0x77777777u, vl);
+  vuint32m1_t dest7  = __riscv_vmv_v_x_u32m1(0x01234567u, vl);
+  vuint32m1_t dest8  = __riscv_vmv_v_x_u32m1(0x89ABCDEFu, vl);
+  vuint32m1_t dest9  = __riscv_vmv_v_x_u32m1(0x0F0F0F0Fu, vl);
+  vuint32m1_t dest10 = __riscv_vmv_v_x_u32m1(0xF0F0F0F0u, vl);
+  vuint32m1_t dest11 = __riscv_vmv_v_x_u32m1(0xCAFEBABEu, vl);
+  vuint32m1_t dest12 = __riscv_vmv_v_x_u32m1(0x13579BDFu, vl);
+  vuint32m1_t dest13 = __riscv_vmv_v_x_u32m1(0xAAAAAAAAu, vl);
+  vuint32m1_t dest14 = __riscv_vmv_v_x_u32m1(0x55555555u, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_max_int32_(dest1,  src);
+    _RVV_max_int32_(dest2,  src);
+    _RVV_max_int32_(dest3,  src);
+    _RVV_max_int32_(dest4,  src);
+    _RVV_max_int32_(dest5,  src);
+    _RVV_max_int32_(dest6,  src);
+    _RVV_max_int32_(dest7,  src);
+    _RVV_max_int32_(dest8,  src);
+    _RVV_max_int32_(dest9,  src);
+    _RVV_max_int32_(dest10, src);
+    _RVV_max_int32_(dest11, src);
+    _RVV_max_int32_(dest12, src);
+    _RVV_max_int32_(dest13, src);
+    _RVV_max_int32_(dest14, src);
+
+    _RVV_max_int32_(dest1,  src);
+    _RVV_max_int32_(dest2,  src);
+    _RVV_max_int32_(dest3,  src);
+    _RVV_max_int32_(dest4,  src);
+    _RVV_max_int32_(dest5,  src);
+    _RVV_max_int32_(dest6,  src);
+    _RVV_max_int32_(dest7,  src);
+    _RVV_max_int32_(dest8,  src);
+    _RVV_max_int32_(dest9,  src);
+    _RVV_max_int32_(dest10, src);
+    _RVV_max_int32_(dest11, src);
+    _RVV_max_int32_(dest12, src);
+    _RVV_max_int32_(dest13, src);
+    _RVV_max_int32_(dest14, src);
+  }
+  return 28;
+}
+
+// max (INT64)
+static long peak_rvv_max_int64(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vuint64m1_t src = __riscv_vmv_v_x_u64m1(0x89ABCDEF01234567ULL, vl);
+
+  vuint64m1_t dest1  = __riscv_vmv_v_x_u64m1(0x2222222222222222ULL, vl);
+  vuint64m1_t dest2  = __riscv_vmv_v_x_u64m1(0x3333333333333333ULL, vl);
+  vuint64m1_t dest3  = __riscv_vmv_v_x_u64m1(0x4444444444444444ULL, vl);
+  vuint64m1_t dest4  = __riscv_vmv_v_x_u64m1(0x5555555555555555ULL, vl);
+  vuint64m1_t dest5  = __riscv_vmv_v_x_u64m1(0x6666666666666666ULL, vl);
+  vuint64m1_t dest6  = __riscv_vmv_v_x_u64m1(0x7777777777777777ULL, vl);
+  vuint64m1_t dest7  = __riscv_vmv_v_x_u64m1(0x0123456789ABCDEFULL, vl);
+  vuint64m1_t dest8  = __riscv_vmv_v_x_u64m1(0x0FEDCBA987654321ULL, vl);
+  vuint64m1_t dest9  = __riscv_vmv_v_x_u64m1(0x0F0F0F0F0F0F0F0FULL, vl);
+  vuint64m1_t dest10 = __riscv_vmv_v_x_u64m1(0xF0F0F0F0F0F0F0F0ULL, vl);
+  vuint64m1_t dest11 = __riscv_vmv_v_x_u64m1(0xCAFEBABECAFEBABEULL, vl);
+  vuint64m1_t dest12 = __riscv_vmv_v_x_u64m1(0x13579BDF2468ACE0ULL, vl);
+  vuint64m1_t dest13 = __riscv_vmv_v_x_u64m1(0xAAAAAAAAAAAAAAAAULL, vl);
+  vuint64m1_t dest14 = __riscv_vmv_v_x_u64m1(0x5555555555555555ULL, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_max_int64_(dest1,  src);
+    _RVV_max_int64_(dest2,  src);
+    _RVV_max_int64_(dest3,  src);
+    _RVV_max_int64_(dest4,  src);
+    _RVV_max_int64_(dest5,  src);
+    _RVV_max_int64_(dest6,  src);
+    _RVV_max_int64_(dest7,  src);
+    _RVV_max_int64_(dest8,  src);
+    _RVV_max_int64_(dest9,  src);
+    _RVV_max_int64_(dest10, src);
+    _RVV_max_int64_(dest11, src);
+    _RVV_max_int64_(dest12, src);
+    _RVV_max_int64_(dest13, src);
+    _RVV_max_int64_(dest14, src);
+
+    _RVV_max_int64_(dest1,  src);
+    _RVV_max_int64_(dest2,  src);
+    _RVV_max_int64_(dest3,  src);
+    _RVV_max_int64_(dest4,  src);
+    _RVV_max_int64_(dest5,  src);
+    _RVV_max_int64_(dest6,  src);
+    _RVV_max_int64_(dest7,  src);
+    _RVV_max_int64_(dest8,  src);
+    _RVV_max_int64_(dest9,  src);
+    _RVV_max_int64_(dest10, src);
+    _RVV_max_int64_(dest11, src);
+    _RVV_max_int64_(dest12, src);
+    _RVV_max_int64_(dest13, src);
+    _RVV_max_int64_(dest14, src);
+  }
+  return 28;
+}
+
 // redosum (INT32)
 static long peak_rvv_redosum_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
