@@ -4,6 +4,7 @@
 //--------------------------------------------------------------------------
 #include "peak_fus_fp.h"
 #include "peak_fus_int.h"
+#include "peak_fus.h"
 #include "peak_rvv_fus_fp.h"
 #include "peak_rvv_fus_int.h"
 #include "peak_avx2_fus_fp.h"

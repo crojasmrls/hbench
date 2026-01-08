@@ -3,6 +3,7 @@
 // Maximum FP64 vsetvl throughput benchmark
 //--------------------------------------------------------------------------
 #include "peak_fus_fp.h"
+#include "peak_fus.h"
 #include "peak_rvv_fus_fp.h"
 #include "peak_avx2_fus_fp.h"
 #include <stdio.h>

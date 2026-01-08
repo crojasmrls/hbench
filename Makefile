@@ -98,13 +98,13 @@ build_dir = $(src_dir)/build
 
 # --------------------------REDOSUM----------------------------------
 # FLOATREDUCEADDOP
-bmarks +=	\
+#bmarks +=	\
 	peak-redosum-scalar-fp32  \
 	lat-redosum-scalar-fp32   \
 	peak-redosum-scalar-fp64  \
 	lat-redosum-scalar-fp64   \
 # SIMDFLOATREDUCEADDOP
-bmarks +=	\
+#bmarks +=	\
 	peak-redosum-vector-fp32  \
 	lat-redosum-vector-fp32   \
 	peak-redosum-vector-fp64  \
@@ -124,7 +124,7 @@ bmarks +=	\
 
 # -------------------------VSETVL------------------------------------
 # SIMDCONFIGOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vsetvl-e32  \
 	lat-vsetvl-e32   \
 	peak-vsetvl-e64  \

@@ -3,6 +3,7 @@
 // Maximum FP64 vsetvl latency benchmark
 //--------------------------------------------------------------------------
 #include "latency_fus_fp.h"
+#include "latency_fus.h"
 #include "latency_rvv_fus_fp.h"
 #include "latency_avx2_fus_fp.h"
 #include <stdio.h>

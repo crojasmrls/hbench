@@ -1,6 +1,8 @@
 #ifndef __ASM_RISCV_FP_H
 #define __ASM_RISCV_FP_H
 
+#include "asm_riscv.h"
+
 // *****************************************************************************
 // ********************************* FP32 **************************************
 
@@ -80,16 +82,6 @@
         : [dest] "+vr"(destination)                                            \
         :                                                                      \
         :);                                                                    \
-  })
-
-// ************ Config (config implementation, e32) ***************************
-#define _config_vsetvl_e32_(destination, source_1)                            \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vsetvli %[dest], %[src], e32, m1 \n\t"                                \
-        : [dest] "+r"(destination)                          /* output    */    \
-        : [src] "r"(source_1)                                /* input     */   \
-        :);                                                  /* clobbered */   \
   })
 
 // ************ Load stride (scalar implementation, fp32): dest = *src *********
@@ -311,16 +303,6 @@
         : [dest] "+vr"(destination)                                            \
         :                                                                      \
         :);                                                                    \
-  })
-
-// ************ Config (config implementation, e64) ***************************
-#define _config_vsetvl_e64_(destination, source_1)                            \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vsetvli %[dest], %[src], e64, m1 \n\t"                                \
-        : [dest] "+r"(destination)                          /* output    */    \
-        : [src] "r"(source_1)                                /* input     */   \
-        :);                                                  /* clobbered */   \
   })
 
 // *********** Load stride (scalar implementation, fp64): dest = *src **********
