@@ -11,6 +11,94 @@
 // ***************** RISCV implementation *******************
 // ***************** vector implementation ******************
 
+// macc vf (FP32)
+static long lat_rvv_macc_vf_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(1.25f, vl);
+  float scalar = 0.5f;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+    _RVV_macc_vf_fp_single_(src, scalar, src);
+  }
+  volatile float sink = __riscv_vfmv_f_s_f32m1_f32(src);
+  (void)sink;
+  return 30;
+}
+
+// macc vf (FP64)
+static long lat_rvv_macc_vf_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(1.25, vl);
+  double scalar = 0.5;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+    _RVV_macc_vf_fp_double_(src, scalar, src);
+  }
+  volatile double sink = __riscv_vfmv_f_s_f64m1_f64(src);
+  (void)sink;
+  return 30;
+}
+
 // macc (FP32)
 static long lat_rvv_macc_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

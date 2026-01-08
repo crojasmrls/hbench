@@ -25,12 +25,22 @@ build_dir = $(src_dir)/build
 	lat-macc-scalar-fp32   \
 	peak-macc-scalar-fp64  \
 	lat-macc-scalar-fp64   \
+#bmarks +=       \
+	peak-macc_vf-scalar-fp32  \
+	lat-macc_vf-scalar-fp32   \
+	peak-macc_vf-scalar-fp64  \
+	lat-macc_vf-scalar-fp64   \
 # SIMDFLOATMULTACCOP
 #bmarks +=       \
 	peak-macc-vector-fp32  \
 	lat-macc-vector-fp32   \
 	peak-macc-vector-fp64  \
 	lat-macc-vector-fp64   \
+#bmarks +=       \
+	peak-macc_vf-vector-fp32  \
+	lat-macc_vf-vector-fp32   \
+	peak-macc_vf-vector-fp64  \
+	lat-macc_vf-vector-fp64   \
 # MULTACCOP
 #bmarks +=	\
 	peak-macc-scalar-int32  \
@@ -43,6 +53,13 @@ build_dir = $(src_dir)/build
 	lat-macc-vector-int32   \
 	peak-macc-vector-int64  \
 	lat-macc-vector-int64   \
+# --------------------------MACC_VF-------------------------------------
+# SIMDFLOATMULTACCOP
+bmarks +=       \
+	peak-macc_vf-vector-fp32  \
+	lat-macc_vf-vector-fp32   \
+	peak-macc_vf-vector-fp64  \
+	lat-macc_vf-vector-fp64   \
 
 # ---------------------------ADD-------------------------------------
 # FLOATADDOP
@@ -124,7 +141,7 @@ build_dir = $(src_dir)/build
 
 # -------------------------VSETVL------------------------------------
 # SIMDCONFIGOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vsetvl-e32  \
 	lat-vsetvl-e32   \
 	peak-vsetvl-e64  \

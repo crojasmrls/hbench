@@ -265,6 +265,24 @@
         :);                                                                    \
   })
 
+// *********** macc vf (vector implementation, fp32): dest += scalar * src ****
+#define _RVV_macc_vf_fp_single_(destination, source_1, source_2)               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmacc.vf %[dest], %[s1], %[src2] \n\t"                               \
+        : [dest] "+vr"(destination)                                            \
+        : [s1] "f"(source_1), [src2] "vr"(source_2));                          \
+  })
+
+// *********** macc vf (vector implementation, fp64): dest += scalar * src ****
+#define _RVV_macc_vf_fp_double_(destination, source_1, source_2)               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmacc.vf %[dest], %[s1], %[src2] \n\t"                               \
+        : [dest] "+vr"(destination)                                            \
+        : [s1] "f"(source_1), [src2] "vr"(source_2));                          \
+  })
+
 // *********** Div (scalar implementation, fp64): dest = dest / src1 ***********
 #define _div_fp_double_(destination, source_1)                                 \
   ({                                                                           \
