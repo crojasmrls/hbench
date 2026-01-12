@@ -144,26 +144,6 @@
         :);                                                                    \
   })
 
-// ************* Move (scalar implementation, fp32): dest = src1 ***************
-#define _vmv_fp_single_(destination, source_1)                                 \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "fsgnj.s %[dest], %[src1], %[src1] \n\t"                               \
-        : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
-        :);                                                  /* clobbered */   \
-  })
-
-// ************* Move (vector implementation, fp32): dest = src1 ***************
-#define _RVV_vmv_fp_single_(destination, source_1)                             \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vmv.v.v %[dest], %[src1] \n\t"                                        \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
-  })
-
 // ********* Max (scalar implementation, fp32): dest = max(dest, src1) *********
 #define _max_fp_single_(destination, source_1)                                 \
   ({                                                                           \
@@ -381,26 +361,6 @@
         : [dest] "+vr"(destination)                                            \
         : [src] "vr"(source_1)                                                 \
         :);                                                                    \
-  })
-
-// ************* Move (scalar implementation, fp64): dest = src1 ***************
-#define _vmv_fp_double_(destination, source_1)                                 \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "fsgnj.d %[dest], %[src1], %[src1] \n\t"                               \
-        : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
-        :);                                                  /* clobbered */   \
-  })
-
-// ************* Move (vector implementation, fp64): dest = src1 ***************
-#define _RVV_vmv_fp_double_(destination, source_1)                             \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vmv.v.v %[dest], %[src1] \n\t"                                        \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
   })
 
 // ********* Max (scalar implementation, fp64): dest = max(dest, src1) *********

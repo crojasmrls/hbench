@@ -161,17 +161,46 @@ build_dir = $(src_dir)/build
 	peak-max-vector-fp64  \
 	lat-max-vector-fp64   \
 # CMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-max-scalar-int32  \
 	lat-max-scalar-int32   \
 	peak-max-scalar-int64  \
 	lat-max-scalar-int64   \
 # SIMDCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-max-vector-int32  \
 	lat-max-vector-int32   \
 	peak-max-vector-int64  \
 	lat-max-vector-int64   \
+
+# ---------------------------VMV-------------------------------------
+# MISCOP
+bmarks +=	\
+	peak-move-scalar-fp32  \
+	lat-move-scalar-fp32   \
+	peak-move-scalar-fp64  \
+	lat-move-scalar-fp64   \
+# ------------- MOVE_VV ---- SEW (Standard Element Width) -----------
+# SIMDMISCOP
+bmarks +=	\
+	peak-vmv-sew32  \
+	lat-vmv-sew32   \
+	peak-vmv-sew64  \
+	lat-vmv-sew64   \
+# --------------------MOVE_V0_TO_F-----------------------------------
+# SIMDMISCOP
+bmarks +=       \
+	peak-vfmv_fs-fp32  \
+	lat-vfmv_fs-fp32   \
+	peak-vfmv_fs-fp64  \
+	lat-vfmv_fs-fp64   \
+# --------------------MOVE_X_TO_V0-----------------------------------
+# SIMDMISCOP
+bmarks +=       \
+	peak-vmv_sx-sew32  \
+	lat-vmv_sx-sew32   \
+	peak-vmv_sx-sew64  \
+	lat-vmv_sx-sew64   \
 
 # ---------------------------DIV-------------------------------------
 # FLOATDIVOP
@@ -200,20 +229,6 @@ bmarks +=	\
 	lat-and-vector-int32   \
 	peak-and-vector-int64  \
 	lat-and-vector-int64   \
-
-# ---------------------------VMV-------------------------------------
-# MISCOP
-#bmarks +=	\
-	peak-vmv-scalar-fp32  \
-	lat-vmv-scalar-fp32   \
-	peak-vmv-scalar-fp64  \
-	lat-vmv-scalar-fp64   \
-# SIMDMISCOP
-#bmarks +=	\
-	peak-vmv-vector-fp32  \
-	lat-vmv-vector-fp32   \
-	peak-vmv-vector-fp64  \
-	lat-vmv-vector-fp64   \
 
 # --------------------------VSLL-------------------------------------
 # SHIFTOP
@@ -398,7 +413,10 @@ endef
 # Select all benchmarks that need RVV vector flags
 rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)) \
 	$(filter %-vector-int32,$(bmarks)) $(filter %-vector-int64,$(bmarks)) \
-	peak-vsetvl-e32 lat-vsetvl-e32 peak-vsetvl-e64 lat-vsetvl-e64
+	peak-vsetvl-e32 lat-vsetvl-e32 peak-vsetvl-e64 lat-vsetvl-e64 \
+	$(filter %vmv-sew32,$(bmarks)) $(filter %vmv-sew64,$(bmarks)) \
+	$(filter %vmv_sx-sew32,$(bmarks)) $(filter %vmv_sx-sew64,$(bmarks)) \
+	$(filter %vfmv_fs-fp32,$(bmarks)) $(filter %vfmv_fs-fp64,$(bmarks))
 
 # add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
 $(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)
