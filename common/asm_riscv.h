@@ -20,7 +20,7 @@
   })
 
 // ************* Move (scalar implementation, fp32): dest = src1 ***************
-#define _vmv_fp_single_(destination, source_1)                                 \
+#define _move_fp_single_(destination, source_1)                                \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fsgnj.s %[dest], %[src1], %[src1] \n\t"                               \
@@ -29,33 +29,30 @@
   })
 
 // ************* Move (scalar implementation, fp64): dest = src1 ***************
-#define _vmv_fp_double_(destination, source_1)                                 \
+#define _move_fp_double_(destination, source_1)                                \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fsgnj.d %[dest], %[src1], %[src1] \n\t"                               \
-        : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
-        :);                                                  /* clobbered */   \
+        : [dest] "+fp"(destination)                                            \
+        : [src1] "fp"(source_1));                                              \
   })
 
 // ************* Move (vector implementation, fp32): dest = src1 ***************
-#define _RVV_vmv_fp_single_(destination, source_1)                             \
+#define _RVV_vmv_sew32_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv.v.v %[dest], %[src1] \n\t"                                        \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
+        : [dest] "=vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1));           /* vector source register     */   \
   })
 
 // ************* Move (vector implementation, fp64): dest = src1 ***************
-#define _RVV_vmv_fp_double_(destination, source_1)                             \
+#define _RVV_vmv_sew64_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv.v.v %[dest], %[src1] \n\t"                                        \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
+        : [dest] "=vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1));           /* vector source register     */   \
   })
 
 // ********** Move (vector -> scalar, fp32): dest = src[0] ********************
@@ -77,7 +74,7 @@
   })
 
 // ********** Move (scalar -> vector element 0, fp32): dest[0] = src **********
-#define _RVV_vmv_s_x_fp_single_(destination, source_1)                         \
+#define _RVV_vmv_s_x_sew32_(destination, source_1)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv.s.x %[dest], %[src1] \n\t"                                        \
@@ -86,12 +83,40 @@
   })
 
 // ********** Move (scalar -> vector element 0, fp64): dest[0] = src **********
-#define _RVV_vmv_s_x_fp_double_(destination, source_1)                         \
+#define _RVV_vmv_s_x_sew64_(destination, source_1)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv.s.x %[dest], %[src1] \n\t"                                        \
         : [dest] "+vr"(destination)                                            \
         : [src1] "r"(source_1));                                               \
   })
+
+// ********** Move (vector = immediate, fp32): dest = imm *********************
+#define _RVV_vmv_vi_sew32_(destination, imm_val)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmv.v.i %[dest], %[imm] \n\t"                                         \
+        : [dest] "=vr"(destination)                                            \
+        : [imm] "i"(imm_val));                                                 \
+  })
+
+// ********** Move (vector = immediate, fp64): dest = imm *********************
+#define _RVV_vmv_vi_sew64_(destination, imm_val)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmv.v.i %[dest], %[imm] \n\t"                                         \
+        : [dest] "=vr"(destination)                                            \
+        : [imm] "i"(imm_val));                                                 \
+  })
+
+// ********** Move (vector copy, vmv1r.v) fp32 ********************************
+#define _RVV_vmv1r_(destination, source_1)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmv1r.v %[dest], %[src1] \n\t"                                        \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1));                                              \
+  })
+
 
 #endif // __ASM_RISCV_H

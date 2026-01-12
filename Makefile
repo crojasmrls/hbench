@@ -25,22 +25,12 @@ build_dir = $(src_dir)/build
 	lat-macc-scalar-fp32   \
 	peak-macc-scalar-fp64  \
 	lat-macc-scalar-fp64   \
-#bmarks +=       \
-	peak-macc_vf-scalar-fp32  \
-	lat-macc_vf-scalar-fp32   \
-	peak-macc_vf-scalar-fp64  \
-	lat-macc_vf-scalar-fp64   \
 # SIMDFLOATMULTACCOP
 #bmarks +=       \
 	peak-macc-vector-fp32  \
 	lat-macc-vector-fp32   \
 	peak-macc-vector-fp64  \
 	lat-macc-vector-fp64   \
-#bmarks +=       \
-	peak-macc_vf-vector-fp32  \
-	lat-macc_vf-vector-fp32   \
-	peak-macc_vf-vector-fp64  \
-	lat-macc_vf-vector-fp64   \
 # MULTACCOP
 #bmarks +=	\
 	peak-macc-scalar-int32  \
@@ -187,20 +177,32 @@ bmarks +=	\
 	lat-vmv-sew32   \
 	peak-vmv-sew64  \
 	lat-vmv-sew64   \
-# --------------------MOVE_V0_TO_F-----------------------------------
+# -------------------- MOVE_V0_TO_F ---------------------------------
 # SIMDMISCOP
 bmarks +=       \
 	peak-vfmv_fs-fp32  \
 	lat-vfmv_fs-fp32   \
 	peak-vfmv_fs-fp64  \
 	lat-vfmv_fs-fp64   \
-# --------------------MOVE_X_TO_V0-----------------------------------
+# -------------------- MOVE_X_TO_V0 ---------------------------------
 # SIMDMISCOP
 bmarks +=       \
 	peak-vmv_sx-sew32  \
 	lat-vmv_sx-sew32   \
 	peak-vmv_sx-sew64  \
 	lat-vmv_sx-sew64   \
+# ------------------ MOVE_VREG_TO_VREG_WHOLE ------------------------
+# SIMDMISCOP
+bmarks +=       \
+    lat-vmv1r_v   \
+	peak-vmv1r_v  \
+# ---------------------- MOVE_I_TO_V --------------------------------
+# SIMDMISCOP
+bmarks +=       \
+	peak-vmv_vi-sew32  \
+	lat-vmv_vi-sew32   \
+	peak-vmv_vi-sew64  \
+	lat-vmv_vi-sew64   \
 
 # ---------------------------DIV-------------------------------------
 # FLOATDIVOP
@@ -416,7 +418,9 @@ rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)
 	peak-vsetvl-e32 lat-vsetvl-e32 peak-vsetvl-e64 lat-vsetvl-e64 \
 	$(filter %vmv-sew32,$(bmarks)) $(filter %vmv-sew64,$(bmarks)) \
 	$(filter %vmv_sx-sew32,$(bmarks)) $(filter %vmv_sx-sew64,$(bmarks)) \
-	$(filter %vfmv_fs-fp32,$(bmarks)) $(filter %vfmv_fs-fp64,$(bmarks))
+	$(filter %vfmv_fs-fp32,$(bmarks)) $(filter %vfmv_fs-fp64,$(bmarks)) \
+	$(filter %vmv_vi-sew32,$(bmarks)) $(filter %vmv_vi-sew64,$(bmarks)) \
+	$(filter %vmv1r_v,$(bmarks))
 
 # add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
 $(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)

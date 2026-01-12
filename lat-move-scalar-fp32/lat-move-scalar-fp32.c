@@ -39,7 +39,7 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = lat_vmv_single(ITERATIONS); // X86 & RISCV
+  n_asms = lat_move_fp_single(ITERATIONS); // X86 & RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);

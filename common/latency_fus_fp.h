@@ -928,7 +928,7 @@ static long lat_vfsqrt_double(long iterations) {
 }
 
 // vmv (FP32)
-static long lat_vmv_single(long iterations) {
+static long lat_move_fp_single(long iterations) {
   register float src = 65456;
 
   register float dest1 = 654;
@@ -948,43 +948,43 @@ static long lat_vmv_single(long iterations) {
   register float dest15 = 789365;
 
   for (long i = 0; i < iterations; ++i) {
-    _vmv_fp_single_(dest1,  src);
-    _vmv_fp_single_(dest2,  src);
-    _vmv_fp_single_(dest3,  src);
-    _vmv_fp_single_(dest4,  src);
-    _vmv_fp_single_(dest5,  src);
-    _vmv_fp_single_(dest6,  src);
-    _vmv_fp_single_(dest7,  src);
-    _vmv_fp_single_(dest8,  src);
-    _vmv_fp_single_(dest9,  src);
-    _vmv_fp_single_(dest10, src);
-    _vmv_fp_single_(dest11, src);
-    _vmv_fp_single_(dest12, src);
-    _vmv_fp_single_(dest13, src);
-    _vmv_fp_single_(dest14, src);
-    _vmv_fp_single_(dest15, src);
+    _move_fp_single_(dest1,  src);
+    _move_fp_single_(dest2,  src);
+    _move_fp_single_(dest3,  src);
+    _move_fp_single_(dest4,  src);
+    _move_fp_single_(dest5,  src);
+    _move_fp_single_(dest6,  src);
+    _move_fp_single_(dest7,  src);
+    _move_fp_single_(dest8,  src);
+    _move_fp_single_(dest9,  src);
+    _move_fp_single_(dest10, src);
+    _move_fp_single_(dest11, src);
+    _move_fp_single_(dest12, src);
+    _move_fp_single_(dest13, src);
+    _move_fp_single_(dest14, src);
+    _move_fp_single_(dest15, src);
 
-    _vmv_fp_single_(dest1,  src);
-    _vmv_fp_single_(dest2,  src);
-    _vmv_fp_single_(dest3,  src);
-    _vmv_fp_single_(dest4,  src);
-    _vmv_fp_single_(dest5,  src);
-    _vmv_fp_single_(dest6,  src);
-    _vmv_fp_single_(dest7,  src);
-    _vmv_fp_single_(dest8,  src);
-    _vmv_fp_single_(dest9,  src);
-    _vmv_fp_single_(dest10, src);
-    _vmv_fp_single_(dest11, src);
-    _vmv_fp_single_(dest12, src);
-    _vmv_fp_single_(dest13, src);
-    _vmv_fp_single_(dest14, src);
-    _vmv_fp_single_(dest15, src);
+    _move_fp_single_(dest1,  src);
+    _move_fp_single_(dest2,  src);
+    _move_fp_single_(dest3,  src);
+    _move_fp_single_(dest4,  src);
+    _move_fp_single_(dest5,  src);
+    _move_fp_single_(dest6,  src);
+    _move_fp_single_(dest7,  src);
+    _move_fp_single_(dest8,  src);
+    _move_fp_single_(dest9,  src);
+    _move_fp_single_(dest10, src);
+    _move_fp_single_(dest11, src);
+    _move_fp_single_(dest12, src);
+    _move_fp_single_(dest13, src);
+    _move_fp_single_(dest14, src);
+    _move_fp_single_(dest15, src);
   }
   return 30;
 }
 
 // vmv (FP64)
-static long lat_vmv_double(long iterations) {
+static long lat_move_fp_double(long iterations) {
   register double src = 65456;
 
   register double dest1 = 654;
@@ -1004,37 +1004,37 @@ static long lat_vmv_double(long iterations) {
   register double dest15 = 789365;
 
   for (long i = 0; i < iterations; ++i) {
-    _vmv_fp_double_(dest1,  src);
-    _vmv_fp_double_(dest2,  src);
-    _vmv_fp_double_(dest3,  src);
-    _vmv_fp_double_(dest4,  src);
-    _vmv_fp_double_(dest5,  src);
-    _vmv_fp_double_(dest6,  src);
-    _vmv_fp_double_(dest7,  src);
-    _vmv_fp_double_(dest8,  src);
-    _vmv_fp_double_(dest9,  src);
-    _vmv_fp_double_(dest10, src);
-    _vmv_fp_double_(dest11, src);
-    _vmv_fp_double_(dest12, src);
-    _vmv_fp_double_(dest13, src);
-    _vmv_fp_double_(dest14, src);
-    _vmv_fp_double_(dest15, src);
+    _move_fp_double_(dest1,  src);
+    _move_fp_double_(dest2,  src);
+    _move_fp_double_(dest3,  src);
+    _move_fp_double_(dest4,  src);
+    _move_fp_double_(dest5,  src);
+    _move_fp_double_(dest6,  src);
+    _move_fp_double_(dest7,  src);
+    _move_fp_double_(dest8,  src);
+    _move_fp_double_(dest9,  src);
+    _move_fp_double_(dest10, src);
+    _move_fp_double_(dest11, src);
+    _move_fp_double_(dest12, src);
+    _move_fp_double_(dest13, src);
+    _move_fp_double_(dest14, src);
+    _move_fp_double_(dest15, src);
 
-    _vmv_fp_double_(dest1,  src);
-    _vmv_fp_double_(dest2,  src);
-    _vmv_fp_double_(dest3,  src);
-    _vmv_fp_double_(dest4,  src);
-    _vmv_fp_double_(dest5,  src);
-    _vmv_fp_double_(dest6,  src);
-    _vmv_fp_double_(dest7,  src);
-    _vmv_fp_double_(dest8,  src);
-    _vmv_fp_double_(dest9,  src);
-    _vmv_fp_double_(dest10, src);
-    _vmv_fp_double_(dest11, src);
-    _vmv_fp_double_(dest12, src);
-    _vmv_fp_double_(dest13, src);
-    _vmv_fp_double_(dest14, src);
-    _vmv_fp_double_(dest15, src);
+    _move_fp_double_(dest1,  src);
+    _move_fp_double_(dest2,  src);
+    _move_fp_double_(dest3,  src);
+    _move_fp_double_(dest4,  src);
+    _move_fp_double_(dest5,  src);
+    _move_fp_double_(dest6,  src);
+    _move_fp_double_(dest7,  src);
+    _move_fp_double_(dest8,  src);
+    _move_fp_double_(dest9,  src);
+    _move_fp_double_(dest10, src);
+    _move_fp_double_(dest11, src);
+    _move_fp_double_(dest12, src);
+    _move_fp_double_(dest13, src);
+    _move_fp_double_(dest14, src);
+    _move_fp_double_(dest15, src);
   }
   return 30;
 }

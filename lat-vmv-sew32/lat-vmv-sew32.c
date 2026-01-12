@@ -43,7 +43,7 @@ int main() {
   n_asms = lat_avx2_vmv_single(ITERATIONS); // X86
 #elif defined(__RISCV)
   vector_elements = 8;
-  n_asms = lat_rvv_vmv_single(ITERATIONS); // RISCV
+  n_asms = lat_rvv_vmv_sew32(ITERATIONS); // RISCV
 #else
   n_asms = 0;
 #endif
