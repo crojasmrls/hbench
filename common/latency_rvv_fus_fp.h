@@ -20,10 +20,39 @@ static long lat_rvv_vmv1r(long iterations) {
   for (long i = 0; i < iterations; ++i) {
     _RVV_vmv1r_(dest, src);
     _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
   }
   volatile vfloat32m1_t sink = dest;
   (void)sink;
-  return 2;
+  return 30;
 }
 
 // vfmv.f.s (FP32)
@@ -1255,7 +1284,7 @@ static long lat_rvv_fsw_single(long iterations) {
 // vmv.v.i (SEW32)
 static long lat_rvv_vmv_vi_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vfloat32m1_t dest = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  volatile vfloat32m1_t dest = __riscv_vfmv_v_f_f32m1(0.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
     _RVV_vmv_vi_sew32_(dest, 1);
@@ -1298,7 +1327,7 @@ static long lat_rvv_vmv_vi_sew32(long iterations) {
 // vmv.v.i (SEW64)
 static long lat_rvv_vmv_vi_sew64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
-  vfloat64m1_t dest = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  volatile vfloat64m1_t dest = __riscv_vfmv_v_f_f64m1(0.0, vl);
 
   for (long i = 0; i < iterations; ++i) {
     _RVV_vmv_vi_sew64_(dest, 1);

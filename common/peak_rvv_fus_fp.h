@@ -1744,8 +1744,37 @@ static long peak_rvv_vmv1r(long iterations) {
   for (long i = 0; i < iterations; ++i) {
     _RVV_vmv1r_(dest, src);
     _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
+    _RVV_vmv1r_(dest, src);
   }
-  return 2;
+  return 30;
 }
 
 

@@ -179,26 +179,26 @@ bmarks +=	\
 	lat-vmv-sew64   \
 # -------------------- MOVE_V0_TO_F ---------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vfmv_fs-fp32  \
 	lat-vfmv_fs-fp32   \
 	peak-vfmv_fs-fp64  \
 	lat-vfmv_fs-fp64   \
 # -------------------- MOVE_X_TO_V0 ---------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vmv_sx-sew32  \
 	lat-vmv_sx-sew32   \
 	peak-vmv_sx-sew64  \
 	lat-vmv_sx-sew64   \
 # ------------------ MOVE_VREG_TO_VREG_WHOLE ------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
     lat-vmv1r_v   \
 	peak-vmv1r_v  \
 # ---------------------- MOVE_I_TO_V --------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vmv_vi-sew32  \
 	lat-vmv_vi-sew32   \
 	peak-vmv_vi-sew64  \
@@ -217,6 +217,18 @@ bmarks +=       \
 	lat-div-vector-fp32   \
 	peak-div-vector-fp64  \
 	lat-div-vector-fp64   \
+# DIVOP
+#bmarks +=	\
+	peak-div-scalar-int32  \
+	lat-div-scalar-int32   \
+	peak-div-scalar-int64  \
+	lat-div-scalar-int64   \
+# SIMDDIVOP
+#bmarks +=	\
+	peak-div-vector-int32  \
+	lat-div-vector-int32   \
+	peak-div-vector-int64  \
+	lat-div-vector-int64   \
 
 # ---------------------------AND-------------------------------------
 # ALUOP

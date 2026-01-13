@@ -97,7 +97,8 @@
     __asm__ __volatile__(                                                      \
         "vmv.v.i %[dest], %[imm] \n\t"                                         \
         : [dest] "=vr"(destination)                                            \
-        : [imm] "i"(imm_val));                                                 \
+        : [imm] "i"(imm_val)                                                   \
+        : "memory");                                                           \
   })
 
 // ********** Move (vector = immediate, fp64): dest = imm *********************
@@ -106,7 +107,8 @@
     __asm__ __volatile__(                                                      \
         "vmv.v.i %[dest], %[imm] \n\t"                                         \
         : [dest] "=vr"(destination)                                            \
-        : [imm] "i"(imm_val));                                                 \
+        : [imm] "i"(imm_val)                                                   \
+        : "memory");                                                           \
   })
 
 // ********** Move (vector copy, vmv1r.v) fp32 ********************************
