@@ -3,6 +3,7 @@
 
 #ifdef __X86
 #include "asm_x86_fp.h"
+#include <immintrin.h>
 #elif defined(__RISCV)
 #include "asm_riscv_fp.h"
 #endif
@@ -94,5 +95,3 @@ static long lat_vsetvl_e64(long iterations) {
   }
   return 30;
 }
-
-#endif // __LATENCY_FUS_H

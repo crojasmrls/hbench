@@ -2,8 +2,8 @@
 // Vector move scalar-from-vector throughput benchmark (FP64)
 //--------------------------------------------------------------------------
 #include "peak_fus_fp.h"
+#include "peak_mem.h"
 #include "peak_rvv_fus_fp.h"
-#include "peak_avx2_fus_fp.h"
 #include <stdio.h>
 
 // PERF
@@ -39,7 +39,7 @@ int main() {
   _sim_magic_1_();
 #endif //__PERF
 #ifdef __X86
-  n_asms = peak_avx2_vfmv_fs_double(ITERATIONS); // X86
+  n_asms = peak_x86_vfmv_fs_double(ITERATIONS); // X86
 #elif defined(__RISCV)
   n_asms = peak_rvv_vfmv_fs_double(ITERATIONS);  // RISCV
 #endif

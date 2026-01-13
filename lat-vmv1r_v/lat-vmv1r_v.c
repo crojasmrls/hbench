@@ -2,8 +2,9 @@
 // Vector vmv1r.v latency benchmark
 //--------------------------------------------------------------------------
 #include "latency_fus_fp.h"
-#include "latency_rvv_fus_fp.h"
+#include "latency_mem.h"
 #include "latency_avx2_fus_fp.h"
+#include "latency_mem.h"
 #include <stdio.h>
 
 // PERF
@@ -40,9 +41,9 @@ int main() {
 #endif //__PERF
 
 #ifdef __X86
-  n_asms = lat_avx2_vmv1r(ITERATIONS); // X86
+  n_asms = lat_x86_vmv1r(ITERATIONS); // X86
 #elif defined(__RISCV)
-  n_asms = lat_rvv_vmv1r(ITERATIONS);  // RISCV
+  n_asms = lat_rv_vmv1r(ITERATIONS);  // RISCV
 #endif
 
 #ifdef __PERF
@@ -69,4 +70,3 @@ int main() {
 
   return 0;
 }
-

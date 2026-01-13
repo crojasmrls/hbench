@@ -2,8 +2,9 @@
 // Vector vmv latency benchmark (SEW64)
 //--------------------------------------------------------------------------
 #include "latency_fus_fp.h"
-#include "latency_rvv_fus_fp.h"
+#include "latency_mem.h"
 #include "latency_avx2_fus_fp.h"
+#include "latency_mem.h"
 #include <stdio.h>
 
 // PERF
@@ -40,10 +41,10 @@ int main() {
 #endif //__PERF
 #ifdef __X86
   vector_elements = 4;
-  n_asms = lat_avx2_vmv_double(ITERATIONS); // X86
+  n_asms = lat_x86_vmv_double(ITERATIONS); // X86
 #elif defined(__RISCV)
   vector_elements = 4;
-  n_asms = lat_rvv_vmv_sew64(ITERATIONS); // RISCV
+  n_asms = lat_rv_vmv_sew64(ITERATIONS); // RISCV
 #else
   n_asms = 0;
 #endif

@@ -3,8 +3,9 @@
 // Maximum FP32 vmv latency benchmark
 //--------------------------------------------------------------------------
 #include "latency_fus_fp.h"
-#include "latency_rvv_fus_fp.h"
+#include "latency_mem.h"
 #include "latency_avx2_fus_fp.h"
+#include "latency_mem.h"
 #include <stdio.h>
 
 // PERF

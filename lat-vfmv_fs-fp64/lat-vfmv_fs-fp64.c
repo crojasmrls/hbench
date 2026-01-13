@@ -2,7 +2,7 @@
 // Vector move scalar-from-vector latency benchmark (FP64)
 //--------------------------------------------------------------------------
 #include "latency_fus_fp.h"
-#include "latency_rvv_fus_fp.h"
+#include "latency_mem.h"
 #include "latency_avx2_fus_fp.h"
 #include <stdio.h>
 
@@ -39,9 +39,9 @@ int main() {
   _sim_magic_1_();
 #endif //__PERF
 #ifdef __X86
-  n_asms = lat_avx2_vfmv_fs_double(ITERATIONS); // X86
+  n_asms = lat_x86_vfmv_fs_double(ITERATIONS); // X86
 #elif defined(__RISCV)
-  n_asms = lat_rvv_vfmv_fs_double(ITERATIONS);  // RISCV
+  n_asms = lat_rv_vfmv_fs_double(ITERATIONS);  // RISCV
 #endif
 
 #ifdef __PERF

@@ -2,8 +2,8 @@
 // Vector vmv1r.v throughput benchmark
 //--------------------------------------------------------------------------
 #include "peak_fus_fp.h"
+#include "peak_mem.h"
 #include "peak_rvv_fus_fp.h"
-#include "peak_avx2_fus_fp.h"
 #include <stdio.h>
 
 // PERF
@@ -43,7 +43,7 @@ int main() {
   n_asms = peak_rvv_vmv1r(ITERATIONS); // RISCV (float)
 #elif defined(__X86)
   vector_elements = 8;
-  n_asms = peak_avx2_vmv1r(ITERATIONS); // AVX2 (float)
+  n_asms = peak_x86_vmv1r(ITERATIONS); // AVX2 (float)
 #endif
 
 #ifdef __PERF

@@ -38,7 +38,7 @@
   })
 
 // ************* Move (vector implementation, fp32): dest = src1 ***************
-#define _RVV_vmv_sew32_(destination, source_1)                                 \
+#define _RV_vmv_sew32_(destination, source_1)                                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv.v.v %[dest], %[src1] \n\t"                                        \
@@ -47,7 +47,7 @@
   })
 
 // ************* Move (vector implementation, fp64): dest = src1 ***************
-#define _RVV_vmv_sew64_(destination, source_1)                                 \
+#define _RV_vmv_sew64_(destination, source_1)                                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv.v.v %[dest], %[src1] \n\t"                                        \
@@ -74,7 +74,7 @@
   })
 
 // ********** Move (scalar -> vector element 0, fp32): dest[0] = src **********
-#define _RVV_vmv_s_x_sew32_(destination, source_1)                         \
+#define _RV_vmv_s_x_sew32_(destination, source_1)                              \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv.s.x %[dest], %[src1] \n\t"                                        \
@@ -83,7 +83,7 @@
   })
 
 // ********** Move (scalar -> vector element 0, fp64): dest[0] = src **********
-#define _RVV_vmv_s_x_sew64_(destination, source_1)                         \
+#define _RV_vmv_s_x_sew64_(destination, source_1)                              \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv.s.x %[dest], %[src1] \n\t"                                        \
@@ -92,7 +92,7 @@
   })
 
 // ********** Move (vector = immediate, fp32): dest = imm *********************
-#define _RVV_vmv_vi_sew32_(destination, imm_val)                           \
+#define _RV_vmv_vi_sew32_(destination, imm_val)                               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv.v.i %[dest], %[imm] \n\t"                                         \
@@ -102,7 +102,7 @@
   })
 
 // ********** Move (vector = immediate, fp64): dest = imm *********************
-#define _RVV_vmv_vi_sew64_(destination, imm_val)                           \
+#define _RV_vmv_vi_sew64_(destination, imm_val)                               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv.v.i %[dest], %[imm] \n\t"                                         \
@@ -112,13 +112,12 @@
   })
 
 // ********** Move (vector copy, vmv1r.v) fp32 ********************************
-#define _RVV_vmv1r_(destination, source_1)                           \
+#define _RV_vmv1r_(destination, source_1)                                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmv1r.v %[dest], %[src1] \n\t"                                        \
         : [dest] "=vr"(destination)                                            \
         : [src1] "vr"(source_1));                                              \
   })
-
 
 #endif // __ASM_RISCV_H

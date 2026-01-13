@@ -11,6 +11,7 @@
 #include <riscv_vector.h>
 #endif
 #endif
+#include "peak_mem.h"
 
 #include <stdint.h>
 
@@ -1485,117 +1486,6 @@ static long peak_vfsqrt_double(long iterations) {
   return 30;
 }
 
-// vmv (FP32)
-static long peak_move_fp_single(long iterations) {
-  register float src = 65456;
-
-  register float dest1 = 654;
-  register float dest2 = 456;
-  register float dest3 = 123;
-  register float dest4 = 852;
-  register float dest5 = 478;
-  register float dest6 = 196;
-  register float dest7 = 798;
-  register float dest8 = 4156;
-  register float dest9 = 1223;
-  register float dest10 = 789;
-  register float dest11 = 457;
-  register float dest12 = 7893;
-  register float dest13 = 55651;
-  register float dest14 = 784893;
-  register float dest15 = 789365;
-
-  for (long i = 0; i < iterations; ++i) {
-    _move_fp_single_(dest1,  src);
-    _move_fp_single_(dest2,  src);
-    _move_fp_single_(dest3,  src);
-    _move_fp_single_(dest4,  src);
-    _move_fp_single_(dest5,  src);
-    _move_fp_single_(dest6,  src);
-    _move_fp_single_(dest7,  src);
-    _move_fp_single_(dest8,  src);
-    _move_fp_single_(dest9,  src);
-    _move_fp_single_(dest10, src);
-    _move_fp_single_(dest11, src);
-    _move_fp_single_(dest12, src);
-    _move_fp_single_(dest13, src);
-    _move_fp_single_(dest14, src);
-    _move_fp_single_(dest15, src);
-
-    _move_fp_single_(dest1,  src);
-    _move_fp_single_(dest2,  src);
-    _move_fp_single_(dest3,  src);
-    _move_fp_single_(dest4,  src);
-    _move_fp_single_(dest5,  src);
-    _move_fp_single_(dest6,  src);
-    _move_fp_single_(dest7,  src);
-    _move_fp_single_(dest8,  src);
-    _move_fp_single_(dest9,  src);
-    _move_fp_single_(dest10, src);
-    _move_fp_single_(dest11, src);
-    _move_fp_single_(dest12, src);
-    _move_fp_single_(dest13, src);
-    _move_fp_single_(dest14, src);
-    _move_fp_single_(dest15, src);
-  }
-  return 30;
-}
-
-// vmv (FP64)
-static long peak_move_fp_double(long iterations) {
-  register double src = 65456;
-
-  register double dest1 = 654;
-  register double dest2 = 456;
-  register double dest3 = 123;
-  register double dest4 = 852;
-  register double dest5 = 478;
-  register double dest6 = 196;
-  register double dest7 = 798;
-  register double dest8 = 4156;
-  register double dest9 = 1223;
-  register double dest10 = 789;
-  register double dest11 = 457;
-  register double dest12 = 7893;
-  register double dest13 = 55651;
-  register double dest14 = 784893;
-  register double dest15 = 789365;
-
-  for (long i = 0; i < iterations; ++i) {
-    _move_fp_double_(dest1,  src);
-    _move_fp_double_(dest2,  src);
-    _move_fp_double_(dest3,  src);
-    _move_fp_double_(dest4,  src);
-    _move_fp_double_(dest5,  src);
-    _move_fp_double_(dest6,  src);
-    _move_fp_double_(dest7,  src);
-    _move_fp_double_(dest8,  src);
-    _move_fp_double_(dest9,  src);
-    _move_fp_double_(dest10, src);
-    _move_fp_double_(dest11, src);
-    _move_fp_double_(dest12, src);
-    _move_fp_double_(dest13, src);
-    _move_fp_double_(dest14, src);
-    _move_fp_double_(dest15, src);
-
-    _move_fp_double_(dest1,  src);
-    _move_fp_double_(dest2,  src);
-    _move_fp_double_(dest3,  src);
-    _move_fp_double_(dest4,  src);
-    _move_fp_double_(dest5,  src);
-    _move_fp_double_(dest6,  src);
-    _move_fp_double_(dest7,  src);
-    _move_fp_double_(dest8,  src);
-    _move_fp_double_(dest9,  src);
-    _move_fp_double_(dest10, src);
-    _move_fp_double_(dest11, src);
-    _move_fp_double_(dest12, src);
-    _move_fp_double_(dest13, src);
-    _move_fp_double_(dest14, src);
-    _move_fp_double_(dest15, src);
-  }
-  return 30;
-}
 
 // fsw (FP32)
 static long peak_fsw_single(long iterations) {
