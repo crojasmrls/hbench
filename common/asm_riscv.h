@@ -56,7 +56,7 @@
   })
 
 // ********** Move (vector -> scalar, fp32): dest = src[0] ********************
-#define _RVV_vfmv_f_s_fp_single_(destination, source_1)                        \
+#define _RV_vfmv_f_s_fp_single_(destination, source_1)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmv.f.s %[dest], %[src1] \n\t"                                       \
@@ -65,7 +65,7 @@
   })
 
 // ********** Move (vector -> scalar, fp64): dest = src[0] ********************
-#define _RVV_vfmv_f_s_fp_double_(destination, source_1)                        \
+#define _RV_vfmv_f_s_fp_double_(destination, source_1)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmv.f.s %[dest], %[src1] \n\t"                                       \

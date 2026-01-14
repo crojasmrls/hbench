@@ -43,7 +43,7 @@ int main() {
   n_asms = peak_x86_vmv_double(ITERATIONS); // X86
 #elif defined(__RISCV)
   vector_elements = 4;
-  n_asms = peak_rvv_vmv_sew64(ITERATIONS); // RISCV
+  n_asms = peak_rv_vmv_sew64(ITERATIONS); // RISCV
 #else
   n_asms = 0;
 #endif

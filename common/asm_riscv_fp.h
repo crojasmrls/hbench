@@ -433,4 +433,49 @@
         :);                                                  /* clobbered */   \
   })
 
+// Backward-compatible aliases for renamed RV macros
+#define _RV_add_fp_single_(destination, source_1, source_2) \
+  _RVV_add_fp_single_(destination, source_1, source_2)
+#define _RV_redosum_fp_single_(destination, source_1) \
+  _RVV_redosum_fp_single_(destination, source_1)
+#define _RV_div_fp_single_(destination, source_1) \
+  _RVV_div_fp_single_(destination, source_1)
+#define _RV_sqrt_fp_single_(destination) _RVV_sqrt_fp_single_(destination)
+#define _RV_flw_fp_single_(destination, source_1) \
+  _RVV_flw_fp_single_(destination, source_1)
+#define _RV_fsw_fp_single_(destination, source_1) \
+  _RVV_fsw_fp_single_(destination, source_1)
+#define _RV_vfcvt_fp_single_from_int_(destination, source_1) \
+  _RVV_vfcvt_fp_single_from_int_(destination, source_1)
+#define _RV_max_fp_single_(destination, source_1) \
+  _RVV_max_fp_single_(destination, source_1)
+#define _RV_macc_fp_single_(destination, source_1, source_2) \
+  _RVV_macc_fp_single_(destination, source_1, source_2)
+#define _RV_macc_vf_fp_single_(destination, source_1, source_2) \
+  _RVV_macc_vf_fp_single_(destination, source_1, source_2)
+#define _RV_mul_fp_single_(destination, source_1) \
+  _RVV_mul_fp_single_(destination, source_1)
+
+#define _RV_add_fp_double_(destination, source_1, source_2) \
+  _RVV_add_fp_double_(destination, source_1, source_2)
+#define _RV_redosum_fp_double_(destination, source_1) \
+  _RVV_redosum_fp_double_(destination, source_1)
+#define _RV_div_fp_double_(destination, source_1) \
+  _RVV_div_fp_double_(destination, source_1)
+#define _RV_sqrt_fp_double_(destination) _RVV_sqrt_fp_double_(destination)
+#define _RV_flw_fp_double_(destination, source_1) \
+  _RVV_flw_fp_double_(destination, source_1)
+#define _RV_fsw_fp_double_(destination, source_1) \
+  _RVV_fsw_fp_double_(destination, source_1)
+#define _RV_vfcvt_fp_double_from_int_(destination, source_1) \
+  _RVV_vfcvt_fp_double_from_int_(destination, source_1)
+#define _RV_max_fp_double_(destination, source_1) \
+  _RVV_max_fp_double_(destination, source_1)
+#define _RV_macc_fp_double_(destination, source_1, source_2) \
+  _RVV_macc_fp_double_(destination, source_1, source_2)
+#define _RV_macc_vf_fp_double_(destination, source_1, source_2) \
+  _RVV_macc_vf_fp_double_(destination, source_1, source_2)
+#define _RV_mul_fp_double_(destination, source_1) \
+  _RVV_mul_fp_double_(destination, source_1)
+
 #endif // __ASM_RISCV_FP_H

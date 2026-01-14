@@ -40,7 +40,7 @@ int main() {
 #endif //__PERF
 #ifdef __RISCV
   vector_elements = 8;
-  n_asms = peak_rvv_vmv_vi_sew32(ITERATIONS); // RISCV
+  n_asms = peak_rv_vmv_vi_sew32(ITERATIONS); // RISCV
 #endif
 
 #ifdef __PERF

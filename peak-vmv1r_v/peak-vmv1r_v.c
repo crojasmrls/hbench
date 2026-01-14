@@ -40,7 +40,7 @@ int main() {
 #endif //__PERF
 #ifdef __RISCV
   vector_elements = 8;
-  n_asms = peak_rvv_vmv1r(ITERATIONS); // RISCV (float)
+  n_asms = peak_rv_vmv1r(ITERATIONS); // RISCV (float)
 #elif defined(__X86)
   vector_elements = 8;
   n_asms = peak_x86_vmv1r(ITERATIONS); // AVX2 (float)

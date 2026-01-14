@@ -7,6 +7,7 @@
 #elif defined(__RISCV)
 #include "asm_riscv_fp.h"
 #ifdef USE_RVV
+#include <stdint.h>
 #include <riscv_vector.h>
 #endif
 #endif
@@ -471,7 +472,7 @@ static long peak_x86_vmv_double(long iterations) {
 
 #endif // __X86
 
-#ifdef __RISCV
+#if defined(__RISCV) && defined(USE_RVV)
 
 // vmv (SEW32)
 static long peak_rv_vmv_sew32(long iterations) {
@@ -743,5 +744,5 @@ static long peak_rv_vmv1r(long iterations) {
   return 30;
 }
 
-#endif // __RISCV
+#endif // __RISCV && USE_RVV
 #endif // __PEAK_MEM_H
