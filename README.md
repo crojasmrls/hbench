@@ -109,8 +109,10 @@ Each workload prints `Type = …` and `Instruction = …` so you can filter CSV 
 ```
 hmat-benchmark/
 ├─ common/                 # Shared kernels, asm shims, perf utilities
+│  ├─ asm_x86.h            # x86 config + memory/data-move macros (scalar/AVX2)
 │  ├─ asm_x86_fp.h         # x86 scalar + AVX2 FP intrinsics/macros
 │  ├─ asm_x86_int.h        # x86 scalar + AVX2 integer intrinsics/macros
+│  ├─ asm_riscv.h          # RISC-V config + memory/data-move macros (scalar/RVV)
 │  ├─ asm_riscv_fp.h       # RISC-V scalar + RVV FP macros
 │  ├─ asm_riscv_int.h      # RISC-V scalar + RVV integer macros
 │  ├─ peak_mem.h           # Shared peak move kernels (x86 + RVV guarded)

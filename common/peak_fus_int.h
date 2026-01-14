@@ -808,4 +808,86 @@ static long peak_slli_double(long iterations) {
   return 30;
 }
 
+// div (INT32)
+static long peak_div_int32(long iterations) {
+  register int32_t src = 3;
+
+  register int32_t dest1 = 654321;
+  register int32_t dest2 = 456123;
+  register int32_t dest3 = 123456;
+  register int32_t dest4 = 852963;
+  register int32_t dest5 = 478512;
+  register int32_t dest6 = 196834;
+  register int32_t dest7 = 798641;
+  register int32_t dest8 = 4156;
+  register int32_t dest9 = 1223;
+  register int32_t dest10 = 789;
+  register int32_t dest11 = 457;
+  register int32_t dest12 = 7893;
+  register int32_t dest13 = 55651;
+  register int32_t dest14 = 784893;
+  register int32_t dest15 = 789365;
+
+  for (long i = 0; i < iterations; ++i) {
+    _div_int32_(dest1,  dest1,  src); _div_int32_(dest2,  dest2,  src); _div_int32_(dest3,  dest3,  src);
+    _div_int32_(dest4,  dest4,  src); _div_int32_(dest5,  dest5,  src); _div_int32_(dest6,  dest6,  src);
+    _div_int32_(dest7,  dest7,  src); _div_int32_(dest8,  dest8,  src); _div_int32_(dest9,  dest9,  src);
+    _div_int32_(dest10, dest10, src); _div_int32_(dest11, dest11, src); _div_int32_(dest12, dest12, src);
+    _div_int32_(dest13, dest13, src); _div_int32_(dest14, dest14, src); _div_int32_(dest15, dest15, src);
+
+    _div_int32_(dest1,  dest1,  src); _div_int32_(dest2,  dest2,  src); _div_int32_(dest3,  dest3,  src);
+    _div_int32_(dest4,  dest4,  src); _div_int32_(dest5,  dest5,  src); _div_int32_(dest6,  dest6,  src);
+    _div_int32_(dest7,  dest7,  src); _div_int32_(dest8,  dest8,  src); _div_int32_(dest9,  dest9,  src);
+    _div_int32_(dest10, dest10, src); _div_int32_(dest11, dest11, src); _div_int32_(dest12, dest12, src);
+    _div_int32_(dest13, dest13, src); _div_int32_(dest14, dest14, src); _div_int32_(dest15, dest15, src);
+  }
+
+  volatile int32_t sink = dest1 + dest2 + dest3 + dest4 + dest5 + dest6 +
+                          dest7 + dest8 + dest9 + dest10 + dest11 + dest12 +
+                          dest13 + dest14 + dest15;
+  (void)sink;
+  return 30;
+}
+
+// div (INT64)
+static long peak_div_int64(long iterations) {
+  register int64_t src = 5;
+
+  register int64_t dest1 = 0x123456789ABCDEFLL;
+  register int64_t dest2 = 0x4561237890ABCLL;
+  register int64_t dest3 = 0x123456789LL;
+  register int64_t dest4 = 0x852963741LL;
+  register int64_t dest5 = 0x478512963LL;
+  register int64_t dest6 = 0x196834567LL;
+  register int64_t dest7 = 0x798641357LL;
+  register int64_t dest8 = 0x4156LL;
+  register int64_t dest9 = 0x1223LL;
+  register int64_t dest10 = 0x789LL;
+  register int64_t dest11 = 0x457LL;
+  register int64_t dest12 = 0x7893LL;
+  register int64_t dest13 = 0x55651LL;
+  register int64_t dest14 = 0x784893LL;
+  register int64_t dest15 = 0x789365LL;
+
+  for (long i = 0; i < iterations; ++i) {
+    _div_int64_(dest1,  dest1,  src); _div_int64_(dest2,  dest2,  src); _div_int64_(dest3,  dest3,  src);
+    _div_int64_(dest4,  dest4,  src); _div_int64_(dest5,  dest5,  src); _div_int64_(dest6,  dest6,  src);
+    _div_int64_(dest7,  dest7,  src); _div_int64_(dest8,  dest8,  src); _div_int64_(dest9,  dest9,  src);
+    _div_int64_(dest10, dest10, src); _div_int64_(dest11, dest11, src); _div_int64_(dest12, dest12, src);
+    _div_int64_(dest13, dest13, src); _div_int64_(dest14, dest14, src); _div_int64_(dest15, dest15, src);
+
+    _div_int64_(dest1,  dest1,  src); _div_int64_(dest2,  dest2,  src); _div_int64_(dest3,  dest3,  src);
+    _div_int64_(dest4,  dest4,  src); _div_int64_(dest5,  dest5,  src); _div_int64_(dest6,  dest6,  src);
+    _div_int64_(dest7,  dest7,  src); _div_int64_(dest8,  dest8,  src); _div_int64_(dest9,  dest9,  src);
+    _div_int64_(dest10, dest10, src); _div_int64_(dest11, dest11, src); _div_int64_(dest12, dest12, src);
+    _div_int64_(dest13, dest13, src); _div_int64_(dest14, dest14, src); _div_int64_(dest15, dest15, src);
+  }
+
+  volatile int64_t sink = dest1 + dest2 + dest3 + dest4 + dest5 + dest6 +
+                          dest7 + dest8 + dest9 + dest10 + dest11 + dest12 +
+                          dest13 + dest14 + dest15;
+  (void)sink;
+  return 30;
+}
+
 #endif // __PEAK_FUS_INT_H

@@ -78,6 +78,24 @@
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
+// ********** Div (vector implementation, int32): dest = src1 / src2 **********
+#define _RVV_div_vx_int32_(destination, source_1, source_2)                    \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vdiv.vx %[dest], %[src1], %[src2] \n\t"                               \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "r"(source_2));                        \
+  })
+
+// *********** Div (scalar implementation, int32): dest = src1 / src2 *********
+#define _div_int32_(destination, source_1, source_2)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "divw %[dest], %[src1], %[src2] \n\t"                                  \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+  })
+
 // *********** SLLI (scalar implementation, int32): dest <<= imm ***********
 #define _slli_int32_(destination, source_1)                                    \
   ({                                                                            \
@@ -230,6 +248,24 @@
         "vmacc.vv %[dest], %[src1], %[src2] \n\t"                              \
         : [dest] "+vr"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ********** Div (vector implementation, int64): dest = src1 / src2 **********
+#define _RVV_div_vx_int64_(destination, source_1, source_2)                    \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vdiv.vx %[dest], %[src1], %[src2] \n\t"                               \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "r"(source_2));                        \
+  })
+
+// *********** Div (scalar implementation, int64): dest = src1 / src2 *********
+#define _div_int64_(destination, source_1, source_2)                           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "div %[dest], %[src1], %[src2] \n\t"                                   \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
   })
 
 // *********** SLLI (scalar implementation, int64): dest <<= imm ***********

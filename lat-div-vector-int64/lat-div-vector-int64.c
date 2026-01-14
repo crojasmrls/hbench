@@ -1,0 +1,71 @@
+//**************************************************************************
+// Integer divide INT64 latency benchmark (vector)
+//--------------------------------------------------------------------------
+#include "latency_fus_int.h"
+#include "latency_rvv_fus_int.h"
+#include "latency_avx2_fus_int.h"
+#include <stdio.h>
+
+// PERF
+#ifdef __PERF
+#include "perf_utils.h"
+#elif defined(__GEM5)
+#include "gem5/m5ops.h"
+#endif //__PERF
+
+int main() {
+  printf("\n   *** LAT DIV VECTOR BENCHMARK TEST ***\n\n");
+  printf("Inst = LAT DIV INT64\n");
+#ifdef __X86
+  printf("intrinsic = n/a (no AVX2 integer divide)\n");
+#elif defined(__RISCV)
+  printf("intrinsic = vdiv.vx\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
+  printf("type = SIMDDIVOP\n");
+  printf("implementation = Vector\n");
+  printf("ITERATIONS = %d\n", ITERATIONS);
+  long n_asms = 0;
+  long vector_elements = 0;
+
+#ifdef __PERF
+  perf_result_t r;
+  perf_handles_t h = perf_setup();
+  perf_start(&h);
+#elif defined(__GEM5)
+  m5_reset_stats(0, 0);
+#elif defined(__RISCV)
+  _sim_magic_1_();
+#endif //__PERF
+
+#if defined(__RISCV) && defined(USE_RVV)
+  vector_elements = 4;
+  n_asms = lat_rv_div_vector_int64(ITERATIONS);
+#endif
+
+#ifdef __PERF
+  r = perf_stop(&h);
+  char op_name[] =
+#if defined(__RISCV) && defined(USE_RVV)
+    "Vector (RVV) INT64-DIV";
+#elif defined(__X86)
+    "Vector (X86) INT64-DIV (unsupported)";
+#else
+    "INT64-DIV";
+#endif
+  print_counters(&r);
+  print_latency_operation(&r,
+                          n_asms * (long)ITERATIONS,
+                          op_name,
+                          false,
+                          vector_elements);
+  perf_close(&h);
+#elif defined __GEM5
+  m5_dump_stats(0, 0);
+#elif defined(__RISCV)
+  _sim_magic_2_();
+#endif //__PERF
+
+  return 0;
+}

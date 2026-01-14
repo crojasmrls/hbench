@@ -646,6 +646,74 @@ static long peak_rv_vmv_sx_sew64(long iterations) {
   return 30;
 }
 
+// vfmv.f.s (FP32)
+static long peak_rv_vfmv_fs_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(123.0f, vl);
+  float dest1 = 0.0f, dest2 = 0.0f, dest3 = 0.0f, dest4 = 0.0f, dest5 = 0.0f;
+  float dest6 = 0.0f, dest7 = 0.0f, dest8 = 0.0f, dest9 = 0.0f, dest10 = 0.0f;
+  float dest11 = 0.0f, dest12 = 0.0f, dest13 = 0.0f, dest14 = 0.0f, dest15 = 0.0f;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RV_vfmv_f_s_fp_single_(dest1,  src);  _RV_vfmv_f_s_fp_single_(dest2,  src);
+    _RV_vfmv_f_s_fp_single_(dest3,  src);  _RV_vfmv_f_s_fp_single_(dest4,  src);
+    _RV_vfmv_f_s_fp_single_(dest5,  src);  _RV_vfmv_f_s_fp_single_(dest6,  src);
+    _RV_vfmv_f_s_fp_single_(dest7,  src);  _RV_vfmv_f_s_fp_single_(dest8,  src);
+    _RV_vfmv_f_s_fp_single_(dest9,  src);  _RV_vfmv_f_s_fp_single_(dest10, src);
+    _RV_vfmv_f_s_fp_single_(dest11, src);  _RV_vfmv_f_s_fp_single_(dest12, src);
+    _RV_vfmv_f_s_fp_single_(dest13, src);  _RV_vfmv_f_s_fp_single_(dest14, src);
+    _RV_vfmv_f_s_fp_single_(dest15, src);
+
+    _RV_vfmv_f_s_fp_single_(dest1,  src);  _RV_vfmv_f_s_fp_single_(dest2,  src);
+    _RV_vfmv_f_s_fp_single_(dest3,  src);  _RV_vfmv_f_s_fp_single_(dest4,  src);
+    _RV_vfmv_f_s_fp_single_(dest5,  src);  _RV_vfmv_f_s_fp_single_(dest6,  src);
+    _RV_vfmv_f_s_fp_single_(dest7,  src);  _RV_vfmv_f_s_fp_single_(dest8,  src);
+    _RV_vfmv_f_s_fp_single_(dest9,  src);  _RV_vfmv_f_s_fp_single_(dest10, src);
+    _RV_vfmv_f_s_fp_single_(dest11, src);  _RV_vfmv_f_s_fp_single_(dest12, src);
+    _RV_vfmv_f_s_fp_single_(dest13, src);  _RV_vfmv_f_s_fp_single_(dest14, src);
+    _RV_vfmv_f_s_fp_single_(dest15, src);
+  }
+  volatile float sink = dest1 + dest2 + dest3 + dest4 + dest5 + dest6 + dest7 +
+                        dest8 + dest9 + dest10 + dest11 + dest12 + dest13 +
+                        dest14 + dest15;
+  (void)sink;
+  return 30;
+}
+
+// vfmv.f.s (FP64)
+static long peak_rv_vfmv_fs_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(456.0, vl);
+  double dest1 = 0.0, dest2 = 0.0, dest3 = 0.0, dest4 = 0.0, dest5 = 0.0;
+  double dest6 = 0.0, dest7 = 0.0, dest8 = 0.0, dest9 = 0.0, dest10 = 0.0;
+  double dest11 = 0.0, dest12 = 0.0, dest13 = 0.0, dest14 = 0.0, dest15 = 0.0;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RV_vfmv_f_s_fp_double_(dest1,  src);  _RV_vfmv_f_s_fp_double_(dest2,  src);
+    _RV_vfmv_f_s_fp_double_(dest3,  src);  _RV_vfmv_f_s_fp_double_(dest4,  src);
+    _RV_vfmv_f_s_fp_double_(dest5,  src);  _RV_vfmv_f_s_fp_double_(dest6,  src);
+    _RV_vfmv_f_s_fp_double_(dest7,  src);  _RV_vfmv_f_s_fp_double_(dest8,  src);
+    _RV_vfmv_f_s_fp_double_(dest9,  src);  _RV_vfmv_f_s_fp_double_(dest10, src);
+    _RV_vfmv_f_s_fp_double_(dest11, src);  _RV_vfmv_f_s_fp_double_(dest12, src);
+    _RV_vfmv_f_s_fp_double_(dest13, src);  _RV_vfmv_f_s_fp_double_(dest14, src);
+    _RV_vfmv_f_s_fp_double_(dest15, src);
+
+    _RV_vfmv_f_s_fp_double_(dest1,  src);  _RV_vfmv_f_s_fp_double_(dest2,  src);
+    _RV_vfmv_f_s_fp_double_(dest3,  src);  _RV_vfmv_f_s_fp_double_(dest4,  src);
+    _RV_vfmv_f_s_fp_double_(dest5,  src);  _RV_vfmv_f_s_fp_double_(dest6,  src);
+    _RV_vfmv_f_s_fp_double_(dest7,  src);  _RV_vfmv_f_s_fp_double_(dest8,  src);
+    _RV_vfmv_f_s_fp_double_(dest9,  src);  _RV_vfmv_f_s_fp_double_(dest10, src);
+    _RV_vfmv_f_s_fp_double_(dest11, src);  _RV_vfmv_f_s_fp_double_(dest12, src);
+    _RV_vfmv_f_s_fp_double_(dest13, src);  _RV_vfmv_f_s_fp_double_(dest14, src);
+    _RV_vfmv_f_s_fp_double_(dest15, src);
+  }
+  volatile double sink = dest1 + dest2 + dest3 + dest4 + dest5 + dest6 +
+                         dest7 + dest8 + dest9 + dest10 + dest11 + dest12 +
+                         dest13 + dest14 + dest15;
+  (void)sink;
+  return 30;
+}
+
 // vmv.v.i (SEW32)
 static long peak_rv_vmv_vi_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

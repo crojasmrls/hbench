@@ -44,24 +44,25 @@
         :);                                                                    \
   })
 
-// *********** Div (scalar implementation, fp32): dest = dest / src1 ***********
-#define _div_fp_single_(destination, source_1)                                 \
+// *********** Div (scalar implementation, fp32): dest = src1 / src2 ***********
+#define _div_fp_single_(destination, source_1, source_2)                       \
   ({                                                                           \
+    (destination) = (source_1);                                                \
     __asm__ __volatile__(                                                      \
-        "fdiv.s %[dest], %[dest], %[src1] \n\t"                                \
+        "fdiv.s %[dest], %[dest], %[src2] \n\t"                                \
         : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
+        : [src2] "fp"(source_2)                              /* input     */   \
         :);                                                  /* clobbered */   \
   })
 
-// ********** Div (vector implementation, fp32): dest = dest / src1 ************
-#define _RVV_div_fp_single_(destination, source_1)                             \
+// ********** Div (vector implementation, fp32): dest = src1 / src2 ************
+#define _RVV_div_fp_single_(destination, source_1, source_2)                   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfdiv.vv %[dest], %[dest], %[src1] \n\t"                              \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
+        "vfdiv.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1),            /* vector source register 1   */   \
+          [src2] "vr"(source_2));           /* vector source register 2   */   \
   })
 
 // *********** Sqrt (scalar implementation, fp32): dest = sqrt(dest) ***********
@@ -263,24 +264,25 @@
         : [s1] "f"(source_1), [src2] "vr"(source_2));                          \
   })
 
-// *********** Div (scalar implementation, fp64): dest = dest / src1 ***********
-#define _div_fp_double_(destination, source_1)                                 \
+// *********** Div (scalar implementation, fp64): dest = src1 / src2 ***********
+#define _div_fp_double_(destination, source_1, source_2)                       \
   ({                                                                           \
+    (destination) = (source_1);                                                \
     __asm__ __volatile__(                                                      \
-        "fdiv.d %[dest], %[dest], %[src1] \n\t"                                \
+        "fdiv.d %[dest], %[dest], %[src2] \n\t"                                \
         : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
+        : [src2] "fp"(source_2)                              /* input     */   \
         :);                                                  /* clobbered */   \
   })
 
-// ********** Div (vector implementation, fp64): dest = dest / src1 ************
-#define _RVV_div_fp_double_(destination, source_1)                             \
+// ********** Div (vector implementation, fp64): dest = src1 / src2 ************
+#define _RVV_div_fp_double_(destination, source_1, source_2)                   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfdiv.vv %[dest], %[dest], %[src1] \n\t"                              \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
+        "vfdiv.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vr"(destination)         /* vector destination register*/   \
+        : [src1] "vr"(source_1),            /* vector source register 1   */   \
+          [src2] "vr"(source_2));           /* vector source register 2   */   \
   })
 
 // *********** Sqrt (scalar implementation, fp64): dest = sqrt(dest) ***********
@@ -432,50 +434,5 @@
         : [src1] "vr"(source_1)             /* vector source register     */   \
         :);                                                  /* clobbered */   \
   })
-
-// Backward-compatible aliases for renamed RV macros
-#define _RV_add_fp_single_(destination, source_1, source_2) \
-  _RVV_add_fp_single_(destination, source_1, source_2)
-#define _RV_redosum_fp_single_(destination, source_1) \
-  _RVV_redosum_fp_single_(destination, source_1)
-#define _RV_div_fp_single_(destination, source_1) \
-  _RVV_div_fp_single_(destination, source_1)
-#define _RV_sqrt_fp_single_(destination) _RVV_sqrt_fp_single_(destination)
-#define _RV_flw_fp_single_(destination, source_1) \
-  _RVV_flw_fp_single_(destination, source_1)
-#define _RV_fsw_fp_single_(destination, source_1) \
-  _RVV_fsw_fp_single_(destination, source_1)
-#define _RV_vfcvt_fp_single_from_int_(destination, source_1) \
-  _RVV_vfcvt_fp_single_from_int_(destination, source_1)
-#define _RV_max_fp_single_(destination, source_1) \
-  _RVV_max_fp_single_(destination, source_1)
-#define _RV_macc_fp_single_(destination, source_1, source_2) \
-  _RVV_macc_fp_single_(destination, source_1, source_2)
-#define _RV_macc_vf_fp_single_(destination, source_1, source_2) \
-  _RVV_macc_vf_fp_single_(destination, source_1, source_2)
-#define _RV_mul_fp_single_(destination, source_1) \
-  _RVV_mul_fp_single_(destination, source_1)
-
-#define _RV_add_fp_double_(destination, source_1, source_2) \
-  _RVV_add_fp_double_(destination, source_1, source_2)
-#define _RV_redosum_fp_double_(destination, source_1) \
-  _RVV_redosum_fp_double_(destination, source_1)
-#define _RV_div_fp_double_(destination, source_1) \
-  _RVV_div_fp_double_(destination, source_1)
-#define _RV_sqrt_fp_double_(destination) _RVV_sqrt_fp_double_(destination)
-#define _RV_flw_fp_double_(destination, source_1) \
-  _RVV_flw_fp_double_(destination, source_1)
-#define _RV_fsw_fp_double_(destination, source_1) \
-  _RVV_fsw_fp_double_(destination, source_1)
-#define _RV_vfcvt_fp_double_from_int_(destination, source_1) \
-  _RVV_vfcvt_fp_double_from_int_(destination, source_1)
-#define _RV_max_fp_double_(destination, source_1) \
-  _RVV_max_fp_double_(destination, source_1)
-#define _RV_macc_fp_double_(destination, source_1, source_2) \
-  _RVV_macc_fp_double_(destination, source_1, source_2)
-#define _RV_macc_vf_fp_double_(destination, source_1, source_2) \
-  _RVV_macc_vf_fp_double_(destination, source_1, source_2)
-#define _RV_mul_fp_double_(destination, source_1) \
-  _RVV_mul_fp_double_(destination, source_1)
 
 #endif // __ASM_RISCV_FP_H

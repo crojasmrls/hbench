@@ -329,17 +329,23 @@ static long lat_rv_vmv1r(long iterations) {
   vfloat32m1_t dest = __riscv_vfmv_v_f_f32m1(0.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
-    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
-    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
-    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
-    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src);
 
-    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
-    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
-    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
-    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
-    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src); _RV_vmv1r_(dest, src);
+    _RV_vmv1r_(dest, src);
   }
   volatile vfloat32m1_t sink = dest;
   (void)sink;

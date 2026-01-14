@@ -26,36 +26,22 @@ static long peak_vsetvl_e32(long iterations) {
   register long vl11 = 0, vl12 = 0, vl13 = 0, vl14 = 0, vl15 = 0;
 
   for (long i = 0; i < iterations; ++i) {
-    _config_vsetvl_e32_(vl1,  req1);
-    _config_vsetvl_e32_(vl2,  req2);
-    _config_vsetvl_e32_(vl3,  req3);
-    _config_vsetvl_e32_(vl4,  req4);
-    _config_vsetvl_e32_(vl5,  req5);
-    _config_vsetvl_e32_(vl6,  req6);
-    _config_vsetvl_e32_(vl7,  req7);
-    _config_vsetvl_e32_(vl8,  req8);
-    _config_vsetvl_e32_(vl9,  req9);
-    _config_vsetvl_e32_(vl10, req10);
-    _config_vsetvl_e32_(vl11, req11);
-    _config_vsetvl_e32_(vl12, req12);
-    _config_vsetvl_e32_(vl13, req13);
-    _config_vsetvl_e32_(vl14, req14);
+    _config_vsetvl_e32_(vl1,  req1);  _config_vsetvl_e32_(vl2,  req2);
+    _config_vsetvl_e32_(vl3,  req3);  _config_vsetvl_e32_(vl4,  req4);
+    _config_vsetvl_e32_(vl5,  req5);  _config_vsetvl_e32_(vl6,  req6);
+    _config_vsetvl_e32_(vl7,  req7);  _config_vsetvl_e32_(vl8,  req8);
+    _config_vsetvl_e32_(vl9,  req9);  _config_vsetvl_e32_(vl10, req10);
+    _config_vsetvl_e32_(vl11, req11); _config_vsetvl_e32_(vl12, req12);
+    _config_vsetvl_e32_(vl13, req13); _config_vsetvl_e32_(vl14, req14);
     _config_vsetvl_e32_(vl15, req15);
 
-    _config_vsetvl_e32_(vl1,  req6);
-    _config_vsetvl_e32_(vl2,  req7);
-    _config_vsetvl_e32_(vl3,  req8);
-    _config_vsetvl_e32_(vl4,  req9);
-    _config_vsetvl_e32_(vl5,  req10);
-    _config_vsetvl_e32_(vl6,  req11);
-    _config_vsetvl_e32_(vl7,  req12);
-    _config_vsetvl_e32_(vl8,  req13);
-    _config_vsetvl_e32_(vl9,  req14);
-    _config_vsetvl_e32_(vl10, req15);
-    _config_vsetvl_e32_(vl11, req1);
-    _config_vsetvl_e32_(vl12, req2);
-    _config_vsetvl_e32_(vl13, req3);
-    _config_vsetvl_e32_(vl14, req4);
+    _config_vsetvl_e32_(vl1,  req6);  _config_vsetvl_e32_(vl2,  req7);
+    _config_vsetvl_e32_(vl3,  req8);  _config_vsetvl_e32_(vl4,  req9);
+    _config_vsetvl_e32_(vl5,  req10); _config_vsetvl_e32_(vl6,  req11);
+    _config_vsetvl_e32_(vl7,  req12); _config_vsetvl_e32_(vl8,  req13);
+    _config_vsetvl_e32_(vl9,  req14); _config_vsetvl_e32_(vl10, req15);
+    _config_vsetvl_e32_(vl11, req1);  _config_vsetvl_e32_(vl12, req2);
+    _config_vsetvl_e32_(vl13, req3);  _config_vsetvl_e32_(vl14, req4);
     _config_vsetvl_e32_(vl15, req5);
   }
   return 30;
@@ -72,36 +58,22 @@ static long peak_vsetvl_e64(long iterations) {
   register long vl11 = 0, vl12 = 0, vl13 = 0, vl14 = 0, vl15 = 0;
 
   for (long i = 0; i < iterations; ++i) {
-    _config_vsetvl_e64_(vl1,  req1);
-    _config_vsetvl_e64_(vl2,  req2);
-    _config_vsetvl_e64_(vl3,  req3);
-    _config_vsetvl_e64_(vl4,  req4);
-    _config_vsetvl_e64_(vl5,  req5);
-    _config_vsetvl_e64_(vl6,  req6);
-    _config_vsetvl_e64_(vl7,  req7);
-    _config_vsetvl_e64_(vl8,  req8);
-    _config_vsetvl_e64_(vl9,  req9);
-    _config_vsetvl_e64_(vl10, req10);
-    _config_vsetvl_e64_(vl11, req11);
-    _config_vsetvl_e64_(vl12, req12);
-    _config_vsetvl_e64_(vl13, req13);
-    _config_vsetvl_e64_(vl14, req14);
+    _config_vsetvl_e64_(vl1,  req1);  _config_vsetvl_e64_(vl2,  req2);
+    _config_vsetvl_e64_(vl3,  req3);  _config_vsetvl_e64_(vl4,  req4);
+    _config_vsetvl_e64_(vl5,  req5);  _config_vsetvl_e64_(vl6,  req6);
+    _config_vsetvl_e64_(vl7,  req7);  _config_vsetvl_e64_(vl8,  req8);
+    _config_vsetvl_e64_(vl9,  req9);  _config_vsetvl_e64_(vl10, req10);
+    _config_vsetvl_e64_(vl11, req11); _config_vsetvl_e64_(vl12, req12);
+    _config_vsetvl_e64_(vl13, req13); _config_vsetvl_e64_(vl14, req14);
     _config_vsetvl_e64_(vl15, req15);
 
-    _config_vsetvl_e64_(vl1,  req6);
-    _config_vsetvl_e64_(vl2,  req7);
-    _config_vsetvl_e64_(vl3,  req8);
-    _config_vsetvl_e64_(vl4,  req9);
-    _config_vsetvl_e64_(vl5,  req10);
-    _config_vsetvl_e64_(vl6,  req11);
-    _config_vsetvl_e64_(vl7,  req12);
-    _config_vsetvl_e64_(vl8,  req13);
-    _config_vsetvl_e64_(vl9,  req14);
-    _config_vsetvl_e64_(vl10, req15);
-    _config_vsetvl_e64_(vl11, req1);
-    _config_vsetvl_e64_(vl12, req2);
-    _config_vsetvl_e64_(vl13, req3);
-    _config_vsetvl_e64_(vl14, req4);
+    _config_vsetvl_e64_(vl1,  req6);  _config_vsetvl_e64_(vl2,  req7);
+    _config_vsetvl_e64_(vl3,  req8);  _config_vsetvl_e64_(vl4,  req9);
+    _config_vsetvl_e64_(vl5,  req10); _config_vsetvl_e64_(vl6,  req11);
+    _config_vsetvl_e64_(vl7,  req12); _config_vsetvl_e64_(vl8,  req13);
+    _config_vsetvl_e64_(vl9,  req14); _config_vsetvl_e64_(vl10, req15);
+    _config_vsetvl_e64_(vl11, req1);  _config_vsetvl_e64_(vl12, req2);
+    _config_vsetvl_e64_(vl13, req3);  _config_vsetvl_e64_(vl14, req4);
     _config_vsetvl_e64_(vl15, req5);
   }
   return 30;

@@ -165,40 +165,40 @@ build_dir = $(src_dir)/build
 
 # ---------------------------VMV-------------------------------------
 # MISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-move-scalar-fp32  \
 	lat-move-scalar-fp32   \
 	peak-move-scalar-fp64  \
 	lat-move-scalar-fp64   \
 # ------------- MOVE_VV ---- SEW (Standard Element Width) -----------
 # SIMDMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vmv-sew32  \
 	lat-vmv-sew32   \
 	peak-vmv-sew64  \
 	lat-vmv-sew64   \
 # -------------------- MOVE_V0_TO_F ---------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vfmv_fs-fp32  \
 	lat-vfmv_fs-fp32   \
 	peak-vfmv_fs-fp64  \
 	lat-vfmv_fs-fp64   \
 # -------------------- MOVE_X_TO_V0 ---------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vmv_sx-sew32  \
 	lat-vmv_sx-sew32   \
 	peak-vmv_sx-sew64  \
 	lat-vmv_sx-sew64   \
 # ------------------ MOVE_VREG_TO_VREG_WHOLE ------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	lat-vmv1r_v   \
 	peak-vmv1r_v  \
 # ---------------------- MOVE_I_TO_V --------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vmv_vi-sew32  \
 	lat-vmv_vi-sew32   \
 	peak-vmv_vi-sew64  \
@@ -206,29 +206,55 @@ bmarks +=       \
 
 # ---------------------------DIV-------------------------------------
 # FLOATDIVOP
-#bmarks +=	\
+bmarks +=	\
 	peak-div-scalar-fp32  \
 	lat-div-scalar-fp32   \
 	peak-div-scalar-fp64  \
 	lat-div-scalar-fp64   \
 # SIMDFLOATDIVOP
-#bmarks +=	\
+bmarks +=	\
 	peak-div-vector-fp32  \
 	lat-div-vector-fp32   \
 	peak-div-vector-fp64  \
 	lat-div-vector-fp64   \
 # DIVOP
-#bmarks +=	\
+bmarks +=	\
 	peak-div-scalar-int32  \
 	lat-div-scalar-int32   \
 	peak-div-scalar-int64  \
 	lat-div-scalar-int64   \
 # SIMDDIVOP
-#bmarks +=	\
+bmarks +=	\
 	peak-div-vector-int32  \
 	lat-div-vector-int32   \
 	peak-div-vector-int64  \
 	lat-div-vector-int64   \
+
+# ------------------------VSLL (vslli.vi)----------------------------
+# SHIFTOP
+#bmarks +=	\
+	peak-vsll-scalar-fp32  \
+	lat-vsll-scalar-fp32   \
+	peak-vsll-scalar-fp64  \
+	lat-vsll-scalar-fp64   \
+# SIMDSHIFTOP
+#bmarks +=	\
+	peak-vsll-vector-fp32  \
+	lat-vsll-vector-fp32   \
+	peak-vsll-vector-fp64  \
+	lat-vsll-vector-fp64   \
+
+#--------------------------VLE (vle64.v, vlse64.v)-------------------
+# SIMDUNITSTRIDELOADOP
+#bmarks +=	\
+	peak-vle-scalar-fp32  \
+	peak-vle-vector-fp32  \
+	lat-vle-scalar-fp32   \
+	lat-vle-vector-fp32   \
+	peak-vle-scalar-fp64  \
+	peak-vle-vector-fp64  \
+	lat-vle-scalar-fp64   \
+	lat-vle-vector-fp64   \
 
 # ---------------------------AND-------------------------------------
 # ALUOP
@@ -244,20 +270,6 @@ bmarks +=       \
 	peak-and-vector-int64  \
 	lat-and-vector-int64   \
 
-# --------------------------VSLL-------------------------------------
-# SHIFTOP
-#bmarks +=	\
-	peak-vsll-scalar-fp32  \
-	lat-vsll-scalar-fp32   \
-	peak-vsll-scalar-fp64  \
-	lat-vsll-scalar-fp64   \
-# SIMDSHIFTOP
-#bmarks +=	\
-	peak-vsll-vector-fp32  \
-	lat-vsll-vector-fp32   \
-	peak-vsll-vector-fp64  \
-	lat-vsll-vector-fp64   \
-
 # --------------------------SLLI-------------------------------------
 #bmarks +=       \
 	peak-slli-scalar-fp32  \
@@ -268,17 +280,6 @@ bmarks +=       \
 	peak-slli-vector-fp64  \
 	lat-slli-scalar-fp64   \
 	lat-slli-vector-fp64   \
-
-# SIMDUNITSTRIDELOADOP
-#bmarks +=	\
-	peak-vle-scalar-fp32  \
-	peak-vle-vector-fp32  \
-	lat-vle-scalar-fp32   \
-	lat-vle-vector-fp32   \
-	peak-vle-scalar-fp64  \
-	peak-vle-vector-fp64  \
-	lat-vle-scalar-fp64   \
-	lat-vle-vector-fp64   \
 
 # SIMDSTRIDEDLOADOP
 #bmarks  +=      \
