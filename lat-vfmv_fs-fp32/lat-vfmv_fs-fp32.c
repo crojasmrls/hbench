@@ -17,7 +17,7 @@ int main() {
   printf("\n   *** LAT VFMV.F.S BENCHMARK TEST ***\n\n");
   printf("Inst = LAT VFMV.F.S FP32\n");
 #ifdef __X86
-  printf("intrinsic = vmovss (AVX2)\n");
+  printf("intrinsic = vmovss\n");
 #elif defined(__RISCV)
   printf("intrinsic = vfmv.f.s\n");
 #else
@@ -47,9 +47,9 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "AVX2 FP32-VFMV.F.S";
+    char op_name[] = "X86 FP32-VFMV.F.S";
   #elif defined(__RISCV)
-    char op_name[] = "RVV FP32-VFMV.F.S";
+    char op_name[] = "RV FP32-VFMV.F.S";
   #else
     char op_name[] = "FP32-VFMV.F.S";
   #endif

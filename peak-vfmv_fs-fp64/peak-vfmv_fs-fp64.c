@@ -17,7 +17,7 @@ int main() {
   printf("\n   *** PEAK VFMV.F.S BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VFMV.F.S FP64\n");
 #ifdef __X86
-  printf("intrinsic = vmovsd (AVX2)\n");
+  printf("intrinsic = vmovsd\n");
 #elif defined(__RISCV)
   printf("intrinsic = vfmv.f.s\n");
 #else
@@ -41,15 +41,15 @@ int main() {
 #ifdef __X86
   n_asms = peak_x86_vfmv_fs_double(ITERATIONS); // X86
 #elif defined(__RISCV)
-  n_asms = peak_rvv_vfmv_fs_double(ITERATIONS);  // RISCV
+  n_asms = peak_rv_vfmv_fs_double(ITERATIONS);  // RISCV
 #endif
 
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "AVX2 FP64-VFMV.F.S";
+    char op_name[] = "X86 FP64-VFMV.F.S";
   #elif defined(__RISCV)
-    char op_name[] = "RVV FP64-VFMV.F.S";
+    char op_name[] = "RV FP64-VFMV.F.S";
   #else
     char op_name[] = "FP64-VFMV.F.S";
   #endif

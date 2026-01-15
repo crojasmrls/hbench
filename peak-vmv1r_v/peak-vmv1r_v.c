@@ -40,15 +40,21 @@ int main() {
 #endif //__PERF
 #ifdef __RISCV
   vector_elements = 8;
-  n_asms = peak_rv_vmv1r(ITERATIONS); // RISCV (float)
+  n_asms = peak_rv_vmv1r(ITERATIONS); // RISCV
 #elif defined(__X86)
   vector_elements = 8;
-  n_asms = peak_x86_vmv1r(ITERATIONS); // AVX2 (float)
+  n_asms = peak_x86_vmv1r(ITERATIONS); // AVX2
 #endif
 
 #ifdef __PERF
   r = perf_stop(&h);
-  char op_name[] = "RVV VMV1R.V";
+  #ifdef __X86
+    char op_name[] = "X86 VMV1R.V";
+  #elif defined(__RISCV)
+    char op_name[] = "RV VMV1R.V";
+  #else
+    char op_name[] = "VMV1R.V";
+  #endif
 
   print_counters(&r);
   print_peak_operations(&r,

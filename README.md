@@ -13,6 +13,7 @@ HMAT Benchmark is a collection of micro-kernels that stress add, multiply-accumu
 
 - GNU make, GCC/Clang, and an RVV toolchain when targeting RISC-V.
 - `perf` for cycle/instruction attribution.
+- For RISC-V integer max kernels, the Zbb extension is required; build with `make ARCH=__RISCV ZBB=1` (or add `-march=rv64gc_zbb -mabi=lp64d`) so `max`/`maxw` assemble correctly.
 
 Install `perf` on Ubuntu/Debian:
 

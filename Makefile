@@ -157,7 +157,7 @@ build_dir = $(src_dir)/build
 	peak-max-scalar-int64  \
 	lat-max-scalar-int64   \
 # SIMDCMPOP
-#bmarks +=	\
+bmarks +=	\
 	peak-max-vector-int32  \
 	lat-max-vector-int32   \
 	peak-max-vector-int64  \
@@ -206,25 +206,25 @@ build_dir = $(src_dir)/build
 
 # ---------------------------DIV-------------------------------------
 # FLOATDIVOP
-bmarks +=	\
+#bmarks +=	\
 	peak-div-scalar-fp32  \
 	lat-div-scalar-fp32   \
 	peak-div-scalar-fp64  \
 	lat-div-scalar-fp64   \
 # SIMDFLOATDIVOP
-bmarks +=	\
+#bmarks +=	\
 	peak-div-vector-fp32  \
 	lat-div-vector-fp32   \
 	peak-div-vector-fp64  \
 	lat-div-vector-fp64   \
 # DIVOP
-bmarks +=	\
+#bmarks +=	\
 	peak-div-scalar-int32  \
 	lat-div-scalar-int32   \
 	peak-div-scalar-int64  \
 	lat-div-scalar-int64   \
 # SIMDDIVOP
-bmarks +=	\
+#bmarks +=	\
 	peak-div-vector-int32  \
 	lat-div-vector-int32   \
 	peak-div-vector-int64  \
@@ -376,6 +376,10 @@ else ifeq ($(ARCH), __RISCV)
 	else
 		GCC_FLAGS = -march=rv64gc -mabi=lp64d -static
 		VEC_GCC_FLAGS = -march=rv64gcv -mabi=lp64d -static -DUSE_RVV
+	# Max integer kernels require Zbb; bail out early with guidance.
+	ifneq ($(filter %-max-%,$(bmarks)),)
+	$(error Max integer benchmarks need Zbb. Re-run with ARCH=__RISCV ZBB=1 (sets -march=rv64gc_zbb / rv64gcv_zbb) or drop those bmarks.)
+	endif
 	endif
 	OBJDUMP = $(RISCV_PREFIX)objdump
         ifeq ($(PERF), __PERF)

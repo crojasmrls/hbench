@@ -49,9 +49,9 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "AVX2 VMV1R.V";
+    char op_name[] = "X86 VMV1R.V";
   #elif defined(__RISCV)
-    char op_name[] = "RVV VMV1R.V";
+    char op_name[] = "RV VMV1R.V";
   #else
     char op_name[] = "VMV1R.V";
   #endif

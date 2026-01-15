@@ -15,8 +15,8 @@
 #endif //__PERF
 
 int main() {
-  printf("\n   *** PEAK VMV BENCHMARK TEST ***\n\n");
-  printf("Inst = PEAK VMV FP64\n");
+  printf("\n   *** PEAK MOVE BENCHMARK TEST ***\n\n");
+  printf("Inst = PEAK MOVE FP64\n");
 #ifdef __X86
   printf("intrinsic = movsd\n");
 #elif defined(__RISCV)
@@ -44,11 +44,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "Scalar (X86) VMV";
+    char op_name[] = "Scalar (X86) MOVE";
   #elif defined(__RISCV)
-    char op_name[] = "Scalar (RV) VMV";
+    char op_name[] = "Scalar (RV) MOVE";
   #else
-    char op_name[] = "VMV";
+    char op_name[] = "MOVE";
   #endif
 
   print_counters(&r);

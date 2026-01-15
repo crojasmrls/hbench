@@ -41,19 +41,19 @@ int main() {
 
 #if defined(__RISCV) && defined(USE_RVV)
   vector_elements = 4;
-  n_asms = lat_rv_div_vector_int64(ITERATIONS);
+  n_asms = lat_rv_div_vector_int64(ITERATIONS); // RISCV
 #endif
 
 #ifdef __PERF
   r = perf_stop(&h);
-  char op_name[] =
-#if defined(__RISCV) && defined(USE_RVV)
-    "Vector (RVV) INT64-DIV";
-#elif defined(__X86)
-    "Vector (X86) INT64-DIV (unsupported)";
-#else
-    "INT64-DIV";
-#endif
+  #ifdef __X86
+    char op_name[] = "AVX2 INT64-DIV (unsupported)";
+  #elif defined(__RISCV) && defined(USE_RVV)
+    char op_name[] = "RVV INT64-DIV";
+  #else
+    char op_name[] = "INT64-DIV";
+  #endif
+
   print_counters(&r);
   print_latency_operation(&r,
                           n_asms * (long)ITERATIONS,
