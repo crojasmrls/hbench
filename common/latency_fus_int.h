@@ -18,7 +18,7 @@
 #endif
 
 // slli (INT32)
-static long lat_slli_single(long iterations) {
+static long lat_slli_int32(long iterations) {
   register uint32_t src = 0x00010001u;
   for (long i = 0; i < iterations; ++i) {
     _slli_int32_(src, 1);  _slli_int32_(src, 3);
@@ -45,7 +45,7 @@ static long lat_slli_single(long iterations) {
 }
 
 // slli (INT64)
-static long lat_slli_double(long iterations) {
+static long lat_slli_int64(long iterations) {
   register uint64_t src = 0x0000000100000001ULL;
   for (long i = 0; i < iterations; ++i) {
     _slli_int64_(src, 1);  _slli_int64_(src, 4);
@@ -410,7 +410,7 @@ static long lat_and_int64(long iterations) {
 }
 
 // vsll (INT32)
-static long lat_vsll_single(long iterations) {
+static long lat_vsll_int32(long iterations) {
   register uint32_t dest = 0x00010001u;
   register uint32_t shift1 = 1;
   register uint32_t shift2 = 2;
@@ -441,7 +441,7 @@ static long lat_vsll_single(long iterations) {
 }
 
 // vsll (INT64)
-static long lat_vsll_double(long iterations) {
+static long lat_vsll_int64(long iterations) {
   register uint64_t dest = 0x0000000100000001ULL;
   register uint64_t shift1 = 1;
   register uint64_t shift2 = 5;

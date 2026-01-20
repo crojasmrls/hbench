@@ -156,8 +156,8 @@ build_dir = $(src_dir)/build
 	lat-max-scalar-int32   \
 	peak-max-scalar-int64  \
 	lat-max-scalar-int64   \
-# SIMDCMPOP
-bmarks +=	\
+# SIMDCMPOP <--------------------- Pending --------------------------
+#bmarks +=	\
 	peak-max-vector-int32  \
 	lat-max-vector-int32   \
 	peak-max-vector-int64  \
@@ -224,25 +224,38 @@ bmarks +=	\
 	peak-div-scalar-int64  \
 	lat-div-scalar-int64   \
 # SIMDDIVOP
-#bmarks +=	\
+bmarks +=	\
 	peak-div-vector-int32  \
 	lat-div-vector-int32   \
 	peak-div-vector-int64  \
 	lat-div-vector-int64   \
 
-# ------------------------VSLL (vslli.vi)----------------------------
+# ------------------------VSLL (vsll.vv)----------------------------
 # SHIFTOP
 #bmarks +=	\
-	peak-vsll-scalar-fp32  \
-	lat-vsll-scalar-fp32   \
-	peak-vsll-scalar-fp64  \
-	lat-vsll-scalar-fp64   \
+	peak-vsll-scalar-int32  \
+	lat-vsll-scalar-int32   \
+	peak-vsll-scalar-int64  \
+	lat-vsll-scalar-int64   \
 # SIMDSHIFTOP
 #bmarks +=	\
-	peak-vsll-vector-fp32  \
-	lat-vsll-vector-fp32   \
-	peak-vsll-vector-fp64  \
-	lat-vsll-vector-fp64   \
+	peak-vsll-vector-int32  \
+	lat-vsll-vector-int32   \
+	peak-vsll-vector-int64  \
+	lat-vsll-vector-int64   \
+# ---------------------- vsll.vi--------------------------------
+# SHIFTOP
+#bmarks +=	\
+	peak-vsll_vi-scalar-int32  \
+	lat-vsll_vi-scalar-int32   \
+	peak-vsll_vi-scalar-int64  \
+	lat-vsll_vi-scalar-int64   \
+# SIMDSHIFTOP
+#bmarks +=       \
+	peak-vsll_vi-vector-int32  \
+	lat-vsll_vi-vector-int32   \
+	peak-vsll_vi-vector-int64  \
+	lat-vsll_vi-vector-int64   \
 
 #--------------------------VLE (vle64.v, vlse64.v)-------------------
 # SIMDUNITSTRIDELOADOP
@@ -269,17 +282,6 @@ bmarks +=	\
 	lat-and-vector-int32   \
 	peak-and-vector-int64  \
 	lat-and-vector-int64   \
-
-# --------------------------SLLI-------------------------------------
-#bmarks +=       \
-	peak-slli-scalar-fp32  \
-	peak-slli-vector-fp32  \
-	lat-slli-scalar-fp32   \
-	lat-slli-vector-fp32   \
-	peak-slli-scalar-fp64  \
-	peak-slli-vector-fp64  \
-	lat-slli-scalar-fp64   \
-	lat-slli-vector-fp64   \
 
 # SIMDSTRIDEDLOADOP
 #bmarks  +=      \

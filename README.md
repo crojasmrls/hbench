@@ -1,10 +1,10 @@
 <h2 align="center">HMAT Benchmark Suite</h2>
 
-HMAT Benchmark is a collection of micro-kernels that stress add, multiply-accumulate, and cache workloads for FP32/FP64 data types across scalar and SIMD execution. The suite is intended for computer-architecture analysis: it exposes latency-vs-throughput behavior, highlights ISA utilization (e.g., AVX2 vs. scalar x86), and reports peak rates in architectural terms (operations per cycle, GFLOPS, element width).
+HMAT Benchmark is a collection of micro-kernels that stress arithmetic, logical, and cache workloads for FP32/FP64 and INT32/INT64 data types across scalar and SIMD execution. The suite is intended for computer-architecture analysis: it exposes latency-vs-throughput behavior, highlights ISA utilization (e.g., AVX2 vs. scalar x86), and reports peak rates in architectural terms (operations per cycle, GFLOPS/GOPS, element width).
 
 ## Key Capabilities
 
-- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD, MACC, AND, VFMUL, REDOSUM, DIV, VMAX, and VSETVL loops.
+- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD, MACC, AND, VFMUL, REDOSUM, DIV, VMAX, VSLL/VSLL.VI, and VSETVL loops.
 - Supports multiple ISA back ends (x86 scalar, AVX2, and RISC-V vector as the default targets).
 - Uses `perf` to capture architectural counters (instructions, cycles, IPC, LLC activity, runtime, avg frequency).
 - Ships an AWK post-processing script (`common/parse_outputs.awk`) that converts raw console logs into a CSV, making it easy to ingest results in spreadsheet or plotting tools.
@@ -98,7 +98,7 @@ The suite currently exercises the following instruction families (each available
 - `SIMDFLOATCMPOP`: VMAX comparisons.
 - `SIMDCONFIGOP`: VSETVL (vector-length configuration helper).
 - `SIMDMISCOP`: VMV.V.V register moves.
-- `SIMDSHIFTOP`: VSLL shift-left logical loops.
+- `SIMDSHIFTOP`: VSLL and VSLL.VI integer shift-left logical loops (INT32/INT64).
 - `SIMDUNITSTRIDELOADOP`: VLE stride-1 loads.
 - `SIMDFLOATCVTOP`: VFCVT.F.X.V integer-to-float conversions.
 - `SIMDFLOATSQRTOP`: VFSQRT.V square roots.
