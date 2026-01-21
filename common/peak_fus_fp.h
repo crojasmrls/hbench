@@ -73,36 +73,22 @@ static long peak_macc_single(long iterations) {
 #endif
 
   for (long i = 0; i < iterations; ++i) {
-    _macc_fp_single_(dest1,  src, src);
-    _macc_fp_single_(dest2,  src, src);
-    _macc_fp_single_(dest3,  src, src);
-    _macc_fp_single_(dest4,  src, src);
-    _macc_fp_single_(dest5,  src, src);
-    _macc_fp_single_(dest6,  src, src);
-    _macc_fp_single_(dest7,  src, src);
-    _macc_fp_single_(dest8,  src, src);
-    _macc_fp_single_(dest9,  src, src);
-    _macc_fp_single_(dest10, src, src);
-    _macc_fp_single_(dest11, src, src);
-    _macc_fp_single_(dest12, src, src);
-    _macc_fp_single_(dest13, src, src);
-    _macc_fp_single_(dest14, src, src);
+    _macc_fp_single_(dest1,  src, src); _macc_fp_single_(dest2,  src, src);
+    _macc_fp_single_(dest3,  src, src); _macc_fp_single_(dest4,  src, src);
+    _macc_fp_single_(dest5,  src, src); _macc_fp_single_(dest6,  src, src);
+    _macc_fp_single_(dest7,  src, src); _macc_fp_single_(dest8,  src, src);
+    _macc_fp_single_(dest9,  src, src); _macc_fp_single_(dest10, src, src);
+    _macc_fp_single_(dest11, src, src); _macc_fp_single_(dest12, src, src);
+    _macc_fp_single_(dest13, src, src); _macc_fp_single_(dest14, src, src);
     _macc_fp_single_(dest15, src, src);
 
-    _macc_fp_single_(dest1,  src, src);
-    _macc_fp_single_(dest2,  src, src);
-    _macc_fp_single_(dest3,  src, src);
-    _macc_fp_single_(dest4,  src, src);
-    _macc_fp_single_(dest5,  src, src);
-    _macc_fp_single_(dest6,  src, src);
-    _macc_fp_single_(dest7,  src, src);
-    _macc_fp_single_(dest8,  src, src);
-    _macc_fp_single_(dest9,  src, src);
-    _macc_fp_single_(dest10, src, src);
-    _macc_fp_single_(dest11, src, src);
-    _macc_fp_single_(dest12, src, src);
-    _macc_fp_single_(dest13, src, src);
-    _macc_fp_single_(dest14, src, src);
+    _macc_fp_single_(dest1,  src, src); _macc_fp_single_(dest2,  src, src);
+    _macc_fp_single_(dest3,  src, src); _macc_fp_single_(dest4,  src, src);
+    _macc_fp_single_(dest5,  src, src); _macc_fp_single_(dest6,  src, src);
+    _macc_fp_single_(dest7,  src, src); _macc_fp_single_(dest8,  src, src);
+    _macc_fp_single_(dest9,  src, src); _macc_fp_single_(dest10, src, src);
+    _macc_fp_single_(dest11, src, src); _macc_fp_single_(dest12, src, src);
+    _macc_fp_single_(dest13, src, src); _macc_fp_single_(dest14, src, src);
     _macc_fp_single_(dest15, src, src);
   }
 
@@ -187,36 +173,22 @@ static long peak_macc_double(long iterations) {
 #endif
 
   for (long i = 0; i < iterations; ++i) {
-    _macc_fp_double_(dest1,  src, src);
-    _macc_fp_double_(dest2,  src, src);
-    _macc_fp_double_(dest3,  src, src);
-    _macc_fp_double_(dest4,  src, src);
-    _macc_fp_double_(dest5,  src, src);
-    _macc_fp_double_(dest6,  src, src);
-    _macc_fp_double_(dest7,  src, src);
-    _macc_fp_double_(dest8,  src, src);
-    _macc_fp_double_(dest9,  src, src);
-    _macc_fp_double_(dest10, src, src);
-    _macc_fp_double_(dest11, src, src);
-    _macc_fp_double_(dest12, src, src);
-    _macc_fp_double_(dest13, src, src);
-    _macc_fp_double_(dest14, src, src);
+    _macc_fp_double_(dest1,  src, src); _macc_fp_double_(dest2,  src, src);
+    _macc_fp_double_(dest3,  src, src); _macc_fp_double_(dest4,  src, src);
+    _macc_fp_double_(dest5,  src, src); _macc_fp_double_(dest6,  src, src);
+    _macc_fp_double_(dest7,  src, src); _macc_fp_double_(dest8,  src, src);
+    _macc_fp_double_(dest9,  src, src); _macc_fp_double_(dest10, src, src);
+    _macc_fp_double_(dest11, src, src); _macc_fp_double_(dest12, src, src);
+    _macc_fp_double_(dest13, src, src); _macc_fp_double_(dest14, src, src);
     _macc_fp_double_(dest15, src, src);
 
-    _macc_fp_double_(dest1,  src, src);
-    _macc_fp_double_(dest2,  src, src);
-    _macc_fp_double_(dest3,  src, src);
-    _macc_fp_double_(dest4,  src, src);
-    _macc_fp_double_(dest5,  src, src);
-    _macc_fp_double_(dest6,  src, src);
-    _macc_fp_double_(dest7,  src, src);
-    _macc_fp_double_(dest8,  src, src);
-    _macc_fp_double_(dest9,  src, src);
-    _macc_fp_double_(dest10, src, src);
-    _macc_fp_double_(dest11, src, src);
-    _macc_fp_double_(dest12, src, src);
-    _macc_fp_double_(dest13, src, src);
-    _macc_fp_double_(dest14, src, src);
+    _macc_fp_double_(dest1,  src, src); _macc_fp_double_(dest2,  src, src);
+    _macc_fp_double_(dest3,  src, src); _macc_fp_double_(dest4,  src, src);
+    _macc_fp_double_(dest5,  src, src); _macc_fp_double_(dest6,  src, src);
+    _macc_fp_double_(dest7,  src, src); _macc_fp_double_(dest8,  src, src);
+    _macc_fp_double_(dest9,  src, src); _macc_fp_double_(dest10, src, src);
+    _macc_fp_double_(dest11, src, src); _macc_fp_double_(dest12, src, src);
+    _macc_fp_double_(dest13, src, src); _macc_fp_double_(dest14, src, src);
     _macc_fp_double_(dest15, src, src);
   }
 
@@ -301,36 +273,22 @@ static long peak_add_single(long iterations) {
 #endif
 
   for (long i = 0; i < iterations; ++i) {
-    _add_fp_single_(dest1, dest1, src);
-    _add_fp_single_(dest2, dest2, src);
-    _add_fp_single_(dest3, dest3, src);
-    _add_fp_single_(dest4, dest4, src);
-    _add_fp_single_(dest5, dest5, src);
-    _add_fp_single_(dest6, dest6, src);
-    _add_fp_single_(dest7, dest7, src);
-    _add_fp_single_(dest8, dest8, src);
-    _add_fp_single_(dest9, dest9, src);
-    _add_fp_single_(dest10, dest10, src);
-    _add_fp_single_(dest11, dest11, src);
-    _add_fp_single_(dest12, dest12, src);
-    _add_fp_single_(dest13, dest13, src);
-    _add_fp_single_(dest14, dest14, src);
+    _add_fp_single_(dest1, dest1, src);   _add_fp_single_(dest2, dest2, src);
+    _add_fp_single_(dest3, dest3, src);   _add_fp_single_(dest4, dest4, src);
+    _add_fp_single_(dest5, dest5, src);   _add_fp_single_(dest6, dest6, src);
+    _add_fp_single_(dest7, dest7, src);   _add_fp_single_(dest8, dest8, src);
+    _add_fp_single_(dest9, dest9, src);   _add_fp_single_(dest10, dest10, src);
+    _add_fp_single_(dest11, dest11, src); _add_fp_single_(dest12, dest12, src);
+    _add_fp_single_(dest13, dest13, src); _add_fp_single_(dest14, dest14, src);
     _add_fp_single_(dest15, dest15, src);
 
-    _add_fp_single_(dest1, dest1, src);
-    _add_fp_single_(dest2, dest2, src);
-    _add_fp_single_(dest3, dest3, src);
-    _add_fp_single_(dest4, dest4, src);
-    _add_fp_single_(dest5, dest5, src);
-    _add_fp_single_(dest6, dest6, src);
-    _add_fp_single_(dest7, dest7, src);
-    _add_fp_single_(dest8, dest8, src);
-    _add_fp_single_(dest9, dest9, src);
-    _add_fp_single_(dest10, dest10, src);
-    _add_fp_single_(dest11, dest11, src);
-    _add_fp_single_(dest12, dest12, src);
-    _add_fp_single_(dest13, dest13, src);
-    _add_fp_single_(dest14, dest14, src);
+    _add_fp_single_(dest1, dest1, src);   _add_fp_single_(dest2, dest2, src);
+    _add_fp_single_(dest3, dest3, src);   _add_fp_single_(dest4, dest4, src);
+    _add_fp_single_(dest5, dest5, src);   _add_fp_single_(dest6, dest6, src);
+    _add_fp_single_(dest7, dest7, src);   _add_fp_single_(dest8, dest8, src);
+    _add_fp_single_(dest9, dest9, src);   _add_fp_single_(dest10, dest10, src);
+    _add_fp_single_(dest11, dest11, src); _add_fp_single_(dest12, dest12, src);
+    _add_fp_single_(dest13, dest13, src); _add_fp_single_(dest14, dest14, src);
     _add_fp_single_(dest15, dest15, src);
   }
 #ifdef __X86
@@ -413,36 +371,22 @@ static long peak_add_double(long iterations) {
 #endif
 
   for (long i = 0; i < iterations; ++i) {
-    _add_fp_double_(dest1, dest1, src);
-    _add_fp_double_(dest2, dest2, src);
-    _add_fp_double_(dest3, dest3, src);
-    _add_fp_double_(dest4, dest4, src);
-    _add_fp_double_(dest5, dest5, src);
-    _add_fp_double_(dest6, dest6, src);
-    _add_fp_double_(dest7, dest7, src);
-    _add_fp_double_(dest8, dest8, src);
-    _add_fp_double_(dest9, dest9, src);
-    _add_fp_double_(dest10, dest10, src);
-    _add_fp_double_(dest11, dest11, src);
-    _add_fp_double_(dest12, dest12, src);
-    _add_fp_double_(dest13, dest13, src);
-    _add_fp_double_(dest14, dest14, src);
+    _add_fp_double_(dest1, dest1, src);   _add_fp_double_(dest2, dest2, src);
+    _add_fp_double_(dest3, dest3, src);   _add_fp_double_(dest4, dest4, src);
+    _add_fp_double_(dest5, dest5, src);   _add_fp_double_(dest6, dest6, src);
+    _add_fp_double_(dest7, dest7, src);   _add_fp_double_(dest8, dest8, src);
+    _add_fp_double_(dest9, dest9, src);   _add_fp_double_(dest10, dest10, src);
+    _add_fp_double_(dest11, dest11, src); _add_fp_double_(dest12, dest12, src);
+    _add_fp_double_(dest13, dest13, src); _add_fp_double_(dest14, dest14, src);
     _add_fp_double_(dest15, dest15, src);
 
-    _add_fp_double_(dest1, dest1, src);
-    _add_fp_double_(dest2, dest2, src);
-    _add_fp_double_(dest3, dest3, src);
-    _add_fp_double_(dest4, dest4, src);
-    _add_fp_double_(dest5, dest5, src);
-    _add_fp_double_(dest6, dest6, src);
-    _add_fp_double_(dest7, dest7, src);
-    _add_fp_double_(dest8, dest8, src);
-    _add_fp_double_(dest9, dest9, src);
-    _add_fp_double_(dest10, dest10, src);
-    _add_fp_double_(dest11, dest11, src);
-    _add_fp_double_(dest12, dest12, src);
-    _add_fp_double_(dest13, dest13, src);
-    _add_fp_double_(dest14, dest14, src);
+    _add_fp_double_(dest1, dest1, src);   _add_fp_double_(dest2, dest2, src);
+    _add_fp_double_(dest3, dest3, src);   _add_fp_double_(dest4, dest4, src);
+    _add_fp_double_(dest5, dest5, src);   _add_fp_double_(dest6, dest6, src);
+    _add_fp_double_(dest7, dest7, src);   _add_fp_double_(dest8, dest8, src);
+    _add_fp_double_(dest9, dest9, src);   _add_fp_double_(dest10, dest10, src);
+    _add_fp_double_(dest11, dest11, src); _add_fp_double_(dest12, dest12, src);
+    _add_fp_double_(dest13, dest13, src); _add_fp_double_(dest14, dest14, src);
     _add_fp_double_(dest15, dest15, src);
   }
 #ifdef __X86
@@ -505,36 +449,22 @@ static long peak_mul_single(long iterations) {
   register float dest15 = 789365;
 
   for (long i = 0; i < iterations; ++i) {
-    _mul_fp_single_(dest1,  src);
-    _mul_fp_single_(dest2,  src);
-    _mul_fp_single_(dest3,  src);
-    _mul_fp_single_(dest4,  src);
-    _mul_fp_single_(dest5,  src);
-    _mul_fp_single_(dest6,  src);
-    _mul_fp_single_(dest7,  src);
-    _mul_fp_single_(dest8,  src);
-    _mul_fp_single_(dest9,  src);
-    _mul_fp_single_(dest10, src);
-    _mul_fp_single_(dest11, src);
-    _mul_fp_single_(dest12, src);
-    _mul_fp_single_(dest13, src);
-    _mul_fp_single_(dest14, src);
+    _mul_fp_single_(dest1,  src); _mul_fp_single_(dest2,  src);
+    _mul_fp_single_(dest3,  src); _mul_fp_single_(dest4,  src);
+    _mul_fp_single_(dest5,  src); _mul_fp_single_(dest6,  src);
+    _mul_fp_single_(dest7,  src); _mul_fp_single_(dest8,  src);
+    _mul_fp_single_(dest9,  src); _mul_fp_single_(dest10, src);
+    _mul_fp_single_(dest11, src); _mul_fp_single_(dest12, src);
+    _mul_fp_single_(dest13, src); _mul_fp_single_(dest14, src);
     _mul_fp_single_(dest15, src);
 
-    _mul_fp_single_(dest1,  src);
-    _mul_fp_single_(dest2,  src);
-    _mul_fp_single_(dest3,  src);
-    _mul_fp_single_(dest4,  src);
-    _mul_fp_single_(dest5,  src);
-    _mul_fp_single_(dest6,  src);
-    _mul_fp_single_(dest7,  src);
-    _mul_fp_single_(dest8,  src);
-    _mul_fp_single_(dest9,  src);
-    _mul_fp_single_(dest10, src);
-    _mul_fp_single_(dest11, src);
-    _mul_fp_single_(dest12, src);
-    _mul_fp_single_(dest13, src);
-    _mul_fp_single_(dest14, src);
+    _mul_fp_single_(dest1,  src); _mul_fp_single_(dest2,  src);
+    _mul_fp_single_(dest3,  src); _mul_fp_single_(dest4,  src);
+    _mul_fp_single_(dest5,  src); _mul_fp_single_(dest6,  src);
+    _mul_fp_single_(dest7,  src); _mul_fp_single_(dest8,  src);
+    _mul_fp_single_(dest9,  src); _mul_fp_single_(dest10, src);
+    _mul_fp_single_(dest11, src); _mul_fp_single_(dest12, src);
+    _mul_fp_single_(dest13, src); _mul_fp_single_(dest14, src);
     _mul_fp_single_(dest15, src);
   }
   return 30;
@@ -561,36 +491,22 @@ static long peak_mul_double(long iterations) {
   register double dest15 = 789365;
 
   for (long i = 0; i < iterations; ++i) {
-    _mul_fp_double_(dest1,  src);
-    _mul_fp_double_(dest2,  src);
-    _mul_fp_double_(dest3,  src);
-    _mul_fp_double_(dest4,  src);
-    _mul_fp_double_(dest5,  src);
-    _mul_fp_double_(dest6,  src);
-    _mul_fp_double_(dest7,  src);
-    _mul_fp_double_(dest8,  src);
-    _mul_fp_double_(dest9,  src);
-    _mul_fp_double_(dest10, src);
-    _mul_fp_double_(dest11, src);
-    _mul_fp_double_(dest12, src);
-    _mul_fp_double_(dest13, src);
-    _mul_fp_double_(dest14, src);
+    _mul_fp_double_(dest1,  src); _mul_fp_double_(dest2,  src);
+    _mul_fp_double_(dest3,  src); _mul_fp_double_(dest4,  src);
+    _mul_fp_double_(dest5,  src); _mul_fp_double_(dest6,  src);
+    _mul_fp_double_(dest7,  src); _mul_fp_double_(dest8,  src);
+    _mul_fp_double_(dest9,  src); _mul_fp_double_(dest10, src);
+    _mul_fp_double_(dest11, src); _mul_fp_double_(dest12, src);
+    _mul_fp_double_(dest13, src); _mul_fp_double_(dest14, src);
     _mul_fp_double_(dest15, src);
 
-    _mul_fp_double_(dest1,  src);
-    _mul_fp_double_(dest2,  src);
-    _mul_fp_double_(dest3,  src);
-    _mul_fp_double_(dest4,  src);
-    _mul_fp_double_(dest5,  src);
-    _mul_fp_double_(dest6,  src);
-    _mul_fp_double_(dest7,  src);
-    _mul_fp_double_(dest8,  src);
-    _mul_fp_double_(dest9,  src);
-    _mul_fp_double_(dest10, src);
-    _mul_fp_double_(dest11, src);
-    _mul_fp_double_(dest12, src);
-    _mul_fp_double_(dest13, src);
-    _mul_fp_double_(dest14, src);
+    _mul_fp_double_(dest1,  src); _mul_fp_double_(dest2,  src);
+    _mul_fp_double_(dest3,  src); _mul_fp_double_(dest4,  src);
+    _mul_fp_double_(dest5,  src); _mul_fp_double_(dest6,  src);
+    _mul_fp_double_(dest7,  src); _mul_fp_double_(dest8,  src);
+    _mul_fp_double_(dest9,  src); _mul_fp_double_(dest10, src);
+    _mul_fp_double_(dest11, src); _mul_fp_double_(dest12, src);
+    _mul_fp_double_(dest13, src); _mul_fp_double_(dest14, src);
     _mul_fp_double_(dest15, src);
   }
   return 30;
@@ -637,36 +553,22 @@ static long peak_redosum_single(long iterations) {
 #endif
 
   for (long i = 0; i < iterations; ++i) {
-    _redosum_fp_single_(dest1, src);
-    _redosum_fp_single_(dest2, src);
-    _redosum_fp_single_(dest3, src);
-    _redosum_fp_single_(dest4, src);
-    _redosum_fp_single_(dest5, src);
-    _redosum_fp_single_(dest6, src);
-    _redosum_fp_single_(dest7, src);
-    _redosum_fp_single_(dest8, src);
-    _redosum_fp_single_(dest9, src);
-    _redosum_fp_single_(dest10, src);
-    _redosum_fp_single_(dest11, src);
-    _redosum_fp_single_(dest12, src);
-    _redosum_fp_single_(dest13, src);
-    _redosum_fp_single_(dest14, src);
+    _redosum_fp_single_(dest1, src);  _redosum_fp_single_(dest2, src);
+    _redosum_fp_single_(dest3, src);  _redosum_fp_single_(dest4, src);
+    _redosum_fp_single_(dest5, src);  _redosum_fp_single_(dest6, src);
+    _redosum_fp_single_(dest7, src);  _redosum_fp_single_(dest8, src);
+    _redosum_fp_single_(dest9, src);  _redosum_fp_single_(dest10, src);
+    _redosum_fp_single_(dest11, src); _redosum_fp_single_(dest12, src);
+    _redosum_fp_single_(dest13, src); _redosum_fp_single_(dest14, src);
     _redosum_fp_single_(dest15, src);
 
-    _redosum_fp_single_(dest1, src);
-    _redosum_fp_single_(dest2, src);
-    _redosum_fp_single_(dest3, src);
-    _redosum_fp_single_(dest4, src);
-    _redosum_fp_single_(dest5, src);
-    _redosum_fp_single_(dest6, src);
-    _redosum_fp_single_(dest7, src);
-    _redosum_fp_single_(dest8, src);
-    _redosum_fp_single_(dest9, src);
-    _redosum_fp_single_(dest10, src);
-    _redosum_fp_single_(dest11, src);
-    _redosum_fp_single_(dest12, src);
-    _redosum_fp_single_(dest13, src);
-    _redosum_fp_single_(dest14, src);
+    _redosum_fp_single_(dest1, src);  _redosum_fp_single_(dest2, src);
+    _redosum_fp_single_(dest3, src);  _redosum_fp_single_(dest4, src);
+    _redosum_fp_single_(dest5, src);  _redosum_fp_single_(dest6, src);
+    _redosum_fp_single_(dest7, src);  _redosum_fp_single_(dest8, src);
+    _redosum_fp_single_(dest9, src);  _redosum_fp_single_(dest10, src);
+    _redosum_fp_single_(dest11, src); _redosum_fp_single_(dest12, src);
+    _redosum_fp_single_(dest13, src); _redosum_fp_single_(dest14, src);
     _redosum_fp_single_(dest15, src);
   }
 #ifdef __X86
@@ -749,36 +651,22 @@ static long peak_redosum_double(long iterations) {
 #endif
 
   for (long i = 0; i < iterations; ++i) {
-    _redosum_fp_double_(dest1, src);
-    _redosum_fp_double_(dest2, src);
-    _redosum_fp_double_(dest3, src);
-    _redosum_fp_double_(dest4, src);
-    _redosum_fp_double_(dest5, src);
-    _redosum_fp_double_(dest6, src);
-    _redosum_fp_double_(dest7, src);
-    _redosum_fp_double_(dest8, src);
-    _redosum_fp_double_(dest9, src);
-    _redosum_fp_double_(dest10, src);
-    _redosum_fp_double_(dest11, src);
-    _redosum_fp_double_(dest12, src);
-    _redosum_fp_double_(dest13, src);
-    _redosum_fp_double_(dest14, src);
+    _redosum_fp_double_(dest1, src);  _redosum_fp_double_(dest2, src);
+    _redosum_fp_double_(dest3, src);  _redosum_fp_double_(dest4, src);
+    _redosum_fp_double_(dest5, src);  _redosum_fp_double_(dest6, src);
+    _redosum_fp_double_(dest7, src);  _redosum_fp_double_(dest8, src);
+    _redosum_fp_double_(dest9, src);  _redosum_fp_double_(dest10, src);
+    _redosum_fp_double_(dest11, src); _redosum_fp_double_(dest12, src);
+    _redosum_fp_double_(dest13, src); _redosum_fp_double_(dest14, src);
     _redosum_fp_double_(dest15, src);
 
-    _redosum_fp_double_(dest1, src);
-    _redosum_fp_double_(dest2, src);
-    _redosum_fp_double_(dest3, src);
-    _redosum_fp_double_(dest4, src);
-    _redosum_fp_double_(dest5, src);
-    _redosum_fp_double_(dest6, src);
-    _redosum_fp_double_(dest7, src);
-    _redosum_fp_double_(dest8, src);
-    _redosum_fp_double_(dest9, src);
-    _redosum_fp_double_(dest10, src);
-    _redosum_fp_double_(dest11, src);
-    _redosum_fp_double_(dest12, src);
-    _redosum_fp_double_(dest13, src);
-    _redosum_fp_double_(dest14, src);
+    _redosum_fp_double_(dest1, src);  _redosum_fp_double_(dest2, src);
+    _redosum_fp_double_(dest3, src);  _redosum_fp_double_(dest4, src);
+    _redosum_fp_double_(dest5, src);  _redosum_fp_double_(dest6, src);
+    _redosum_fp_double_(dest7, src);  _redosum_fp_double_(dest8, src);
+    _redosum_fp_double_(dest9, src);  _redosum_fp_double_(dest10, src);
+    _redosum_fp_double_(dest11, src); _redosum_fp_double_(dest12, src);
+    _redosum_fp_double_(dest13, src); _redosum_fp_double_(dest14, src);
     _redosum_fp_double_(dest15, src);
   }
 #ifdef __X86
@@ -841,36 +729,22 @@ static long peak_div_single(long iterations) {
   register float dest15 = 789365;
 
   for (long i = 0; i < iterations; ++i) {
-    _div_fp_single_(dest1,  dest1,  src);
-    _div_fp_single_(dest2,  dest2,  src);
-    _div_fp_single_(dest3,  dest3,  src);
-    _div_fp_single_(dest4,  dest4,  src);
-    _div_fp_single_(dest5,  dest5,  src);
-    _div_fp_single_(dest6,  dest6,  src);
-    _div_fp_single_(dest7,  dest7,  src);
-    _div_fp_single_(dest8,  dest8,  src);
-    _div_fp_single_(dest9,  dest9,  src);
-    _div_fp_single_(dest10, dest10, src);
-    _div_fp_single_(dest11, dest11, src);
-    _div_fp_single_(dest12, dest12, src);
-    _div_fp_single_(dest13, dest13, src);
-    _div_fp_single_(dest14, dest14, src);
+    _div_fp_single_(dest1,  dest1,  src); _div_fp_single_(dest2,  dest2,  src);
+    _div_fp_single_(dest3,  dest3,  src); _div_fp_single_(dest4,  dest4,  src);
+    _div_fp_single_(dest5,  dest5,  src); _div_fp_single_(dest6,  dest6,  src);
+    _div_fp_single_(dest7,  dest7,  src); _div_fp_single_(dest8,  dest8,  src);
+    _div_fp_single_(dest9,  dest9,  src); _div_fp_single_(dest10, dest10, src);
+    _div_fp_single_(dest11, dest11, src); _div_fp_single_(dest12, dest12, src);
+    _div_fp_single_(dest13, dest13, src); _div_fp_single_(dest14, dest14, src);
     _div_fp_single_(dest15, dest15, src);
 
-    _div_fp_single_(dest1,  dest1,  src);
-    _div_fp_single_(dest2,  dest2,  src);
-    _div_fp_single_(dest3,  dest3,  src);
-    _div_fp_single_(dest4,  dest4,  src);
-    _div_fp_single_(dest5,  dest5,  src);
-    _div_fp_single_(dest6,  dest6,  src);
-    _div_fp_single_(dest7,  dest7,  src);
-    _div_fp_single_(dest8,  dest8,  src);
-    _div_fp_single_(dest9,  dest9,  src);
-    _div_fp_single_(dest10, dest10, src);
-    _div_fp_single_(dest11, dest11, src);
-    _div_fp_single_(dest12, dest12, src);
-    _div_fp_single_(dest13, dest13, src);
-    _div_fp_single_(dest14, dest14, src);
+    _div_fp_single_(dest1,  dest1,  src); _div_fp_single_(dest2,  dest2,  src);
+    _div_fp_single_(dest3,  dest3,  src); _div_fp_single_(dest4,  dest4,  src);
+    _div_fp_single_(dest5,  dest5,  src); _div_fp_single_(dest6,  dest6,  src);
+    _div_fp_single_(dest7,  dest7,  src); _div_fp_single_(dest8,  dest8,  src);
+    _div_fp_single_(dest9,  dest9,  src); _div_fp_single_(dest10, dest10, src);
+    _div_fp_single_(dest11, dest11, src); _div_fp_single_(dest12, dest12, src);
+    _div_fp_single_(dest13, dest13, src); _div_fp_single_(dest14, dest14, src);
     _div_fp_single_(dest15, dest15, src);
   }
   return 30;
@@ -897,36 +771,22 @@ static long peak_div_double(long iterations) {
   register double dest15 = 789365;
 
   for (long i = 0; i < iterations; ++i) {
-    _div_fp_double_(dest1,  dest1,  src);
-    _div_fp_double_(dest2,  dest2,  src);
-    _div_fp_double_(dest3,  dest3,  src);
-    _div_fp_double_(dest4,  dest4,  src);
-    _div_fp_double_(dest5,  dest5,  src);
-    _div_fp_double_(dest6,  dest6,  src);
-    _div_fp_double_(dest7,  dest7,  src);
-    _div_fp_double_(dest8,  dest8,  src);
-    _div_fp_double_(dest9,  dest9,  src);
-    _div_fp_double_(dest10, dest10, src);
-    _div_fp_double_(dest11, dest11, src);
-    _div_fp_double_(dest12, dest12, src);
-    _div_fp_double_(dest13, dest13, src);
-    _div_fp_double_(dest14, dest14, src);
+    _div_fp_double_(dest1,  dest1,  src); _div_fp_double_(dest2,  dest2,  src);
+    _div_fp_double_(dest3,  dest3,  src); _div_fp_double_(dest4,  dest4,  src);
+    _div_fp_double_(dest5,  dest5,  src); _div_fp_double_(dest6,  dest6,  src);
+    _div_fp_double_(dest7,  dest7,  src); _div_fp_double_(dest8,  dest8,  src);
+    _div_fp_double_(dest9,  dest9,  src); _div_fp_double_(dest10, dest10, src);
+    _div_fp_double_(dest11, dest11, src); _div_fp_double_(dest12, dest12, src);
+    _div_fp_double_(dest13, dest13, src); _div_fp_double_(dest14, dest14, src);
     _div_fp_double_(dest15, dest15, src);
 
-    _div_fp_double_(dest1,  dest1,  src);
-    _div_fp_double_(dest2,  dest2,  src);
-    _div_fp_double_(dest3,  dest3,  src);
-    _div_fp_double_(dest4,  dest4,  src);
-    _div_fp_double_(dest5,  dest5,  src);
-    _div_fp_double_(dest6,  dest6,  src);
-    _div_fp_double_(dest7,  dest7,  src);
-    _div_fp_double_(dest8,  dest8,  src);
-    _div_fp_double_(dest9,  dest9,  src);
-    _div_fp_double_(dest10, dest10, src);
-    _div_fp_double_(dest11, dest11, src);
-    _div_fp_double_(dest12, dest12, src);
-    _div_fp_double_(dest13, dest13, src);
-    _div_fp_double_(dest14, dest14, src);
+    _div_fp_double_(dest1,  dest1,  src); _div_fp_double_(dest2,  dest2,  src);
+    _div_fp_double_(dest3,  dest3,  src); _div_fp_double_(dest4,  dest4,  src);
+    _div_fp_double_(dest5,  dest5,  src); _div_fp_double_(dest6,  dest6,  src);
+    _div_fp_double_(dest7,  dest7,  src); _div_fp_double_(dest8,  dest8,  src);
+    _div_fp_double_(dest9,  dest9,  src); _div_fp_double_(dest10, dest10, src);
+    _div_fp_double_(dest11, dest11, src); _div_fp_double_(dest12, dest12, src);
+    _div_fp_double_(dest13, dest13, src); _div_fp_double_(dest14, dest14, src);
     _div_fp_double_(dest15, dest15, src);
   }
   return 30;
@@ -1492,39 +1352,23 @@ static long peak_fsw_single(long iterations) {
   float src = 65456.0f;
   float buf[32] = {0};
   for (long i = 0; i < iterations; ++i) {
-    _fsw_fp_single_(&buf[0], src);
-    _fsw_fp_single_(&buf[1], src);
-    _fsw_fp_single_(&buf[2], src);
-    _fsw_fp_single_(&buf[3], src);
-    _fsw_fp_single_(&buf[4], src);
-    _fsw_fp_single_(&buf[5], src);
-    _fsw_fp_single_(&buf[6], src);
-    _fsw_fp_single_(&buf[7], src);
-    _fsw_fp_single_(&buf[8], src);
-    _fsw_fp_single_(&buf[9], src);
-    _fsw_fp_single_(&buf[10], src);
-    _fsw_fp_single_(&buf[11], src);
-    _fsw_fp_single_(&buf[12], src);
-    _fsw_fp_single_(&buf[13], src);
+    _fsw_fp_single_(&buf[0], src);  _fsw_fp_single_(&buf[1], src);
+    _fsw_fp_single_(&buf[2], src);  _fsw_fp_single_(&buf[3], src);
+    _fsw_fp_single_(&buf[4], src);  _fsw_fp_single_(&buf[5], src);
+    _fsw_fp_single_(&buf[6], src);  _fsw_fp_single_(&buf[7], src);
+    _fsw_fp_single_(&buf[8], src);  _fsw_fp_single_(&buf[9], src);
+    _fsw_fp_single_(&buf[10], src); _fsw_fp_single_(&buf[11], src);
+    _fsw_fp_single_(&buf[12], src); _fsw_fp_single_(&buf[13], src);
     _fsw_fp_single_(&buf[14], src);
-    _fsw_fp_single_(&buf[15], src);
 
-    _fsw_fp_single_(&buf[0], src);
-    _fsw_fp_single_(&buf[1], src);
-    _fsw_fp_single_(&buf[2], src);
-    _fsw_fp_single_(&buf[3], src);
-    _fsw_fp_single_(&buf[4], src);
-    _fsw_fp_single_(&buf[5], src);
-    _fsw_fp_single_(&buf[6], src);
-    _fsw_fp_single_(&buf[7], src);
-    _fsw_fp_single_(&buf[8], src);
-    _fsw_fp_single_(&buf[9], src);
-    _fsw_fp_single_(&buf[10], src);
-    _fsw_fp_single_(&buf[11], src);
-    _fsw_fp_single_(&buf[12], src);
-    _fsw_fp_single_(&buf[13], src);
+    _fsw_fp_single_(&buf[0], src);  _fsw_fp_single_(&buf[1], src);
+    _fsw_fp_single_(&buf[2], src);  _fsw_fp_single_(&buf[3], src);
+    _fsw_fp_single_(&buf[4], src);  _fsw_fp_single_(&buf[5], src);
+    _fsw_fp_single_(&buf[6], src);  _fsw_fp_single_(&buf[7], src);
+    _fsw_fp_single_(&buf[8], src);  _fsw_fp_single_(&buf[9], src);
+    _fsw_fp_single_(&buf[10], src); _fsw_fp_single_(&buf[11], src);
+    _fsw_fp_single_(&buf[12], src); _fsw_fp_single_(&buf[13], src);
     _fsw_fp_single_(&buf[14], src);
-    _fsw_fp_single_(&buf[15], src);
   }
   volatile float sink = buf[0] + buf[4] + buf[8] + buf[12];
   (void)sink;
@@ -1536,39 +1380,23 @@ static long peak_fsw_double(long iterations) {
   double src = 98765.0;
   double buf[32] = {0};
   for (long i = 0; i < iterations; ++i) {
-    _fsw_fp_double_(&buf[0], src);
-    _fsw_fp_double_(&buf[1], src);
-    _fsw_fp_double_(&buf[2], src);
-    _fsw_fp_double_(&buf[3], src);
-    _fsw_fp_double_(&buf[4], src);
-    _fsw_fp_double_(&buf[5], src);
-    _fsw_fp_double_(&buf[6], src);
-    _fsw_fp_double_(&buf[7], src);
-    _fsw_fp_double_(&buf[8], src);
-    _fsw_fp_double_(&buf[9], src);
-    _fsw_fp_double_(&buf[10], src);
-    _fsw_fp_double_(&buf[11], src);
-    _fsw_fp_double_(&buf[12], src);
-    _fsw_fp_double_(&buf[13], src);
+    _fsw_fp_double_(&buf[0], src);  _fsw_fp_double_(&buf[1], src);
+    _fsw_fp_double_(&buf[2], src);  _fsw_fp_double_(&buf[3], src);
+    _fsw_fp_double_(&buf[4], src);  _fsw_fp_double_(&buf[5], src);
+    _fsw_fp_double_(&buf[6], src);  _fsw_fp_double_(&buf[7], src);
+    _fsw_fp_double_(&buf[8], src);  _fsw_fp_double_(&buf[9], src);
+    _fsw_fp_double_(&buf[10], src); _fsw_fp_double_(&buf[11], src);
+    _fsw_fp_double_(&buf[12], src); _fsw_fp_double_(&buf[13], src);
     _fsw_fp_double_(&buf[14], src);
-    _fsw_fp_double_(&buf[15], src);
 
-    _fsw_fp_double_(&buf[0], src);
-    _fsw_fp_double_(&buf[1], src);
-    _fsw_fp_double_(&buf[2], src);
-    _fsw_fp_double_(&buf[3], src);
-    _fsw_fp_double_(&buf[4], src);
-    _fsw_fp_double_(&buf[5], src);
-    _fsw_fp_double_(&buf[6], src);
-    _fsw_fp_double_(&buf[7], src);
-    _fsw_fp_double_(&buf[8], src);
-    _fsw_fp_double_(&buf[9], src);
-    _fsw_fp_double_(&buf[10], src);
-    _fsw_fp_double_(&buf[11], src);
-    _fsw_fp_double_(&buf[12], src);
-    _fsw_fp_double_(&buf[13], src);
+    _fsw_fp_double_(&buf[0], src);  _fsw_fp_double_(&buf[1], src);
+    _fsw_fp_double_(&buf[2], src);  _fsw_fp_double_(&buf[3], src);
+    _fsw_fp_double_(&buf[4], src);  _fsw_fp_double_(&buf[5], src);
+    _fsw_fp_double_(&buf[6], src);  _fsw_fp_double_(&buf[7], src);
+    _fsw_fp_double_(&buf[8], src);  _fsw_fp_double_(&buf[9], src);
+    _fsw_fp_double_(&buf[10], src); _fsw_fp_double_(&buf[11], src);
+    _fsw_fp_double_(&buf[12], src); _fsw_fp_double_(&buf[13], src);
     _fsw_fp_double_(&buf[14], src);
-    _fsw_fp_double_(&buf[15], src);
   }
   volatile double sink = buf[0] + buf[4] + buf[8] + buf[12];
   (void)sink;

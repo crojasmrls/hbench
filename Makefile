@@ -259,13 +259,13 @@ build_dir = $(src_dir)/build
 
 #-----------------LOAD (flw, fld, lw, ld, vle32, vle64)--------------
 #FLOATMEMREAD
-bmarks +=	\
+#bmarks +=	\
 	peak-load-scalar-fp32  \
 	lat-load-scalar-fp32   \
 	peak-load-scalar-fp64  \
 	lat-load-scalar-fp64   \
 #MEMREAD
-bmarks +=	\
+#bmarks +=	\
 	peak-load-scalar-int32  \
 	lat-load-scalar-int32   \
 	peak-load-scalar-int64  \
@@ -438,7 +438,8 @@ rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)
 	$(filter %vmv_sx-sew32,$(bmarks)) $(filter %vmv_sx-sew64,$(bmarks)) \
 	$(filter %vfmv_fs-fp32,$(bmarks)) $(filter %vfmv_fs-fp64,$(bmarks)) \
 	$(filter %vmv_vi-sew32,$(bmarks)) $(filter %vmv_vi-sew64,$(bmarks)) \
-	$(filter %vmv1r_v,$(bmarks))
+	$(filter %vmv1r_v,$(bmarks)) \
+	peak-load-vector-e32 lat-load-vector-e32 peak-load-vector-e64 lat-load-vector-e64
 
 # add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
 $(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)
