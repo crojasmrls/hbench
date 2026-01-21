@@ -120,4 +120,24 @@
         : [src1] "vr"(source_1));                                              \
   })
 
+// ************ Load stride (vector implementation, fp32): dest = *src *********
+#define _RVV_vle_e32_(destination, source_1)                                   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vle32.v %[dest], (%[src]) \n\t"                                       \
+        : [dest] "=vr"(destination)                                            \
+        : [src] "r"(source_1)                                                  \
+        : "memory");                                                           \
+  })
+
+// *********** Load stride (vector implementation, fp64): dest = *src **********
+#define _RVV_vle_e64_(destination, source_1)                                   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vle64.v %[dest], (%[src]) \n\t"                                       \
+        : [dest] "=vr"(destination)                                            \
+        : [src] "r"(source_1)                                                  \
+        : "memory");                                                           \
+  })
+
 #endif // __ASM_RISCV_H

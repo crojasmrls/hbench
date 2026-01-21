@@ -357,6 +357,16 @@
         :);                                                 /* clobbered  */   \
   })
 
+// ************* Load (scalar implementation, int32): dest = *src **************
+#define _ld_4_bytes_(destination, source_1)                                    \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "lw %[dest], 0(%[src1]) \n\t"                                          \
+        : [dest] "+r"(destination)                          /* output     */   \
+        : [src1] "r"(source_1)                                /* input     */  \
+        :);                                                 /* clobbered  */   \
+  })
+
 // *****************************************************************************
 
 #ifndef __MAGICS_H

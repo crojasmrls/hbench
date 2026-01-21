@@ -224,7 +224,7 @@ build_dir = $(src_dir)/build
 	peak-div-scalar-int64  \
 	lat-div-scalar-int64   \
 # SIMDDIVOP
-bmarks +=	\
+#bmarks +=	\
 	peak-div-vector-int32  \
 	lat-div-vector-int32   \
 	peak-div-vector-int64  \
@@ -257,17 +257,25 @@ bmarks +=	\
 	peak-vsll_vi-vector-int64  \
 	lat-vsll_vi-vector-int64   \
 
-#--------------------------VLE (vle64.v, vlse64.v)-------------------
-# SIMDUNITSTRIDELOADOP
-#bmarks +=	\
-	peak-vle-scalar-fp32  \
-	peak-vle-vector-fp32  \
-	lat-vle-scalar-fp32   \
-	lat-vle-vector-fp32   \
-	peak-vle-scalar-fp64  \
-	peak-vle-vector-fp64  \
-	lat-vle-scalar-fp64   \
-	lat-vle-vector-fp64   \
+#-----------------LOAD (flw, fld, lw, ld, vle32, vle64)--------------
+#FLOATMEMREAD
+bmarks +=	\
+	peak-load-scalar-fp32  \
+	lat-load-scalar-fp32   \
+	peak-load-scalar-fp64  \
+	lat-load-scalar-fp64   \
+#MEMREAD
+bmarks +=	\
+	peak-load-scalar-int32  \
+	lat-load-scalar-int32   \
+	peak-load-scalar-int64  \
+	lat-load-scalar-int64   \
+#SIMDUNITSTRIDELOADOP
+bmarks +=	\
+	peak-load-vector-e32  \
+	lat-load-vector-e32   \
+	peak-load-vector-e64  \
+	lat-load-vector-e64   \
 
 # ---------------------------AND-------------------------------------
 # ALUOP
@@ -283,16 +291,7 @@ bmarks +=	\
 	peak-and-vector-int64  \
 	lat-and-vector-int64   \
 
-# SIMDSTRIDEDLOADOP
-#bmarks  +=      \
-	peak-flw-scalar-fp32  \
-	peak-flw-vector-fp32  \
-	lat-flw-scalar-fp32   \
-	lat-flw-vector-fp32   \
-	peak-flw-scalar-fp64  \
-	peak-flw-vector-fp64  \
-	lat-flw-scalar-fp64   \
-	lat-flw-vector-fp64   \
+
 
 # SIMDSTRIDEDSTOREOP
 #bmarks  +=      \

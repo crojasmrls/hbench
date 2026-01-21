@@ -95,16 +95,6 @@
         : "memory");                                                           \
   })
 
-// ************ Load stride (vector implementation, fp32): dest = *src *********
-#define _RVV_flw_fp_single_(destination, source_1)                             \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vle32.v %[dest], (%[src]) \n\t"                                       \
-        : [dest] "=vr"(destination)                                            \
-        : [src] "r"(source_1)                                                  \
-        : "memory");                                                           \
-  })
-
 // ************ Store stride (scalar implementation, fp32): *dest = src ********
 #define _fsw_fp_single_(destination, source_1)                                 \
   ({                                                                           \
@@ -311,16 +301,6 @@
     __asm__ __volatile__(                                                      \
         "fld %[dest], 0(%[src]) \n\t"                                          \
         : [dest] "=f"(destination)                                             \
-        : [src] "r"(source_1)                                                  \
-        : "memory");                                                           \
-  })
-
-// *********** Load stride (vector implementation, fp64): dest = *src **********
-#define _RVV_flw_fp_double_(destination, source_1)                             \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vle64.v %[dest], (%[src]) \n\t"                                       \
-        : [dest] "=vr"(destination)                                            \
         : [src] "r"(source_1)                                                  \
         : "memory");                                                           \
   })

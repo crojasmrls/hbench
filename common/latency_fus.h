@@ -67,3 +67,5 @@ static long lat_vsetvl_e64(long iterations) {
   }
   return 30;
 }
+
+#endif // __LATENCY_FUS_H
