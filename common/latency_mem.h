@@ -2,6 +2,7 @@
 #define __LATENCY_MEM_H
 
 #include <stdint.h>
+#include "cache_lat_dataset.h"
 
 #if defined(__X86)
 #include "asm_x86_fp.h"
@@ -21,15 +22,15 @@
 static long lat_move_fp_single(long iterations) {
   register float src = 65456;
 
-  register float dest1 = 654;
-  register float dest2 = 456;
-  register float dest3 = 123;
-  register float dest4 = 852;
-  register float dest5 = 478;
-  register float dest6 = 196;
-  register float dest7 = 798;
-  register float dest8 = 4156;
-  register float dest9 = 1223;
+  register float dest1  = 654;
+  register float dest2  = 456;
+  register float dest3  = 123;
+  register float dest4  = 852;
+  register float dest5  = 478;
+  register float dest6  = 196;
+  register float dest7  = 798;
+  register float dest8  = 4156;
+  register float dest9  = 1223;
   register float dest10 = 789;
   register float dest11 = 457;
   register float dest12 = 7893;
@@ -63,15 +64,15 @@ static long lat_move_fp_single(long iterations) {
 static long lat_move_fp_double(long iterations) {
   register double src = 65456;
 
-  register double dest1 = 654;
-  register double dest2 = 456;
-  register double dest3 = 123;
-  register double dest4 = 852;
-  register double dest5 = 478;
-  register double dest6 = 196;
-  register double dest7 = 798;
-  register double dest8 = 4156;
-  register double dest9 = 1223;
+  register double dest1  = 654;
+  register double dest2  = 456;
+  register double dest3  = 123;
+  register double dest4  = 852;
+  register double dest5  = 478;
+  register double dest6  = 196;
+  register double dest7  = 798;
+  register double dest8  = 4156;
+  register double dest9  = 1223;
   register double dest10 = 789;
   register double dest11 = 457;
   register double dest12 = 7893;
@@ -250,161 +251,213 @@ static long lat_load_int64(long iterations) {
 }
 
 // load (vector, E32)
-static long lat_load_vector_e32(long iterations) {
+static long lat_load_vector_e32(long iterations, data_t *C) {
+  register data_t address1 = C[0];
+  register data_t address2 = C[1];
+  register data_t address3 = C[2];
+  register data_t address4 = C[3];
+  register data_t address5 = C[4];
+  register data_t address6 = C[5];
+  register data_t address7 = C[6];
+
+  register data_t address8  = C[7];
+  register data_t address9  = C[8];
+  register data_t address10 = C[9];
+  register data_t address11 = C[10];
+  register data_t address12 = C[11];
+  register data_t address13 = C[12];
+  register data_t address14 = C[13];
+  register data_t address15 = C[14];
+
 #if defined(__X86)
-  static const float data[64] = {
-      0.0f,  1.0f,  2.0f,  3.0f,  4.0f,  5.0f,  6.0f,  7.0f,
-      8.0f,  9.0f,  10.0f, 11.0f, 12.0f, 13.0f, 14.0f, 15.0f,
-      16.0f, 17.0f, 18.0f, 19.0f, 20.0f, 21.0f, 22.0f, 23.0f,
-      24.0f, 25.0f, 26.0f, 27.0f, 28.0f, 29.0f, 30.0f, 31.0f,
-      32.0f, 33.0f, 34.0f, 35.0f, 36.0f, 37.0f, 38.0f, 39.0f,
-      40.0f, 41.0f, 42.0f, 43.0f, 44.0f, 45.0f, 46.0f, 47.0f,
-      48.0f, 49.0f, 50.0f, 51.0f, 52.0f, 53.0f, 54.0f, 55.0f,
-      56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
   __m256 dest = _mm256_setzero_ps();
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _AVX2_vle_e32_(dest, &data[0]);  _AVX2_vle_e32_(dest, &data[1]);
-    _AVX2_vle_e32_(dest, &data[2]);  _AVX2_vle_e32_(dest, &data[3]);
-    _AVX2_vle_e32_(dest, &data[4]);  _AVX2_vle_e32_(dest, &data[5]);
-    _AVX2_vle_e32_(dest, &data[6]);  _AVX2_vle_e32_(dest, &data[7]);
-    _AVX2_vle_e32_(dest, &data[8]);  _AVX2_vle_e32_(dest, &data[9]);
-    _AVX2_vle_e32_(dest, &data[10]); _AVX2_vle_e32_(dest, &data[11]);
-    _AVX2_vle_e32_(dest, &data[12]); _AVX2_vle_e32_(dest, &data[13]);
-    _AVX2_vle_e32_(dest, &data[14]);
+    _AVX2_vle_e32_(dest, (const float *)address1);
+    _AVX2_vle_e32_(dest, (const float *)address2);
+    _AVX2_vle_e32_(dest, (const float *)address3);
+    _AVX2_vle_e32_(dest, (const float *)address4);
+    _AVX2_vle_e32_(dest, (const float *)address5);
+    _AVX2_vle_e32_(dest, (const float *)address6);
+    _AVX2_vle_e32_(dest, (const float *)address7);
+    _AVX2_vle_e32_(dest, (const float *)address8);
+    _AVX2_vle_e32_(dest, (const float *)address9);
+    _AVX2_vle_e32_(dest, (const float *)address10);
+    _AVX2_vle_e32_(dest, (const float *)address11);
+    _AVX2_vle_e32_(dest, (const float *)address12);
+    _AVX2_vle_e32_(dest, (const float *)address13);
+    _AVX2_vle_e32_(dest, (const float *)address14);
+    _AVX2_vle_e32_(dest, (const float *)address15);
 
-    _AVX2_vle_e32_(dest, &data[0]);  _AVX2_vle_e32_(dest, &data[1]);
-    _AVX2_vle_e32_(dest, &data[2]);  _AVX2_vle_e32_(dest, &data[3]);
-    _AVX2_vle_e32_(dest, &data[4]);  _AVX2_vle_e32_(dest, &data[5]);
-    _AVX2_vle_e32_(dest, &data[6]);  _AVX2_vle_e32_(dest, &data[7]);
-    _AVX2_vle_e32_(dest, &data[8]);  _AVX2_vle_e32_(dest, &data[9]);
-    _AVX2_vle_e32_(dest, &data[10]); _AVX2_vle_e32_(dest, &data[11]);
-    _AVX2_vle_e32_(dest, &data[12]); _AVX2_vle_e32_(dest, &data[13]);
-    _AVX2_vle_e32_(dest, &data[14]);
+    _AVX2_vle_e32_(dest, (const float *)address1);
+    _AVX2_vle_e32_(dest, (const float *)address2);
+    _AVX2_vle_e32_(dest, (const float *)address3);
+    _AVX2_vle_e32_(dest, (const float *)address4);
+    _AVX2_vle_e32_(dest, (const float *)address5);
+    _AVX2_vle_e32_(dest, (const float *)address6);
+    _AVX2_vle_e32_(dest, (const float *)address7);
+    _AVX2_vle_e32_(dest, (const float *)address8);
+    _AVX2_vle_e32_(dest, (const float *)address9);
+    _AVX2_vle_e32_(dest, (const float *)address10);
+    _AVX2_vle_e32_(dest, (const float *)address11);
+    _AVX2_vle_e32_(dest, (const float *)address12);
+    _AVX2_vle_e32_(dest, (const float *)address13);
+    _AVX2_vle_e32_(dest, (const float *)address14);
+    _AVX2_vle_e32_(dest, (const float *)address15);
   }
-
   volatile __m256 sink = dest;
   (void)sink;
   return 30;
 #elif defined(__RISCV) && defined(USE_RVV)
   size_t vl = __riscv_vsetvlmax_e32m1();
   (void)vl;
-  static const float data[64] = {
-      0.0f,  1.0f,  2.0f,  3.0f,  4.0f,  5.0f,  6.0f,  7.0f,
-      8.0f,  9.0f,  10.0f, 11.0f, 12.0f, 13.0f, 14.0f, 15.0f,
-      16.0f, 17.0f, 18.0f, 19.0f, 20.0f, 21.0f, 22.0f, 23.0f,
-      24.0f, 25.0f, 26.0f, 27.0f, 28.0f, 29.0f, 30.0f, 31.0f,
-      32.0f, 33.0f, 34.0f, 35.0f, 36.0f, 37.0f, 38.0f, 39.0f,
-      40.0f, 41.0f, 42.0f, 43.0f, 44.0f, 45.0f, 46.0f, 47.0f,
-      48.0f, 49.0f, 50.0f, 51.0f, 52.0f, 53.0f, 54.0f, 55.0f,
-      56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
   vfloat32m1_t dest = __riscv_vfmv_v_f_f32m1(0.0f, vl);
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e32_(dest, &data[0]);  _RVV_vle_e32_(dest, &data[1]);
-    _RVV_vle_e32_(dest, &data[2]);  _RVV_vle_e32_(dest, &data[3]);
-    _RVV_vle_e32_(dest, &data[4]);  _RVV_vle_e32_(dest, &data[5]);
-    _RVV_vle_e32_(dest, &data[6]);  _RVV_vle_e32_(dest, &data[7]);
-    _RVV_vle_e32_(dest, &data[8]);  _RVV_vle_e32_(dest, &data[9]);
-    _RVV_vle_e32_(dest, &data[10]); _RVV_vle_e32_(dest, &data[11]);
-    _RVV_vle_e32_(dest, &data[12]); _RVV_vle_e32_(dest, &data[13]);
-    _RVV_vle_e32_(dest, &data[14]);
+    _RVV_vle_e32_(dest, (const float *)address1);
+    _RVV_vle_e32_(dest, (const float *)address2);
+    _RVV_vle_e32_(dest, (const float *)address3);
+    _RVV_vle_e32_(dest, (const float *)address4);
+    _RVV_vle_e32_(dest, (const float *)address5);
+    _RVV_vle_e32_(dest, (const float *)address6);
+    _RVV_vle_e32_(dest, (const float *)address7);
+    _RVV_vle_e32_(dest, (const float *)address8);
+    _RVV_vle_e32_(dest, (const float *)address9);
+    _RVV_vle_e32_(dest, (const float *)address10);
+    _RVV_vle_e32_(dest, (const float *)address11);
+    _RVV_vle_e32_(dest, (const float *)address12);
+    _RVV_vle_e32_(dest, (const float *)address13);
+    _RVV_vle_e32_(dest, (const float *)address14);
+    _RVV_vle_e32_(dest, (const float *)address15);
 
-    _RVV_vle_e32_(dest, &data[0]);  _RVV_vle_e32_(dest, &data[1]);
-    _RVV_vle_e32_(dest, &data[2]);  _RVV_vle_e32_(dest, &data[3]);
-    _RVV_vle_e32_(dest, &data[4]);  _RVV_vle_e32_(dest, &data[5]);
-    _RVV_vle_e32_(dest, &data[6]);  _RVV_vle_e32_(dest, &data[7]);
-    _RVV_vle_e32_(dest, &data[8]);  _RVV_vle_e32_(dest, &data[9]);
-    _RVV_vle_e32_(dest, &data[10]); _RVV_vle_e32_(dest, &data[11]);
-    _RVV_vle_e32_(dest, &data[12]); _RVV_vle_e32_(dest, &data[13]);
-    _RVV_vle_e32_(dest, &data[14]);
+    _RVV_vle_e32_(dest, (const float *)address1);
+    _RVV_vle_e32_(dest, (const float *)address2);
+    _RVV_vle_e32_(dest, (const float *)address3);
+    _RVV_vle_e32_(dest, (const float *)address4);
+    _RVV_vle_e32_(dest, (const float *)address5);
+    _RVV_vle_e32_(dest, (const float *)address6);
+    _RVV_vle_e32_(dest, (const float *)address7);
+    _RVV_vle_e32_(dest, (const float *)address8);
+    _RVV_vle_e32_(dest, (const float *)address9);
+    _RVV_vle_e32_(dest, (const float *)address10);
+    _RVV_vle_e32_(dest, (const float *)address11);
+    _RVV_vle_e32_(dest, (const float *)address12);
+    _RVV_vle_e32_(dest, (const float *)address13);
+    _RVV_vle_e32_(dest, (const float *)address14);
+    _RVV_vle_e32_(dest, (const float *)address15);
   }
-
-  volatile vfloat32m1_t sink = dest;
+  volatile float sink = __riscv_vfmv_f_s_f32m1_f32(dest);
   (void)sink;
   return 30;
 #else
   (void)iterations;
+  (void)C;
   return 0;
 #endif
 }
 
 // load (vector, E64)
-static long lat_load_vector_e64(long iterations) {
-#if defined(__X86)
-  static const double data[64] = {
-      0.0,  1.0,  2.0,  3.0,  4.0,  5.0,  6.0,  7.0,
-      8.0,  9.0,  10.0, 11.0, 12.0, 13.0, 14.0, 15.0,
-      16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0,
-      24.0, 25.0, 26.0, 27.0, 28.0, 29.0, 30.0, 31.0,
-      32.0, 33.0, 34.0, 35.0, 36.0, 37.0, 38.0, 39.0,
-      40.0, 41.0, 42.0, 43.0, 44.0, 45.0, 46.0, 47.0,
-      48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0,
-      56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
+static long lat_load_vector_e64(long iterations, data_t *C) {
+  register data_t address1 = C[0];
+  register data_t address2 = C[1];
+  register data_t address3 = C[2];
+  register data_t address4 = C[3];
+  register data_t address5 = C[4];
+  register data_t address6 = C[5];
+  register data_t address7 = C[6];
+
+  register data_t address8  = C[7];
+  register data_t address9  = C[8];
+  register data_t address10 = C[9];
+  register data_t address11 = C[10];
+  register data_t address12 = C[11];
+  register data_t address13 = C[12];
+  register data_t address14 = C[13];
+  register data_t address15 = C[14];
+
+  #if defined(__X86)
   __m256d dest = _mm256_setzero_pd();
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _AVX2_vle_e64_(dest, &data[0]);  _AVX2_vle_e64_(dest, &data[1]);
-    _AVX2_vle_e64_(dest, &data[2]);  _AVX2_vle_e64_(dest, &data[3]);
-    _AVX2_vle_e64_(dest, &data[4]);  _AVX2_vle_e64_(dest, &data[5]);
-    _AVX2_vle_e64_(dest, &data[6]);  _AVX2_vle_e64_(dest, &data[7]);
-    _AVX2_vle_e64_(dest, &data[8]);  _AVX2_vle_e64_(dest, &data[9]);
-    _AVX2_vle_e64_(dest, &data[10]); _AVX2_vle_e64_(dest, &data[11]);
-    _AVX2_vle_e64_(dest, &data[12]); _AVX2_vle_e64_(dest, &data[13]);
-    _AVX2_vle_e64_(dest, &data[14]);
+    _AVX2_vle_e64_(dest, (const double *)address1);
+    _AVX2_vle_e64_(dest, (const double *)address2);
+    _AVX2_vle_e64_(dest, (const double *)address3);
+    _AVX2_vle_e64_(dest, (const double *)address4);
+    _AVX2_vle_e64_(dest, (const double *)address5);
+    _AVX2_vle_e64_(dest, (const double *)address6);
+    _AVX2_vle_e64_(dest, (const double *)address7);
+    _AVX2_vle_e64_(dest, (const double *)address8);
+    _AVX2_vle_e64_(dest, (const double *)address9);
+    _AVX2_vle_e64_(dest, (const double *)address10);
+    _AVX2_vle_e64_(dest, (const double *)address11);
+    _AVX2_vle_e64_(dest, (const double *)address12);
+    _AVX2_vle_e64_(dest, (const double *)address13);
+    _AVX2_vle_e64_(dest, (const double *)address14);
+    _AVX2_vle_e64_(dest, (const double *)address15);
 
-    _AVX2_vle_e64_(dest, &data[0]);  _AVX2_vle_e64_(dest, &data[1]);
-    _AVX2_vle_e64_(dest, &data[2]);  _AVX2_vle_e64_(dest, &data[3]);
-    _AVX2_vle_e64_(dest, &data[4]);  _AVX2_vle_e64_(dest, &data[5]);
-    _AVX2_vle_e64_(dest, &data[6]);  _AVX2_vle_e64_(dest, &data[7]);
-    _AVX2_vle_e64_(dest, &data[8]);  _AVX2_vle_e64_(dest, &data[9]);
-    _AVX2_vle_e64_(dest, &data[10]); _AVX2_vle_e64_(dest, &data[11]);
-    _AVX2_vle_e64_(dest, &data[12]); _AVX2_vle_e64_(dest, &data[13]);
-    _AVX2_vle_e64_(dest, &data[14]);
+    _AVX2_vle_e64_(dest, (const double *)address1);
+    _AVX2_vle_e64_(dest, (const double *)address2);
+    _AVX2_vle_e64_(dest, (const double *)address3);
+    _AVX2_vle_e64_(dest, (const double *)address4);
+    _AVX2_vle_e64_(dest, (const double *)address5);
+    _AVX2_vle_e64_(dest, (const double *)address6);
+    _AVX2_vle_e64_(dest, (const double *)address7);
+    _AVX2_vle_e64_(dest, (const double *)address8);
+    _AVX2_vle_e64_(dest, (const double *)address9);
+    _AVX2_vle_e64_(dest, (const double *)address10);
+    _AVX2_vle_e64_(dest, (const double *)address11);
+    _AVX2_vle_e64_(dest, (const double *)address12);
+    _AVX2_vle_e64_(dest, (const double *)address13);
+    _AVX2_vle_e64_(dest, (const double *)address14);
+    _AVX2_vle_e64_(dest, (const double *)address15);
   }
-
   volatile __m256d sink = dest;
   (void)sink;
   return 30;
 #elif defined(__RISCV) && defined(USE_RVV)
   size_t vl = __riscv_vsetvlmax_e64m1();
   (void)vl;
-  static const double data[64] = {
-      0.0,  1.0,  2.0,  3.0,  4.0,  5.0,  6.0,  7.0,
-      8.0,  9.0,  10.0, 11.0, 12.0, 13.0, 14.0, 15.0,
-      16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0,
-      24.0, 25.0, 26.0, 27.0, 28.0, 29.0, 30.0, 31.0,
-      32.0, 33.0, 34.0, 35.0, 36.0, 37.0, 38.0, 39.0,
-      40.0, 41.0, 42.0, 43.0, 44.0, 45.0, 46.0, 47.0,
-      48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0,
-      56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
   vfloat64m1_t dest = __riscv_vfmv_v_f_f64m1(0.0, vl);
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e64_(dest, &data[0]);  _RVV_vle_e64_(dest, &data[1]);
-    _RVV_vle_e64_(dest, &data[2]);  _RVV_vle_e64_(dest, &data[3]);
-    _RVV_vle_e64_(dest, &data[4]);  _RVV_vle_e64_(dest, &data[5]);
-    _RVV_vle_e64_(dest, &data[6]);  _RVV_vle_e64_(dest, &data[7]);
-    _RVV_vle_e64_(dest, &data[8]);  _RVV_vle_e64_(dest, &data[9]);
-    _RVV_vle_e64_(dest, &data[10]); _RVV_vle_e64_(dest, &data[11]);
-    _RVV_vle_e64_(dest, &data[12]); _RVV_vle_e64_(dest, &data[13]);
-    _RVV_vle_e64_(dest, &data[14]);
+    _RVV_vle_e64_(dest, (const double *)address1);
+    _RVV_vle_e64_(dest, (const double *)address2);
+    _RVV_vle_e64_(dest, (const double *)address3);
+    _RVV_vle_e64_(dest, (const double *)address4);
+    _RVV_vle_e64_(dest, (const double *)address5);
+    _RVV_vle_e64_(dest, (const double *)address6);
+    _RVV_vle_e64_(dest, (const double *)address7);
+    _RVV_vle_e64_(dest, (const double *)address8);
+    _RVV_vle_e64_(dest, (const double *)address9);
+    _RVV_vle_e64_(dest, (const double *)address10);
+    _RVV_vle_e64_(dest, (const double *)address11);
+    _RVV_vle_e64_(dest, (const double *)address12);
+    _RVV_vle_e64_(dest, (const double *)address13);
+    _RVV_vle_e64_(dest, (const double *)address14);
+    _RVV_vle_e64_(dest, (const double *)address15);
 
-    _RVV_vle_e64_(dest, &data[0]);  _RVV_vle_e64_(dest, &data[1]);
-    _RVV_vle_e64_(dest, &data[2]);  _RVV_vle_e64_(dest, &data[3]);
-    _RVV_vle_e64_(dest, &data[4]);  _RVV_vle_e64_(dest, &data[5]);
-    _RVV_vle_e64_(dest, &data[6]);  _RVV_vle_e64_(dest, &data[7]);
-    _RVV_vle_e64_(dest, &data[8]);  _RVV_vle_e64_(dest, &data[9]);
-    _RVV_vle_e64_(dest, &data[10]); _RVV_vle_e64_(dest, &data[11]);
-    _RVV_vle_e64_(dest, &data[12]); _RVV_vle_e64_(dest, &data[13]);
-    _RVV_vle_e64_(dest, &data[14]);
+    _RVV_vle_e64_(dest, (const double *)address1);
+    _RVV_vle_e64_(dest, (const double *)address2);
+    _RVV_vle_e64_(dest, (const double *)address3);
+    _RVV_vle_e64_(dest, (const double *)address4);
+    _RVV_vle_e64_(dest, (const double *)address5);
+    _RVV_vle_e64_(dest, (const double *)address6);
+    _RVV_vle_e64_(dest, (const double *)address7);
+    _RVV_vle_e64_(dest, (const double *)address8);
+    _RVV_vle_e64_(dest, (const double *)address9);
+    _RVV_vle_e64_(dest, (const double *)address10);
+    _RVV_vle_e64_(dest, (const double *)address11);
+    _RVV_vle_e64_(dest, (const double *)address12);
+    _RVV_vle_e64_(dest, (const double *)address13);
+    _RVV_vle_e64_(dest, (const double *)address14);
+    _RVV_vle_e64_(dest, (const double *)address15);
   }
-
-  volatile vfloat64m1_t sink = dest;
+  volatile double sink = __riscv_vfmv_f_s_f64m1_f64(dest);
   (void)sink;
   return 30;
 #else
   (void)iterations;
+  (void)C;
   return 0;
 #endif
 }

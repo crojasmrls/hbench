@@ -441,8 +441,11 @@ rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)
 	$(filter %vmv1r_v,$(bmarks)) \
 	peak-load-vector-e32 lat-load-vector-e32 peak-load-vector-e64 lat-load-vector-e64
 
+
+
 # add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
 $(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)
+$(addprefix $(build_dir)/,$(rvv_load_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)
 $(foreach bmark,$(bmarks),$(eval $(call compile_template,$(bmark))))
 $(foreach bmark,$(bmarks),$(eval $(call asm_template,$(bmark))))
 

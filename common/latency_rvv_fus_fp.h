@@ -372,22 +372,22 @@ static long lat_rvv_flw_single(long iterations) {
   vfloat32m1_t dest15;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e32_(dest1, &data[0]);   _RVV_vle_e32_(dest2, &data[1]);
-    _RVV_vle_e32_(dest3, &data[2]);   _RVV_vle_e32_(dest4, &data[3]);
-    _RVV_vle_e32_(dest5, &data[4]);   _RVV_vle_e32_(dest6, &data[5]);
-    _RVV_vle_e32_(dest7, &data[6]);   _RVV_vle_e32_(dest8, &data[7]);
-    _RVV_vle_e32_(dest9, &data[8]);   _RVV_vle_e32_(dest10, &data[9]);
-    _RVV_vle_e32_(dest11, &data[10]); _RVV_vle_e32_(dest12, &data[11]);
-    _RVV_vle_e32_(dest13, &data[12]); _RVV_vle_e32_(dest14, &data[13]);
+    _RVV_vle_e32_(dest1,  &data[0]);   _RVV_vle_e32_(dest2,  &data[1]);
+    _RVV_vle_e32_(dest3,  &data[2]);   _RVV_vle_e32_(dest4,  &data[3]);
+    _RVV_vle_e32_(dest5,  &data[4]);   _RVV_vle_e32_(dest6,  &data[5]);
+    _RVV_vle_e32_(dest7,  &data[6]);   _RVV_vle_e32_(dest8,  &data[7]);
+    _RVV_vle_e32_(dest9,  &data[8]);   _RVV_vle_e32_(dest10, &data[9]);
+    _RVV_vle_e32_(dest11, &data[10]);  _RVV_vle_e32_(dest12, &data[11]);
+    _RVV_vle_e32_(dest13, &data[12]);  _RVV_vle_e32_(dest14, &data[13]);
     _RVV_vle_e32_(dest15, &data[14]);
 
-    _RVV_vle_e32_(dest1, &data[0]);   _RVV_vle_e32_(dest2, &data[1]);
-    _RVV_vle_e32_(dest3, &data[2]);   _RVV_vle_e32_(dest4, &data[3]);
-    _RVV_vle_e32_(dest5, &data[4]);   _RVV_vle_e32_(dest6, &data[5]);
-    _RVV_vle_e32_(dest7, &data[6]);   _RVV_vle_e32_(dest8, &data[7]);
-    _RVV_vle_e32_(dest9, &data[8]);   _RVV_vle_e32_(dest10, &data[9]);
-    _RVV_vle_e32_(dest11, &data[10]); _RVV_vle_e32_(dest12, &data[11]);
-    _RVV_vle_e32_(dest13, &data[12]); _RVV_vle_e32_(dest14, &data[13]);
+    _RVV_vle_e32_(dest1,  &data[0]);   _RVV_vle_e32_(dest2,  &data[1]);
+    _RVV_vle_e32_(dest3,  &data[2]);   _RVV_vle_e32_(dest4,  &data[3]);
+    _RVV_vle_e32_(dest5,  &data[4]);   _RVV_vle_e32_(dest6,  &data[5]);
+    _RVV_vle_e32_(dest7,  &data[6]);   _RVV_vle_e32_(dest8,  &data[7]);
+    _RVV_vle_e32_(dest9,  &data[8]);   _RVV_vle_e32_(dest10, &data[9]);
+    _RVV_vle_e32_(dest11, &data[10]);  _RVV_vle_e32_(dest12, &data[11]);
+    _RVV_vle_e32_(dest13, &data[12]);  _RVV_vle_e32_(dest14, &data[13]);
     _RVV_vle_e32_(dest15, &data[14]);
   }
   return 30;
@@ -424,22 +424,22 @@ static long lat_rvv_flw_double(long iterations) {
   vfloat64m1_t dest15;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e64_(dest1, &data[0]);   _RVV_vle_e64_(dest2, &data[1]);
-    _RVV_vle_e64_(dest3, &data[2]);   _RVV_vle_e64_(dest4, &data[3]);
-    _RVV_vle_e64_(dest5, &data[4]);   _RVV_vle_e64_(dest6, &data[5]);
-    _RVV_vle_e64_(dest7, &data[6]);   _RVV_vle_e64_(dest8, &data[7]);
-    _RVV_vle_e64_(dest9, &data[8]);   _RVV_vle_e64_(dest10, &data[9]);
-    _RVV_vle_e64_(dest11, &data[10]); _RVV_vle_e64_(dest12, &data[11]);
-    _RVV_vle_e64_(dest13, &data[12]); _RVV_vle_e64_(dest14, &data[13]);
+    _RVV_vle_e64_(dest1,  &data[0]);   _RVV_vle_e64_(dest2,  &data[1]);
+    _RVV_vle_e64_(dest3,  &data[2]);   _RVV_vle_e64_(dest4,  &data[3]);
+    _RVV_vle_e64_(dest5,  &data[4]);   _RVV_vle_e64_(dest6,  &data[5]);
+    _RVV_vle_e64_(dest7,  &data[6]);   _RVV_vle_e64_(dest8,  &data[7]);
+    _RVV_vle_e64_(dest9,  &data[8]);   _RVV_vle_e64_(dest10, &data[9]);
+    _RVV_vle_e64_(dest11, &data[10]);  _RVV_vle_e64_(dest12, &data[11]);
+    _RVV_vle_e64_(dest13, &data[12]);  _RVV_vle_e64_(dest14, &data[13]);
     _RVV_vle_e64_(dest15, &data[14]);
 
-    _RVV_vle_e64_(dest1, &data[0]);   _RVV_vle_e64_(dest2, &data[1]);
-    _RVV_vle_e64_(dest3, &data[2]);   _RVV_vle_e64_(dest4, &data[3]);
-    _RVV_vle_e64_(dest5, &data[4]);   _RVV_vle_e64_(dest6, &data[5]);
-    _RVV_vle_e64_(dest7, &data[6]);   _RVV_vle_e64_(dest8, &data[7]);
-    _RVV_vle_e64_(dest9, &data[8]);   _RVV_vle_e64_(dest10, &data[9]);
-    _RVV_vle_e64_(dest11, &data[10]); _RVV_vle_e64_(dest12, &data[11]);
-    _RVV_vle_e64_(dest13, &data[12]); _RVV_vle_e64_(dest14, &data[13]);
+    _RVV_vle_e64_(dest1,  &data[0]);   _RVV_vle_e64_(dest2,  &data[1]);
+    _RVV_vle_e64_(dest3,  &data[2]);   _RVV_vle_e64_(dest4,  &data[3]);
+    _RVV_vle_e64_(dest5,  &data[4]);   _RVV_vle_e64_(dest6,  &data[5]);
+    _RVV_vle_e64_(dest7,  &data[6]);   _RVV_vle_e64_(dest8,  &data[7]);
+    _RVV_vle_e64_(dest9,  &data[8]);   _RVV_vle_e64_(dest10, &data[9]);
+    _RVV_vle_e64_(dest11, &data[10]);  _RVV_vle_e64_(dest12, &data[11]);
+    _RVV_vle_e64_(dest13, &data[12]);  _RVV_vle_e64_(dest14, &data[13]);
     _RVV_vle_e64_(dest15, &data[14]);
   }
   return 30;

@@ -2,6 +2,7 @@
 #define __PEAK_MEM_H
 
 #include <stdint.h>
+#include "cache_lat_dataset.h"
 
 #ifdef __X86
 #include "asm_x86_fp.h"
@@ -63,15 +64,15 @@ static long peak_move_fp_single(long iterations) {
 static long peak_move_fp_double(long iterations) {
   register double src = 65456;
 
-  register double dest1 = 654;
-  register double dest2 = 456;
-  register double dest3 = 123;
-  register double dest4 = 852;
-  register double dest5 = 478;
-  register double dest6 = 196;
-  register double dest7 = 798;
-  register double dest8 = 4156;
-  register double dest9 = 1223;
+  register double dest1  = 654;
+  register double dest2  = 456;
+  register double dest3  = 123;
+  register double dest4  = 852;
+  register double dest5  = 478;
+  register double dest6  = 196;
+  register double dest7  = 798;
+  register double dest8  = 4156;
+  register double dest9  = 1223;
   register double dest10 = 789;
   register double dest11 = 457;
   register double dest12 = 7893;
@@ -130,22 +131,22 @@ static long peak_load_fp_single(long iterations) {
   register float dest15 = 0.0f;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _flw_fp_single_(dest1, &data[0]);   _flw_fp_single_(dest2, &data[1]);
-    _flw_fp_single_(dest3, &data[2]);   _flw_fp_single_(dest4, &data[3]);
-    _flw_fp_single_(dest5, &data[4]);   _flw_fp_single_(dest6, &data[5]);
-    _flw_fp_single_(dest7, &data[6]);   _flw_fp_single_(dest8, &data[7]);
-    _flw_fp_single_(dest9, &data[8]);   _flw_fp_single_(dest10, &data[9]);
-    _flw_fp_single_(dest11, &data[10]); _flw_fp_single_(dest12, &data[11]);
-    _flw_fp_single_(dest13, &data[12]); _flw_fp_single_(dest14, &data[13]);
+    _flw_fp_single_(dest1,  &data[0]);   _flw_fp_single_(dest2,  &data[1]);
+    _flw_fp_single_(dest3,  &data[2]);   _flw_fp_single_(dest4,  &data[3]);
+    _flw_fp_single_(dest5,  &data[4]);   _flw_fp_single_(dest6,  &data[5]);
+    _flw_fp_single_(dest7,  &data[6]);   _flw_fp_single_(dest8,  &data[7]);
+    _flw_fp_single_(dest9,  &data[8]);   _flw_fp_single_(dest10, &data[9]);
+    _flw_fp_single_(dest11, &data[10]);  _flw_fp_single_(dest12, &data[11]);
+    _flw_fp_single_(dest13, &data[12]);  _flw_fp_single_(dest14, &data[13]);
     _flw_fp_single_(dest15, &data[14]);
 
-    _flw_fp_single_(dest1, &data[0]);   _flw_fp_single_(dest2, &data[1]);
-    _flw_fp_single_(dest3, &data[2]);   _flw_fp_single_(dest4, &data[3]);
-    _flw_fp_single_(dest5, &data[4]);   _flw_fp_single_(dest6, &data[5]);
-    _flw_fp_single_(dest7, &data[6]);   _flw_fp_single_(dest8, &data[7]);
-    _flw_fp_single_(dest9, &data[8]);   _flw_fp_single_(dest10, &data[9]);
-    _flw_fp_single_(dest11, &data[10]); _flw_fp_single_(dest12, &data[11]);
-    _flw_fp_single_(dest13, &data[12]); _flw_fp_single_(dest14, &data[13]);
+    _flw_fp_single_(dest1,  &data[0]);   _flw_fp_single_(dest2,  &data[1]);
+    _flw_fp_single_(dest3,  &data[2]);   _flw_fp_single_(dest4,  &data[3]);
+    _flw_fp_single_(dest5,  &data[4]);   _flw_fp_single_(dest6,  &data[5]);
+    _flw_fp_single_(dest7,  &data[6]);   _flw_fp_single_(dest8,  &data[7]);
+    _flw_fp_single_(dest9,  &data[8]);   _flw_fp_single_(dest10, &data[9]);
+    _flw_fp_single_(dest11, &data[10]);  _flw_fp_single_(dest12, &data[11]);
+    _flw_fp_single_(dest13, &data[12]);  _flw_fp_single_(dest14, &data[13]);
     _flw_fp_single_(dest15, &data[14]);
   }
   volatile float sink = 0.0f;
@@ -197,22 +198,22 @@ static long peak_load_fp_double(long iterations) {
   register double dest15 = 0.0;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _flw_fp_double_(dest1, &data[0]);   _flw_fp_double_(dest2, &data[1]);
-    _flw_fp_double_(dest3, &data[2]);   _flw_fp_double_(dest4, &data[3]);
-    _flw_fp_double_(dest5, &data[4]);   _flw_fp_double_(dest6, &data[5]);
-    _flw_fp_double_(dest7, &data[6]);   _flw_fp_double_(dest8, &data[7]);
-    _flw_fp_double_(dest9, &data[8]);   _flw_fp_double_(dest10, &data[9]);
-    _flw_fp_double_(dest11, &data[10]); _flw_fp_double_(dest12, &data[11]);
-    _flw_fp_double_(dest13, &data[12]); _flw_fp_double_(dest14, &data[13]);
+    _flw_fp_double_(dest1,  &data[0]);   _flw_fp_double_(dest2,  &data[1]);
+    _flw_fp_double_(dest3,  &data[2]);   _flw_fp_double_(dest4,  &data[3]);
+    _flw_fp_double_(dest5,  &data[4]);   _flw_fp_double_(dest6,  &data[5]);
+    _flw_fp_double_(dest7,  &data[6]);   _flw_fp_double_(dest8,  &data[7]);
+    _flw_fp_double_(dest9,  &data[8]);   _flw_fp_double_(dest10, &data[9]);
+    _flw_fp_double_(dest11, &data[10]);  _flw_fp_double_(dest12, &data[11]);
+    _flw_fp_double_(dest13, &data[12]);  _flw_fp_double_(dest14, &data[13]);
     _flw_fp_double_(dest15, &data[14]);
 
-    _flw_fp_double_(dest1, &data[0]);   _flw_fp_double_(dest2, &data[1]);
-    _flw_fp_double_(dest3, &data[2]);   _flw_fp_double_(dest4, &data[3]);
-    _flw_fp_double_(dest5, &data[4]);   _flw_fp_double_(dest6, &data[5]);
-    _flw_fp_double_(dest7, &data[6]);   _flw_fp_double_(dest8, &data[7]);
-    _flw_fp_double_(dest9, &data[8]);   _flw_fp_double_(dest10, &data[9]);
-    _flw_fp_double_(dest11, &data[10]); _flw_fp_double_(dest12, &data[11]);
-    _flw_fp_double_(dest13, &data[12]); _flw_fp_double_(dest14, &data[13]);
+    _flw_fp_double_(dest1,  &data[0]);   _flw_fp_double_(dest2,  &data[1]);
+    _flw_fp_double_(dest3,  &data[2]);   _flw_fp_double_(dest4,  &data[3]);
+    _flw_fp_double_(dest5,  &data[4]);   _flw_fp_double_(dest6,  &data[5]);
+    _flw_fp_double_(dest7,  &data[6]);   _flw_fp_double_(dest8,  &data[7]);
+    _flw_fp_double_(dest9,  &data[8]);   _flw_fp_double_(dest10, &data[9]);
+    _flw_fp_double_(dest11, &data[10]);  _flw_fp_double_(dest12, &data[11]);
+    _flw_fp_double_(dest13, &data[12]);  _flw_fp_double_(dest14, &data[13]);
     _flw_fp_double_(dest15, &data[14]);
   }
   volatile double sink = 0.0;
@@ -264,22 +265,22 @@ static long peak_load_int32(long iterations) {
   register int32_t dest15 = 0;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _ld_4_bytes_(dest1, &data[0]);   _ld_4_bytes_(dest2, &data[1]);
-    _ld_4_bytes_(dest3, &data[2]);   _ld_4_bytes_(dest4, &data[3]);
-    _ld_4_bytes_(dest5, &data[4]);   _ld_4_bytes_(dest6, &data[5]);
-    _ld_4_bytes_(dest7, &data[6]);   _ld_4_bytes_(dest8, &data[7]);
-    _ld_4_bytes_(dest9, &data[8]);   _ld_4_bytes_(dest10, &data[9]);
-    _ld_4_bytes_(dest11, &data[10]); _ld_4_bytes_(dest12, &data[11]);
-    _ld_4_bytes_(dest13, &data[12]); _ld_4_bytes_(dest14, &data[13]);
+    _ld_4_bytes_(dest1,  &data[0]);   _ld_4_bytes_(dest2,  &data[1]);
+    _ld_4_bytes_(dest3,  &data[2]);   _ld_4_bytes_(dest4,  &data[3]);
+    _ld_4_bytes_(dest5,  &data[4]);   _ld_4_bytes_(dest6,  &data[5]);
+    _ld_4_bytes_(dest7,  &data[6]);   _ld_4_bytes_(dest8,  &data[7]);
+    _ld_4_bytes_(dest9,  &data[8]);   _ld_4_bytes_(dest10, &data[9]);
+    _ld_4_bytes_(dest11, &data[10]);  _ld_4_bytes_(dest12, &data[11]);
+    _ld_4_bytes_(dest13, &data[12]);  _ld_4_bytes_(dest14, &data[13]);
     _ld_4_bytes_(dest15, &data[14]);
 
-    _ld_4_bytes_(dest1, &data[0]);   _ld_4_bytes_(dest2, &data[1]);
-    _ld_4_bytes_(dest3, &data[2]);   _ld_4_bytes_(dest4, &data[3]);
-    _ld_4_bytes_(dest5, &data[4]);   _ld_4_bytes_(dest6, &data[5]);
-    _ld_4_bytes_(dest7, &data[6]);   _ld_4_bytes_(dest8, &data[7]);
-    _ld_4_bytes_(dest9, &data[8]);   _ld_4_bytes_(dest10, &data[9]);
-    _ld_4_bytes_(dest11, &data[10]); _ld_4_bytes_(dest12, &data[11]);
-    _ld_4_bytes_(dest13, &data[12]); _ld_4_bytes_(dest14, &data[13]);
+    _ld_4_bytes_(dest1,  &data[0]);   _ld_4_bytes_(dest2,  &data[1]);
+    _ld_4_bytes_(dest3,  &data[2]);   _ld_4_bytes_(dest4,  &data[3]);
+    _ld_4_bytes_(dest5,  &data[4]);   _ld_4_bytes_(dest6,  &data[5]);
+    _ld_4_bytes_(dest7,  &data[6]);   _ld_4_bytes_(dest8,  &data[7]);
+    _ld_4_bytes_(dest9,  &data[8]);   _ld_4_bytes_(dest10, &data[9]);
+    _ld_4_bytes_(dest11, &data[10]);  _ld_4_bytes_(dest12, &data[11]);
+    _ld_4_bytes_(dest13, &data[12]);  _ld_4_bytes_(dest14, &data[13]);
     _ld_4_bytes_(dest15, &data[14]);
   }
   volatile int32_t sink = dest1 + dest2 + dest3 + dest4 + dest5 +
@@ -318,22 +319,22 @@ static long peak_load_int64(long iterations) {
   register int64_t dest15 = 0;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _ld_8_bytes_(dest1, &data[0]);   _ld_8_bytes_(dest2, &data[1]);
-    _ld_8_bytes_(dest3, &data[2]);   _ld_8_bytes_(dest4, &data[3]);
-    _ld_8_bytes_(dest5, &data[4]);   _ld_8_bytes_(dest6, &data[5]);
-    _ld_8_bytes_(dest7, &data[6]);   _ld_8_bytes_(dest8, &data[7]);
-    _ld_8_bytes_(dest9, &data[8]);   _ld_8_bytes_(dest10, &data[9]);
-    _ld_8_bytes_(dest11, &data[10]); _ld_8_bytes_(dest12, &data[11]);
-    _ld_8_bytes_(dest13, &data[12]); _ld_8_bytes_(dest14, &data[13]);
+    _ld_8_bytes_(dest1,  &data[0]);   _ld_8_bytes_(dest2,  &data[1]);
+    _ld_8_bytes_(dest3,  &data[2]);   _ld_8_bytes_(dest4,  &data[3]);
+    _ld_8_bytes_(dest5,  &data[4]);   _ld_8_bytes_(dest6,  &data[5]);
+    _ld_8_bytes_(dest7,  &data[6]);   _ld_8_bytes_(dest8,  &data[7]);
+    _ld_8_bytes_(dest9,  &data[8]);   _ld_8_bytes_(dest10, &data[9]);
+    _ld_8_bytes_(dest11, &data[10]);  _ld_8_bytes_(dest12, &data[11]);
+    _ld_8_bytes_(dest13, &data[12]);  _ld_8_bytes_(dest14, &data[13]);
     _ld_8_bytes_(dest15, &data[14]);
 
-    _ld_8_bytes_(dest1, &data[0]);   _ld_8_bytes_(dest2, &data[1]);
-    _ld_8_bytes_(dest3, &data[2]);   _ld_8_bytes_(dest4, &data[3]);
-    _ld_8_bytes_(dest5, &data[4]);   _ld_8_bytes_(dest6, &data[5]);
-    _ld_8_bytes_(dest7, &data[6]);   _ld_8_bytes_(dest8, &data[7]);
-    _ld_8_bytes_(dest9, &data[8]);   _ld_8_bytes_(dest10, &data[9]);
-    _ld_8_bytes_(dest11, &data[10]); _ld_8_bytes_(dest12, &data[11]);
-    _ld_8_bytes_(dest13, &data[12]); _ld_8_bytes_(dest14, &data[13]);
+    _ld_8_bytes_(dest1,  &data[0]);   _ld_8_bytes_(dest2,  &data[1]);
+    _ld_8_bytes_(dest3,  &data[2]);   _ld_8_bytes_(dest4,  &data[3]);
+    _ld_8_bytes_(dest5,  &data[4]);   _ld_8_bytes_(dest6,  &data[5]);
+    _ld_8_bytes_(dest7,  &data[6]);   _ld_8_bytes_(dest8,  &data[7]);
+    _ld_8_bytes_(dest9,  &data[8]);   _ld_8_bytes_(dest10, &data[9]);
+    _ld_8_bytes_(dest11, &data[10]);  _ld_8_bytes_(dest12, &data[11]);
+    _ld_8_bytes_(dest13, &data[12]);  _ld_8_bytes_(dest14, &data[13]);
     _ld_8_bytes_(dest15, &data[14]);
   }
   volatile int64_t sink = dest1 + dest2 + dest3 + dest4 + dest5 +
@@ -344,209 +345,262 @@ static long peak_load_int64(long iterations) {
 }
 
 // load (vector, E32)
-static long peak_load_vector_e32(long iterations) {
-#if defined(__X86)
-  static const float data[64] = {
-      0.0f,  1.0f,  2.0f,  3.0f,  4.0f,  5.0f,  6.0f,  7.0f,
-      8.0f,  9.0f,  10.0f, 11.0f, 12.0f, 13.0f, 14.0f, 15.0f,
-      16.0f, 17.0f, 18.0f, 19.0f, 20.0f, 21.0f, 22.0f, 23.0f,
-      24.0f, 25.0f, 26.0f, 27.0f, 28.0f, 29.0f, 30.0f, 31.0f,
-      32.0f, 33.0f, 34.0f, 35.0f, 36.0f, 37.0f, 38.0f, 39.0f,
-      40.0f, 41.0f, 42.0f, 43.0f, 44.0f, 45.0f, 46.0f, 47.0f,
-      48.0f, 49.0f, 50.0f, 51.0f, 52.0f, 53.0f, 54.0f, 55.0f,
-      56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
+static long peak_load_vector_e32(long iterations, data_t *C) {
+  register data_t address1 = C[0];
+  register data_t address2 = C[1];
+  register data_t address3 = C[2];
+  register data_t address4 = C[3];
+  register data_t address5 = C[4];
+  register data_t address6 = C[5];
+  register data_t address7 = C[6];
 
-  __m256 dest1;
-  __m256 dest2;
-  __m256 dest3;
-  __m256 dest4;
-  __m256 dest5;
-  __m256 dest6;
-  __m256 dest7;
-  __m256 dest8;
-  __m256 dest9;
-  __m256 dest10;
-  __m256 dest11;
-  __m256 dest12;
-  __m256 dest13;
-  __m256 dest14;
-  __m256 dest15;
+  register data_t address8  = C[7];
+  register data_t address9  = C[8];
+  register data_t address10 = C[9];
+  register data_t address11 = C[10];
+  register data_t address12 = C[11];
+  register data_t address13 = C[12];
+  register data_t address14 = C[13];
+  register data_t address15 = C[14];
+
+#if defined(__X86)
+
+  __m256 dest1  = _mm256_setzero_ps();
+  __m256 dest2  = _mm256_setzero_ps();
+  __m256 dest3  = _mm256_setzero_ps();
+  __m256 dest4  = _mm256_setzero_ps();
+  __m256 dest5  = _mm256_setzero_ps();
+  __m256 dest6  = _mm256_setzero_ps();
+  __m256 dest7  = _mm256_setzero_ps();
+  __m256 dest8  = _mm256_setzero_ps();
+  __m256 dest9  = _mm256_setzero_ps();
+  __m256 dest10 = _mm256_setzero_ps();
+  __m256 dest11 = _mm256_setzero_ps();
+  __m256 dest12 = _mm256_setzero_ps();
+  __m256 dest13 = _mm256_setzero_ps();
+  __m256 dest14 = _mm256_setzero_ps();
+  __m256 dest15 = _mm256_setzero_ps();
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _AVX2_vle_e32_(dest1, &data[0]);   _AVX2_vle_e32_(dest2, &data[1]);
-    _AVX2_vle_e32_(dest3, &data[2]);   _AVX2_vle_e32_(dest4, &data[3]);
-    _AVX2_vle_e32_(dest5, &data[4]);   _AVX2_vle_e32_(dest6, &data[5]);
-    _AVX2_vle_e32_(dest7, &data[6]);   _AVX2_vle_e32_(dest8, &data[7]);
-    _AVX2_vle_e32_(dest9, &data[8]);   _AVX2_vle_e32_(dest10, &data[9]);
-    _AVX2_vle_e32_(dest11, &data[10]); _AVX2_vle_e32_(dest12, &data[11]);
-    _AVX2_vle_e32_(dest13, &data[12]); _AVX2_vle_e32_(dest14, &data[13]);
-    _AVX2_vle_e32_(dest15, &data[14]);
+    _AVX2_vle_e32_(dest1,  (const float *)address1);
+    _AVX2_vle_e32_(dest2,  (const float *)address2);
+    _AVX2_vle_e32_(dest3,  (const float *)address3);
+    _AVX2_vle_e32_(dest4,  (const float *)address4);
+    _AVX2_vle_e32_(dest5,  (const float *)address5);
+    _AVX2_vle_e32_(dest6,  (const float *)address6);
+    _AVX2_vle_e32_(dest7,  (const float *)address7);
+    _AVX2_vle_e32_(dest8,  (const float *)address8);
+    _AVX2_vle_e32_(dest9,  (const float *)address9);
+    _AVX2_vle_e32_(dest10, (const float *)address10);
+    _AVX2_vle_e32_(dest11, (const float *)address11);
+    _AVX2_vle_e32_(dest12, (const float *)address12);
+    _AVX2_vle_e32_(dest13, (const float *)address13);
+    _AVX2_vle_e32_(dest14, (const float *)address14);
+    _AVX2_vle_e32_(dest15, (const float *)address15);
 
-    _AVX2_vle_e32_(dest1, &data[0]);   _AVX2_vle_e32_(dest2, &data[1]);
-    _AVX2_vle_e32_(dest3, &data[2]);   _AVX2_vle_e32_(dest4, &data[3]);
-    _AVX2_vle_e32_(dest5, &data[4]);   _AVX2_vle_e32_(dest6, &data[5]);
-    _AVX2_vle_e32_(dest7, &data[6]);   _AVX2_vle_e32_(dest8, &data[7]);
-    _AVX2_vle_e32_(dest9, &data[8]);   _AVX2_vle_e32_(dest10, &data[9]);
-    _AVX2_vle_e32_(dest11, &data[10]); _AVX2_vle_e32_(dest12, &data[11]);
-    _AVX2_vle_e32_(dest13, &data[12]); _AVX2_vle_e32_(dest14, &data[13]);
-    _AVX2_vle_e32_(dest15, &data[14]);
+    _AVX2_vle_e32_(dest1,  (const float *)address1);
+    _AVX2_vle_e32_(dest2,  (const float *)address2);
+    _AVX2_vle_e32_(dest3,  (const float *)address3);
+    _AVX2_vle_e32_(dest4,  (const float *)address4);
+    _AVX2_vle_e32_(dest5,  (const float *)address5);
+    _AVX2_vle_e32_(dest6,  (const float *)address6);
+    _AVX2_vle_e32_(dest7,  (const float *)address7);
+    _AVX2_vle_e32_(dest8,  (const float *)address8);
+    _AVX2_vle_e32_(dest9,  (const float *)address9);
+    _AVX2_vle_e32_(dest10, (const float *)address10);
+    _AVX2_vle_e32_(dest11, (const float *)address11);
+    _AVX2_vle_e32_(dest12, (const float *)address12);
+    _AVX2_vle_e32_(dest13, (const float *)address13);
+    _AVX2_vle_e32_(dest14, (const float *)address14);
+    _AVX2_vle_e32_(dest15, (const float *)address15);
   }
   return 30;
 #elif defined(__RISCV) && defined(USE_RVV)
   size_t vl = __riscv_vsetvlmax_e32m1();
   (void)vl;
-  static const float data[64] = {
-      0.0f,  1.0f,  2.0f,  3.0f,  4.0f,  5.0f,  6.0f,  7.0f,
-      8.0f,  9.0f,  10.0f, 11.0f, 12.0f, 13.0f, 14.0f, 15.0f,
-      16.0f, 17.0f, 18.0f, 19.0f, 20.0f, 21.0f, 22.0f, 23.0f,
-      24.0f, 25.0f, 26.0f, 27.0f, 28.0f, 29.0f, 30.0f, 31.0f,
-      32.0f, 33.0f, 34.0f, 35.0f, 36.0f, 37.0f, 38.0f, 39.0f,
-      40.0f, 41.0f, 42.0f, 43.0f, 44.0f, 45.0f, 46.0f, 47.0f,
-      48.0f, 49.0f, 50.0f, 51.0f, 52.0f, 53.0f, 54.0f, 55.0f,
-      56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
-
-  vfloat32m1_t dest1;
-  vfloat32m1_t dest2;
-  vfloat32m1_t dest3;
-  vfloat32m1_t dest4;
-  vfloat32m1_t dest5;
-  vfloat32m1_t dest6;
-  vfloat32m1_t dest7;
-  vfloat32m1_t dest8;
-  vfloat32m1_t dest9;
-  vfloat32m1_t dest10;
-  vfloat32m1_t dest11;
-  vfloat32m1_t dest12;
-  vfloat32m1_t dest13;
-  vfloat32m1_t dest14;
-  vfloat32m1_t dest15;
+  vfloat32m1_t dest1  = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest2  = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest3  = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest4  = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest5  = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest6  = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest7  = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest8  = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest9  = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest10 = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest11 = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest12 = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest13 = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest14 = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t dest15 = __riscv_vfmv_v_f_f32m1(0.0f, vl);
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e32_(dest1, &data[0]);   _RVV_vle_e32_(dest2, &data[1]);
-    _RVV_vle_e32_(dest3, &data[2]);   _RVV_vle_e32_(dest4, &data[3]);
-    _RVV_vle_e32_(dest5, &data[4]);   _RVV_vle_e32_(dest6, &data[5]);
-    _RVV_vle_e32_(dest7, &data[6]);   _RVV_vle_e32_(dest8, &data[7]);
-    _RVV_vle_e32_(dest9, &data[8]);   _RVV_vle_e32_(dest10, &data[9]);
-    _RVV_vle_e32_(dest11, &data[10]); _RVV_vle_e32_(dest12, &data[11]);
-    _RVV_vle_e32_(dest13, &data[12]); _RVV_vle_e32_(dest14, &data[13]);
-    _RVV_vle_e32_(dest15, &data[14]);
+    _RVV_vle_e32_(dest1,  (const float *)address1);
+    _RVV_vle_e32_(dest2,  (const float *)address2);
+    _RVV_vle_e32_(dest3,  (const float *)address3);
+    _RVV_vle_e32_(dest4,  (const float *)address4);
+    _RVV_vle_e32_(dest5,  (const float *)address5);
+    _RVV_vle_e32_(dest6,  (const float *)address6);
+    _RVV_vle_e32_(dest7,  (const float *)address7);
+    _RVV_vle_e32_(dest8,  (const float *)address8);
+    _RVV_vle_e32_(dest9,  (const float *)address9);
+    _RVV_vle_e32_(dest10, (const float *)address10);
+    _RVV_vle_e32_(dest11, (const float *)address11);
+    _RVV_vle_e32_(dest12, (const float *)address12);
+    _RVV_vle_e32_(dest13, (const float *)address13);
+    _RVV_vle_e32_(dest14, (const float *)address14);
+    _RVV_vle_e32_(dest15, (const float *)address15);
 
-    _RVV_vle_e32_(dest1, &data[0]);   _RVV_vle_e32_(dest2, &data[1]);
-    _RVV_vle_e32_(dest3, &data[2]);   _RVV_vle_e32_(dest4, &data[3]);
-    _RVV_vle_e32_(dest5, &data[4]);   _RVV_vle_e32_(dest6, &data[5]);
-    _RVV_vle_e32_(dest7, &data[6]);   _RVV_vle_e32_(dest8, &data[7]);
-    _RVV_vle_e32_(dest9, &data[8]);   _RVV_vle_e32_(dest10, &data[9]);
-    _RVV_vle_e32_(dest11, &data[10]); _RVV_vle_e32_(dest12, &data[11]);
-    _RVV_vle_e32_(dest13, &data[12]); _RVV_vle_e32_(dest14, &data[13]);
-    _RVV_vle_e32_(dest15, &data[14]);
+    _RVV_vle_e32_(dest1,  (const float *)address1);
+    _RVV_vle_e32_(dest2,  (const float *)address2);
+    _RVV_vle_e32_(dest3,  (const float *)address3);
+    _RVV_vle_e32_(dest4,  (const float *)address4);
+    _RVV_vle_e32_(dest5,  (const float *)address5);
+    _RVV_vle_e32_(dest6,  (const float *)address6);
+    _RVV_vle_e32_(dest7,  (const float *)address7);
+    _RVV_vle_e32_(dest8,  (const float *)address8);
+    _RVV_vle_e32_(dest9,  (const float *)address9);
+    _RVV_vle_e32_(dest10, (const float *)address10);
+    _RVV_vle_e32_(dest11, (const float *)address11);
+    _RVV_vle_e32_(dest12, (const float *)address12);
+    _RVV_vle_e32_(dest13, (const float *)address13);
+    _RVV_vle_e32_(dest14, (const float *)address14);
+    _RVV_vle_e32_(dest15, (const float *)address15);
   }
   return 30;
 #else
   (void)iterations;
+  (void)C;
   return 0;
 #endif
 }
 
 // load (vector, E64)
-static long peak_load_vector_e64(long iterations) {
-#if defined(__X86)
-  static const double data[64] = {
-      0.0,  1.0,  2.0,  3.0,  4.0,  5.0,  6.0,  7.0,
-      8.0,  9.0,  10.0, 11.0, 12.0, 13.0, 14.0, 15.0,
-      16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0,
-      24.0, 25.0, 26.0, 27.0, 28.0, 29.0, 30.0, 31.0,
-      32.0, 33.0, 34.0, 35.0, 36.0, 37.0, 38.0, 39.0,
-      40.0, 41.0, 42.0, 43.0, 44.0, 45.0, 46.0, 47.0,
-      48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0,
-      56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
+static long peak_load_vector_e64(long iterations, data_t *C) {
+  register data_t address1 = C[0];
+  register data_t address2 = C[1];
+  register data_t address3 = C[2];
+  register data_t address4 = C[3];
+  register data_t address5 = C[4];
+  register data_t address6 = C[5];
+  register data_t address7 = C[6];
 
-  __m256d dest1;
-  __m256d dest2;
-  __m256d dest3;
-  __m256d dest4;
-  __m256d dest5;
-  __m256d dest6;
-  __m256d dest7;
-  __m256d dest8;
-  __m256d dest9;
-  __m256d dest10;
-  __m256d dest11;
-  __m256d dest12;
-  __m256d dest13;
-  __m256d dest14;
-  __m256d dest15;
+  register data_t address8  = C[7];
+  register data_t address9  = C[8];
+  register data_t address10 = C[9];
+  register data_t address11 = C[10];
+  register data_t address12 = C[11];
+  register data_t address13 = C[12];
+  register data_t address14 = C[13];
+  register data_t address15 = C[14];
+
+  #if defined(__X86)
+  __m256d dest1  = _mm256_setzero_pd();
+  __m256d dest2  = _mm256_setzero_pd();
+  __m256d dest3  = _mm256_setzero_pd();
+  __m256d dest4  = _mm256_setzero_pd();
+  __m256d dest5  = _mm256_setzero_pd();
+  __m256d dest6  = _mm256_setzero_pd();
+  __m256d dest7  = _mm256_setzero_pd();
+  __m256d dest8  = _mm256_setzero_pd();
+  __m256d dest9  = _mm256_setzero_pd();
+  __m256d dest10 = _mm256_setzero_pd();
+  __m256d dest11 = _mm256_setzero_pd();
+  __m256d dest12 = _mm256_setzero_pd();
+  __m256d dest13 = _mm256_setzero_pd();
+  __m256d dest14 = _mm256_setzero_pd();
+  __m256d dest15 = _mm256_setzero_pd();
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _AVX2_vle_e64_(dest1, &data[0]);   _AVX2_vle_e64_(dest2, &data[1]);
-    _AVX2_vle_e64_(dest3, &data[2]);   _AVX2_vle_e64_(dest4, &data[3]);
-    _AVX2_vle_e64_(dest5, &data[4]);   _AVX2_vle_e64_(dest6, &data[5]);
-    _AVX2_vle_e64_(dest7, &data[6]);   _AVX2_vle_e64_(dest8, &data[7]);
-    _AVX2_vle_e64_(dest9, &data[8]);   _AVX2_vle_e64_(dest10, &data[9]);
-    _AVX2_vle_e64_(dest11, &data[10]); _AVX2_vle_e64_(dest12, &data[11]);
-    _AVX2_vle_e64_(dest13, &data[12]); _AVX2_vle_e64_(dest14, &data[13]);
-    _AVX2_vle_e64_(dest15, &data[14]);
+    _AVX2_vle_e64_(dest1,  (const double *)address1);
+    _AVX2_vle_e64_(dest2,  (const double *)address2);
+    _AVX2_vle_e64_(dest3,  (const double *)address3);
+    _AVX2_vle_e64_(dest4,  (const double *)address4);
+    _AVX2_vle_e64_(dest5,  (const double *)address5);
+    _AVX2_vle_e64_(dest6,  (const double *)address6);
+    _AVX2_vle_e64_(dest7,  (const double *)address7);
+    _AVX2_vle_e64_(dest8,  (const double *)address8);
+    _AVX2_vle_e64_(dest9,  (const double *)address9);
+    _AVX2_vle_e64_(dest10, (const double *)address10);
+    _AVX2_vle_e64_(dest11, (const double *)address11);
+    _AVX2_vle_e64_(dest12, (const double *)address12);
+    _AVX2_vle_e64_(dest13, (const double *)address13);
+    _AVX2_vle_e64_(dest14, (const double *)address14);
+    _AVX2_vle_e64_(dest15, (const double *)address15);
 
-    _AVX2_vle_e64_(dest1, &data[0]);   _AVX2_vle_e64_(dest2, &data[1]);
-    _AVX2_vle_e64_(dest3, &data[2]);   _AVX2_vle_e64_(dest4, &data[3]);
-    _AVX2_vle_e64_(dest5, &data[4]);   _AVX2_vle_e64_(dest6, &data[5]);
-    _AVX2_vle_e64_(dest7, &data[6]);   _AVX2_vle_e64_(dest8, &data[7]);
-    _AVX2_vle_e64_(dest9, &data[8]);   _AVX2_vle_e64_(dest10, &data[9]);
-    _AVX2_vle_e64_(dest11, &data[10]); _AVX2_vle_e64_(dest12, &data[11]);
-    _AVX2_vle_e64_(dest13, &data[12]); _AVX2_vle_e64_(dest14, &data[13]);
-    _AVX2_vle_e64_(dest15, &data[14]);
+    _AVX2_vle_e64_(dest1,  (const double *)address1);
+    _AVX2_vle_e64_(dest2,  (const double *)address2);
+    _AVX2_vle_e64_(dest3,  (const double *)address3);
+    _AVX2_vle_e64_(dest4,  (const double *)address4);
+    _AVX2_vle_e64_(dest5,  (const double *)address5);
+    _AVX2_vle_e64_(dest6,  (const double *)address6);
+    _AVX2_vle_e64_(dest7,  (const double *)address7);
+    _AVX2_vle_e64_(dest8,  (const double *)address8);
+    _AVX2_vle_e64_(dest9,  (const double *)address9);
+    _AVX2_vle_e64_(dest10, (const double *)address10);
+    _AVX2_vle_e64_(dest11, (const double *)address11);
+    _AVX2_vle_e64_(dest12, (const double *)address12);
+    _AVX2_vle_e64_(dest13, (const double *)address13);
+    _AVX2_vle_e64_(dest14, (const double *)address14);
+    _AVX2_vle_e64_(dest15, (const double *)address15);
   }
   return 30;
 #elif defined(__RISCV) && defined(USE_RVV)
   size_t vl = __riscv_vsetvlmax_e64m1();
   (void)vl;
-  static const double data[64] = {
-      0.0,  1.0,  2.0,  3.0,  4.0,  5.0,  6.0,  7.0,
-      8.0,  9.0,  10.0, 11.0, 12.0, 13.0, 14.0, 15.0,
-      16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0,
-      24.0, 25.0, 26.0, 27.0, 28.0, 29.0, 30.0, 31.0,
-      32.0, 33.0, 34.0, 35.0, 36.0, 37.0, 38.0, 39.0,
-      40.0, 41.0, 42.0, 43.0, 44.0, 45.0, 46.0, 47.0,
-      48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0,
-      56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
-
-  vfloat64m1_t dest1;
-  vfloat64m1_t dest2;
-  vfloat64m1_t dest3;
-  vfloat64m1_t dest4;
-  vfloat64m1_t dest5;
-  vfloat64m1_t dest6;
-  vfloat64m1_t dest7;
-  vfloat64m1_t dest8;
-  vfloat64m1_t dest9;
-  vfloat64m1_t dest10;
-  vfloat64m1_t dest11;
-  vfloat64m1_t dest12;
-  vfloat64m1_t dest13;
-  vfloat64m1_t dest14;
-  vfloat64m1_t dest15;
+  vfloat64m1_t dest1  = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest2  = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest3  = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest4  = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest5  = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest6  = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest7  = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest8  = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest9  = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest10 = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest11 = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest12 = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest13 = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest14 = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t dest15 = __riscv_vfmv_v_f_f64m1(0.0, vl);
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e64_(dest1, &data[0]);   _RVV_vle_e64_(dest2, &data[1]);
-    _RVV_vle_e64_(dest3, &data[2]);   _RVV_vle_e64_(dest4, &data[3]);
-    _RVV_vle_e64_(dest5, &data[4]);   _RVV_vle_e64_(dest6, &data[5]);
-    _RVV_vle_e64_(dest7, &data[6]);   _RVV_vle_e64_(dest8, &data[7]);
-    _RVV_vle_e64_(dest9, &data[8]);   _RVV_vle_e64_(dest10, &data[9]);
-    _RVV_vle_e64_(dest11, &data[10]); _RVV_vle_e64_(dest12, &data[11]);
-    _RVV_vle_e64_(dest13, &data[12]); _RVV_vle_e64_(dest14, &data[13]);
-    _RVV_vle_e64_(dest15, &data[14]);
+    _RVV_vle_e64_(dest1,  (const double *)address1);
+    _RVV_vle_e64_(dest2,  (const double *)address2);
+    _RVV_vle_e64_(dest3,  (const double *)address3);
+    _RVV_vle_e64_(dest4,  (const double *)address4);
+    _RVV_vle_e64_(dest5,  (const double *)address5);
+    _RVV_vle_e64_(dest6,  (const double *)address6);
+    _RVV_vle_e64_(dest7,  (const double *)address7);
+    _RVV_vle_e64_(dest8,  (const double *)address8);
+    _RVV_vle_e64_(dest9,  (const double *)address9);
+    _RVV_vle_e64_(dest10, (const double *)address10);
+    _RVV_vle_e64_(dest11, (const double *)address11);
+    _RVV_vle_e64_(dest12, (const double *)address12);
+    _RVV_vle_e64_(dest13, (const double *)address13);
+    _RVV_vle_e64_(dest14, (const double *)address14);
+    _RVV_vle_e64_(dest15, (const double *)address15);
 
-    _RVV_vle_e64_(dest1, &data[0]);   _RVV_vle_e64_(dest2, &data[1]);
-    _RVV_vle_e64_(dest3, &data[2]);   _RVV_vle_e64_(dest4, &data[3]);
-    _RVV_vle_e64_(dest5, &data[4]);   _RVV_vle_e64_(dest6, &data[5]);
-    _RVV_vle_e64_(dest7, &data[6]);   _RVV_vle_e64_(dest8, &data[7]);
-    _RVV_vle_e64_(dest9, &data[8]);   _RVV_vle_e64_(dest10, &data[9]);
-    _RVV_vle_e64_(dest11, &data[10]); _RVV_vle_e64_(dest12, &data[11]);
-    _RVV_vle_e64_(dest13, &data[12]); _RVV_vle_e64_(dest14, &data[13]);
-    _RVV_vle_e64_(dest15, &data[14]);
+    _RVV_vle_e64_(dest1,  (const double *)address1);
+    _RVV_vle_e64_(dest2,  (const double *)address2);
+    _RVV_vle_e64_(dest3,  (const double *)address3);
+    _RVV_vle_e64_(dest4,  (const double *)address4);
+    _RVV_vle_e64_(dest5,  (const double *)address5);
+    _RVV_vle_e64_(dest6,  (const double *)address6);
+    _RVV_vle_e64_(dest7,  (const double *)address7);
+    _RVV_vle_e64_(dest8,  (const double *)address8);
+    _RVV_vle_e64_(dest9,  (const double *)address9);
+    _RVV_vle_e64_(dest10, (const double *)address10);
+    _RVV_vle_e64_(dest11, (const double *)address11);
+    _RVV_vle_e64_(dest12, (const double *)address12);
+    _RVV_vle_e64_(dest13, (const double *)address13);
+    _RVV_vle_e64_(dest14, (const double *)address14);
+    _RVV_vle_e64_(dest15, (const double *)address15);
   }
   return 30;
 #else
   (void)iterations;
+  (void)C;
   return 0;
 #endif
 }

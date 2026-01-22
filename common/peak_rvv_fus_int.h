@@ -271,12 +271,12 @@ static long peak_rvv_macc_int32(long iterations) {
   vuint32m1_t dest5  = __riscv_vmv_v_x_u32m1(0x478512, vl);
   vuint32m1_t dest6  = __riscv_vmv_v_x_u32m1(0x196834, vl);
   vuint32m1_t dest7  = __riscv_vmv_v_x_u32m1(0x798641, vl);
-  vuint32m1_t dest8  = __riscv_vmv_v_x_u32m1(0x4156, vl);
-  vuint32m1_t dest9  = __riscv_vmv_v_x_u32m1(0x1223, vl);
-  vuint32m1_t dest10 = __riscv_vmv_v_x_u32m1(0x789, vl);
-  vuint32m1_t dest11 = __riscv_vmv_v_x_u32m1(0x457, vl);
-  vuint32m1_t dest12 = __riscv_vmv_v_x_u32m1(0x7893, vl);
-  vuint32m1_t dest13 = __riscv_vmv_v_x_u32m1(0x55651, vl);
+  vuint32m1_t dest8  = __riscv_vmv_v_x_u32m1(0x4156,   vl);
+  vuint32m1_t dest9  = __riscv_vmv_v_x_u32m1(0x1223,   vl);
+  vuint32m1_t dest10 = __riscv_vmv_v_x_u32m1(0x789,    vl);
+  vuint32m1_t dest11 = __riscv_vmv_v_x_u32m1(0x457,    vl);
+  vuint32m1_t dest12 = __riscv_vmv_v_x_u32m1(0x7893,   vl);
+  vuint32m1_t dest13 = __riscv_vmv_v_x_u32m1(0x55651,  vl);
   vuint32m1_t dest14 = __riscv_vmv_v_x_u32m1(0x784893, vl);
   vuint32m1_t dest15 = __riscv_vmv_v_x_u32m1(0x789365, vl);
 
@@ -314,12 +314,12 @@ static long peak_rvv_macc_int64(long iterations) {
   vuint64m1_t dest5  = __riscv_vmv_v_x_u64m1(0x478512, vl);
   vuint64m1_t dest6  = __riscv_vmv_v_x_u64m1(0x196834, vl);
   vuint64m1_t dest7  = __riscv_vmv_v_x_u64m1(0x798641, vl);
-  vuint64m1_t dest8  = __riscv_vmv_v_x_u64m1(0x4156, vl);
-  vuint64m1_t dest9  = __riscv_vmv_v_x_u64m1(0x1223, vl);
-  vuint64m1_t dest10 = __riscv_vmv_v_x_u64m1(0x789, vl);
-  vuint64m1_t dest11 = __riscv_vmv_v_x_u64m1(0x457, vl);
-  vuint64m1_t dest12 = __riscv_vmv_v_x_u64m1(0x7893, vl);
-  vuint64m1_t dest13 = __riscv_vmv_v_x_u64m1(0x55651, vl);
+  vuint64m1_t dest8  = __riscv_vmv_v_x_u64m1(0x4156,   vl);
+  vuint64m1_t dest9  = __riscv_vmv_v_x_u64m1(0x1223,   vl);
+  vuint64m1_t dest10 = __riscv_vmv_v_x_u64m1(0x789,    vl);
+  vuint64m1_t dest11 = __riscv_vmv_v_x_u64m1(0x457,    vl);
+  vuint64m1_t dest12 = __riscv_vmv_v_x_u64m1(0x7893,   vl);
+  vuint64m1_t dest13 = __riscv_vmv_v_x_u64m1(0x55651,  vl);
   vuint64m1_t dest14 = __riscv_vmv_v_x_u64m1(0x784893, vl);
   vuint64m1_t dest15 = __riscv_vmv_v_x_u64m1(0x789365, vl);
 
@@ -521,11 +521,11 @@ static long peak_rvv_and_int64(long iterations) {
 // vsll (INT32)
 static long peak_rvv_vsll_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vuint32m1_t dest1 = __riscv_vmv_v_x_u32m1(0x0F0F0F0Fu, vl);
-  vuint32m1_t dest2 = __riscv_vmv_v_x_u32m1(0x00FF00FFu, vl);
-  vuint32m1_t dest3 = __riscv_vmv_v_x_u32m1(0x12345678u, vl);
-  vuint32m1_t dest4 = __riscv_vmv_v_x_u32m1(0x89ABCDEFu, vl);
-  vuint32m1_t dest5 = __riscv_vmv_v_x_u32m1(0xCAFEBABEu, vl);
+  vuint32m1_t dest1  = __riscv_vmv_v_x_u32m1(0x0F0F0F0Fu, vl);
+  vuint32m1_t dest2  = __riscv_vmv_v_x_u32m1(0x00FF00FFu, vl);
+  vuint32m1_t dest3  = __riscv_vmv_v_x_u32m1(0x12345678u, vl);
+  vuint32m1_t dest4  = __riscv_vmv_v_x_u32m1(0x89ABCDEFu, vl);
+  vuint32m1_t dest5  = __riscv_vmv_v_x_u32m1(0xCAFEBABEu, vl);
   vuint32m1_t shift1 = __riscv_vmv_v_x_u32m1(1, vl);
   vuint32m1_t shift2 = __riscv_vmv_v_x_u32m1(3, vl);
   vuint32m1_t shift3 = __riscv_vmv_v_x_u32m1(5, vl);
@@ -557,14 +557,14 @@ static long peak_rvv_vsll_int32(long iterations) {
 // vsll (INT64)
 static long peak_rvv_vsll_int64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
-  vuint64m1_t dest1 = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
-  vuint64m1_t dest2 = __riscv_vmv_v_x_u64m1(0x1122334455667788ULL, vl);
-  vuint64m1_t dest3 = __riscv_vmv_v_x_u64m1(0xFFEEDDCCBBAA9988ULL, vl);
-  vuint64m1_t dest4 = __riscv_vmv_v_x_u64m1(0x0F0F0F0F0F0F0F0FULL, vl);
-  vuint64m1_t dest5 = __riscv_vmv_v_x_u64m1(0x89ABCDEF01234567ULL, vl);
-  vuint64m1_t shift1 = __riscv_vmv_v_x_u64m1(1, vl);
-  vuint64m1_t shift2 = __riscv_vmv_v_x_u64m1(4, vl);
-  vuint64m1_t shift3 = __riscv_vmv_v_x_u64m1(8, vl);
+  vuint64m1_t dest1  = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
+  vuint64m1_t dest2  = __riscv_vmv_v_x_u64m1(0x1122334455667788ULL, vl);
+  vuint64m1_t dest3  = __riscv_vmv_v_x_u64m1(0xFFEEDDCCBBAA9988ULL, vl);
+  vuint64m1_t dest4  = __riscv_vmv_v_x_u64m1(0x0F0F0F0F0F0F0F0FULL, vl);
+  vuint64m1_t dest5  = __riscv_vmv_v_x_u64m1(0x89ABCDEF01234567ULL, vl);
+  vuint64m1_t shift1 = __riscv_vmv_v_x_u64m1(1,  vl);
+  vuint64m1_t shift2 = __riscv_vmv_v_x_u64m1(4,  vl);
+  vuint64m1_t shift3 = __riscv_vmv_v_x_u64m1(8,  vl);
   vuint64m1_t shift4 = __riscv_vmv_v_x_u64m1(12, vl);
   vuint64m1_t shift5 = __riscv_vmv_v_x_u64m1(16, vl);
 
@@ -593,15 +593,15 @@ static long peak_rvv_vsll_int64(long iterations) {
 // slli (INT32)
 static long peak_rvv_slli_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vuint32m1_t dest1  = __riscv_vmv_v_x_u32m1(1, vl);
-  vuint32m1_t dest2  = __riscv_vmv_v_x_u32m1(2, vl);
-  vuint32m1_t dest3  = __riscv_vmv_v_x_u32m1(3, vl);
-  vuint32m1_t dest4  = __riscv_vmv_v_x_u32m1(4, vl);
-  vuint32m1_t dest5  = __riscv_vmv_v_x_u32m1(5, vl);
-  vuint32m1_t dest6  = __riscv_vmv_v_x_u32m1(6, vl);
-  vuint32m1_t dest7  = __riscv_vmv_v_x_u32m1(7, vl);
-  vuint32m1_t dest8  = __riscv_vmv_v_x_u32m1(8, vl);
-  vuint32m1_t dest9  = __riscv_vmv_v_x_u32m1(9, vl);
+  vuint32m1_t dest1  = __riscv_vmv_v_x_u32m1(1,  vl);
+  vuint32m1_t dest2  = __riscv_vmv_v_x_u32m1(2,  vl);
+  vuint32m1_t dest3  = __riscv_vmv_v_x_u32m1(3,  vl);
+  vuint32m1_t dest4  = __riscv_vmv_v_x_u32m1(4,  vl);
+  vuint32m1_t dest5  = __riscv_vmv_v_x_u32m1(5,  vl);
+  vuint32m1_t dest6  = __riscv_vmv_v_x_u32m1(6,  vl);
+  vuint32m1_t dest7  = __riscv_vmv_v_x_u32m1(7,  vl);
+  vuint32m1_t dest8  = __riscv_vmv_v_x_u32m1(8,  vl);
+  vuint32m1_t dest9  = __riscv_vmv_v_x_u32m1(9,  vl);
   vuint32m1_t dest10 = __riscv_vmv_v_x_u32m1(10, vl);
   vuint32m1_t dest11 = __riscv_vmv_v_x_u32m1(11, vl);
   vuint32m1_t dest12 = __riscv_vmv_v_x_u32m1(12, vl);
@@ -630,15 +630,15 @@ static long peak_rvv_slli_int32(long iterations) {
   }
 
   __attribute__((aligned(64))) uint32_t buf[16 * 4] = {0};
-  __riscv_vse32_v_u32m1(&buf[0], dest1, vl);
-  __riscv_vse32_v_u32m1(&buf[4], dest2, vl);
-  __riscv_vse32_v_u32m1(&buf[8], dest3, vl);
-  __riscv_vse32_v_u32m1(&buf[12], dest4, vl);
-  __riscv_vse32_v_u32m1(&buf[16], dest5, vl);
-  __riscv_vse32_v_u32m1(&buf[20], dest6, vl);
-  __riscv_vse32_v_u32m1(&buf[24], dest7, vl);
-  __riscv_vse32_v_u32m1(&buf[28], dest8, vl);
-  __riscv_vse32_v_u32m1(&buf[32], dest9, vl);
+  __riscv_vse32_v_u32m1(&buf[0],  dest1,  vl);
+  __riscv_vse32_v_u32m1(&buf[4],  dest2,  vl);
+  __riscv_vse32_v_u32m1(&buf[8],  dest3,  vl);
+  __riscv_vse32_v_u32m1(&buf[12], dest4,  vl);
+  __riscv_vse32_v_u32m1(&buf[16], dest5,  vl);
+  __riscv_vse32_v_u32m1(&buf[20], dest6,  vl);
+  __riscv_vse32_v_u32m1(&buf[24], dest7,  vl);
+  __riscv_vse32_v_u32m1(&buf[28], dest8,  vl);
+  __riscv_vse32_v_u32m1(&buf[32], dest9,  vl);
   __riscv_vse32_v_u32m1(&buf[36], dest10, vl);
   __riscv_vse32_v_u32m1(&buf[40], dest11, vl);
   __riscv_vse32_v_u32m1(&buf[44], dest12, vl);
@@ -656,15 +656,15 @@ static long peak_rvv_slli_int32(long iterations) {
 // slli (INT64)
 static long peak_rvv_slli_int64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
-  vuint64m1_t dest1  = __riscv_vmv_v_x_u64m1(1, vl);
-  vuint64m1_t dest2  = __riscv_vmv_v_x_u64m1(2, vl);
-  vuint64m1_t dest3  = __riscv_vmv_v_x_u64m1(3, vl);
-  vuint64m1_t dest4  = __riscv_vmv_v_x_u64m1(4, vl);
-  vuint64m1_t dest5  = __riscv_vmv_v_x_u64m1(5, vl);
-  vuint64m1_t dest6  = __riscv_vmv_v_x_u64m1(6, vl);
-  vuint64m1_t dest7  = __riscv_vmv_v_x_u64m1(7, vl);
-  vuint64m1_t dest8  = __riscv_vmv_v_x_u64m1(8, vl);
-  vuint64m1_t dest9  = __riscv_vmv_v_x_u64m1(9, vl);
+  vuint64m1_t dest1  = __riscv_vmv_v_x_u64m1(1,  vl);
+  vuint64m1_t dest2  = __riscv_vmv_v_x_u64m1(2,  vl);
+  vuint64m1_t dest3  = __riscv_vmv_v_x_u64m1(3,  vl);
+  vuint64m1_t dest4  = __riscv_vmv_v_x_u64m1(4,  vl);
+  vuint64m1_t dest5  = __riscv_vmv_v_x_u64m1(5,  vl);
+  vuint64m1_t dest6  = __riscv_vmv_v_x_u64m1(6,  vl);
+  vuint64m1_t dest7  = __riscv_vmv_v_x_u64m1(7,  vl);
+  vuint64m1_t dest8  = __riscv_vmv_v_x_u64m1(8,  vl);
+  vuint64m1_t dest9  = __riscv_vmv_v_x_u64m1(9,  vl);
   vuint64m1_t dest10 = __riscv_vmv_v_x_u64m1(10, vl);
   vuint64m1_t dest11 = __riscv_vmv_v_x_u64m1(11, vl);
   vuint64m1_t dest12 = __riscv_vmv_v_x_u64m1(12, vl);
@@ -693,15 +693,15 @@ static long peak_rvv_slli_int64(long iterations) {
   }
 
   __attribute__((aligned(64))) uint64_t buf64[16 * 2] = {0};
-  __riscv_vse64_v_u64m1(&buf64[0], dest1, vl);
-  __riscv_vse64_v_u64m1(&buf64[2], dest2, vl);
-  __riscv_vse64_v_u64m1(&buf64[4], dest3, vl);
-  __riscv_vse64_v_u64m1(&buf64[6], dest4, vl);
-  __riscv_vse64_v_u64m1(&buf64[8], dest5, vl);
-  __riscv_vse64_v_u64m1(&buf64[10], dest6, vl);
-  __riscv_vse64_v_u64m1(&buf64[12], dest7, vl);
-  __riscv_vse64_v_u64m1(&buf64[14], dest8, vl);
-  __riscv_vse64_v_u64m1(&buf64[16], dest9, vl);
+  __riscv_vse64_v_u64m1(&buf64[0],  dest1,  vl);
+  __riscv_vse64_v_u64m1(&buf64[2],  dest2,  vl);
+  __riscv_vse64_v_u64m1(&buf64[4],  dest3,  vl);
+  __riscv_vse64_v_u64m1(&buf64[6],  dest4,  vl);
+  __riscv_vse64_v_u64m1(&buf64[8],  dest5,  vl);
+  __riscv_vse64_v_u64m1(&buf64[10], dest6,  vl);
+  __riscv_vse64_v_u64m1(&buf64[12], dest7,  vl);
+  __riscv_vse64_v_u64m1(&buf64[14], dest8,  vl);
+  __riscv_vse64_v_u64m1(&buf64[16], dest9,  vl);
   __riscv_vse64_v_u64m1(&buf64[18], dest10, vl);
   __riscv_vse64_v_u64m1(&buf64[20], dest11, vl);
   __riscv_vse64_v_u64m1(&buf64[22], dest12, vl);
@@ -764,5 +764,5 @@ static long peak_rvv_div_vector_int64(long iterations) {
 }
 
 #endif // defined(__RISCV) && defined(__riscv_vector)
-
 #endif // __PEAK_RVV_FUS_INT_H
+

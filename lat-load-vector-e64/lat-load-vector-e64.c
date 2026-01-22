@@ -4,6 +4,7 @@
 //--------------------------------------------------------------------------
 #include "latency_mem.h"
 #include "latency_fus.h"
+#include "latency-cache.h"
 #include <stdio.h>
 
 // PERF
@@ -28,6 +29,12 @@ int main() {
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
   long vector_elements = 1;
+  int a = init_linked_list(ARRAY_SIZE, results_data);
+  if (a) {
+    return a;
+  }
+  init_indices(ARRAY_SIZE, ptr);
+  assign_address(ARRAY_SIZE, ptr, results_data);
 
 #ifdef __PERF
   perf_result_t r;
@@ -43,7 +50,7 @@ int main() {
 #elif defined(__RISCV)
   vector_elements = 4;
 #endif
-  n_asms = lat_load_vector_e64(ITERATIONS);
+  n_asms = lat_load_vector_e64(ITERATIONS, results_data);
 
 #ifdef __PERF
   r = perf_stop(&h);

@@ -346,7 +346,7 @@ static long lat_rvv_and_int64(long iterations) {
 // vsll (INT32)
 static long lat_rvv_vsll_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vuint32m1_t dest = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
+  vuint32m1_t dest   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
   vuint32m1_t shift1 = __riscv_vmv_v_x_u32m1(1, vl);
   vuint32m1_t shift2 = __riscv_vmv_v_x_u32m1(3, vl);
   vuint32m1_t shift3 = __riscv_vmv_v_x_u32m1(5, vl);
@@ -441,7 +441,7 @@ static long lat_rvv_slli_int64(long iterations) {
 // vsll (INT64)
 static long lat_rvv_vsll_int64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
-  vuint64m1_t dest = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
+  vuint64m1_t dest   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
   vuint64m1_t shift1 = __riscv_vmv_v_x_u64m1(1, vl);
   vuint64m1_t shift2 = __riscv_vmv_v_x_u64m1(4, vl);
   vuint64m1_t shift3 = __riscv_vmv_v_x_u64m1(8, vl);

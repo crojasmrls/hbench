@@ -24,15 +24,15 @@
 static long peak_macc_int32(long iterations) {
   register uint32_t src = 0x12345678u;
 
-  register uint32_t dest1 = 0x654321u;
-  register uint32_t dest2 = 0x456123u;
-  register uint32_t dest3 = 0x123456u;
-  register uint32_t dest4 = 0x852963u;
-  register uint32_t dest5 = 0x478512u;
-  register uint32_t dest6 = 0x196834u;
-  register uint32_t dest7 = 0x798641u;
-  register uint32_t dest8 = 0x4156u;
-  register uint32_t dest9 = 0x1223u;
+  register uint32_t dest1  = 0x654321u;
+  register uint32_t dest2  = 0x456123u;
+  register uint32_t dest3  = 0x123456u;
+  register uint32_t dest4  = 0x852963u;
+  register uint32_t dest5  = 0x478512u;
+  register uint32_t dest6  = 0x196834u;
+  register uint32_t dest7  = 0x798641u;
+  register uint32_t dest8  = 0x4156u;
+  register uint32_t dest9  = 0x1223u;
   register uint32_t dest10 = 0x789u;
   register uint32_t dest11 = 0x457u;
   register uint32_t dest12 = 0x7893u;
@@ -41,22 +41,22 @@ static long peak_macc_int32(long iterations) {
   register uint32_t dest15 = 0x789365u;
 
   for (long i = 0; i < iterations; ++i) {
-    _macc_int32_(dest1, src, src);  _macc_int32_(dest2, src, src);
-    _macc_int32_(dest3, src, src);  _macc_int32_(dest4, src, src);
-    _macc_int32_(dest5, src, src);  _macc_int32_(dest6, src, src);
-    _macc_int32_(dest7, src, src);  _macc_int32_(dest8, src, src);
-    _macc_int32_(dest9, src, src);  _macc_int32_(dest10, src, src);
-    _macc_int32_(dest11, src, src); _macc_int32_(dest12, src, src);
-    _macc_int32_(dest13, src, src); _macc_int32_(dest14, src, src);
+    _macc_int32_(dest1,  src, src);  _macc_int32_(dest2,  src, src);
+    _macc_int32_(dest3,  src, src);  _macc_int32_(dest4,  src, src);
+    _macc_int32_(dest5,  src, src);  _macc_int32_(dest6,  src, src);
+    _macc_int32_(dest7,  src, src);  _macc_int32_(dest8,  src, src);
+    _macc_int32_(dest9,  src, src);  _macc_int32_(dest10, src, src);
+    _macc_int32_(dest11, src, src);  _macc_int32_(dest12, src, src);
+    _macc_int32_(dest13, src, src);  _macc_int32_(dest14, src, src);
     _macc_int32_(dest15, src, src);
 
-    _macc_int32_(dest1, src, src);  _macc_int32_(dest2, src, src);
-    _macc_int32_(dest3, src, src);  _macc_int32_(dest4, src, src);
-    _macc_int32_(dest5, src, src);  _macc_int32_(dest6, src, src);
-    _macc_int32_(dest7, src, src);  _macc_int32_(dest8, src, src);
-    _macc_int32_(dest9, src, src);  _macc_int32_(dest10, src, src);
-    _macc_int32_(dest11, src, src); _macc_int32_(dest12, src, src);
-    _macc_int32_(dest13, src, src); _macc_int32_(dest14, src, src);
+    _macc_int32_(dest1,  src, src);  _macc_int32_(dest2,  src, src);
+    _macc_int32_(dest3,  src, src);  _macc_int32_(dest4,  src, src);
+    _macc_int32_(dest5,  src, src);  _macc_int32_(dest6,  src, src);
+    _macc_int32_(dest7,  src, src);  _macc_int32_(dest8,  src, src);
+    _macc_int32_(dest9,  src, src);  _macc_int32_(dest10, src, src);
+    _macc_int32_(dest11, src, src);  _macc_int32_(dest12, src, src);
+    _macc_int32_(dest13, src, src);  _macc_int32_(dest14, src, src);
     _macc_int32_(dest15, src, src);
   }
 
@@ -164,15 +164,15 @@ static long peak_max_int64(long iterations) {
 static long peak_macc_int64(long iterations) {
   register uint64_t src = 0x123456789ABCDEF0ULL;
 
-  register uint64_t dest1 = 0x654321ULL;
-  register uint64_t dest2 = 0x456123ULL;
-  register uint64_t dest3 = 0x123456ULL;
-  register uint64_t dest4 = 0x852963ULL;
-  register uint64_t dest5 = 0x478512ULL;
-  register uint64_t dest6 = 0x196834ULL;
-  register uint64_t dest7 = 0x798641ULL;
-  register uint64_t dest8 = 0x4156ULL;
-  register uint64_t dest9 = 0x1223ULL;
+  register uint64_t dest1  = 0x654321ULL;
+  register uint64_t dest2  = 0x456123ULL;
+  register uint64_t dest3  = 0x123456ULL;
+  register uint64_t dest4  = 0x852963ULL;
+  register uint64_t dest5  = 0x478512ULL;
+  register uint64_t dest6  = 0x196834ULL;
+  register uint64_t dest7  = 0x798641ULL;
+  register uint64_t dest8  = 0x4156ULL;
+  register uint64_t dest9  = 0x1223ULL;
   register uint64_t dest10 = 0x789ULL;
   register uint64_t dest11 = 0x457ULL;
   register uint64_t dest12 = 0x7893ULL;
@@ -468,15 +468,15 @@ static long peak_add_int64(long iterations) {
 static long peak_and_int32(long iterations) {
   register uint32_t src = 0x0F0F0F0Fu;
 
-  register uint32_t dest1 = 0xFFFFFFFFu;
-  register uint32_t dest2 = 0xAAAAAAAau;
-  register uint32_t dest3 = 0x55555555u;
-  register uint32_t dest4 = 0x12345678u;
-  register uint32_t dest5 = 0x87654321u;
-  register uint32_t dest6 = 0x0F0F0F0Fu;
-  register uint32_t dest7 = 0xF0F0F0F0u;
-  register uint32_t dest8 = 0xCCCCCCCCu;
-  register uint32_t dest9 = 0x33333333u;
+  register uint32_t dest1  = 0xFFFFFFFFu;
+  register uint32_t dest2  = 0xAAAAAAAau;
+  register uint32_t dest3  = 0x55555555u;
+  register uint32_t dest4  = 0x12345678u;
+  register uint32_t dest5  = 0x87654321u;
+  register uint32_t dest6  = 0x0F0F0F0Fu;
+  register uint32_t dest7  = 0xF0F0F0F0u;
+  register uint32_t dest8  = 0xCCCCCCCCu;
+  register uint32_t dest9  = 0x33333333u;
   register uint32_t dest10 = 0xAAAAAAAAu;
   register uint32_t dest11 = 0x13579BDFu;
   register uint32_t dest12 = 0xFEDCBA98u;
@@ -485,22 +485,22 @@ static long peak_and_int32(long iterations) {
   register uint32_t dest15 = 0xFFFFFFFFu;
 
   for (long i = 0; i < iterations; ++i) {
-    _and_int32_(dest1, src);  _and_int32_(dest2, src);
-    _and_int32_(dest3, src);  _and_int32_(dest4, src);
-    _and_int32_(dest5, src);  _and_int32_(dest6, src);
-    _and_int32_(dest7, src);  _and_int32_(dest8, src);
-    _and_int32_(dest9, src);  _and_int32_(dest10, src);
-    _and_int32_(dest11, src); _and_int32_(dest12, src);
-    _and_int32_(dest13, src); _and_int32_(dest14, src);
+    _and_int32_(dest1,  src);  _and_int32_(dest2,  src);
+    _and_int32_(dest3,  src);  _and_int32_(dest4,  src);
+    _and_int32_(dest5,  src);  _and_int32_(dest6,  src);
+    _and_int32_(dest7,  src);  _and_int32_(dest8,  src);
+    _and_int32_(dest9,  src);  _and_int32_(dest10, src);
+    _and_int32_(dest11, src);  _and_int32_(dest12, src);
+    _and_int32_(dest13, src);  _and_int32_(dest14, src);
     _and_int32_(dest15, src);
 
-    _and_int32_(dest1, src);  _and_int32_(dest2, src);
-    _and_int32_(dest3, src);  _and_int32_(dest4, src);
-    _and_int32_(dest5, src);  _and_int32_(dest6, src);
-    _and_int32_(dest7, src);  _and_int32_(dest8, src);
-    _and_int32_(dest9, src);  _and_int32_(dest10, src);
-    _and_int32_(dest11, src); _and_int32_(dest12, src);
-    _and_int32_(dest13, src); _and_int32_(dest14, src);
+    _and_int32_(dest1,  src);  _and_int32_(dest2,  src);
+    _and_int32_(dest3,  src);  _and_int32_(dest4,  src);
+    _and_int32_(dest5,  src);  _and_int32_(dest6,  src);
+    _and_int32_(dest7,  src);  _and_int32_(dest8,  src);
+    _and_int32_(dest9,  src);  _and_int32_(dest10, src);
+    _and_int32_(dest11, src);  _and_int32_(dest12, src);
+    _and_int32_(dest13, src);  _and_int32_(dest14, src);
     _and_int32_(dest15, src);
   }
   return 30;
@@ -510,15 +510,15 @@ static long peak_and_int32(long iterations) {
 static long peak_and_int64(long iterations) {
   register uint64_t src = 0x0F0F0F0F0F0F0F0FULL;
 
-  register uint64_t dest1 = 0xFFFFFFFFFFFFFFFFULL;
-  register uint64_t dest2 = 0xAAAAAAAAAAAAAAAAULL;
-  register uint64_t dest3 = 0x5555555555555555ULL;
-  register uint64_t dest4 = 0x123456789ABCDEF0ULL;
-  register uint64_t dest5 = 0x0FEDCBA987654321ULL;
-  register uint64_t dest6 = 0x00FF00FF00FF00FFULL;
-  register uint64_t dest7 = 0xFF00FF00FF00FF00ULL;
-  register uint64_t dest8 = 0xCCCCCCCCCCCCCCCCULL;
-  register uint64_t dest9 = 0x3333333333333333ULL;
+  register uint64_t dest1  = 0xFFFFFFFFFFFFFFFFULL;
+  register uint64_t dest2  = 0xAAAAAAAAAAAAAAAAULL;
+  register uint64_t dest3  = 0x5555555555555555ULL;
+  register uint64_t dest4  = 0x123456789ABCDEF0ULL;
+  register uint64_t dest5  = 0x0FEDCBA987654321ULL;
+  register uint64_t dest6  = 0x00FF00FF00FF00FFULL;
+  register uint64_t dest7  = 0xFF00FF00FF00FF00ULL;
+  register uint64_t dest8  = 0xCCCCCCCCCCCCCCCCULL;
+  register uint64_t dest9  = 0x3333333333333333ULL;
   register uint64_t dest10 = 0xDEADBEEFDEADBEEFULL;
   register uint64_t dest11 = 0x13579BDF2468ACE0ULL;
   register uint64_t dest12 = 0x0123456789ABCDEFULL;
@@ -527,22 +527,22 @@ static long peak_and_int64(long iterations) {
   register uint64_t dest15 = 0x0ULL;
 
   for (long i = 0; i < iterations; ++i) {
-    _and_int64_(dest1, src);  _and_int64_(dest2, src);
-    _and_int64_(dest3, src);  _and_int64_(dest4, src);
-    _and_int64_(dest5, src);  _and_int64_(dest6, src);
-    _and_int64_(dest7, src);  _and_int64_(dest8, src);
-    _and_int64_(dest9, src);  _and_int64_(dest10, src);
-    _and_int64_(dest11, src); _and_int64_(dest12, src);
-    _and_int64_(dest13, src); _and_int64_(dest14, src);
+    _and_int64_(dest1,  src);  _and_int64_(dest2,  src);
+    _and_int64_(dest3,  src);  _and_int64_(dest4,  src);
+    _and_int64_(dest5,  src);  _and_int64_(dest6,  src);
+    _and_int64_(dest7,  src);  _and_int64_(dest8,  src);
+    _and_int64_(dest9,  src);  _and_int64_(dest10, src);
+    _and_int64_(dest11, src);  _and_int64_(dest12, src);
+    _and_int64_(dest13, src);  _and_int64_(dest14, src);
     _and_int64_(dest15, src);
-
-    _and_int64_(dest1, src);  _and_int64_(dest2, src);
-    _and_int64_(dest3, src);  _and_int64_(dest4, src);
-    _and_int64_(dest5, src);  _and_int64_(dest6, src);
-    _and_int64_(dest7, src);  _and_int64_(dest8, src);
-    _and_int64_(dest9, src);  _and_int64_(dest10, src);
-    _and_int64_(dest11, src); _and_int64_(dest12, src);
-    _and_int64_(dest13, src); _and_int64_(dest14, src);
+ 
+    _and_int64_(dest1,  src);  _and_int64_(dest2,  src);
+    _and_int64_(dest3,  src);  _and_int64_(dest4,  src);
+    _and_int64_(dest5,  src);  _and_int64_(dest6,  src);
+    _and_int64_(dest7,  src);  _and_int64_(dest8,  src);
+    _and_int64_(dest9,  src);  _and_int64_(dest10, src);
+    _and_int64_(dest11, src);  _and_int64_(dest12, src);
+    _and_int64_(dest13, src);  _and_int64_(dest14, src);
     _and_int64_(dest15, src);
   }
   return 30;
@@ -554,22 +554,22 @@ static long peak_slli_int32(long iterations) {
   uint32_t dest6 = 6, dest7 = 7, dest8 = 8, dest9 = 9, dest10 = 10;
   uint32_t dest11 = 11, dest12 = 12, dest13 = 13, dest14 = 14, dest15 = 15;
   for (long i = 0; i < iterations; ++i) {
-    _slli_int32_(dest1, 1);   _slli_int32_(dest2, 2);
-    _slli_int32_(dest3, 3);   _slli_int32_(dest4, 4);
-    _slli_int32_(dest5, 5);   _slli_int32_(dest6, 6);
-    _slli_int32_(dest7, 7);   _slli_int32_(dest8, 8);
-    _slli_int32_(dest9, 9);   _slli_int32_(dest10, 10);
-    _slli_int32_(dest11, 11); _slli_int32_(dest12, 12);
-    _slli_int32_(dest13, 13); _slli_int32_(dest14, 14);
+    _slli_int32_(dest1,  1);   _slli_int32_(dest2,  2);
+    _slli_int32_(dest3,  3);   _slli_int32_(dest4,  4);
+    _slli_int32_(dest5,  5);   _slli_int32_(dest6,  6);
+    _slli_int32_(dest7,  7);   _slli_int32_(dest8,  8);
+    _slli_int32_(dest9,  9);   _slli_int32_(dest10, 10);
+    _slli_int32_(dest11, 11);  _slli_int32_(dest12, 12);
+    _slli_int32_(dest13, 13);  _slli_int32_(dest14, 14);
     _slli_int32_(dest15, 15);
 
-    _slli_int32_(dest1, 1);   _slli_int32_(dest2, 2);
-    _slli_int32_(dest3, 3);   _slli_int32_(dest4, 4);
-    _slli_int32_(dest5, 5);   _slli_int32_(dest6, 6);
-    _slli_int32_(dest7, 7);   _slli_int32_(dest8, 8);
-    _slli_int32_(dest9, 9);   _slli_int32_(dest10, 10);
-    _slli_int32_(dest11, 11); _slli_int32_(dest12, 12);
-    _slli_int32_(dest13, 13); _slli_int32_(dest14, 14);
+    _slli_int32_(dest1,  1);   _slli_int32_(dest2,  2);
+    _slli_int32_(dest3,  3);   _slli_int32_(dest4,  4);
+    _slli_int32_(dest5,  5);   _slli_int32_(dest6,  6);
+    _slli_int32_(dest7,  7);   _slli_int32_(dest8,  8);
+    _slli_int32_(dest9,  9);   _slli_int32_(dest10, 10);
+    _slli_int32_(dest11, 11);  _slli_int32_(dest12, 12);
+    _slli_int32_(dest13, 13);  _slli_int32_(dest14, 14);
     _slli_int32_(dest15, 15);
   }
   volatile uint32_t sink = 0;
@@ -586,22 +586,22 @@ static long peak_slli_int64(long iterations) {
   uint64_t dest6 = 6, dest7 = 7, dest8 = 8, dest9 = 9, dest10 = 10;
   uint64_t dest11 = 11, dest12 = 12, dest13 = 13, dest14 = 14, dest15 = 15;
   for (long i = 0; i < iterations; ++i) {
-    _slli_int64_(dest1, 1);   _slli_int64_(dest2, 2);
-    _slli_int64_(dest3, 3);   _slli_int64_(dest4, 4);
-    _slli_int64_(dest5, 5);   _slli_int64_(dest6, 6);
-    _slli_int64_(dest7, 7);   _slli_int64_(dest8, 8);
-    _slli_int64_(dest9, 9);   _slli_int64_(dest10, 10);
-    _slli_int64_(dest11, 11); _slli_int64_(dest12, 12);
-    _slli_int64_(dest13, 13); _slli_int64_(dest14, 14);
+    _slli_int64_(dest1,  1);   _slli_int64_(dest2,  2);
+    _slli_int64_(dest3,  3);   _slli_int64_(dest4,  4);
+    _slli_int64_(dest5,  5);   _slli_int64_(dest6,  6);
+    _slli_int64_(dest7,  7);   _slli_int64_(dest8,  8);
+    _slli_int64_(dest9,  9);   _slli_int64_(dest10, 10);
+    _slli_int64_(dest11, 11);  _slli_int64_(dest12, 12);
+    _slli_int64_(dest13, 13);  _slli_int64_(dest14, 14);
     _slli_int64_(dest15, 15);
 
-    _slli_int64_(dest1, 1);   _slli_int64_(dest2, 2);
-    _slli_int64_(dest3, 3);   _slli_int64_(dest4, 4);
-    _slli_int64_(dest5, 5);   _slli_int64_(dest6, 6);
-    _slli_int64_(dest7, 7);   _slli_int64_(dest8, 8);
-    _slli_int64_(dest9, 9);   _slli_int64_(dest10, 10);
-    _slli_int64_(dest11, 11); _slli_int64_(dest12, 12);
-    _slli_int64_(dest13, 13); _slli_int64_(dest14, 14);
+    _slli_int64_(dest1,  1);   _slli_int64_(dest2,  2);
+    _slli_int64_(dest3,  3);   _slli_int64_(dest4,  4);
+    _slli_int64_(dest5,  5);   _slli_int64_(dest6,  6);
+    _slli_int64_(dest7,  7);   _slli_int64_(dest8,  8);
+    _slli_int64_(dest9,  9);   _slli_int64_(dest10, 10);
+    _slli_int64_(dest11, 11);  _slli_int64_(dest12, 12);
+    _slli_int64_(dest13, 13);  _slli_int64_(dest14, 14);
     _slli_int64_(dest15, 15);
   }
   volatile uint64_t sink = 0;
@@ -618,22 +618,22 @@ static long peak_vsll_int32(long iterations) {
   uint32_t dest6 = 6, dest7 = 7, dest8 = 8, dest9 = 9, dest10 = 10;
   uint32_t dest11 = 11, dest12 = 12, dest13 = 13, dest14 = 14, dest15 = 15;
   for (long i = 0; i < iterations; ++i) {
-    _vsll_int32_(dest1, 1);   _vsll_int32_(dest2, 2);
-    _vsll_int32_(dest3, 3);   _vsll_int32_(dest4, 4);
-    _vsll_int32_(dest5, 5);   _vsll_int32_(dest6, 6);
-    _vsll_int32_(dest7, 7);   _vsll_int32_(dest8, 8);
-    _vsll_int32_(dest9, 9);   _vsll_int32_(dest10, 10);
-    _vsll_int32_(dest11, 11); _vsll_int32_(dest12, 12);
-    _vsll_int32_(dest13, 13); _vsll_int32_(dest14, 14);
+    _vsll_int32_(dest1,  1);   _vsll_int32_(dest2,  2);
+    _vsll_int32_(dest3,  3);   _vsll_int32_(dest4,  4);
+    _vsll_int32_(dest5,  5);   _vsll_int32_(dest6,  6);
+    _vsll_int32_(dest7,  7);   _vsll_int32_(dest8,  8);
+    _vsll_int32_(dest9,  9);   _vsll_int32_(dest10, 10);
+    _vsll_int32_(dest11, 11);  _vsll_int32_(dest12, 12);
+    _vsll_int32_(dest13, 13);  _vsll_int32_(dest14, 14);
     _vsll_int32_(dest15, 15);
 
-    _vsll_int32_(dest1, 1);   _vsll_int32_(dest2, 2);
-    _vsll_int32_(dest3, 3);   _vsll_int32_(dest4, 4);
-    _vsll_int32_(dest5, 5);   _vsll_int32_(dest6, 6);
-    _vsll_int32_(dest7, 7);   _vsll_int32_(dest8, 8);
-    _vsll_int32_(dest9, 9);   _vsll_int32_(dest10, 10);
-    _vsll_int32_(dest11, 11); _vsll_int32_(dest12, 12);
-    _vsll_int32_(dest13, 13); _vsll_int32_(dest14, 14);
+    _vsll_int32_(dest1,  1);   _vsll_int32_(dest2,  2);
+    _vsll_int32_(dest3,  3);   _vsll_int32_(dest4,  4);
+    _vsll_int32_(dest5,  5);   _vsll_int32_(dest6,  6);
+    _vsll_int32_(dest7,  7);   _vsll_int32_(dest8,  8);
+    _vsll_int32_(dest9,  9);   _vsll_int32_(dest10, 10);
+    _vsll_int32_(dest11, 11);  _vsll_int32_(dest12, 12);
+    _vsll_int32_(dest13, 13);  _vsll_int32_(dest14, 14);
     _vsll_int32_(dest15, 15);
   }
   volatile uint32_t sink = 0;
@@ -650,22 +650,22 @@ static long peak_vsll_int64(long iterations) {
   uint64_t dest6 = 6, dest7 = 7, dest8 = 8, dest9 = 9, dest10 = 10;
   uint64_t dest11 = 11, dest12 = 12, dest13 = 13, dest14 = 14, dest15 = 15;
   for (long i = 0; i < iterations; ++i) {
-    _vsll_int64_(dest1, 1);   _vsll_int64_(dest2, 2);
-    _vsll_int64_(dest3, 3);   _vsll_int64_(dest4, 4);
-    _vsll_int64_(dest5, 5);   _vsll_int64_(dest6, 6);
-    _vsll_int64_(dest7, 7);   _vsll_int64_(dest8, 8);
-    _vsll_int64_(dest9, 9);   _vsll_int64_(dest10, 10);
-    _vsll_int64_(dest11, 11); _vsll_int64_(dest12, 12);
-    _vsll_int64_(dest13, 13); _vsll_int64_(dest14, 14);
+    _vsll_int64_(dest1,  1);   _vsll_int64_(dest2,  2);
+    _vsll_int64_(dest3,  3);   _vsll_int64_(dest4,  4);
+    _vsll_int64_(dest5,  5);   _vsll_int64_(dest6,  6);
+    _vsll_int64_(dest7,  7);   _vsll_int64_(dest8,  8);
+    _vsll_int64_(dest9,  9);   _vsll_int64_(dest10, 10);
+    _vsll_int64_(dest11, 11);  _vsll_int64_(dest12, 12);
+    _vsll_int64_(dest13, 13);  _vsll_int64_(dest14, 14);
     _vsll_int64_(dest15, 15);
 
-    _vsll_int64_(dest1, 1);   _vsll_int64_(dest2, 2);
-    _vsll_int64_(dest3, 3);   _vsll_int64_(dest4, 4);
-    _vsll_int64_(dest5, 5);   _vsll_int64_(dest6, 6);
-    _vsll_int64_(dest7, 7);   _vsll_int64_(dest8, 8);
-    _vsll_int64_(dest9, 9);   _vsll_int64_(dest10, 10);
-    _vsll_int64_(dest11, 11); _vsll_int64_(dest12, 12);
-    _vsll_int64_(dest13, 13); _vsll_int64_(dest14, 14);
+    _vsll_int64_(dest1,  1);   _vsll_int64_(dest2,  2);
+    _vsll_int64_(dest3,  3);   _vsll_int64_(dest4,  4);
+    _vsll_int64_(dest5,  5);   _vsll_int64_(dest6,  6);
+    _vsll_int64_(dest7,  7);   _vsll_int64_(dest8,  8);
+    _vsll_int64_(dest9,  9);   _vsll_int64_(dest10, 10);
+    _vsll_int64_(dest11, 11);  _vsll_int64_(dest12, 12);
+    _vsll_int64_(dest13, 13);  _vsll_int64_(dest14, 14);
     _vsll_int64_(dest15, 15);
   }
   volatile uint64_t sink = 0;
@@ -680,15 +680,15 @@ static long peak_vsll_int64(long iterations) {
 static long peak_div_int32(long iterations) {
   register int32_t src = 3;
 
-  register int32_t dest1 = 654321;
-  register int32_t dest2 = 456123;
-  register int32_t dest3 = 123456;
-  register int32_t dest4 = 852963;
-  register int32_t dest5 = 478512;
-  register int32_t dest6 = 196834;
-  register int32_t dest7 = 798641;
-  register int32_t dest8 = 4156;
-  register int32_t dest9 = 1223;
+  register int32_t dest1  = 654321;
+  register int32_t dest2  = 456123;
+  register int32_t dest3  = 123456;
+  register int32_t dest4  = 852963;
+  register int32_t dest5  = 478512;
+  register int32_t dest6  = 196834;
+  register int32_t dest7  = 798641;
+  register int32_t dest8  = 4156;
+  register int32_t dest9  = 1223;
   register int32_t dest10 = 789;
   register int32_t dest11 = 457;
   register int32_t dest12 = 7893;
@@ -727,15 +727,15 @@ static long peak_div_int32(long iterations) {
 static long peak_div_int64(long iterations) {
   register int64_t src = 5;
 
-  register int64_t dest1 = 0x123456789ABCDEFLL;
-  register int64_t dest2 = 0x4561237890ABCLL;
-  register int64_t dest3 = 0x123456789LL;
-  register int64_t dest4 = 0x852963741LL;
-  register int64_t dest5 = 0x478512963LL;
-  register int64_t dest6 = 0x196834567LL;
-  register int64_t dest7 = 0x798641357LL;
-  register int64_t dest8 = 0x4156LL;
-  register int64_t dest9 = 0x1223LL;
+  register int64_t dest1  = 0x123456789ABCDEFLL;
+  register int64_t dest2  = 0x4561237890ABCLL;
+  register int64_t dest3  = 0x123456789LL;
+  register int64_t dest4  = 0x852963741LL;
+  register int64_t dest5  = 0x478512963LL;
+  register int64_t dest6  = 0x196834567LL;
+  register int64_t dest7  = 0x798641357LL;
+  register int64_t dest8  = 0x4156LL;
+  register int64_t dest9  = 0x1223LL;
   register int64_t dest10 = 0x789LL;
   register int64_t dest11 = 0x457LL;
   register int64_t dest12 = 0x7893LL;
