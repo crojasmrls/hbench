@@ -271,11 +271,84 @@ build_dir = $(src_dir)/build
 	peak-load-scalar-int64  \
 	lat-load-scalar-int64   \
 #SIMDUNITSTRIDELOADOP
-bmarks +=	\
+#bmarks +=	\
 	peak-load-vector-e32  \
 	lat-load-vector-e32   \
 	peak-load-vector-e64  \
 	lat-load-vector-e64   \
+
+# -------------------------VFSQRT------------------------------------
+# FLOATSQRTOP
+bmarks +=	\
+	peak-vfsqrt-scalar-fp32  \
+	lat-vfsqrt-scalar-fp32   \
+	peak-vfsqrt-scalar-fp64  \
+	lat-vfsqrt-scalar-fp64   \
+
+# SIMDFLOATSQRTOP
+bmarks +=	\
+	peak-vfsqrt-vector-fp32  \
+	lat-vfsqrt-vector-fp32   \
+	peak-vfsqrt-vector-fp64  \
+	lat-vfsqrt-vector-fp64   \
+
+# ---------------------------VFSUB-----------------------------------
+# FLOATSUBOP
+#bmarks +=	\
+	peak-sub-scalar-fp32  \
+	lat-sub-scalar-fp32   \
+	peak-sub-scalar-fp64  \
+	lat-sub-scalar-fp64   \
+# SIMDFLOATSUBOP
+#bmarks +=	\
+	peak-sub-vector-fp32  \
+	lat-sub-vector-fp32   \
+	peak-sub-vector-fp64  \
+	lat-sub-vector-fp64   \
+#SUBOP
+#bmarks +=	\
+	peak-sub-scalar-int32  \
+	lat-sub-scalar-int32   \
+	peak-sub-scalar-int64  \
+	lat-sub-scalar-int64   \
+#SIMDSUBOP
+#bmarks +=	\
+	peak-sub-vector-int32  \
+	lat-sub-vector-int32   \
+	peak-sub-vector-int64  \
+	lat-sub-vector-int64   \
+
+# -------------------------VSLIDEUP----------------------------------
+# ---------------------- vslideup.vx --------------------------------
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vslideup_vx-vector-sew32  \
+	lat-vslideup_vx-vector-sew32  \
+	peak-vslideup_vx-vector-sew64  \
+	lat-vslideup_vx-vector-sew64  \
+# ---------------------- vslideup.vi --------------------------------
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vslideup_vi-vector-sew32  \
+	lat-vslideup_vi-vector-sew32  \
+	peak-vslideup_vi-vector-sew64  \
+	lat-vslideup_vi-vector-sew64  \
+
+# ------------------------VSLIDEDOWN---------------------------------
+# ---------------------- vslidedown.vx ------------------------------
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vslidedown_vx-vector-sew32  \
+	lat-vslidedown_vx-vector-sew32  \
+	peak-vslidedown_vx-vector-sew64  \
+	lat-vslidedown_vx-vector-sew64  \
+# ---------------------- vslidedown.vi ------------------------------
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vslidedown_vi-vector-sew32  \
+	lat-vslidedown_vi-vector-sew32  \
+	peak-vslidedown_vi-vector-sew64  \
+	lat-vslidedown_vi-vector-sew64  \
 
 # ---------------------------AND-------------------------------------
 # ALUOP
@@ -290,8 +363,6 @@ bmarks +=	\
 	lat-and-vector-int32   \
 	peak-and-vector-int64  \
 	lat-and-vector-int64   \
-
-
 
 # SIMDSTRIDEDSTOREOP
 #bmarks  +=      \
@@ -314,17 +385,6 @@ bmarks +=	\
 	peak-vfcvt-vector-fp64  \
 	lat-vfcvt-scalar-fp64   \
 	lat-vfcvt-vector-fp64   \
-
-# SIMDFLOATSQRTOP
-#bmarks +=	\
-	peak-vfsqrt-scalar-fp32  \
-	peak-vfsqrt-vector-fp32  \
-	lat-vfsqrt-scalar-fp32   \
-	lat-vfsqrt-vector-fp32   \
-	peak-vfsqrt-scalar-fp64  \
-	peak-vfsqrt-vector-fp64  \
-	lat-vfsqrt-scalar-fp64   \
-	lat-vfsqrt-vector-fp64   \
 
 #	int-matmul \
 	int-matmul-block \
@@ -440,8 +500,6 @@ rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)
 	$(filter %vmv_vi-sew32,$(bmarks)) $(filter %vmv_vi-sew64,$(bmarks)) \
 	$(filter %vmv1r_v,$(bmarks)) \
 	peak-load-vector-e32 lat-load-vector-e32 peak-load-vector-e64 lat-load-vector-e64
-
-
 
 # add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
 $(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)

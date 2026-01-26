@@ -17,7 +17,7 @@
 int main() {
   printf("\n   *** PEAK VFSQRT BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VFSQRT FP64\n");
-  printf("type = SIMDFLOATSQRTOP\n");
+  printf("type = FLOATSQRTOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;

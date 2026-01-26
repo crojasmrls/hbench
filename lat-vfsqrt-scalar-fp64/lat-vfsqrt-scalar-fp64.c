@@ -20,7 +20,7 @@
 int main() {
   printf("\n   *** LAT VFSQRT BENCHMARK TEST ***\n\n");
   printf("Inst = LAT VFSQRT FP64\n");
-  printf("type = SIMDFLOATSQRTOP\n");
+  printf("type = FLOATSQRTOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;
