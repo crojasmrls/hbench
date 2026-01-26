@@ -22,15 +22,15 @@
 static long peak_move_fp_single(long iterations) {
   register float src = 65456;
 
-  register float dest1 = 654;
-  register float dest2 = 456;
-  register float dest3 = 123;
-  register float dest4 = 852;
-  register float dest5 = 478;
-  register float dest6 = 196;
-  register float dest7 = 798;
-  register float dest8 = 4156;
-  register float dest9 = 1223;
+  register float dest1  = 654;
+  register float dest2  = 456;
+  register float dest3  = 123;
+  register float dest4  = 852;
+  register float dest5  = 478;
+  register float dest6  = 196;
+  register float dest7  = 798;
+  register float dest8  = 4156;
+  register float dest9  = 1223;
   register float dest10 = 789;
   register float dest11 = 457;
   register float dest12 = 7893;
@@ -114,21 +114,21 @@ static long peak_load_fp_single(long iterations) {
       48.0f, 49.0f, 50.0f, 51.0f, 52.0f, 53.0f, 54.0f, 55.0f,
       56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
 
-  register float dest1  = 0.0f;
-  register float dest2  = 0.0f;
-  register float dest3  = 0.0f;
-  register float dest4  = 0.0f;
-  register float dest5  = 0.0f;
-  register float dest6  = 0.0f;
-  register float dest7  = 0.0f;
-  register float dest8  = 0.0f;
-  register float dest9  = 0.0f;
-  register float dest10 = 0.0f;
-  register float dest11 = 0.0f;
-  register float dest12 = 0.0f;
-  register float dest13 = 0.0f;
-  register float dest14 = 0.0f;
-  register float dest15 = 0.0f;
+  register float dest1  = 654;
+  register float dest2  = 456;
+  register float dest3  = 123;
+  register float dest4  = 852;
+  register float dest5  = 478;
+  register float dest6  = 196;
+  register float dest7  = 798;
+  register float dest8  = 4156;
+  register float dest9  = 1223;
+  register float dest10 = 789;
+  register float dest11 = 457;
+  register float dest12 = 7893;
+  register float dest13 = 55651;
+  register float dest14 = 784893;
+  register float dest15 = 789365;
 
   for (long iter = 0; iter < iterations; ++iter) {
     _flw_fp_single_(dest1,  &data[0]);   _flw_fp_single_(dest2,  &data[1]);
@@ -181,21 +181,21 @@ static long peak_load_fp_double(long iterations) {
       48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0,
       56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
 
-  register double dest1  = 0.0;
-  register double dest2  = 0.0;
-  register double dest3  = 0.0;
-  register double dest4  = 0.0;
-  register double dest5  = 0.0;
-  register double dest6  = 0.0;
-  register double dest7  = 0.0;
-  register double dest8  = 0.0;
-  register double dest9  = 0.0;
-  register double dest10 = 0.0;
-  register double dest11 = 0.0;
-  register double dest12 = 0.0;
-  register double dest13 = 0.0;
-  register double dest14 = 0.0;
-  register double dest15 = 0.0;
+  register double dest1  = 654;
+  register double dest2  = 456;
+  register double dest3  = 123;
+  register double dest4  = 852;
+  register double dest5  = 478;
+  register double dest6  = 196;
+  register double dest7  = 798;
+  register double dest8  = 4156;
+  register double dest9  = 1223;
+  register double dest10 = 789;
+  register double dest11 = 457;
+  register double dest12 = 7893;
+  register double dest13 = 55651;
+  register double dest14 = 784893;
+  register double dest15 = 789365;
 
   for (long iter = 0; iter < iterations; ++iter) {
     _flw_fp_double_(dest1,  &data[0]);   _flw_fp_double_(dest2,  &data[1]);
@@ -248,21 +248,21 @@ static long peak_load_int32(long iterations) {
       49, 50, 51, 52, 53, 54, 55, 56,
       57, 58, 59, 60, 61, 62, 63, 64};
 
-  register int32_t dest1  = 0;
-  register int32_t dest2  = 0;
-  register int32_t dest3  = 0;
-  register int32_t dest4  = 0;
-  register int32_t dest5  = 0;
-  register int32_t dest6  = 0;
-  register int32_t dest7  = 0;
-  register int32_t dest8  = 0;
-  register int32_t dest9  = 0;
-  register int32_t dest10 = 0;
-  register int32_t dest11 = 0;
-  register int32_t dest12 = 0;
-  register int32_t dest13 = 0;
-  register int32_t dest14 = 0;
-  register int32_t dest15 = 0;
+  register int32_t dest1  = 0x7FFFFFFF;
+  register int32_t dest2  = 0x70000000;
+  register int32_t dest3  = 0x55555555;
+  register int32_t dest4  = 0x33333333;
+  register int32_t dest5  = 0x12345678;
+  register int32_t dest6  = 0x23456789;
+  register int32_t dest7  = 0x0F0F0F0F;
+  register int32_t dest8  = 0x1F1F1F1F;
+  register int32_t dest9  = 0x3B9ACA00;
+  register int32_t dest10 = 0x075BCD15;
+  register int32_t dest11 = 0x08000000;
+  register int32_t dest12 = 0x00ABCDEF;
+  register int32_t dest13 = 0x2AAAAAAA;
+  register int32_t dest14 = 0x40000000;
+  register int32_t dest15 = 0x00000001;
 
   for (long iter = 0; iter < iterations; ++iter) {
     _ld_4_bytes_(dest1,  &data[0]);   _ld_4_bytes_(dest2,  &data[1]);
@@ -302,21 +302,21 @@ static long peak_load_int64(long iterations) {
       49, 50, 51, 52, 53, 54, 55, 56,
       57, 58, 59, 60, 61, 62, 63, 64};
 
-  register int64_t dest1  = 0;
-  register int64_t dest2  = 0;
-  register int64_t dest3  = 0;
-  register int64_t dest4  = 0;
-  register int64_t dest5  = 0;
-  register int64_t dest6  = 0;
-  register int64_t dest7  = 0;
-  register int64_t dest8  = 0;
-  register int64_t dest9  = 0;
-  register int64_t dest10 = 0;
-  register int64_t dest11 = 0;
-  register int64_t dest12 = 0;
-  register int64_t dest13 = 0;
-  register int64_t dest14 = 0;
-  register int64_t dest15 = 0;
+  register int64_t dest1  = 0x7FFFFFFFFFFFFFFFLL;
+  register int64_t dest2  = 0x7000000000000000LL;
+  register int64_t dest3  = 0x5555555555555555LL;
+  register int64_t dest4  = 0x3333333333333333LL;
+  register int64_t dest5  = 0x123456789ABCDEF0LL;
+  register int64_t dest6  = 0x23456789ABCDEF01LL;
+  register int64_t dest7  = 0x00FF00FF00FF00FFLL;
+  register int64_t dest8  = 0x0F0F0F0F0F0F0F0FLL;
+  register int64_t dest9  = 0x3B9ACA0000000000LL;
+  register int64_t dest10 = 0x075BCD1500000000LL;
+  register int64_t dest11 = 0x0800000000000000LL;
+  register int64_t dest12 = 0x00000000ABCDEF01LL;
+  register int64_t dest13 = 0x2AAAAAAAAAAAAAAALL;
+  register int64_t dest14 = 0x4000000000000000LL;
+  register int64_t dest15 = 0x0000000000000001LL;
 
   for (long iter = 0; iter < iterations; ++iter) {
     _ld_8_bytes_(dest1,  &data[0]);   _ld_8_bytes_(dest2,  &data[1]);
@@ -535,15 +535,15 @@ static long peak_load_vector_e64(long iterations, data_t *C) {
   (void)vl;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e64_("v1",  (const double *)address1, vl);
-    _RVV_vle_e64_("v2",  (const double *)address2, vl);
-    _RVV_vle_e64_("v3",  (const double *)address3, vl);
-    _RVV_vle_e64_("v4",  (const double *)address4, vl);
-    _RVV_vle_e64_("v5",  (const double *)address5, vl);
-    _RVV_vle_e64_("v6",  (const double *)address6, vl);
-    _RVV_vle_e64_("v7",  (const double *)address7, vl);
-    _RVV_vle_e64_("v8",  (const double *)address8, vl);
-    _RVV_vle_e64_("v9",  (const double *)address9, vl);
+    _RVV_vle_e64_("v1",  (const double *)address1,  vl);
+    _RVV_vle_e64_("v2",  (const double *)address2,  vl);
+    _RVV_vle_e64_("v3",  (const double *)address3,  vl);
+    _RVV_vle_e64_("v4",  (const double *)address4,  vl);
+    _RVV_vle_e64_("v5",  (const double *)address5,  vl);
+    _RVV_vle_e64_("v6",  (const double *)address6,  vl);
+    _RVV_vle_e64_("v7",  (const double *)address7,  vl);
+    _RVV_vle_e64_("v8",  (const double *)address8,  vl);
+    _RVV_vle_e64_("v9",  (const double *)address9,  vl);
     _RVV_vle_e64_("v10", (const double *)address10, vl);
     _RVV_vle_e64_("v11", (const double *)address11, vl);
     _RVV_vle_e64_("v12", (const double *)address12, vl);
@@ -551,15 +551,15 @@ static long peak_load_vector_e64(long iterations, data_t *C) {
     _RVV_vle_e64_("v14", (const double *)address14, vl);
     _RVV_vle_e64_("v15", (const double *)address15, vl);
 
-    _RVV_vle_e64_("v1",  (const double *)address1, vl);
-    _RVV_vle_e64_("v2",  (const double *)address2, vl);
-    _RVV_vle_e64_("v3",  (const double *)address3, vl);
-    _RVV_vle_e64_("v4",  (const double *)address4, vl);
-    _RVV_vle_e64_("v5",  (const double *)address5, vl);
-    _RVV_vle_e64_("v6",  (const double *)address6, vl);
-    _RVV_vle_e64_("v7",  (const double *)address7, vl);
-    _RVV_vle_e64_("v8",  (const double *)address8, vl);
-    _RVV_vle_e64_("v9",  (const double *)address9, vl);
+    _RVV_vle_e64_("v1",  (const double *)address1,  vl);
+    _RVV_vle_e64_("v2",  (const double *)address2,  vl);
+    _RVV_vle_e64_("v3",  (const double *)address3,  vl);
+    _RVV_vle_e64_("v4",  (const double *)address4,  vl);
+    _RVV_vle_e64_("v5",  (const double *)address5,  vl);
+    _RVV_vle_e64_("v6",  (const double *)address6,  vl);
+    _RVV_vle_e64_("v7",  (const double *)address7,  vl);
+    _RVV_vle_e64_("v8",  (const double *)address8,  vl);
+    _RVV_vle_e64_("v9",  (const double *)address9,  vl);
     _RVV_vle_e64_("v10", (const double *)address10, vl);
     _RVV_vle_e64_("v11", (const double *)address11, vl);
     _RVV_vle_e64_("v12", (const double *)address12, vl);
@@ -610,19 +610,19 @@ static long peak_x86_vmv1r(long iterations) {
 // vmv.s.x (SEW32)
 static long peak_x86_vmv_sx_sew32(long iterations) {
   float src = 120.0f;
-  register __m256 dest1  = _mm256_set1_ps(654.0f);
-  register __m256 dest2  = _mm256_set1_ps(456.0f);
-  register __m256 dest3  = _mm256_set1_ps(123.0f);
-  register __m256 dest4  = _mm256_set1_ps(852.0f);
-  register __m256 dest5  = _mm256_set1_ps(478.0f);
-  register __m256 dest6  = _mm256_set1_ps(196.0f);
-  register __m256 dest7  = _mm256_set1_ps(798.0f);
-  register __m256 dest8  = _mm256_set1_ps(4156.0f);
-  register __m256 dest9  = _mm256_set1_ps(1223.0f);
-  register __m256 dest10 = _mm256_set1_ps(789.0f);
-  register __m256 dest11 = _mm256_set1_ps(457.0f);
-  register __m256 dest12 = _mm256_set1_ps(7893.0f);
-  register __m256 dest13 = _mm256_set1_ps(55651.0f);
+  register __m256 dest1  = _mm256_set1_ps(   654.0f);
+  register __m256 dest2  = _mm256_set1_ps(   456.0f);
+  register __m256 dest3  = _mm256_set1_ps(   123.0f);
+  register __m256 dest4  = _mm256_set1_ps(   852.0f);
+  register __m256 dest5  = _mm256_set1_ps(   478.0f);
+  register __m256 dest6  = _mm256_set1_ps(   196.0f);
+  register __m256 dest7  = _mm256_set1_ps(   798.0f);
+  register __m256 dest8  = _mm256_set1_ps(  4156.0f);
+  register __m256 dest9  = _mm256_set1_ps(  1223.0f);
+  register __m256 dest10 = _mm256_set1_ps(   789.0f);
+  register __m256 dest11 = _mm256_set1_ps(   457.0f);
+  register __m256 dest12 = _mm256_set1_ps(  7893.0f);
+  register __m256 dest13 = _mm256_set1_ps( 55651.0f);
   register __m256 dest14 = _mm256_set1_ps(784893.0f);
   register __m256 dest15 = _mm256_set1_ps(789365.0f);
 
@@ -656,19 +656,19 @@ static long peak_x86_vmv_sx_sew32(long iterations) {
 // vmv.s.x (SEW64)
 static long peak_x86_vmv_sx_sew64(long iterations) {
   double src = 240.0;
-  register __m256d dest1  = _mm256_set1_pd(654.0);
-  register __m256d dest2  = _mm256_set1_pd(456.0);
-  register __m256d dest3  = _mm256_set1_pd(123.0);
-  register __m256d dest4  = _mm256_set1_pd(852.0);
-  register __m256d dest5  = _mm256_set1_pd(478.0);
-  register __m256d dest6  = _mm256_set1_pd(196.0);
-  register __m256d dest7  = _mm256_set1_pd(798.0);
-  register __m256d dest8  = _mm256_set1_pd(4156.0);
-  register __m256d dest9  = _mm256_set1_pd(1223.0);
-  register __m256d dest10 = _mm256_set1_pd(789.0);
-  register __m256d dest11 = _mm256_set1_pd(457.0);
-  register __m256d dest12 = _mm256_set1_pd(7893.0);
-  register __m256d dest13 = _mm256_set1_pd(55651.0);
+  register __m256d dest1  = _mm256_set1_pd(   654.0);
+  register __m256d dest2  = _mm256_set1_pd(   456.0);
+  register __m256d dest3  = _mm256_set1_pd(   123.0);
+  register __m256d dest4  = _mm256_set1_pd(   852.0);
+  register __m256d dest5  = _mm256_set1_pd(   478.0);
+  register __m256d dest6  = _mm256_set1_pd(   196.0);
+  register __m256d dest7  = _mm256_set1_pd(   798.0);
+  register __m256d dest8  = _mm256_set1_pd(  4156.0);
+  register __m256d dest9  = _mm256_set1_pd(  1223.0);
+  register __m256d dest10 = _mm256_set1_pd(   789.0);
+  register __m256d dest11 = _mm256_set1_pd(   457.0);
+  register __m256d dest12 = _mm256_set1_pd(  7893.0);
+  register __m256d dest13 = _mm256_set1_pd( 55651.0);
   register __m256d dest14 = _mm256_set1_pd(784893.0);
   register __m256d dest15 = _mm256_set1_pd(789365.0);
 
@@ -769,19 +769,19 @@ static long peak_x86_vfmv_fs_double(long iterations) {
 static long peak_x86_vmv_single(long iterations) {
   register __m256 src = _mm256_set1_ps(65456);
 
-  register __m256 dest1  = _mm256_set1_ps(654);
-  register __m256 dest2  = _mm256_set1_ps(456);
-  register __m256 dest3  = _mm256_set1_ps(123);
-  register __m256 dest4  = _mm256_set1_ps(852);
-  register __m256 dest5  = _mm256_set1_ps(478);
-  register __m256 dest6  = _mm256_set1_ps(196);
-  register __m256 dest7  = _mm256_set1_ps(798);
-  register __m256 dest8  = _mm256_set1_ps(4156);
-  register __m256 dest9  = _mm256_set1_ps(1223);
-  register __m256 dest10 = _mm256_set1_ps(789);
-  register __m256 dest11 = _mm256_set1_ps(457);
-  register __m256 dest12 = _mm256_set1_ps(7893);
-  register __m256 dest13 = _mm256_set1_ps(55651);
+  register __m256 dest1  = _mm256_set1_ps(   654);
+  register __m256 dest2  = _mm256_set1_ps(   456);
+  register __m256 dest3  = _mm256_set1_ps(   123);
+  register __m256 dest4  = _mm256_set1_ps(   852);
+  register __m256 dest5  = _mm256_set1_ps(   478);
+  register __m256 dest6  = _mm256_set1_ps(   196);
+  register __m256 dest7  = _mm256_set1_ps(   798);
+  register __m256 dest8  = _mm256_set1_ps(  4156);
+  register __m256 dest9  = _mm256_set1_ps(  1223);
+  register __m256 dest10 = _mm256_set1_ps(   789);
+  register __m256 dest11 = _mm256_set1_ps(   457);
+  register __m256 dest12 = _mm256_set1_ps(  7893);
+  register __m256 dest13 = _mm256_set1_ps( 55651);
   register __m256 dest14 = _mm256_set1_ps(784893);
   register __m256 dest15 = _mm256_set1_ps(789365);
 
@@ -811,19 +811,19 @@ static long peak_x86_vmv_single(long iterations) {
 static long peak_x86_vmv_double(long iterations) {
   register __m256d src = _mm256_set1_pd(65456);
 
-  register __m256d dest1  = _mm256_set1_pd(654);
-  register __m256d dest2  = _mm256_set1_pd(456);
-  register __m256d dest3  = _mm256_set1_pd(123);
-  register __m256d dest4  = _mm256_set1_pd(852);
-  register __m256d dest5  = _mm256_set1_pd(478);
-  register __m256d dest6  = _mm256_set1_pd(196);
-  register __m256d dest7  = _mm256_set1_pd(798);
-  register __m256d dest8  = _mm256_set1_pd(4156);
-  register __m256d dest9  = _mm256_set1_pd(1223);
-  register __m256d dest10 = _mm256_set1_pd(789);
-  register __m256d dest11 = _mm256_set1_pd(457);
-  register __m256d dest12 = _mm256_set1_pd(7893);
-  register __m256d dest13 = _mm256_set1_pd(55651);
+  register __m256d dest1  = _mm256_set1_pd(   654);
+  register __m256d dest2  = _mm256_set1_pd(   456);
+  register __m256d dest3  = _mm256_set1_pd(   123);
+  register __m256d dest4  = _mm256_set1_pd(   852);
+  register __m256d dest5  = _mm256_set1_pd(   478);
+  register __m256d dest6  = _mm256_set1_pd(   196);
+  register __m256d dest7  = _mm256_set1_pd(   798);
+  register __m256d dest8  = _mm256_set1_pd(  4156);
+  register __m256d dest9  = _mm256_set1_pd(  1223);
+  register __m256d dest10 = _mm256_set1_pd(   789);
+  register __m256d dest11 = _mm256_set1_pd(   457);
+  register __m256d dest12 = _mm256_set1_pd(  7893);
+  register __m256d dest13 = _mm256_set1_pd( 55651);
   register __m256d dest14 = _mm256_set1_pd(784893);
   register __m256d dest15 = _mm256_set1_pd(789365);
 
@@ -1111,9 +1111,9 @@ static long peak_rv_vmv_vi_sew32(long iterations) {
 
     _RV_vmv_vi_sew32_(dest1,  5);   _RV_vmv_vi_sew32_(dest2,  6);
     _RV_vmv_vi_sew32_(dest3,  7);   _RV_vmv_vi_sew32_(dest4,  8);
-    _RV_vmv_vi_sew32_(dest5,  9);   _RV_vmv_vi_sew32_(dest6, 10);
-    _RV_vmv_vi_sew32_(dest7, 11);   _RV_vmv_vi_sew32_(dest8, 12);
-    _RV_vmv_vi_sew32_(dest9, 13);   _RV_vmv_vi_sew32_(dest10, 14);
+    _RV_vmv_vi_sew32_(dest5,  9);   _RV_vmv_vi_sew32_(dest6,  10);
+    _RV_vmv_vi_sew32_(dest7,  11);  _RV_vmv_vi_sew32_(dest8,  12);
+    _RV_vmv_vi_sew32_(dest9,  13);  _RV_vmv_vi_sew32_(dest10, 14);
     _RV_vmv_vi_sew32_(dest11, 15);  _RV_vmv_vi_sew32_(dest12, 1);
     _RV_vmv_vi_sew32_(dest13, 2);   _RV_vmv_vi_sew32_(dest14, 3);
     _RV_vmv_vi_sew32_(dest15, 4);
@@ -1139,9 +1139,9 @@ static long peak_rv_vmv_vi_sew64(long iterations) {
 
     _RV_vmv_vi_sew64_(dest1,  5);   _RV_vmv_vi_sew64_(dest2,  6);
     _RV_vmv_vi_sew64_(dest3,  7);   _RV_vmv_vi_sew64_(dest4,  8);
-    _RV_vmv_vi_sew64_(dest5,  9);   _RV_vmv_vi_sew64_(dest6, 10);
-    _RV_vmv_vi_sew64_(dest7, 11);   _RV_vmv_vi_sew64_(dest8, 12);
-    _RV_vmv_vi_sew64_(dest9, 13);   _RV_vmv_vi_sew64_(dest10, 14);
+    _RV_vmv_vi_sew64_(dest5,  9);   _RV_vmv_vi_sew64_(dest6,  10);
+    _RV_vmv_vi_sew64_(dest7,  11);  _RV_vmv_vi_sew64_(dest8,  12);
+    _RV_vmv_vi_sew64_(dest9,  13);  _RV_vmv_vi_sew64_(dest10, 14);
     _RV_vmv_vi_sew64_(dest11, 15);  _RV_vmv_vi_sew64_(dest12, 1);
     _RV_vmv_vi_sew64_(dest13, 2);   _RV_vmv_vi_sew64_(dest14, 3);
     _RV_vmv_vi_sew64_(dest15, 4);
