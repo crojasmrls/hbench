@@ -37,19 +37,19 @@ static long peak_macc_single(long iterations) {
 #ifdef __X86
   register __m128 src = _mm_set_ss(65456.0f);
 
-  register __m128 dest1  = _mm_set_ss(654.0f);
-  register __m128 dest2  = _mm_set_ss(456.0f);
-  register __m128 dest3  = _mm_set_ss(123.0f);
-  register __m128 dest4  = _mm_set_ss(852.0f);
-  register __m128 dest5  = _mm_set_ss(478.0f);
-  register __m128 dest6  = _mm_set_ss(196.0f);
-  register __m128 dest7  = _mm_set_ss(798.0f);
-  register __m128 dest8  = _mm_set_ss(4156.0f);
-  register __m128 dest9  = _mm_set_ss(1223.0f);
-  register __m128 dest10 = _mm_set_ss(789.0f);
-  register __m128 dest11 = _mm_set_ss(457.0f);
-  register __m128 dest12 = _mm_set_ss(7893.0f);
-  register __m128 dest13 = _mm_set_ss(55651.0f);
+  register __m128 dest1  = _mm_set_ss(   654.0f);
+  register __m128 dest2  = _mm_set_ss(   456.0f);
+  register __m128 dest3  = _mm_set_ss(   123.0f);
+  register __m128 dest4  = _mm_set_ss(   852.0f);
+  register __m128 dest5  = _mm_set_ss(   478.0f);
+  register __m128 dest6  = _mm_set_ss(   196.0f);
+  register __m128 dest7  = _mm_set_ss(   798.0f);
+  register __m128 dest8  = _mm_set_ss(  4156.0f);
+  register __m128 dest9  = _mm_set_ss(  1223.0f);
+  register __m128 dest10 = _mm_set_ss(   789.0f);
+  register __m128 dest11 = _mm_set_ss(   457.0f);
+  register __m128 dest12 = _mm_set_ss(  7893.0f);
+  register __m128 dest13 = _mm_set_ss( 55651.0f);
   register __m128 dest14 = _mm_set_ss(784893.0f);
   register __m128 dest15 = _mm_set_ss(789365.0f);
 #else
@@ -137,19 +137,19 @@ static long peak_macc_double(long iterations) {
 #ifdef __X86
   register __m128d src = _mm_set_sd(65456.0);
 
-  register __m128d dest1 = _mm_set_sd(654.0);
-  register __m128d dest2 = _mm_set_sd(456.0);
-  register __m128d dest3 = _mm_set_sd(123.0);
-  register __m128d dest4 = _mm_set_sd(852.0);
-  register __m128d dest5 = _mm_set_sd(478.0);
-  register __m128d dest6 = _mm_set_sd(196.0);
-  register __m128d dest7 = _mm_set_sd(798.0);
-  register __m128d dest8 = _mm_set_sd(4156.0);
-  register __m128d dest9 = _mm_set_sd(1223.0);
-  register __m128d dest10 = _mm_set_sd(789.0);
-  register __m128d dest11 = _mm_set_sd(457.0);
-  register __m128d dest12 = _mm_set_sd(7893.0);
-  register __m128d dest13 = _mm_set_sd(55651.0);
+  register __m128d dest1  = _mm_set_sd(   654.0);
+  register __m128d dest2  = _mm_set_sd(   456.0);
+  register __m128d dest3  = _mm_set_sd(   123.0);
+  register __m128d dest4  = _mm_set_sd(   852.0);
+  register __m128d dest5  = _mm_set_sd(   478.0);
+  register __m128d dest6  = _mm_set_sd(   196.0);
+  register __m128d dest7  = _mm_set_sd(   798.0);
+  register __m128d dest8  = _mm_set_sd(  4156.0);
+  register __m128d dest9  = _mm_set_sd(  1223.0);
+  register __m128d dest10 = _mm_set_sd(   789.0);
+  register __m128d dest11 = _mm_set_sd(   457.0);
+  register __m128d dest12 = _mm_set_sd(  7893.0);
+  register __m128d dest13 = _mm_set_sd( 55651.0);
   register __m128d dest14 = _mm_set_sd(784893.0);
   register __m128d dest15 = _mm_set_sd(789365.0);
 #else
@@ -237,19 +237,19 @@ static long peak_add_single(long iterations) {
 #ifdef __X86
   register __m128 src = _mm_set_ss(65456.0f);
 
-  register __m128 dest1  = _mm_set_ss(654.0f);
-  register __m128 dest2  = _mm_set_ss(456.0f);
-  register __m128 dest3  = _mm_set_ss(123.0f);
-  register __m128 dest4  = _mm_set_ss(852.0f);
-  register __m128 dest5  = _mm_set_ss(478.0f);
-  register __m128 dest6  = _mm_set_ss(196.0f);
-  register __m128 dest7  = _mm_set_ss(798.0f);
-  register __m128 dest8  = _mm_set_ss(4156.0f);
-  register __m128 dest9  = _mm_set_ss(1223.0f);
-  register __m128 dest10 = _mm_set_ss(789.0f);
-  register __m128 dest11 = _mm_set_ss(457.0f);
-  register __m128 dest12 = _mm_set_ss(7893.0f);
-  register __m128 dest13 = _mm_set_ss(55651.0f);
+  register __m128 dest1  = _mm_set_ss(   654.0f);
+  register __m128 dest2  = _mm_set_ss(   456.0f);
+  register __m128 dest3  = _mm_set_ss(   123.0f);
+  register __m128 dest4  = _mm_set_ss(   852.0f);
+  register __m128 dest5  = _mm_set_ss(   478.0f);
+  register __m128 dest6  = _mm_set_ss(   196.0f);
+  register __m128 dest7  = _mm_set_ss(   798.0f);
+  register __m128 dest8  = _mm_set_ss(  4156.0f);
+  register __m128 dest9  = _mm_set_ss(  1223.0f);
+  register __m128 dest10 = _mm_set_ss(   789.0f);
+  register __m128 dest11 = _mm_set_ss(   457.0f);
+  register __m128 dest12 = _mm_set_ss(  7893.0f);
+  register __m128 dest13 = _mm_set_ss( 55651.0f);
   register __m128 dest14 = _mm_set_ss(784893.0f);
   register __m128 dest15 = _mm_set_ss(789365.0f);
 #else
@@ -335,19 +335,19 @@ static long peak_add_double(long iterations) {
 #ifdef __X86
   register __m128d src = _mm_set_sd(65456.0);
 
-  register __m128d dest1  = _mm_set_sd(654.0);
-  register __m128d dest2  = _mm_set_sd(456.0);
-  register __m128d dest3  = _mm_set_sd(123.0);
-  register __m128d dest4  = _mm_set_sd(852.0);
-  register __m128d dest5  = _mm_set_sd(478.0);
-  register __m128d dest6  = _mm_set_sd(196.0);
-  register __m128d dest7  = _mm_set_sd(798.0);
-  register __m128d dest8  = _mm_set_sd(4156.0);
-  register __m128d dest9  = _mm_set_sd(1223.0);
-  register __m128d dest10 = _mm_set_sd(789.0);
-  register __m128d dest11 = _mm_set_sd(457.0);
-  register __m128d dest12 = _mm_set_sd(7893.0);
-  register __m128d dest13 = _mm_set_sd(55651.0);
+  register __m128d dest1  = _mm_set_sd(   654.0);
+  register __m128d dest2  = _mm_set_sd(   456.0);
+  register __m128d dest3  = _mm_set_sd(   123.0);
+  register __m128d dest4  = _mm_set_sd(   852.0);
+  register __m128d dest5  = _mm_set_sd(   478.0);
+  register __m128d dest6  = _mm_set_sd(   196.0);
+  register __m128d dest7  = _mm_set_sd(   798.0);
+  register __m128d dest8  = _mm_set_sd(  4156.0);
+  register __m128d dest9  = _mm_set_sd(  1223.0);
+  register __m128d dest10 = _mm_set_sd(   789.0);
+  register __m128d dest11 = _mm_set_sd(   457.0);
+  register __m128d dest12 = _mm_set_sd(  7893.0);
+  register __m128d dest13 = _mm_set_sd( 55651.0);
   register __m128d dest14 = _mm_set_sd(784893.0);
   register __m128d dest15 = _mm_set_sd(789365.0);
 #else
@@ -388,6 +388,202 @@ static long peak_add_double(long iterations) {
     _add_fp_double_(dest11, dest11, src);  _add_fp_double_(dest12, dest12, src);
     _add_fp_double_(dest13, dest13, src);  _add_fp_double_(dest14, dest14, src);
     _add_fp_double_(dest15, dest15, src);
+  }
+#ifdef __X86
+  volatile double sink = 0.0;
+  sink += _mm_cvtsd_f64(dest1);
+  sink += _mm_cvtsd_f64(dest2);
+  sink += _mm_cvtsd_f64(dest3);
+  sink += _mm_cvtsd_f64(dest4);
+  sink += _mm_cvtsd_f64(dest5);
+  sink += _mm_cvtsd_f64(dest6);
+  sink += _mm_cvtsd_f64(dest7);
+  sink += _mm_cvtsd_f64(dest8);
+  sink += _mm_cvtsd_f64(dest9);
+  sink += _mm_cvtsd_f64(dest10);
+  sink += _mm_cvtsd_f64(dest11);
+  sink += _mm_cvtsd_f64(dest12);
+  sink += _mm_cvtsd_f64(dest13);
+  sink += _mm_cvtsd_f64(dest14);
+  sink += _mm_cvtsd_f64(dest15);
+#else
+  volatile double sink = 0.0;
+  sink += dest1;
+  sink += dest2;
+  sink += dest3;
+  sink += dest4;
+  sink += dest5;
+  sink += dest6;
+  sink += dest7;
+  sink += dest8;
+  sink += dest9;
+  sink += dest10;
+  sink += dest11;
+  sink += dest12;
+  sink += dest13;
+  sink += dest14;
+  sink += dest15;
+#endif
+  (void)sink;
+  return 30;
+}
+
+// sub (FP32)
+static long peak_sub_single(long iterations) {
+#ifdef __X86
+  register __m128 src = _mm_set_ss(65456.0f);
+
+  register __m128 dest1  = _mm_set_ss(   654.0f);
+  register __m128 dest2  = _mm_set_ss(   456.0f);
+  register __m128 dest3  = _mm_set_ss(   123.0f);
+  register __m128 dest4  = _mm_set_ss(   852.0f);
+  register __m128 dest5  = _mm_set_ss(   478.0f);
+  register __m128 dest6  = _mm_set_ss(   196.0f);
+  register __m128 dest7  = _mm_set_ss(   798.0f);
+  register __m128 dest8  = _mm_set_ss(  4156.0f);
+  register __m128 dest9  = _mm_set_ss(  1223.0f);
+  register __m128 dest10 = _mm_set_ss(   789.0f);
+  register __m128 dest11 = _mm_set_ss(   457.0f);
+  register __m128 dest12 = _mm_set_ss(  7893.0f);
+  register __m128 dest13 = _mm_set_ss( 55651.0f);
+  register __m128 dest14 = _mm_set_ss(784893.0f);
+  register __m128 dest15 = _mm_set_ss(789365.0f);
+#else
+  register float src = 65456;
+
+  register float dest1  = 654;
+  register float dest2  = 456;
+  register float dest3  = 123;
+  register float dest4  = 852;
+  register float dest5  = 478;
+  register float dest6  = 196;
+  register float dest7  = 798;
+  register float dest8  = 4156;
+  register float dest9  = 1223;
+  register float dest10 = 789;
+  register float dest11 = 457;
+  register float dest12 = 7893;
+  register float dest13 = 55651;
+  register float dest14 = 784893;
+  register float dest15 = 789365;
+#endif
+
+  for (long i = 0; i < iterations; ++i) {
+    _sub_fp_single_(dest1,  dest1,  src);  _sub_fp_single_(dest2,  dest2,  src);
+    _sub_fp_single_(dest3,  dest3,  src);  _sub_fp_single_(dest4,  dest4,  src);
+    _sub_fp_single_(dest5,  dest5,  src);  _sub_fp_single_(dest6,  dest6,  src);
+    _sub_fp_single_(dest7,  dest7,  src);  _sub_fp_single_(dest8,  dest8,  src);
+    _sub_fp_single_(dest9,  dest9,  src);  _sub_fp_single_(dest10, dest10, src);
+    _sub_fp_single_(dest11, dest11, src);  _sub_fp_single_(dest12, dest12, src);
+    _sub_fp_single_(dest13, dest13, src);  _sub_fp_single_(dest14, dest14, src);
+    _sub_fp_single_(dest15, dest15, src);
+
+    _sub_fp_single_(dest1,  dest1,  src);  _sub_fp_single_(dest2,  dest2,  src);
+    _sub_fp_single_(dest3,  dest3,  src);  _sub_fp_single_(dest4,  dest4,  src);
+    _sub_fp_single_(dest5,  dest5,  src);  _sub_fp_single_(dest6,  dest6,  src);
+    _sub_fp_single_(dest7,  dest7,  src);  _sub_fp_single_(dest8,  dest8,  src);
+    _sub_fp_single_(dest9,  dest9,  src);  _sub_fp_single_(dest10, dest10, src);
+    _sub_fp_single_(dest11, dest11, src);  _sub_fp_single_(dest12, dest12, src);
+    _sub_fp_single_(dest13, dest13, src);  _sub_fp_single_(dest14, dest14, src);
+    _sub_fp_single_(dest15, dest15, src);
+  }
+#ifdef __X86
+  volatile float sink = 0.0f;
+  sink += _mm_cvtss_f32(dest1);
+  sink += _mm_cvtss_f32(dest2);
+  sink += _mm_cvtss_f32(dest3);
+  sink += _mm_cvtss_f32(dest4);
+  sink += _mm_cvtss_f32(dest5);
+  sink += _mm_cvtss_f32(dest6);
+  sink += _mm_cvtss_f32(dest7);
+  sink += _mm_cvtss_f32(dest8);
+  sink += _mm_cvtss_f32(dest9);
+  sink += _mm_cvtss_f32(dest10);
+  sink += _mm_cvtss_f32(dest11);
+  sink += _mm_cvtss_f32(dest12);
+  sink += _mm_cvtss_f32(dest13);
+  sink += _mm_cvtss_f32(dest14);
+  sink += _mm_cvtss_f32(dest15);
+#else
+  volatile float sink = 0.0f;
+  sink += dest1;
+  sink += dest2;
+  sink += dest3;
+  sink += dest4;
+  sink += dest5;
+  sink += dest6;
+  sink += dest7;
+  sink += dest8;
+  sink += dest9;
+  sink += dest10;
+  sink += dest11;
+  sink += dest12;
+  sink += dest13;
+  sink += dest14;
+  sink += dest15;
+#endif
+  (void)sink;
+  return 30;
+}
+
+// sub (FP64)
+static long peak_sub_double(long iterations) {
+#ifdef __X86
+  register __m128d src = _mm_set_sd(65456.0);
+
+  register __m128d dest1  = _mm_set_sd(   654.0);
+  register __m128d dest2  = _mm_set_sd(   456.0);
+  register __m128d dest3  = _mm_set_sd(   123.0);
+  register __m128d dest4  = _mm_set_sd(   852.0);
+  register __m128d dest5  = _mm_set_sd(   478.0);
+  register __m128d dest6  = _mm_set_sd(   196.0);
+  register __m128d dest7  = _mm_set_sd(   798.0);
+  register __m128d dest8  = _mm_set_sd(  4156.0);
+  register __m128d dest9  = _mm_set_sd(  1223.0);
+  register __m128d dest10 = _mm_set_sd(   789.0);
+  register __m128d dest11 = _mm_set_sd(   457.0);
+  register __m128d dest12 = _mm_set_sd(  7893.0);
+  register __m128d dest13 = _mm_set_sd( 55651.0);
+  register __m128d dest14 = _mm_set_sd(784893.0);
+  register __m128d dest15 = _mm_set_sd(789365.0);
+#else
+  register double src = 65456;
+
+  register double dest1  = 654;
+  register double dest2  = 456;
+  register double dest3  = 123;
+  register double dest4  = 852;
+  register double dest5  = 478;
+  register double dest6  = 196;
+  register double dest7  = 798;
+  register double dest8  = 4156;
+  register double dest9  = 1223;
+  register double dest10 = 789;
+  register double dest11 = 457;
+  register double dest12 = 7893;
+  register double dest13 = 55651;
+  register double dest14 = 784893;
+  register double dest15 = 789365;
+#endif
+
+  for (long i = 0; i < iterations; ++i) {
+    _sub_fp_double_(dest1,  dest1,  src);  _sub_fp_double_(dest2,  dest2,  src);
+    _sub_fp_double_(dest3,  dest3,  src);  _sub_fp_double_(dest4,  dest4,  src);
+    _sub_fp_double_(dest5,  dest5,  src);  _sub_fp_double_(dest6,  dest6,  src);
+    _sub_fp_double_(dest7,  dest7,  src);  _sub_fp_double_(dest8,  dest8,  src);
+    _sub_fp_double_(dest9,  dest9,  src);  _sub_fp_double_(dest10, dest10, src);
+    _sub_fp_double_(dest11, dest11, src);  _sub_fp_double_(dest12, dest12, src);
+    _sub_fp_double_(dest13, dest13, src);  _sub_fp_double_(dest14, dest14, src);
+    _sub_fp_double_(dest15, dest15, src);
+
+    _sub_fp_double_(dest1,  dest1,  src);  _sub_fp_double_(dest2,  dest2,  src);
+    _sub_fp_double_(dest3,  dest3,  src);  _sub_fp_double_(dest4,  dest4,  src);
+    _sub_fp_double_(dest5,  dest5,  src);  _sub_fp_double_(dest6,  dest6,  src);
+    _sub_fp_double_(dest7,  dest7,  src);  _sub_fp_double_(dest8,  dest8,  src);
+    _sub_fp_double_(dest9,  dest9,  src);  _sub_fp_double_(dest10, dest10, src);
+    _sub_fp_double_(dest11, dest11, src);  _sub_fp_double_(dest12, dest12, src);
+    _sub_fp_double_(dest13, dest13, src);  _sub_fp_double_(dest14, dest14, src);
+    _sub_fp_double_(dest15, dest15, src);
   }
 #ifdef __X86
   volatile double sink = 0.0;
@@ -517,19 +713,19 @@ static long peak_redosum_single(long iterations) {
 #ifdef __X86
   register __m128 src = _mm_set_ss(65456.0f);
 
-  register __m128 dest1  = _mm_set_ss(654.0f);
-  register __m128 dest2  = _mm_set_ss(456.0f);
-  register __m128 dest3  = _mm_set_ss(123.0f);
-  register __m128 dest4  = _mm_set_ss(852.0f);
-  register __m128 dest5  = _mm_set_ss(478.0f);
-  register __m128 dest6  = _mm_set_ss(196.0f);
-  register __m128 dest7  = _mm_set_ss(798.0f);
-  register __m128 dest8  = _mm_set_ss(4156.0f);
-  register __m128 dest9  = _mm_set_ss(1223.0f);
-  register __m128 dest10 = _mm_set_ss(789.0f);
-  register __m128 dest11 = _mm_set_ss(457.0f);
-  register __m128 dest12 = _mm_set_ss(7893.0f);
-  register __m128 dest13 = _mm_set_ss(55651.0f);
+  register __m128 dest1  = _mm_set_ss(   654.0f);
+  register __m128 dest2  = _mm_set_ss(   456.0f);
+  register __m128 dest3  = _mm_set_ss(   123.0f);
+  register __m128 dest4  = _mm_set_ss(   852.0f);
+  register __m128 dest5  = _mm_set_ss(   478.0f);
+  register __m128 dest6  = _mm_set_ss(   196.0f);
+  register __m128 dest7  = _mm_set_ss(   798.0f);
+  register __m128 dest8  = _mm_set_ss(  4156.0f);
+  register __m128 dest9  = _mm_set_ss(  1223.0f);
+  register __m128 dest10 = _mm_set_ss(   789.0f);
+  register __m128 dest11 = _mm_set_ss(   457.0f);
+  register __m128 dest12 = _mm_set_ss(  7893.0f);
+  register __m128 dest13 = _mm_set_ss( 55651.0f);
   register __m128 dest14 = _mm_set_ss(784893.0f);
   register __m128 dest15 = _mm_set_ss(789365.0f);
 #else
@@ -615,19 +811,19 @@ static long peak_redosum_double(long iterations) {
 #ifdef __X86
   register __m128d src = _mm_set_sd(65456.0);
 
-  register __m128d dest1  = _mm_set_sd(654.0);
-  register __m128d dest2  = _mm_set_sd(456.0);
-  register __m128d dest3  = _mm_set_sd(123.0);
-  register __m128d dest4  = _mm_set_sd(852.0);
-  register __m128d dest5  = _mm_set_sd(478.0);
-  register __m128d dest6  = _mm_set_sd(196.0);
-  register __m128d dest7  = _mm_set_sd(798.0);
-  register __m128d dest8  = _mm_set_sd(4156.0);
-  register __m128d dest9  = _mm_set_sd(1223.0);
-  register __m128d dest10 = _mm_set_sd(789.0);
-  register __m128d dest11 = _mm_set_sd(457.0);
-  register __m128d dest12 = _mm_set_sd(7893.0);
-  register __m128d dest13 = _mm_set_sd(55651.0);
+  register __m128d dest1  = _mm_set_sd(   654.0);
+  register __m128d dest2  = _mm_set_sd(   456.0);
+  register __m128d dest3  = _mm_set_sd(   123.0);
+  register __m128d dest4  = _mm_set_sd(   852.0);
+  register __m128d dest5  = _mm_set_sd(   478.0);
+  register __m128d dest6  = _mm_set_sd(   196.0);
+  register __m128d dest7  = _mm_set_sd(   798.0);
+  register __m128d dest8  = _mm_set_sd(  4156.0);
+  register __m128d dest9  = _mm_set_sd(  1223.0);
+  register __m128d dest10 = _mm_set_sd(   789.0);
+  register __m128d dest11 = _mm_set_sd(   457.0);
+  register __m128d dest12 = _mm_set_sd(  7893.0);
+  register __m128d dest13 = _mm_set_sd( 55651.0);
   register __m128d dest14 = _mm_set_sd(784893.0);
   register __m128d dest15 = _mm_set_sd(789365.0);
 #else
@@ -888,21 +1084,21 @@ static long peak_flw_single(long iterations) {
       48.0f, 49.0f, 50.0f, 51.0f, 52.0f, 53.0f, 54.0f, 55.0f,
       56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
 
-  register float dest1  = 0.0f;
-  register float dest2  = 0.0f;
-  register float dest3  = 0.0f;
-  register float dest4  = 0.0f;
-  register float dest5  = 0.0f;
-  register float dest6  = 0.0f;
-  register float dest7  = 0.0f;
-  register float dest8  = 0.0f;
-  register float dest9  = 0.0f;
-  register float dest10 = 0.0f;
-  register float dest11 = 0.0f;
-  register float dest12 = 0.0f;
-  register float dest13 = 0.0f;
-  register float dest14 = 0.0f;
-  register float dest15 = 0.0f;
+  register float dest1  = 654;
+  register float dest2  = 456;
+  register float dest3  = 123;
+  register float dest4  = 852;
+  register float dest5  = 478;
+  register float dest6  = 196;
+  register float dest7  = 798;
+  register float dest8  = 4156;
+  register float dest9  = 1223;
+  register float dest10 = 789;
+  register float dest11 = 457;
+  register float dest12 = 7893;
+  register float dest13 = 55651;
+  register float dest14 = 784893;
+  register float dest15 = 789365;
 
   for (long iter = 0; iter < iterations; ++iter) {
     _flw_fp_single_(dest1,  &data[0]);  _flw_fp_single_(dest2,  &data[1]);
@@ -956,21 +1152,21 @@ static long peak_flw_double(long iterations) {
       48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0,
       56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
 
-  register double dest1  = 0.0;
-  register double dest2  = 0.0;
-  register double dest3  = 0.0;
-  register double dest4  = 0.0;
-  register double dest5  = 0.0;
-  register double dest6  = 0.0;
-  register double dest7  = 0.0;
-  register double dest8  = 0.0;
-  register double dest9  = 0.0;
-  register double dest10 = 0.0;
-  register double dest11 = 0.0;
-  register double dest12 = 0.0;
-  register double dest13 = 0.0;
-  register double dest14 = 0.0;
-  register double dest15 = 0.0;
+  register double dest1  = 654;
+  register double dest2  = 456;
+  register double dest3  = 123;
+  register double dest4  = 852;
+  register double dest5  = 478;
+  register double dest6  = 196;
+  register double dest7  = 798;
+  register double dest8  = 4156;
+  register double dest9  = 1223;
+  register double dest10 = 789;
+  register double dest11 = 457;
+  register double dest12 = 7893;
+  register double dest13 = 55651;
+  register double dest14 = 784893;
+  register double dest15 = 789365;
 
   for (long iter = 0; iter < iterations; ++iter) {
     _flw_fp_double_(dest1,  &data[0]);  _flw_fp_double_(dest2,  &data[1]);
@@ -1014,21 +1210,21 @@ static long peak_flw_double(long iterations) {
 
 // vfcvt_f_x_v (FP32)
 static long peak_vfcvt_single(long iterations) {
-  register float dest1  = 0.0f;
-  register float dest2  = 0.0f;
-  register float dest3  = 0.0f;
-  register float dest4  = 0.0f;
-  register float dest5  = 0.0f;
-  register float dest6  = 0.0f;
-  register float dest7  = 0.0f;
-  register float dest8  = 0.0f;
-  register float dest9  = 0.0f;
-  register float dest10 = 0.0f;
-  register float dest11 = 0.0f;
-  register float dest12 = 0.0f;
-  register float dest13 = 0.0f;
-  register float dest14 = 0.0f;
-  register float dest15 = 0.0f;
+  register float dest1  = 654;
+  register float dest2  = 456;
+  register float dest3  = 123;
+  register float dest4  = 852;
+  register float dest5  = 478;
+  register float dest6  = 196;
+  register float dest7  = 798;
+  register float dest8  = 4156;
+  register float dest9  = 1223;
+  register float dest10 = 789;
+  register float dest11 = 457;
+  register float dest12 = 7893;
+  register float dest13 = 55651;
+  register float dest14 = 784893;
+  register float dest15 = 789365;
 
   register int src1  = 101;
   register int src2  = 102;
@@ -1070,21 +1266,21 @@ static long peak_vfcvt_single(long iterations) {
 
 // vfcvt_f_x_v (FP64)
 static long peak_vfcvt_double(long iterations) {
-  register double dest1  = 0.0;
-  register double dest2  = 0.0;
-  register double dest3  = 0.0;
-  register double dest4  = 0.0;
-  register double dest5  = 0.0;
-  register double dest6  = 0.0;
-  register double dest7  = 0.0;
-  register double dest8  = 0.0;
-  register double dest9  = 0.0;
-  register double dest10 = 0.0;
-  register double dest11 = 0.0;
-  register double dest12 = 0.0;
-  register double dest13 = 0.0;
-  register double dest14 = 0.0;
-  register double dest15 = 0.0;
+  register double dest1  = 654;
+  register double dest2  = 456;
+  register double dest3  = 123;
+  register double dest4  = 852;
+  register double dest5  = 478;
+  register double dest6  = 196;
+  register double dest7  = 798;
+  register double dest8  = 4156;
+  register double dest9  = 1223;
+  register double dest10 = 789;
+  register double dest11 = 457;
+  register double dest12 = 7893;
+  register double dest13 = 55651;
+  register double dest14 = 784893;
+  register double dest15 = 789365;
 
   register long long src1  = 1011LL;
   register long long src2  = 1012LL;
@@ -1126,21 +1322,21 @@ static long peak_vfcvt_double(long iterations) {
 
 // vfsqrt_v (FP32)
 static long peak_vfsqrt_single(long iterations) {
-  register float dest1  = 1.0f;
-  register float dest2  = 2.0f;
-  register float dest3  = 3.0f;
-  register float dest4  = 4.0f;
-  register float dest5  = 5.0f;
-  register float dest6  = 6.0f;
-  register float dest7  = 7.0f;
-  register float dest8  = 8.0f;
-  register float dest9  = 9.0f;
-  register float dest10 = 10.0f;
-  register float dest11 = 11.0f;
-  register float dest12 = 12.0f;
-  register float dest13 = 13.0f;
-  register float dest14 = 14.0f;
-  register float dest15 = 15.0f;
+  register float dest1  = 654;
+  register float dest2  = 456;
+  register float dest3  = 123;
+  register float dest4  = 852;
+  register float dest5  = 478;
+  register float dest6  = 196;
+  register float dest7  = 798;
+  register float dest8  = 4156;
+  register float dest9  = 1223;
+  register float dest10 = 789;
+  register float dest11 = 457;
+  register float dest12 = 7893;
+  register float dest13 = 55651;
+  register float dest14 = 784893;
+  register float dest15 = 789365;
 
   for (long i = 0; i < iterations; ++i) {
     _sqrt_fp_single_(dest1);  _sqrt_fp_single_(dest2);
@@ -1166,21 +1362,21 @@ static long peak_vfsqrt_single(long iterations) {
 
 // vfsqrt_v (FP64)
 static long peak_vfsqrt_double(long iterations) {
-  register double dest1  = 1.0;
-  register double dest2  = 2.0;
-  register double dest3  = 3.0;
-  register double dest4  = 4.0;
-  register double dest5  = 5.0;
-  register double dest6  = 6.0;
-  register double dest7  = 7.0;
-  register double dest8  = 8.0;
-  register double dest9  = 9.0;
-  register double dest10 = 10.0;
-  register double dest11 = 11.0;
-  register double dest12 = 12.0;
-  register double dest13 = 13.0;
-  register double dest14 = 14.0;
-  register double dest15 = 15.0;
+  register double dest1  = 654;
+  register double dest2  = 456;
+  register double dest3  = 123;
+  register double dest4  = 852;
+  register double dest5  = 478;
+  register double dest6  = 196;
+  register double dest7  = 798;
+  register double dest8  = 4156;
+  register double dest9  = 1223;
+  register double dest10 = 789;
+  register double dest11 = 457;
+  register double dest12 = 7893;
+  register double dest13 = 55651;
+  register double dest14 = 784893;
+  register double dest15 = 789365;
 
   for (long i = 0; i < iterations; ++i) {
     _sqrt_fp_double_(dest1);  _sqrt_fp_double_(dest2);

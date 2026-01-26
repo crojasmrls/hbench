@@ -24,6 +24,24 @@
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
+// *********** Sub (scalar implementation, fp32): dest = src1 - src2 ***********
+#define _sub_fp_single_(destination, source_1, source_2)                       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fsub.s %[dest], %[src1], %[src2] \n\t"                                \
+        : [dest] "=f"(destination)                                             \
+        : [src1] "f"(source_1), [src2] "f"(source_2));                         \
+  })
+
+// ********** Sub (vector implementation, fp32): dest = src1 - src2 ************
+#define _RVV_sub_fp_single_(destination, source_1, source_2)                   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfsub.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
 // ************* Reduce (scalar implementation, fp32): dest += src1 ************
 #define _redosum_fp_single_(destination, source_1)                             \
   ({                                                                           \
@@ -212,6 +230,24 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfadd.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// *********** Sub (scalar implementation, fp64): dest = src1 - src2 ***********
+#define _sub_fp_double_(destination, source_1, source_2)                       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fsub.d %[dest], %[src1], %[src2] \n\t"                                \
+        : [dest] "=f"(destination)                                             \
+        : [src1] "f"(source_1), [src2] "f"(source_2));                         \
+  })
+
+// ********** Sub (vector implementation, fp64): dest = src1 - src2 ************
+#define _RVV_sub_fp_double_(destination, source_1, source_2)                   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfsub.vv %[dest], %[src1], %[src2] \n\t"                              \
         : [dest] "=vr"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })

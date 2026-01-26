@@ -167,6 +167,78 @@ static long lat_add_double(long iterations) {
   return 30;
 }
 
+// sub (FP32)
+static long lat_sub_single(long iterations) {
+#ifdef __X86
+  register __m128 src = _mm_set_ss(65456.0f);
+#else
+  register float src = 65456;
+#endif
+
+  for (long i = 0; i < iterations; ++i) {
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src);
+
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src); _sub_fp_single_(src, src, src);
+    _sub_fp_single_(src, src, src);
+  }
+#ifdef __X86
+  volatile float sink = _mm_cvtss_f32(src);
+#else
+  volatile float sink = src;
+#endif
+  (void)sink;
+  return 30;
+}
+
+// sub (FP64)
+static long lat_sub_double(long iterations) {
+#ifdef __X86
+  register __m128d src = _mm_set_sd(65456.0);
+#else
+  register double src = 65456;
+#endif
+
+  for (long i = 0; i < iterations; ++i) {
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src);
+
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src); _sub_fp_double_(src, src, src);
+    _sub_fp_double_(src, src, src);
+  }
+#ifdef __X86
+  volatile double sink = _mm_cvtsd_f64(src);
+#else
+  volatile double sink = src;
+#endif
+  (void)sink;
+  return 30;
+}
+
 // mul (FP32)
 static long lat_mul_single(long iterations) {
   register float src = 65456;
