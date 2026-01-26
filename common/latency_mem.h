@@ -311,43 +311,40 @@ static long lat_load_vector_e32(long iterations, data_t *C) {
 #elif defined(__RISCV) && defined(USE_RVV)
   size_t vl = __riscv_vsetvlmax_e32m1();
   (void)vl;
-  vfloat32m1_t dest = __riscv_vfmv_v_f_f32m1(0.0f, vl);
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e32_(dest, (const float *)address1);
-    _RVV_vle_e32_(dest, (const float *)address2);
-    _RVV_vle_e32_(dest, (const float *)address3);
-    _RVV_vle_e32_(dest, (const float *)address4);
-    _RVV_vle_e32_(dest, (const float *)address5);
-    _RVV_vle_e32_(dest, (const float *)address6);
-    _RVV_vle_e32_(dest, (const float *)address7);
-    _RVV_vle_e32_(dest, (const float *)address8);
-    _RVV_vle_e32_(dest, (const float *)address9);
-    _RVV_vle_e32_(dest, (const float *)address10);
-    _RVV_vle_e32_(dest, (const float *)address11);
-    _RVV_vle_e32_(dest, (const float *)address12);
-    _RVV_vle_e32_(dest, (const float *)address13);
-    _RVV_vle_e32_(dest, (const float *)address14);
-    _RVV_vle_e32_(dest, (const float *)address15);
+    _RVV_vle_e32_("v1", (float *)address1, vl);
+    _RVV_vle_e32_("v1", (float *)address2, vl);
+    _RVV_vle_e32_("v1", (float *)address3, vl);
+    _RVV_vle_e32_("v1", (float *)address4, vl);
+    _RVV_vle_e32_("v1", (float *)address5, vl);
+    _RVV_vle_e32_("v1", (float *)address6, vl);
+    _RVV_vle_e32_("v1", (float *)address7, vl);
+    _RVV_vle_e32_("v1", (float *)address8, vl);
+    _RVV_vle_e32_("v1", (float *)address9, vl);
+    _RVV_vle_e32_("v1", (float *)address10, vl);
+    _RVV_vle_e32_("v1", (float *)address11, vl);
+    _RVV_vle_e32_("v1", (float *)address12, vl);
+    _RVV_vle_e32_("v1", (float *)address13, vl);
+    _RVV_vle_e32_("v1", (float *)address14, vl);
+    _RVV_vle_e32_("v1", (float *)address15, vl);
 
-    _RVV_vle_e32_(dest, (const float *)address1);
-    _RVV_vle_e32_(dest, (const float *)address2);
-    _RVV_vle_e32_(dest, (const float *)address3);
-    _RVV_vle_e32_(dest, (const float *)address4);
-    _RVV_vle_e32_(dest, (const float *)address5);
-    _RVV_vle_e32_(dest, (const float *)address6);
-    _RVV_vle_e32_(dest, (const float *)address7);
-    _RVV_vle_e32_(dest, (const float *)address8);
-    _RVV_vle_e32_(dest, (const float *)address9);
-    _RVV_vle_e32_(dest, (const float *)address10);
-    _RVV_vle_e32_(dest, (const float *)address11);
-    _RVV_vle_e32_(dest, (const float *)address12);
-    _RVV_vle_e32_(dest, (const float *)address13);
-    _RVV_vle_e32_(dest, (const float *)address14);
-    _RVV_vle_e32_(dest, (const float *)address15);
+    _RVV_vle_e32_("v1", (float *)address1, vl);
+    _RVV_vle_e32_("v1", (float *)address2, vl);
+    _RVV_vle_e32_("v1", (float *)address3, vl);
+    _RVV_vle_e32_("v1", (float *)address4, vl);
+    _RVV_vle_e32_("v1", (float *)address5, vl);
+    _RVV_vle_e32_("v1", (float *)address6, vl);
+    _RVV_vle_e32_("v1", (float *)address7, vl);
+    _RVV_vle_e32_("v1", (float *)address8, vl);
+    _RVV_vle_e32_("v1", (float *)address9, vl);
+    _RVV_vle_e32_("v1", (float *)address10, vl);
+    _RVV_vle_e32_("v1", (float *)address11, vl);
+    _RVV_vle_e32_("v1", (float *)address12, vl);
+    _RVV_vle_e32_("v1", (float *)address13, vl);
+    _RVV_vle_e32_("v1", (float *)address14, vl);
+    _RVV_vle_e32_("v1", (float *)address15, vl);
   }
-  volatile float sink = __riscv_vfmv_f_s_f32m1_f32(dest);
-  (void)sink;
   return 30;
 #else
   (void)iterations;
@@ -417,43 +414,40 @@ static long lat_load_vector_e64(long iterations, data_t *C) {
 #elif defined(__RISCV) && defined(USE_RVV)
   size_t vl = __riscv_vsetvlmax_e64m1();
   (void)vl;
-  vfloat64m1_t dest = __riscv_vfmv_v_f_f64m1(0.0, vl);
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e64_(dest, (const double *)address1);
-    _RVV_vle_e64_(dest, (const double *)address2);
-    _RVV_vle_e64_(dest, (const double *)address3);
-    _RVV_vle_e64_(dest, (const double *)address4);
-    _RVV_vle_e64_(dest, (const double *)address5);
-    _RVV_vle_e64_(dest, (const double *)address6);
-    _RVV_vle_e64_(dest, (const double *)address7);
-    _RVV_vle_e64_(dest, (const double *)address8);
-    _RVV_vle_e64_(dest, (const double *)address9);
-    _RVV_vle_e64_(dest, (const double *)address10);
-    _RVV_vle_e64_(dest, (const double *)address11);
-    _RVV_vle_e64_(dest, (const double *)address12);
-    _RVV_vle_e64_(dest, (const double *)address13);
-    _RVV_vle_e64_(dest, (const double *)address14);
-    _RVV_vle_e64_(dest, (const double *)address15);
+    _RVV_vle_e64_("v1", (const double *)address1, vl);
+    _RVV_vle_e64_("v1", (const double *)address2, vl);
+    _RVV_vle_e64_("v1", (const double *)address3, vl);
+    _RVV_vle_e64_("v1", (const double *)address4, vl);
+    _RVV_vle_e64_("v1", (const double *)address5, vl);
+    _RVV_vle_e64_("v1", (const double *)address6, vl);
+    _RVV_vle_e64_("v1", (const double *)address7, vl);
+    _RVV_vle_e64_("v1", (const double *)address8, vl);
+    _RVV_vle_e64_("v1", (const double *)address9, vl);
+    _RVV_vle_e64_("v1", (const double *)address10, vl);
+    _RVV_vle_e64_("v1", (const double *)address11, vl);
+    _RVV_vle_e64_("v1", (const double *)address12, vl);
+    _RVV_vle_e64_("v1", (const double *)address13, vl);
+    _RVV_vle_e64_("v1", (const double *)address14, vl);
+    _RVV_vle_e64_("v1", (const double *)address15, vl);
 
-    _RVV_vle_e64_(dest, (const double *)address1);
-    _RVV_vle_e64_(dest, (const double *)address2);
-    _RVV_vle_e64_(dest, (const double *)address3);
-    _RVV_vle_e64_(dest, (const double *)address4);
-    _RVV_vle_e64_(dest, (const double *)address5);
-    _RVV_vle_e64_(dest, (const double *)address6);
-    _RVV_vle_e64_(dest, (const double *)address7);
-    _RVV_vle_e64_(dest, (const double *)address8);
-    _RVV_vle_e64_(dest, (const double *)address9);
-    _RVV_vle_e64_(dest, (const double *)address10);
-    _RVV_vle_e64_(dest, (const double *)address11);
-    _RVV_vle_e64_(dest, (const double *)address12);
-    _RVV_vle_e64_(dest, (const double *)address13);
-    _RVV_vle_e64_(dest, (const double *)address14);
-    _RVV_vle_e64_(dest, (const double *)address15);
+    _RVV_vle_e64_("v1", (const double *)address1, vl);
+    _RVV_vle_e64_("v1", (const double *)address2, vl);
+    _RVV_vle_e64_("v1", (const double *)address3, vl);
+    _RVV_vle_e64_("v1", (const double *)address4, vl);
+    _RVV_vle_e64_("v1", (const double *)address5, vl);
+    _RVV_vle_e64_("v1", (const double *)address6, vl);
+    _RVV_vle_e64_("v1", (const double *)address7, vl);
+    _RVV_vle_e64_("v1", (const double *)address8, vl);
+    _RVV_vle_e64_("v1", (const double *)address9, vl);
+    _RVV_vle_e64_("v1", (const double *)address10, vl);
+    _RVV_vle_e64_("v1", (const double *)address11, vl);
+    _RVV_vle_e64_("v1", (const double *)address12, vl);
+    _RVV_vle_e64_("v1", (const double *)address13, vl);
+    _RVV_vle_e64_("v1", (const double *)address14, vl);
+    _RVV_vle_e64_("v1", (const double *)address15, vl);
   }
-  volatile double sink = __riscv_vfmv_f_s_f64m1_f64(dest);
-  (void)sink;
   return 30;
 #else
   (void)iterations;
