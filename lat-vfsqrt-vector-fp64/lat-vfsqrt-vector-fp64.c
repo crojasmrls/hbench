@@ -17,6 +17,13 @@
 int main() {
   printf("\n   *** LAT VFSQRT BENCHMARK TEST ***\n\n");
   printf("Inst = LAT VFSQRT FP64\n");
+#ifdef __X86
+  printf("intrinsic = vsqrtpd\n");
+#elif defined(__RISCV)
+  printf("intrinsic = vfsqrt.v\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
   printf("type = SIMDFLOATSQRTOP\n");
   printf("implementation = Vector\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
@@ -45,11 +52,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "AVX2 VFSQRT";
+    char op_name[] = "AVX2 FP64-VFSQRT";
   #elif defined(__RISCV)
-    char op_name[] = "RVV VFSQRT";
+    char op_name[] = "RVV FP64-VFSQRT";
   #else
-    char op_name[] = "VFSQRT";
+    char op_name[] = "FP64-VFSQRT";
   #endif
 
   print_counters(&r);
