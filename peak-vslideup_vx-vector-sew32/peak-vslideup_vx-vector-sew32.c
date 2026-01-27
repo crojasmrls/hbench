@@ -3,7 +3,7 @@
 // VSLIDEUP.VX throughput benchmark (vector, SEW32)
 //--------------------------------------------------------------------------
 #include "peak_fus_int.h"
-#include "peak_rvv_fus_int.h"
+#include "peak_rvv_fus.h"
 #include "peak_avx2_fus_int.h"
 #include <stdio.h>
 

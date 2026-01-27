@@ -337,14 +337,14 @@ bmarks +=	\
 # ------------------------VSLIDEDOWN---------------------------------
 # ---------------------- vslidedown.vx ------------------------------
 # SIMDMISCOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vslidedown_vx-vector-sew32  \
 	lat-vslidedown_vx-vector-sew32  \
 	peak-vslidedown_vx-vector-sew64  \
 	lat-vslidedown_vx-vector-sew64  \
 # ---------------------- vslidedown.vi ------------------------------
 # SIMDMISCOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vslidedown_vi-vector-sew32  \
 	lat-vslidedown_vi-vector-sew32  \
 	peak-vslidedown_vi-vector-sew64  \

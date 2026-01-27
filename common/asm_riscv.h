@@ -160,6 +160,46 @@
         :);                                                                    \
   })
 
+// ******** VSLIDEDOWN.VX (vector implementation, SEW32) ********************
+#define _RVV_vslidedown_vx_sew32_(destination, source_1, offset)               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vslidedown.vx %[dest], %[src1], %[off] \n\t"                          \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1), [off] "r"(offset)                             \
+        :);                                                                    \
+  })
+
+// ******** VSLIDEDOWN.VI (vector implementation, SEW32) ********************
+#define _RVV_vslidedown_vi_sew32_(destination, source_1, offset)               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vslidedown.vi %[dest], %[src1], %[off] \n\t"                          \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1), [off] "i"(offset)                             \
+        :);                                                                    \
+  })
+
+// ******** VSLIDEDOWN.VX (vector implementation, SEW64) ********************
+#define _RVV_vslidedown_vx_sew64_(destination, source_1, offset)               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vslidedown.vx %[dest], %[src1], %[off] \n\t"                          \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1), [off] "r"(offset)                             \
+        :);                                                                    \
+  })
+
+// ******** VSLIDEDOWN.VI (vector implementation, SEW64) ********************
+#define _RVV_vslidedown_vi_sew64_(destination, source_1, offset)               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vslidedown.vi %[dest], %[src1], %[off] \n\t"                          \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "vr"(source_1), [off] "i"(offset)                             \
+        :);                                                                    \
+  })
+
 // ************ Load stride (vector implementation, fp32): dest = *src *********
 #define _RVV_vle_e32_(destination, source_1, vl)                               \
   ({                                                                           \
