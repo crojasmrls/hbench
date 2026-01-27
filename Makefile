@@ -337,14 +337,14 @@ bmarks +=	\
 # ------------------------VSLIDEDOWN---------------------------------
 # ---------------------- vslidedown.vx ------------------------------
 # SIMDMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vslidedown_vx-vector-sew32  \
 	lat-vslidedown_vx-vector-sew32  \
 	peak-vslidedown_vx-vector-sew64  \
 	lat-vslidedown_vx-vector-sew64  \
 # ---------------------- vslidedown.vi ------------------------------
 # SIMDMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vslidedown_vi-vector-sew32  \
 	lat-vslidedown_vi-vector-sew32  \
 	peak-vslidedown_vi-vector-sew64  \
@@ -499,11 +499,16 @@ rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)
 	$(filter %vfmv_fs-fp32,$(bmarks)) $(filter %vfmv_fs-fp64,$(bmarks)) \
 	$(filter %vmv_vi-sew32,$(bmarks)) $(filter %vmv_vi-sew64,$(bmarks)) \
 	$(filter %vmv1r_v,$(bmarks)) \
+	$(filter %vslideup%,$(bmarks)) $(filter %vslidedown%,$(bmarks)) \
 	peak-load-vector-e32 lat-load-vector-e32 peak-load-vector-e64 lat-load-vector-e64
 
 # add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
 $(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)
 $(addprefix $(build_dir)/,$(rvv_load_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)
+$(build_dir)/peak-vslideup_* \
+$(build_dir)/lat-vslideup_* \
+$(build_dir)/peak-vslidedown_* \
+$(build_dir)/lat-vslidedown_*: GCC_FLAGS = $(VEC_GCC_FLAGS)
 $(foreach bmark,$(bmarks),$(eval $(call compile_template,$(bmark))))
 $(foreach bmark,$(bmarks),$(eval $(call asm_template,$(bmark))))
 
