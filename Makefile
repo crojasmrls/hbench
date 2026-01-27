@@ -279,14 +279,14 @@ build_dir = $(src_dir)/build
 
 # -------------------------VFSQRT------------------------------------
 # FLOATSQRTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfsqrt-scalar-fp32  \
 	lat-vfsqrt-scalar-fp32   \
 	peak-vfsqrt-scalar-fp64  \
 	lat-vfsqrt-scalar-fp64   \
 
 # SIMDFLOATSQRTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfsqrt-vector-fp32  \
 	lat-vfsqrt-vector-fp32   \
 	peak-vfsqrt-vector-fp64  \
@@ -321,14 +321,14 @@ bmarks +=	\
 # -------------------------VSLIDEUP----------------------------------
 # ---------------------- vslideup.vx --------------------------------
 # SIMDMISCOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vslideup_vx-vector-sew32  \
 	lat-vslideup_vx-vector-sew32  \
 	peak-vslideup_vx-vector-sew64  \
 	lat-vslideup_vx-vector-sew64  \
 # ---------------------- vslideup.vi --------------------------------
 # SIMDMISCOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vslideup_vi-vector-sew32  \
 	lat-vslideup_vi-vector-sew32  \
 	peak-vslideup_vi-vector-sew64  \

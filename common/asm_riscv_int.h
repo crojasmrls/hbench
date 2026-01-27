@@ -154,6 +154,7 @@
         :);                                                                    \
   })
 
+
 // *************** AND (scalar implementation, int32): dest &= src *************
 #define _and_int32_(destination, source_1)                                     \
   ({                                                                           \
@@ -344,6 +345,7 @@
         : [src1] "vr"(source_1)                                                \
         :);                                                                    \
   })
+
 
 // ************* AND (scalar implementation, int64): dest &= src ***************
 #define _and_int64_(destination, source_1)                                     \
