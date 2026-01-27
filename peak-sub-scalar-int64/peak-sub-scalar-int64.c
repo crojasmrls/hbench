@@ -20,7 +20,7 @@ int main() {
 #ifdef __X86
   printf("intrinsic = subq\n");
 #elif defined(__RISCV)
-  printf("intrinsic = add\n");
+  printf("intrinsic = sub\n");
 #else
   printf("intrinsic = n/a\n");
 #endif
