@@ -539,54 +539,64 @@ static long lat_fsw_double(long iterations) {
 
 // vfcvt_f_x_v (FP32)
 static long lat_vfcvt_single(long iterations) {
+#ifdef __RISCV
+  register double dest = 0.0;
+  register float src = 65456.0f;
+#else
   register float dest = 0.0f;
   register int src = 65456;
+#endif
 
   for (long i = 0; i < iterations; ++i) {
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src);
 
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src); _vfcvt_fp_single_from_int_(dest, src);
-    _vfcvt_fp_single_from_int_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src); _vfcvt_fp_single_(dest, src);
+    _vfcvt_fp_single_(dest, src);
   }
   return 30;
 }
 
 // vfcvt_f_x_v (FP64)
 static long lat_vfcvt_double(long iterations) {
+#ifdef __RISCV
+  register float dest = 0.0f;
+  register double src = 654567.0;
+#else
   register double dest = 0.0;
   register long long src = 654567LL;
+#endif
 
   for (long i = 0; i < iterations; ++i) {
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src);
 
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src); _vfcvt_fp_double_from_int_(dest, src);
-    _vfcvt_fp_double_from_int_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src); _vfcvt_fp_double_(dest, src);
+    _vfcvt_fp_double_(dest, src);
   }
   return 30;
 }

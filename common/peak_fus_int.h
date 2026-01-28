@@ -82,7 +82,7 @@ static long peak_macc_int32(long iterations) {
 
 // max (INT32)
 static long peak_max_int32(long iterations) {
-  register uint32_t src = 0x89ABCDEFu;
+  register uint32_t src = 0x09ABCDEFu;
 
   register uint32_t dest1  = 0x22222222u;
   register uint32_t dest2  = 0x33333333u;
@@ -91,12 +91,12 @@ static long peak_max_int32(long iterations) {
   register uint32_t dest5  = 0x66666666u;
   register uint32_t dest6  = 0x77777777u;
   register uint32_t dest7  = 0x01234567u;
-  register uint32_t dest8  = 0x89ABCDEFu;
+  register uint32_t dest8  = 0x09ABCDEFu;
   register uint32_t dest9  = 0x0F0F0F0Fu;
-  register uint32_t dest10 = 0xF0F0F0F0u;
-  register uint32_t dest11 = 0xCAFEBABEu;
+  register uint32_t dest10 = 0x70F0F0F0u;
+  register uint32_t dest11 = 0x4AFEBABEu;
   register uint32_t dest12 = 0x13579BDFu;
-  register uint32_t dest13 = 0xAAAAAAAAu;
+  register uint32_t dest13 = 0x2AAAAAAAu;
   register uint32_t dest14 = 0x55555555u;
 
   for (long i = 0; i < iterations; ++i) {
@@ -232,12 +232,12 @@ static long peak_mul_int32(long iterations) {
   register uint32_t dest5  = 0x66666666u;
   register uint32_t dest6  = 0x77777777u;
   register uint32_t dest7  = 0x01234567u;
-  register uint32_t dest8  = 0x89ABCDEFu;
+  register uint32_t dest8  = 0x09ABCDEFu;
   register uint32_t dest9  = 0x0F0F0F0Fu;
-  register uint32_t dest10 = 0xF0F0F0F0u;
-  register uint32_t dest11 = 0xCAFEBABEu;
+  register uint32_t dest10 = 0x70F0F0F0u;
+  register uint32_t dest11 = 0x4AFEBABEu;
   register uint32_t dest12 = 0x13579BDFu;
-  register uint32_t dest13 = 0xAAAAAAAAu;
+  register uint32_t dest13 = 0x2AAAAAAAu;
   register uint32_t dest14 = 0x55555555u;
 
   for (long i = 0; i < iterations; ++i) {
@@ -313,12 +313,12 @@ static long peak_redosum_int32(long iterations) {
   register uint32_t dest5  = 0x66666666u;
   register uint32_t dest6  = 0x77777777u;
   register uint32_t dest7  = 0x01234567u;
-  register uint32_t dest8  = 0x89ABCDEFu;
+  register uint32_t dest8  = 0x09ABCDEFu;
   register uint32_t dest9  = 0x0F0F0F0Fu;
-  register uint32_t dest10 = 0xF0F0F0F0u;
-  register uint32_t dest11 = 0xCAFEBABEu;
+  register uint32_t dest10 = 0x70F0F0F0u;
+  register uint32_t dest11 = 0x4AFEBABEu;
   register uint32_t dest12 = 0x13579BDFu;
-  register uint32_t dest13 = 0xAAAAAAAAu;
+  register uint32_t dest13 = 0x2AAAAAAAu;
   register uint32_t dest14 = 0x55555555u;
 
   for (long i = 0; i < iterations; ++i) {
@@ -394,12 +394,12 @@ static long peak_add_int32(long iterations) {
   register uint32_t dest5  = 0x66666666u;
   register uint32_t dest6  = 0x77777777u;
   register uint32_t dest7  = 0x01234567u;
-  register uint32_t dest8  = 0x89ABCDEFu;
+  register uint32_t dest8  = 0x09ABCDEFu;
   register uint32_t dest9  = 0x0F0F0F0Fu;
-  register uint32_t dest10 = 0xF0F0F0F0u;
-  register uint32_t dest11 = 0xCAFEBABEu;
+  register uint32_t dest10 = 0x70F0F0F0u;
+  register uint32_t dest11 = 0x4AFEBABEu;
   register uint32_t dest12 = 0x13579BDFu;
-  register uint32_t dest13 = 0xAAAAAAAAu;
+  register uint32_t dest13 = 0x2AAAAAAAu;
   register uint32_t dest14 = 0x55555555u;
 
   for (long i = 0; i < iterations; ++i) {
@@ -435,12 +435,12 @@ static long peak_sub_int32(long iterations) {
   register uint32_t dest5  = 0x66666666u;
   register uint32_t dest6  = 0x77777777u;
   register uint32_t dest7  = 0x01234567u;
-  register uint32_t dest8  = 0x89ABCDEFu;
+  register uint32_t dest8  = 0x09ABCDEFu;
   register uint32_t dest9  = 0x0F0F0F0Fu;
-  register uint32_t dest10 = 0xF0F0F0F0u;
-  register uint32_t dest11 = 0xCAFEBABEu;
+  register uint32_t dest10 = 0x70F0F0F0u;
+  register uint32_t dest11 = 0x4AFEBABEu;
   register uint32_t dest12 = 0x13579BDFu;
-  register uint32_t dest13 = 0xAAAAAAAAu;
+  register uint32_t dest13 = 0x2AAAAAAAu;
   register uint32_t dest14 = 0x55555555u;
 
   for (long i = 0; i < iterations; ++i) {
@@ -550,21 +550,21 @@ static long peak_sub_int64(long iterations) {
 static long peak_and_int32(long iterations) {
   register uint32_t src = 0x0F0F0F0Fu;
 
-  register uint32_t dest1  = 0xFFFFFFFFu;
-  register uint32_t dest2  = 0xAAAAAAAau;
+  register uint32_t dest1  = 0x7FFFFFFFu;
+  register uint32_t dest2  = 0x2AAAAAAAu;
   register uint32_t dest3  = 0x55555555u;
   register uint32_t dest4  = 0x12345678u;
-  register uint32_t dest5  = 0x87654321u;
+  register uint32_t dest5  = 0x07654321u;
   register uint32_t dest6  = 0x0F0F0F0Fu;
-  register uint32_t dest7  = 0xF0F0F0F0u;
-  register uint32_t dest8  = 0xCCCCCCCCu;
+  register uint32_t dest7  = 0x70F0F0F0u;
+  register uint32_t dest8  = 0x4CCCCCCCu;
   register uint32_t dest9  = 0x33333333u;
-  register uint32_t dest10 = 0xAAAAAAAAu;
+  register uint32_t dest10 = 0x2AAAAAAAu;
   register uint32_t dest11 = 0x13579BDFu;
-  register uint32_t dest12 = 0xFEDCBA98u;
-  register uint32_t dest13 = 0xCAFEBABEu;
+  register uint32_t dest12 = 0x7EDCBA98u;
+  register uint32_t dest13 = 0x4AFEBABEu;
   register uint32_t dest14 = 0x0u;
-  register uint32_t dest15 = 0xFFFFFFFFu;
+  register uint32_t dest15 = 0x7FFFFFFFu;
 
   for (long i = 0; i < iterations; ++i) {
     _and_int32_(dest1,  src);  _and_int32_(dest2,  src);
@@ -696,21 +696,21 @@ static long peak_slli_int64(long iterations) {
 
 // vsll (INT32)
 static long peak_vsll_int32(long iterations) {
-  register uint32_t dest1  = 0xFFFFFFFFu;
-  register uint32_t dest2  = 0xAAAAAAAau;
+  register uint32_t dest1  = 0x7FFFFFFFu;
+  register uint32_t dest2  = 0x2AAAAAAAu;
   register uint32_t dest3  = 0x55555555u;
   register uint32_t dest4  = 0x12345678u;
-  register uint32_t dest5  = 0x87654321u;
+  register uint32_t dest5  = 0x07654321u;
   register uint32_t dest6  = 0x0F0F0F0Fu;
-  register uint32_t dest7  = 0xF0F0F0F0u;
-  register uint32_t dest8  = 0xCCCCCCCCu;
+  register uint32_t dest7  = 0x70F0F0F0u;
+  register uint32_t dest8  = 0x4CCCCCCCu;
   register uint32_t dest9  = 0x33333333u;
-  register uint32_t dest10 = 0xAAAAAAAAu;
+  register uint32_t dest10 = 0x2AAAAAAAu;
   register uint32_t dest11 = 0x13579BDFu;
-  register uint32_t dest12 = 0xFEDCBA98u;
-  register uint32_t dest13 = 0xCAFEBABEu;
+  register uint32_t dest12 = 0x7EDCBA98u;
+  register uint32_t dest13 = 0x4AFEBABEu;
   register uint32_t dest14 = 0x0u;
-  register uint32_t dest15 = 0xFFFFFFFFu;
+  register uint32_t dest15 = 0x7FFFFFFFu;
 
   for (long i = 0; i < iterations; ++i) {
     _vsll_int32_(dest1,  1);   _vsll_int32_(dest2,  2);

@@ -308,7 +308,7 @@ build_dir = $(src_dir)/build
 #SUBOP
 #bmarks +=	\
 	peak-sub-scalar-int32  \
-	#lat-sub-scalar-int32   \
+	lat-sub-scalar-int32   \
 	peak-sub-scalar-int64  \
 	lat-sub-scalar-int64   \
 #SIMDSUBOP
@@ -337,18 +337,32 @@ build_dir = $(src_dir)/build
 # ------------------------VSLIDEDOWN---------------------------------
 # ---------------------- vslidedown.vx ------------------------------
 # SIMDMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vslidedown_vx-vector-sew32  \
 	lat-vslidedown_vx-vector-sew32  \
 	peak-vslidedown_vx-vector-sew64  \
 	lat-vslidedown_vx-vector-sew64  \
 # ---------------------- vslidedown.vi ------------------------------
 # SIMDMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vslidedown_vi-vector-sew32  \
 	lat-vslidedown_vi-vector-sew32  \
 	peak-vslidedown_vi-vector-sew64  \
 	lat-vslidedown_vi-vector-sew64  \
+
+# -------------------------- VFCVT ----------------------------------
+# FLOATCVTOP
+bmarks +=	\
+	peak-vfcvt-scalar-fp32  \
+	lat-vfcvt-scalar-fp32   \
+	peak-vfcvt-scalar-fp64  \
+	lat-vfcvt-scalar-fp64   \
+# SIMDFLOATCVTOP
+bmarks +=	\
+	peak-vfcvt-vector-fp32  \
+	peak-vfcvt-vector-fp64  \
+	lat-vfcvt-vector-fp32   \
+	lat-vfcvt-vector-fp64   \
 
 # ---------------------------AND-------------------------------------
 # ALUOP
@@ -374,17 +388,6 @@ bmarks +=	\
 	peak-fsw-vector-fp64  \
 	lat-fsw-scalar-fp64   \
 	lat-fsw-vector-fp64   \
-
-# SIMDFLOATCVTOP
-#bmarks +=	\
-	peak-vfcvt-scalar-fp32  \
-	peak-vfcvt-vector-fp32  \
-	lat-vfcvt-scalar-fp32   \
-	lat-vfcvt-vector-fp32   \
-	peak-vfcvt-scalar-fp64  \
-	peak-vfcvt-vector-fp64  \
-	lat-vfcvt-scalar-fp64   \
-	lat-vfcvt-vector-fp64   \
 
 #	int-matmul \
 	int-matmul-block \

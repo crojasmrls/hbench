@@ -17,6 +17,13 @@
 int main() {
   printf("\n   *** PEAK VFCVT BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VFCVT FP32\n");
+#ifdef __X86
+  printf("intrinsic = vcvtsi2ss\n");
+#elif defined(__RISCV)
+  printf("intrinsic = fcvt.d.s\n");
+#else
+  printf("intrinsic = n/a\n");
+#endif
   printf("type = SIMDFLOATCVTOP\n");
   printf("implementation = Scalar\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
@@ -37,11 +44,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "Scalar (X86) VFCVT";
+    char op_name[] = "Scalar (X86) FP32-VFCVT";
   #elif defined(__RISCV)
-    char op_name[] = "Scalar (RV) VFCVT";
+    char op_name[] = "Scalar (RV) FP32-VFCVT";
   #else
-    char op_name[] = "VFCVT";
+    char op_name[] = "FP32-VFCVT";
   #endif
 
   print_counters(&r);

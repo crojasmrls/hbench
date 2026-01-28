@@ -498,61 +498,61 @@ static long lat_rvv_flw_double(long iterations) {
 // vfcvt_f_x_v (FP32)
 static long lat_rvv_vfcvt_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vfloat32m1_t dest = __riscv_vfmv_v_f_f32m1(0.0f, vl);
-  vint32m1_t src = __riscv_vmv_v_x_i32m1(65456, vl);
+  vfloat64m2_t dest = __riscv_vfmv_v_f_f64m2(0.0, vl);
+  vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src);
 
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src); _RVV_vfcvt_fp_single_from_int_(dest, src);
-    _RVV_vfcvt_fp_single_from_int_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src); _RVV_vfcvt_fp_single_(dest, src);
+    _RVV_vfcvt_fp_single_(dest, src);
   }
 
-  volatile vfloat32m1_t sink = dest;
+  volatile vfloat64m2_t sink = dest;
   (void)sink;
   return 30;
 }
 
 // vfcvt_f_x_v (FP64)
 static long lat_rvv_vfcvt_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  vfloat64m1_t dest = __riscv_vfmv_v_f_f64m1(0.0, vl);
-  vint64m1_t src = __riscv_vmv_v_x_i64m1(654567LL, vl);
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vfloat64m2_t dest = __riscv_vfmv_v_f_f64m2(0.0, vl);
+  vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(654567.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src);
 
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src); _RVV_vfcvt_fp_double_from_int_(dest, src);
-    _RVV_vfcvt_fp_double_from_int_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src); _RVV_vfcvt_fp_double_(dest, src);
+    _RVV_vfcvt_fp_double_(dest, src);
   }
 
-  volatile vfloat64m1_t sink = dest;
+  volatile vfloat64m2_t sink = dest;
   (void)sink;
   return 30;
 }
