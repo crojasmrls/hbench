@@ -444,21 +444,21 @@ static long peak_sub_int32(long iterations) {
   register uint32_t dest14 = 0x55555555u;
 
   for (long i = 0; i < iterations; ++i) {
-    _sub_int32_(dest1,  src, src); _sub_int32_(dest2,  src, src);
-    _sub_int32_(dest3,  src, src); _sub_int32_(dest4,  src, src);
-    _sub_int32_(dest5,  src, src); _sub_int32_(dest6,  src, src);
-    _sub_int32_(dest7,  src, src); _sub_int32_(dest8,  src, src);
-    _sub_int32_(dest9,  src, src); _sub_int32_(dest10, src, src);
-    _sub_int32_(dest11, src, src); _sub_int32_(dest12, src, src);
-    _sub_int32_(dest13, src, src); _sub_int32_(dest14, src, src);
+    _sub_int32_(dest1,  dest1,  src); _sub_int32_(dest2,  dest2, src);
+    _sub_int32_(dest3,  dest3,  src); _sub_int32_(dest4,  dest4, src);
+    _sub_int32_(dest5,  dest5,  src); _sub_int32_(dest6,  dest6, src);
+    _sub_int32_(dest7,  dest7,  src); _sub_int32_(dest8,  dest8, src);
+    _sub_int32_(dest9,  dest9,  src); _sub_int32_(dest10, dest10, src);
+    _sub_int32_(dest11, dest11, src); _sub_int32_(dest12, dest12, src);
+    _sub_int32_(dest13, dest13, src); _sub_int32_(dest14, dest14, src);
 
-    _sub_int32_(dest1,  src, src); _sub_int32_(dest2,  src, src);
-    _sub_int32_(dest3,  src, src); _sub_int32_(dest4,  src, src);
-    _sub_int32_(dest5,  src, src); _sub_int32_(dest6,  src, src);
-    _sub_int32_(dest7,  src, src); _sub_int32_(dest8,  src, src);
-    _sub_int32_(dest9,  src, src); _sub_int32_(dest10, src, src);
-    _sub_int32_(dest11, src, src); _sub_int32_(dest12, src, src);
-    _sub_int32_(dest13, src, src); _sub_int32_(dest14, src, src);
+    _sub_int32_(dest1,  dest1,  src); _sub_int32_(dest2,  dest2, src);
+    _sub_int32_(dest3,  dest3,  src); _sub_int32_(dest4,  dest4, src);
+    _sub_int32_(dest5,  dest5,  src); _sub_int32_(dest6,  dest6, src);
+    _sub_int32_(dest7,  dest7,  src); _sub_int32_(dest8,  dest8, src);
+    _sub_int32_(dest9,  dest9,  src); _sub_int32_(dest10, dest10, src);
+    _sub_int32_(dest11, dest11, src); _sub_int32_(dest12, dest12, src);
+    _sub_int32_(dest13, dest13, src); _sub_int32_(dest14, dest14, src);
 
   }
   return 28;

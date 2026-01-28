@@ -11,16 +11,17 @@
 // vslideup.vx (SEW32)
 static long lat_rvv_vslideup_vx_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vuint32m1_t dest = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
-  uint32_t offset1 = 1;
-  uint32_t offset2 = 2;
-  uint32_t offset3 = 3;
-  uint32_t offset4 = 4;
-  uint32_t offset5 = 5;
-  uint32_t offset6 = 6;
-  uint32_t offset7 = 7;
-  uint32_t offset8 = 8;
-  uint32_t offset9 = 9;
+  vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
+  vuint32m1_t dest  = __riscv_vmv_v_x_u32m1(0x22222222u, vl);
+  uint32_t offset1  = 1;
+  uint32_t offset2  = 2;
+  uint32_t offset3  = 3;
+  uint32_t offset4  = 4;
+  uint32_t offset5  = 5;
+  uint32_t offset6  = 6;
+  uint32_t offset7  = 7;
+  uint32_t offset8  = 8;
+  uint32_t offset9  = 9;
   uint32_t offset10 = 10;
   uint32_t offset11 = 11;
   uint32_t offset12 = 12;
@@ -29,37 +30,37 @@ static long lat_rvv_vslideup_vx_sew32(long iterations) {
   uint32_t offset15 = 15;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslideup_vx_sew32_(dest, dest, offset1);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset2);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset3);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset4);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset5);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset6);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset7);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset8);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset9);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset10);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset11);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset12);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset13);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset14);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset15);
+    _RVV_vslideup_vx_sew32_(dest, src, offset1);
+    _RVV_vslideup_vx_sew32_(dest, src, offset2);
+    _RVV_vslideup_vx_sew32_(dest, src, offset3);
+    _RVV_vslideup_vx_sew32_(dest, src, offset4);
+    _RVV_vslideup_vx_sew32_(dest, src, offset5);
+    _RVV_vslideup_vx_sew32_(dest, src, offset6);
+    _RVV_vslideup_vx_sew32_(dest, src, offset7);
+    _RVV_vslideup_vx_sew32_(dest, src, offset8);
+    _RVV_vslideup_vx_sew32_(dest, src, offset9);
+    _RVV_vslideup_vx_sew32_(dest, src, offset10);
+    _RVV_vslideup_vx_sew32_(dest, src, offset11);
+    _RVV_vslideup_vx_sew32_(dest, src, offset12);
+    _RVV_vslideup_vx_sew32_(dest, src, offset13);
+    _RVV_vslideup_vx_sew32_(dest, src, offset14);
+    _RVV_vslideup_vx_sew32_(dest, src, offset15);
 
-    _RVV_vslideup_vx_sew32_(dest, dest, offset1);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset2);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset3);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset4);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset5);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset6);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset7);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset8);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset9);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset10);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset11);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset12);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset13);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset14);
-    _RVV_vslideup_vx_sew32_(dest, dest, offset15);
+    _RVV_vslideup_vx_sew32_(dest, src, offset1);
+    _RVV_vslideup_vx_sew32_(dest, src, offset2);
+    _RVV_vslideup_vx_sew32_(dest, src, offset3);
+    _RVV_vslideup_vx_sew32_(dest, src, offset4);
+    _RVV_vslideup_vx_sew32_(dest, src, offset5);
+    _RVV_vslideup_vx_sew32_(dest, src, offset6);
+    _RVV_vslideup_vx_sew32_(dest, src, offset7);
+    _RVV_vslideup_vx_sew32_(dest, src, offset8);
+    _RVV_vslideup_vx_sew32_(dest, src, offset9);
+    _RVV_vslideup_vx_sew32_(dest, src, offset10);
+    _RVV_vslideup_vx_sew32_(dest, src, offset11);
+    _RVV_vslideup_vx_sew32_(dest, src, offset12);
+    _RVV_vslideup_vx_sew32_(dest, src, offset13);
+    _RVV_vslideup_vx_sew32_(dest, src, offset14);
+    _RVV_vslideup_vx_sew32_(dest, src, offset15);
   }
 
   volatile vuint32m1_t sink = dest;
@@ -70,16 +71,17 @@ static long lat_rvv_vslideup_vx_sew32(long iterations) {
 // vslideup.vx (SEW64)
 static long lat_rvv_vslideup_vx_sew64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
-  vuint64m1_t dest = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
-  uint64_t offset1 = 1;
-  uint64_t offset2 = 2;
-  uint64_t offset3 = 3;
-  uint64_t offset4 = 4;
-  uint64_t offset5 = 5;
-  uint64_t offset6 = 6;
-  uint64_t offset7 = 7;
-  uint64_t offset8 = 8;
-  uint64_t offset9 = 9;
+  vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
+  vuint64m1_t dest  = __riscv_vmv_v_x_u64m1(0x2222222222222222ULL, vl);
+  uint64_t offset1  = 1;
+  uint64_t offset2  = 2;
+  uint64_t offset3  = 3;
+  uint64_t offset4  = 4;
+  uint64_t offset5  = 5;
+  uint64_t offset6  = 6;
+  uint64_t offset7  = 7;
+  uint64_t offset8  = 8;
+  uint64_t offset9  = 9;
   uint64_t offset10 = 10;
   uint64_t offset11 = 11;
   uint64_t offset12 = 12;
@@ -88,37 +90,37 @@ static long lat_rvv_vslideup_vx_sew64(long iterations) {
   uint64_t offset15 = 15;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslideup_vx_sew64_(dest, dest, offset1);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset2);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset3);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset4);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset5);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset6);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset7);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset8);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset9);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset10);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset11);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset12);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset13);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset14);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset15);
+    _RVV_vslideup_vx_sew64_(dest, src, offset1);
+    _RVV_vslideup_vx_sew64_(dest, src, offset2);
+    _RVV_vslideup_vx_sew64_(dest, src, offset3);
+    _RVV_vslideup_vx_sew64_(dest, src, offset4);
+    _RVV_vslideup_vx_sew64_(dest, src, offset5);
+    _RVV_vslideup_vx_sew64_(dest, src, offset6);
+    _RVV_vslideup_vx_sew64_(dest, src, offset7);
+    _RVV_vslideup_vx_sew64_(dest, src, offset8);
+    _RVV_vslideup_vx_sew64_(dest, src, offset9);
+    _RVV_vslideup_vx_sew64_(dest, src, offset10);
+    _RVV_vslideup_vx_sew64_(dest, src, offset11);
+    _RVV_vslideup_vx_sew64_(dest, src, offset12);
+    _RVV_vslideup_vx_sew64_(dest, src, offset13);
+    _RVV_vslideup_vx_sew64_(dest, src, offset14);
+    _RVV_vslideup_vx_sew64_(dest, src, offset15);
 
-    _RVV_vslideup_vx_sew64_(dest, dest, offset1);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset2);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset3);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset4);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset5);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset6);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset7);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset8);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset9);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset10);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset11);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset12);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset13);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset14);
-    _RVV_vslideup_vx_sew64_(dest, dest, offset15);
+    _RVV_vslideup_vx_sew64_(dest, src, offset1);
+    _RVV_vslideup_vx_sew64_(dest, src, offset2);
+    _RVV_vslideup_vx_sew64_(dest, src, offset3);
+    _RVV_vslideup_vx_sew64_(dest, src, offset4);
+    _RVV_vslideup_vx_sew64_(dest, src, offset5);
+    _RVV_vslideup_vx_sew64_(dest, src, offset6);
+    _RVV_vslideup_vx_sew64_(dest, src, offset7);
+    _RVV_vslideup_vx_sew64_(dest, src, offset8);
+    _RVV_vslideup_vx_sew64_(dest, src, offset9);
+    _RVV_vslideup_vx_sew64_(dest, src, offset10);
+    _RVV_vslideup_vx_sew64_(dest, src, offset11);
+    _RVV_vslideup_vx_sew64_(dest, src, offset12);
+    _RVV_vslideup_vx_sew64_(dest, src, offset13);
+    _RVV_vslideup_vx_sew64_(dest, src, offset14);
+    _RVV_vslideup_vx_sew64_(dest, src, offset15);
   }
 
   volatile vuint64m1_t sink = dest;
@@ -129,26 +131,27 @@ static long lat_rvv_vslideup_vx_sew64(long iterations) {
 // vslideup.vi (SEW32)
 static long lat_rvv_vslideup_vi_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vuint32m1_t dest = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
+  vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
+  vuint32m1_t dest  = __riscv_vmv_v_x_u32m1(0x22222222u, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslideup_vi_sew32_(dest, dest, 1);  _RVV_vslideup_vi_sew32_(dest, dest, 2);
-    _RVV_vslideup_vi_sew32_(dest, dest, 3);  _RVV_vslideup_vi_sew32_(dest, dest, 4);
-    _RVV_vslideup_vi_sew32_(dest, dest, 5);  _RVV_vslideup_vi_sew32_(dest, dest, 6);
-    _RVV_vslideup_vi_sew32_(dest, dest, 7);  _RVV_vslideup_vi_sew32_(dest, dest, 8);
-    _RVV_vslideup_vi_sew32_(dest, dest, 9);  _RVV_vslideup_vi_sew32_(dest, dest, 10);
-    _RVV_vslideup_vi_sew32_(dest, dest, 11); _RVV_vslideup_vi_sew32_(dest, dest, 12);
-    _RVV_vslideup_vi_sew32_(dest, dest, 13); _RVV_vslideup_vi_sew32_(dest, dest, 14);
-    _RVV_vslideup_vi_sew32_(dest, dest, 15);
+    _RVV_vslideup_vi_sew32_(dest, src, 1);  _RVV_vslideup_vi_sew32_(dest, src, 2);
+    _RVV_vslideup_vi_sew32_(dest, src, 3);  _RVV_vslideup_vi_sew32_(dest, src, 4);
+    _RVV_vslideup_vi_sew32_(dest, src, 5);  _RVV_vslideup_vi_sew32_(dest, src, 6);
+    _RVV_vslideup_vi_sew32_(dest, src, 7);  _RVV_vslideup_vi_sew32_(dest, src, 8);
+    _RVV_vslideup_vi_sew32_(dest, src, 9);  _RVV_vslideup_vi_sew32_(dest, src, 10);
+    _RVV_vslideup_vi_sew32_(dest, src, 11); _RVV_vslideup_vi_sew32_(dest, src, 12);
+    _RVV_vslideup_vi_sew32_(dest, src, 13); _RVV_vslideup_vi_sew32_(dest, src, 14);
+    _RVV_vslideup_vi_sew32_(dest, src, 15);
 
-    _RVV_vslideup_vi_sew32_(dest, dest, 1);  _RVV_vslideup_vi_sew32_(dest, dest, 2);
-    _RVV_vslideup_vi_sew32_(dest, dest, 3);  _RVV_vslideup_vi_sew32_(dest, dest, 4);
-    _RVV_vslideup_vi_sew32_(dest, dest, 5);  _RVV_vslideup_vi_sew32_(dest, dest, 6);
-    _RVV_vslideup_vi_sew32_(dest, dest, 7);  _RVV_vslideup_vi_sew32_(dest, dest, 8);
-    _RVV_vslideup_vi_sew32_(dest, dest, 9);  _RVV_vslideup_vi_sew32_(dest, dest, 10);
-    _RVV_vslideup_vi_sew32_(dest, dest, 11); _RVV_vslideup_vi_sew32_(dest, dest, 12);
-    _RVV_vslideup_vi_sew32_(dest, dest, 13); _RVV_vslideup_vi_sew32_(dest, dest, 14);
-    _RVV_vslideup_vi_sew32_(dest, dest, 15);
+    _RVV_vslideup_vi_sew32_(dest, src, 1);  _RVV_vslideup_vi_sew32_(dest, src, 2);
+    _RVV_vslideup_vi_sew32_(dest, src, 3);  _RVV_vslideup_vi_sew32_(dest, src, 4);
+    _RVV_vslideup_vi_sew32_(dest, src, 5);  _RVV_vslideup_vi_sew32_(dest, src, 6);
+    _RVV_vslideup_vi_sew32_(dest, src, 7);  _RVV_vslideup_vi_sew32_(dest, src, 8);
+    _RVV_vslideup_vi_sew32_(dest, src, 9);  _RVV_vslideup_vi_sew32_(dest, src, 10);
+    _RVV_vslideup_vi_sew32_(dest, src, 11); _RVV_vslideup_vi_sew32_(dest, src, 12);
+    _RVV_vslideup_vi_sew32_(dest, src, 13); _RVV_vslideup_vi_sew32_(dest, src, 14);
+    _RVV_vslideup_vi_sew32_(dest, src, 15);
   }
 
   volatile vuint32m1_t sink = dest;
@@ -159,26 +162,27 @@ static long lat_rvv_vslideup_vi_sew32(long iterations) {
 // vslideup.vi (SEW64)
 static long lat_rvv_vslideup_vi_sew64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
-  vuint64m1_t dest = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
+  vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
+  vuint64m1_t dest  = __riscv_vmv_v_x_u64m1(0x2222222222222222ULL, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslideup_vi_sew64_(dest, dest, 1);  _RVV_vslideup_vi_sew64_(dest, dest, 2);
-    _RVV_vslideup_vi_sew64_(dest, dest, 3);  _RVV_vslideup_vi_sew64_(dest, dest, 4);
-    _RVV_vslideup_vi_sew64_(dest, dest, 5);  _RVV_vslideup_vi_sew64_(dest, dest, 6);
-    _RVV_vslideup_vi_sew64_(dest, dest, 7);  _RVV_vslideup_vi_sew64_(dest, dest, 8);
-    _RVV_vslideup_vi_sew64_(dest, dest, 9);  _RVV_vslideup_vi_sew64_(dest, dest, 10);
-    _RVV_vslideup_vi_sew64_(dest, dest, 11); _RVV_vslideup_vi_sew64_(dest, dest, 12);
-    _RVV_vslideup_vi_sew64_(dest, dest, 13); _RVV_vslideup_vi_sew64_(dest, dest, 14);
-    _RVV_vslideup_vi_sew64_(dest, dest, 15);
+    _RVV_vslideup_vi_sew64_(dest, src, 1);  _RVV_vslideup_vi_sew64_(dest, src, 2);
+    _RVV_vslideup_vi_sew64_(dest, src, 3);  _RVV_vslideup_vi_sew64_(dest, src, 4);
+    _RVV_vslideup_vi_sew64_(dest, src, 5);  _RVV_vslideup_vi_sew64_(dest, src, 6);
+    _RVV_vslideup_vi_sew64_(dest, src, 7);  _RVV_vslideup_vi_sew64_(dest, src, 8);
+    _RVV_vslideup_vi_sew64_(dest, src, 9);  _RVV_vslideup_vi_sew64_(dest, src, 10);
+    _RVV_vslideup_vi_sew64_(dest, src, 11); _RVV_vslideup_vi_sew64_(dest, src, 12);
+    _RVV_vslideup_vi_sew64_(dest, src, 13); _RVV_vslideup_vi_sew64_(dest, src, 14);
+    _RVV_vslideup_vi_sew64_(dest, src, 15);
 
-    _RVV_vslideup_vi_sew64_(dest, dest, 1);  _RVV_vslideup_vi_sew64_(dest, dest, 2);
-    _RVV_vslideup_vi_sew64_(dest, dest, 3);  _RVV_vslideup_vi_sew64_(dest, dest, 4);
-    _RVV_vslideup_vi_sew64_(dest, dest, 5);  _RVV_vslideup_vi_sew64_(dest, dest, 6);
-    _RVV_vslideup_vi_sew64_(dest, dest, 7);  _RVV_vslideup_vi_sew64_(dest, dest, 8);
-    _RVV_vslideup_vi_sew64_(dest, dest, 9);  _RVV_vslideup_vi_sew64_(dest, dest, 10);
-    _RVV_vslideup_vi_sew64_(dest, dest, 11); _RVV_vslideup_vi_sew64_(dest, dest, 12);
-    _RVV_vslideup_vi_sew64_(dest, dest, 13); _RVV_vslideup_vi_sew64_(dest, dest, 14);
-    _RVV_vslideup_vi_sew64_(dest, dest, 15);
+    _RVV_vslideup_vi_sew64_(dest, src, 1);  _RVV_vslideup_vi_sew64_(dest, src, 2);
+    _RVV_vslideup_vi_sew64_(dest, src, 3);  _RVV_vslideup_vi_sew64_(dest, src, 4);
+    _RVV_vslideup_vi_sew64_(dest, src, 5);  _RVV_vslideup_vi_sew64_(dest, src, 6);
+    _RVV_vslideup_vi_sew64_(dest, src, 7);  _RVV_vslideup_vi_sew64_(dest, src, 8);
+    _RVV_vslideup_vi_sew64_(dest, src, 9);  _RVV_vslideup_vi_sew64_(dest, src, 10);
+    _RVV_vslideup_vi_sew64_(dest, src, 11); _RVV_vslideup_vi_sew64_(dest, src, 12);
+    _RVV_vslideup_vi_sew64_(dest, src, 13); _RVV_vslideup_vi_sew64_(dest, src, 14);
+    _RVV_vslideup_vi_sew64_(dest, src, 15);
   }
 
   volatile vuint64m1_t sink = dest;
@@ -189,16 +193,17 @@ static long lat_rvv_vslideup_vi_sew64(long iterations) {
 // vslidedown.vx (SEW32)
 static long lat_rvv_vslidedown_vx_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vuint32m1_t dest = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
-  uint32_t offset1 = 1;
-  uint32_t offset2 = 2;
-  uint32_t offset3 = 3;
-  uint32_t offset4 = 4;
-  uint32_t offset5 = 5;
-  uint32_t offset6 = 6;
-  uint32_t offset7 = 7;
-  uint32_t offset8 = 8;
-  uint32_t offset9 = 9;
+  vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
+  vuint32m1_t dest  = __riscv_vmv_v_x_u32m1(0x22222222u, vl);
+  uint32_t offset1  = 1;
+  uint32_t offset2  = 2;
+  uint32_t offset3  = 3;
+  uint32_t offset4  = 4;
+  uint32_t offset5  = 5;
+  uint32_t offset6  = 6;
+  uint32_t offset7  = 7;
+  uint32_t offset8  = 8;
+  uint32_t offset9  = 9;
   uint32_t offset10 = 10;
   uint32_t offset11 = 11;
   uint32_t offset12 = 12;
@@ -207,37 +212,37 @@ static long lat_rvv_vslidedown_vx_sew32(long iterations) {
   uint32_t offset15 = 15;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset1);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset2);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset3);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset4);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset5);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset6);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset7);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset8);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset9);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset10);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset11);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset12);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset13);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset14);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset15);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset1);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset2);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset3);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset4);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset5);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset6);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset7);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset8);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset9);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset10);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset11);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset12);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset13);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset14);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset15);
 
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset1);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset2);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset3);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset4);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset5);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset6);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset7);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset8);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset9);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset10);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset11);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset12);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset13);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset14);
-    _RVV_vslidedown_vx_sew32_(dest, dest, offset15);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset1);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset2);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset3);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset4);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset5);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset6);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset7);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset8);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset9);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset10);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset11);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset12);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset13);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset14);
+    _RVV_vslidedown_vx_sew32_(dest, src, offset15);
   }
 
   volatile vuint32m1_t sink = dest;
@@ -248,16 +253,17 @@ static long lat_rvv_vslidedown_vx_sew32(long iterations) {
 // vslidedown.vx (SEW64)
 static long lat_rvv_vslidedown_vx_sew64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
-  vuint64m1_t dest = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
-  uint64_t offset1 = 1;
-  uint64_t offset2 = 2;
-  uint64_t offset3 = 3;
-  uint64_t offset4 = 4;
-  uint64_t offset5 = 5;
-  uint64_t offset6 = 6;
-  uint64_t offset7 = 7;
-  uint64_t offset8 = 8;
-  uint64_t offset9 = 9;
+  vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
+  vuint64m1_t dest  = __riscv_vmv_v_x_u64m1(0x2222222222222222ULL, vl);
+  uint64_t offset1  = 1;
+  uint64_t offset2  = 2;
+  uint64_t offset3  = 3;
+  uint64_t offset4  = 4;
+  uint64_t offset5  = 5;
+  uint64_t offset6  = 6;
+  uint64_t offset7  = 7;
+  uint64_t offset8  = 8;
+  uint64_t offset9  = 9;
   uint64_t offset10 = 10;
   uint64_t offset11 = 11;
   uint64_t offset12 = 12;
@@ -266,37 +272,37 @@ static long lat_rvv_vslidedown_vx_sew64(long iterations) {
   uint64_t offset15 = 15;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset1);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset2);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset3);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset4);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset5);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset6);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset7);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset8);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset9);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset10);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset11);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset12);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset13);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset14);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset15);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset1);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset2);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset3);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset4);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset5);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset6);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset7);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset8);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset9);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset10);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset11);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset12);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset13);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset14);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset15);
 
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset1);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset2);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset3);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset4);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset5);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset6);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset7);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset8);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset9);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset10);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset11);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset12);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset13);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset14);
-    _RVV_vslidedown_vx_sew64_(dest, dest, offset15);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset1);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset2);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset3);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset4);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset5);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset6);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset7);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset8);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset9);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset10);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset11);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset12);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset13);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset14);
+    _RVV_vslidedown_vx_sew64_(dest, src, offset15);
   }
 
   volatile vuint64m1_t sink = dest;
@@ -307,26 +313,27 @@ static long lat_rvv_vslidedown_vx_sew64(long iterations) {
 // vslidedown.vi (SEW32)
 static long lat_rvv_vslidedown_vi_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vuint32m1_t dest = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
+  vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
+  vuint32m1_t dest  = __riscv_vmv_v_x_u32m1(0x22222222u, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslidedown_vi_sew32_(dest, dest, 1);  _RVV_vslidedown_vi_sew32_(dest, dest, 2);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 3);  _RVV_vslidedown_vi_sew32_(dest, dest, 4);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 5);  _RVV_vslidedown_vi_sew32_(dest, dest, 6);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 7);  _RVV_vslidedown_vi_sew32_(dest, dest, 8);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 9);  _RVV_vslidedown_vi_sew32_(dest, dest, 10);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 11); _RVV_vslidedown_vi_sew32_(dest, dest, 12);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 13); _RVV_vslidedown_vi_sew32_(dest, dest, 14);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 15);
+    _RVV_vslidedown_vi_sew32_(dest, src, 1);  _RVV_vslidedown_vi_sew32_(dest, src, 2);
+    _RVV_vslidedown_vi_sew32_(dest, src, 3);  _RVV_vslidedown_vi_sew32_(dest, src, 4);
+    _RVV_vslidedown_vi_sew32_(dest, src, 5);  _RVV_vslidedown_vi_sew32_(dest, src, 6);
+    _RVV_vslidedown_vi_sew32_(dest, src, 7);  _RVV_vslidedown_vi_sew32_(dest, src, 8);
+    _RVV_vslidedown_vi_sew32_(dest, src, 9);  _RVV_vslidedown_vi_sew32_(dest, src, 10);
+    _RVV_vslidedown_vi_sew32_(dest, src, 11); _RVV_vslidedown_vi_sew32_(dest, src, 12);
+    _RVV_vslidedown_vi_sew32_(dest, src, 13); _RVV_vslidedown_vi_sew32_(dest, src, 14);
+    _RVV_vslidedown_vi_sew32_(dest, src, 15);
 
-    _RVV_vslidedown_vi_sew32_(dest, dest, 1);  _RVV_vslidedown_vi_sew32_(dest, dest, 2);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 3);  _RVV_vslidedown_vi_sew32_(dest, dest, 4);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 5);  _RVV_vslidedown_vi_sew32_(dest, dest, 6);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 7);  _RVV_vslidedown_vi_sew32_(dest, dest, 8);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 9);  _RVV_vslidedown_vi_sew32_(dest, dest, 10);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 11); _RVV_vslidedown_vi_sew32_(dest, dest, 12);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 13); _RVV_vslidedown_vi_sew32_(dest, dest, 14);
-    _RVV_vslidedown_vi_sew32_(dest, dest, 15);
+    _RVV_vslidedown_vi_sew32_(dest, src, 1);  _RVV_vslidedown_vi_sew32_(dest, src, 2);
+    _RVV_vslidedown_vi_sew32_(dest, src, 3);  _RVV_vslidedown_vi_sew32_(dest, src, 4);
+    _RVV_vslidedown_vi_sew32_(dest, src, 5);  _RVV_vslidedown_vi_sew32_(dest, src, 6);
+    _RVV_vslidedown_vi_sew32_(dest, src, 7);  _RVV_vslidedown_vi_sew32_(dest, src, 8);
+    _RVV_vslidedown_vi_sew32_(dest, src, 9);  _RVV_vslidedown_vi_sew32_(dest, src, 10);
+    _RVV_vslidedown_vi_sew32_(dest, src, 11); _RVV_vslidedown_vi_sew32_(dest, src, 12);
+    _RVV_vslidedown_vi_sew32_(dest, src, 13); _RVV_vslidedown_vi_sew32_(dest, src, 14);
+    _RVV_vslidedown_vi_sew32_(dest, src, 15);
   }
 
   volatile vuint32m1_t sink = dest;
@@ -337,26 +344,27 @@ static long lat_rvv_vslidedown_vi_sew32(long iterations) {
 // vslidedown.vi (SEW64)
 static long lat_rvv_vslidedown_vi_sew64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
-  vuint64m1_t dest = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
+  vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
+  vuint64m1_t dest  = __riscv_vmv_v_x_u64m1(0x2222222222222222ULL, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslidedown_vi_sew64_(dest, dest, 1);  _RVV_vslidedown_vi_sew64_(dest, dest, 2);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 3);  _RVV_vslidedown_vi_sew64_(dest, dest, 4);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 5);  _RVV_vslidedown_vi_sew64_(dest, dest, 6);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 7);  _RVV_vslidedown_vi_sew64_(dest, dest, 8);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 9);  _RVV_vslidedown_vi_sew64_(dest, dest, 10);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 11); _RVV_vslidedown_vi_sew64_(dest, dest, 12);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 13); _RVV_vslidedown_vi_sew64_(dest, dest, 14);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 15);
+    _RVV_vslidedown_vi_sew64_(dest, src, 1);  _RVV_vslidedown_vi_sew64_(dest, src, 2);
+    _RVV_vslidedown_vi_sew64_(dest, src, 3);  _RVV_vslidedown_vi_sew64_(dest, src, 4);
+    _RVV_vslidedown_vi_sew64_(dest, src, 5);  _RVV_vslidedown_vi_sew64_(dest, src, 6);
+    _RVV_vslidedown_vi_sew64_(dest, src, 7);  _RVV_vslidedown_vi_sew64_(dest, src, 8);
+    _RVV_vslidedown_vi_sew64_(dest, src, 9);  _RVV_vslidedown_vi_sew64_(dest, src, 10);
+    _RVV_vslidedown_vi_sew64_(dest, src, 11); _RVV_vslidedown_vi_sew64_(dest, src, 12);
+    _RVV_vslidedown_vi_sew64_(dest, src, 13); _RVV_vslidedown_vi_sew64_(dest, src, 14);
+    _RVV_vslidedown_vi_sew64_(dest, src, 15);
 
-    _RVV_vslidedown_vi_sew64_(dest, dest, 1);  _RVV_vslidedown_vi_sew64_(dest, dest, 2);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 3);  _RVV_vslidedown_vi_sew64_(dest, dest, 4);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 5);  _RVV_vslidedown_vi_sew64_(dest, dest, 6);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 7);  _RVV_vslidedown_vi_sew64_(dest, dest, 8);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 9);  _RVV_vslidedown_vi_sew64_(dest, dest, 10);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 11); _RVV_vslidedown_vi_sew64_(dest, dest, 12);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 13); _RVV_vslidedown_vi_sew64_(dest, dest, 14);
-    _RVV_vslidedown_vi_sew64_(dest, dest, 15);
+    _RVV_vslidedown_vi_sew64_(dest, src, 1);  _RVV_vslidedown_vi_sew64_(dest, src, 2);
+    _RVV_vslidedown_vi_sew64_(dest, src, 3);  _RVV_vslidedown_vi_sew64_(dest, src, 4);
+    _RVV_vslidedown_vi_sew64_(dest, src, 5);  _RVV_vslidedown_vi_sew64_(dest, src, 6);
+    _RVV_vslidedown_vi_sew64_(dest, src, 7);  _RVV_vslidedown_vi_sew64_(dest, src, 8);
+    _RVV_vslidedown_vi_sew64_(dest, src, 9);  _RVV_vslidedown_vi_sew64_(dest, src, 10);
+    _RVV_vslidedown_vi_sew64_(dest, src, 11); _RVV_vslidedown_vi_sew64_(dest, src, 12);
+    _RVV_vslidedown_vi_sew64_(dest, src, 13); _RVV_vslidedown_vi_sew64_(dest, src, 14);
+    _RVV_vslidedown_vi_sew64_(dest, src, 15);
   }
 
   volatile vuint64m1_t sink = dest;
