@@ -932,6 +932,94 @@ static long peak_rvv_vfcvt_double(long iterations) {
   return 30;
 }
 
+// vfsgnjn_vv (FP32)
+static long peak_rvv_vfsgnjn_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+
+  vfloat32m1_t dest1  = __riscv_vfmv_v_f_f32m1(   654.0f, vl);
+  vfloat32m1_t dest2  = __riscv_vfmv_v_f_f32m1(   456.0f, vl);
+  vfloat32m1_t dest3  = __riscv_vfmv_v_f_f32m1(   123.0f, vl);
+  vfloat32m1_t dest4  = __riscv_vfmv_v_f_f32m1(   852.0f, vl);
+  vfloat32m1_t dest5  = __riscv_vfmv_v_f_f32m1(   478.0f, vl);
+  vfloat32m1_t dest6  = __riscv_vfmv_v_f_f32m1(   196.0f, vl);
+  vfloat32m1_t dest7  = __riscv_vfmv_v_f_f32m1(   798.0f, vl);
+  vfloat32m1_t dest8  = __riscv_vfmv_v_f_f32m1(  4156.0f, vl);
+  vfloat32m1_t dest9  = __riscv_vfmv_v_f_f32m1(  1223.0f, vl);
+  vfloat32m1_t dest10 = __riscv_vfmv_v_f_f32m1(   789.0f, vl);
+  vfloat32m1_t dest11 = __riscv_vfmv_v_f_f32m1(   457.0f, vl);
+  vfloat32m1_t dest12 = __riscv_vfmv_v_f_f32m1(  7893.0f, vl);
+  vfloat32m1_t dest13 = __riscv_vfmv_v_f_f32m1( 55651.0f, vl);
+  vfloat32m1_t dest14 = __riscv_vfmv_v_f_f32m1(784893.0f, vl);
+  vfloat32m1_t dest15 = __riscv_vfmv_v_f_f32m1(789365.0f, vl);
+
+  vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfsgnjn_fp_single_(dest1,  dest1,  src); _RVV_vfsgnjn_fp_single_(dest2,  dest2,  src);
+    _RVV_vfsgnjn_fp_single_(dest3,  dest3,  src); _RVV_vfsgnjn_fp_single_(dest4,  dest4,  src);
+    _RVV_vfsgnjn_fp_single_(dest5,  dest5,  src); _RVV_vfsgnjn_fp_single_(dest6,  dest6,  src);
+    _RVV_vfsgnjn_fp_single_(dest7,  dest7,  src); _RVV_vfsgnjn_fp_single_(dest8,  dest8,  src);
+    _RVV_vfsgnjn_fp_single_(dest9,  dest9,  src); _RVV_vfsgnjn_fp_single_(dest10, dest10, src);
+    _RVV_vfsgnjn_fp_single_(dest11, dest11, src); _RVV_vfsgnjn_fp_single_(dest12, dest12, src);
+    _RVV_vfsgnjn_fp_single_(dest13, dest13, src); _RVV_vfsgnjn_fp_single_(dest14, dest14, src);
+    _RVV_vfsgnjn_fp_single_(dest15, dest15, src);
+
+    _RVV_vfsgnjn_fp_single_(dest1,  dest1,  src); _RVV_vfsgnjn_fp_single_(dest2,  dest2,  src);
+    _RVV_vfsgnjn_fp_single_(dest3,  dest3,  src); _RVV_vfsgnjn_fp_single_(dest4,  dest4,  src);
+    _RVV_vfsgnjn_fp_single_(dest5,  dest5,  src); _RVV_vfsgnjn_fp_single_(dest6,  dest6,  src);
+    _RVV_vfsgnjn_fp_single_(dest7,  dest7,  src); _RVV_vfsgnjn_fp_single_(dest8,  dest8,  src);
+    _RVV_vfsgnjn_fp_single_(dest9,  dest9,  src); _RVV_vfsgnjn_fp_single_(dest10, dest10, src);
+    _RVV_vfsgnjn_fp_single_(dest11, dest11, src); _RVV_vfsgnjn_fp_single_(dest12, dest12, src);
+    _RVV_vfsgnjn_fp_single_(dest13, dest13, src); _RVV_vfsgnjn_fp_single_(dest14, dest14, src);
+    _RVV_vfsgnjn_fp_single_(dest15, dest15, src);
+  }
+  return 30;
+}
+
+// vfsgnjn_vv (FP64)
+static long peak_rvv_vfsgnjn_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+
+  vfloat64m1_t dest1  = __riscv_vfmv_v_f_f64m1(   654.0, vl);
+  vfloat64m1_t dest2  = __riscv_vfmv_v_f_f64m1(   456.0, vl);
+  vfloat64m1_t dest3  = __riscv_vfmv_v_f_f64m1(   123.0, vl);
+  vfloat64m1_t dest4  = __riscv_vfmv_v_f_f64m1(   852.0, vl);
+  vfloat64m1_t dest5  = __riscv_vfmv_v_f_f64m1(   478.0, vl);
+  vfloat64m1_t dest6  = __riscv_vfmv_v_f_f64m1(   196.0, vl);
+  vfloat64m1_t dest7  = __riscv_vfmv_v_f_f64m1(   798.0, vl);
+  vfloat64m1_t dest8  = __riscv_vfmv_v_f_f64m1(  4156.0, vl);
+  vfloat64m1_t dest9  = __riscv_vfmv_v_f_f64m1(  1223.0, vl);
+  vfloat64m1_t dest10 = __riscv_vfmv_v_f_f64m1(   789.0, vl);
+  vfloat64m1_t dest11 = __riscv_vfmv_v_f_f64m1(   457.0, vl);
+  vfloat64m1_t dest12 = __riscv_vfmv_v_f_f64m1(  7893.0, vl);
+  vfloat64m1_t dest13 = __riscv_vfmv_v_f_f64m1( 55651.0, vl);
+  vfloat64m1_t dest14 = __riscv_vfmv_v_f_f64m1(784893.0, vl);
+  vfloat64m1_t dest15 = __riscv_vfmv_v_f_f64m1(789365.0, vl);
+
+  vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfsgnjn_fp_double_(dest1,  dest1,  src); _RVV_vfsgnjn_fp_double_(dest2,  dest2,  src);
+    _RVV_vfsgnjn_fp_double_(dest3,  dest3,  src); _RVV_vfsgnjn_fp_double_(dest4,  dest4,  src);
+    _RVV_vfsgnjn_fp_double_(dest5,  dest5,  src); _RVV_vfsgnjn_fp_double_(dest6,  dest6,  src);
+    _RVV_vfsgnjn_fp_double_(dest7,  dest7,  src); _RVV_vfsgnjn_fp_double_(dest8,  dest8,  src);
+    _RVV_vfsgnjn_fp_double_(dest9,  dest9,  src); _RVV_vfsgnjn_fp_double_(dest10, dest10, src);
+    _RVV_vfsgnjn_fp_double_(dest11, dest11, src); _RVV_vfsgnjn_fp_double_(dest12, dest12, src);
+    _RVV_vfsgnjn_fp_double_(dest13, dest13, src); _RVV_vfsgnjn_fp_double_(dest14, dest14, src);
+    _RVV_vfsgnjn_fp_double_(dest15, dest15, src);
+
+    _RVV_vfsgnjn_fp_double_(dest1,  dest1,  src); _RVV_vfsgnjn_fp_double_(dest2,  dest2,  src);
+    _RVV_vfsgnjn_fp_double_(dest3,  dest3,  src); _RVV_vfsgnjn_fp_double_(dest4,  dest4,  src);
+    _RVV_vfsgnjn_fp_double_(dest5,  dest5,  src); _RVV_vfsgnjn_fp_double_(dest6,  dest6,  src);
+    _RVV_vfsgnjn_fp_double_(dest7,  dest7,  src); _RVV_vfsgnjn_fp_double_(dest8,  dest8,  src);
+    _RVV_vfsgnjn_fp_double_(dest9,  dest9,  src); _RVV_vfsgnjn_fp_double_(dest10, dest10, src);
+    _RVV_vfsgnjn_fp_double_(dest11, dest11, src); _RVV_vfsgnjn_fp_double_(dest12, dest12, src);
+    _RVV_vfsgnjn_fp_double_(dest13, dest13, src); _RVV_vfsgnjn_fp_double_(dest14, dest14, src);
+    _RVV_vfsgnjn_fp_double_(dest15, dest15, src);
+  }
+  return 30;
+}
+
 // vfsqrt_v (FP32)
 static long peak_rvv_vfsqrt_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

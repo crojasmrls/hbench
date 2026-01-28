@@ -677,6 +677,60 @@ static long lat_redosum_double(long iterations) {
   return 30;
 }
 
+// vfsgnjn (FP32)
+static long lat_vfsgnjn_single(long iterations) {
+  register float dest = 0.0f;
+  register float src = 65456.0f;
+
+  for (long i = 0; i < iterations; ++i) {
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src);
+
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src); _fsgnjn_fp_single_(dest, dest, src);
+    _fsgnjn_fp_single_(dest, dest, src);
+  }
+  return 30;
+}
+
+// vfsgnjn (FP64)
+static long lat_vfsgnjn_double(long iterations) {
+  register double dest = 0.0;
+  register double src = 65456.0;
+
+  for (long i = 0; i < iterations; ++i) {
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src);
+
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src); _fsgnjn_fp_double_(dest, dest, src);
+    _fsgnjn_fp_double_(dest, dest, src);
+  }
+  return 30;
+}
+
 // vfsqrt_v (FP32)
 static long lat_vfsqrt_single(long iterations) {
   register float dest = 9876.0f;

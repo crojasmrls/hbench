@@ -352,17 +352,33 @@ build_dir = $(src_dir)/build
 
 # -------------------------- VFCVT ----------------------------------
 # FLOATCVTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfcvt-scalar-fp32  \
 	lat-vfcvt-scalar-fp32   \
 	peak-vfcvt-scalar-fp64  \
 	lat-vfcvt-scalar-fp64   \
 # SIMDFLOATCVTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfcvt-vector-fp32  \
 	peak-vfcvt-vector-fp64  \
 	lat-vfcvt-vector-fp32   \
 	lat-vfcvt-vector-fp64   \
+
+# -------------------------- VFSGNJN --------------------------------
+# ---------------------- fsgnjn.s / fsgnjn.d ------------------------
+# FLOATMISCOP
+bmarks +=	\
+	peak-vfsgnjn-scalar-fp32  \
+	lat-vfsgnjn-scalar-fp32   \
+	peak-vfsgnjn-scalar-fp64  \
+	lat-vfsgnjn-scalar-fp64   \
+# ---------------------- vfsgnjn.v.v --------------------------------
+# SIMDFLOATCVTOP
+bmarks +=	\
+	peak-vfsgnjn-vector-fp32  \
+	peak-vfsgnjn-vector-fp64  \
+	lat-vfsgnjn-vector-fp32   \
+	lat-vfsgnjn-vector-fp64   \
 
 # ---------------------------AND-------------------------------------
 # ALUOP
@@ -378,15 +394,18 @@ bmarks +=	\
 	peak-and-vector-int64  \
 	lat-and-vector-int64   \
 
-# SIMDSTRIDEDSTOREOP
+# ---------------------------FSW-------------------------------------
+# STRIDEDSTOREOP
 #bmarks  +=      \
 	peak-fsw-scalar-fp32  \
-	peak-fsw-vector-fp32  \
 	lat-fsw-scalar-fp32   \
-	lat-fsw-vector-fp32   \
 	peak-fsw-scalar-fp64  \
-	peak-fsw-vector-fp64  \
 	lat-fsw-scalar-fp64   \
+# SIMDSTRIDEDSTOREOP
+#bmarks  +=      \
+	lat-fsw-vector-fp32   \
+	peak-fsw-vector-fp32  \
+	peak-fsw-vector-fp64  \
 	lat-fsw-vector-fp64   \
 
 #	int-matmul \

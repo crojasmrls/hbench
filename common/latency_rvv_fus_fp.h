@@ -557,6 +557,68 @@ static long lat_rvv_vfcvt_double(long iterations) {
   return 30;
 }
 
+// vfsgnjn_vv (FP32)
+static long lat_rvv_vfsgnjn_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vfloat32m1_t dest = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src);
+
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfsgnjn_fp_single_(dest, dest, src);
+  }
+
+  volatile vfloat32m1_t sink = dest;
+  (void)sink;
+  return 30;
+}
+
+// vfsgnjn_vv (FP64)
+static long lat_rvv_vfsgnjn_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vfloat64m1_t dest = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(654567.0, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src);
+
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_(dest, dest, src);
+  }
+
+  volatile vfloat64m1_t sink = dest;
+  (void)sink;
+  return 30;
+}
+
 // vfsqrt_v (FP32)
 static long lat_rvv_vfsqrt_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

@@ -62,6 +62,24 @@
         :);                                                                    \
   })
 
+// ********** FSGNJN (scalar implementation, fp32): dest = fsgnjn.s ************
+#define _fsgnjn_fp_single_(destination, source_1, source_2)                    \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fsgnjn.s %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=fp"(destination)                                            \
+        : [src1] "fp"(source_1), [src2] "fp"(source_2));                       \
+  })
+
+// ********** FSGNJN (vector implementation, fp32): dest = vfsgnjn.vv **********
+#define _RVV_vfsgnjn_fp_single_(destination, source_1, source_2)               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfsgnjn.vv %[dest], %[src1], %[src2] \n\t"                            \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
 // *********** Div (scalar implementation, fp32): dest = src1 / src2 ***********
 #define _div_fp_single_(destination, source_1, source_2)                       \
   ({                                                                           \
@@ -270,6 +288,24 @@
         : [dest] "+vr"(destination)                                            \
         : [src1] "vr"(source_1)                                                \
         :);                                                                    \
+  })
+
+// ********** FSGNJN (scalar implementation, fp64): dest = fsgnjn.d ************
+#define _fsgnjn_fp_double_(destination, source_1, source_2)                    \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fsgnjn.d %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=fp"(destination)                                            \
+        : [src1] "fp"(source_1), [src2] "fp"(source_2));                       \
+  })
+
+// ********** FSGNJN (vector implementation, fp64): dest = vfsgnjn.vv **********
+#define _RVV_vfsgnjn_fp_double_(destination, source_1, source_2)               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfsgnjn.vv %[dest], %[src1], %[src2] \n\t"                            \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
 // *********** macc vf (vector implementation, fp32): dest += scalar * src ****
