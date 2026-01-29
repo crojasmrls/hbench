@@ -367,14 +367,14 @@ build_dir = $(src_dir)/build
 # -------------------------- VFSGNJN --------------------------------
 # ---------------------- fsgnjn.s / fsgnjn.d ------------------------
 # FLOATMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfsgnjn-scalar-fp32  \
 	lat-vfsgnjn-scalar-fp32   \
 	peak-vfsgnjn-scalar-fp64  \
 	lat-vfsgnjn-scalar-fp64   \
 # ---------------------- vfsgnjn.v.v --------------------------------
 # SIMDFLOATCVTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfsgnjn-vector-fp32  \
 	peak-vfsgnjn-vector-fp64  \
 	lat-vfsgnjn-vector-fp32   \
@@ -393,6 +393,29 @@ bmarks +=	\
 	lat-and-vector-int32   \
 	peak-and-vector-int64  \
 	lat-and-vector-int64   \
+
+# ---------------------------VFMIN-----------------------------------
+# --------------------- fmin.s / fmin.d -----------------------------
+# FLOATCMPOP
+#bmarks +=	\
+	peak-fmin-scalar-fp32  \
+	lat-fmin-scalar-fp32   \
+	peak-fmin-scalar-fp64  \
+	lat-fmin-scalar-fp64   \
+# ------------------------- vfmin.v.f -------------------------------
+# SIMDFLOATCMPOP
+#bmarks +=	\
+	peak-vfmin-vector-sew32  \
+	lat-vfmin-vector-sew32   \
+	peak-vfmin-vector-sew64  \
+	lat-vfmin-vector-sew64   \
+# --------------------------- vfmin.vv ------------------------------
+# SIMDFLOATCMPOP
+bmarks +=	\
+	peak-vfmin-vector-fp32  \
+	lat-vfmin-vector-fp32   \
+	peak-vfmin-vector-fp64  \
+	lat-vfmin-vector-fp64   \
 
 # ---------------------------FSW-------------------------------------
 # STRIDEDSTOREOP
@@ -515,6 +538,8 @@ endef
 # Select all benchmarks that need RVV vector flags
 rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)) \
 	$(filter %-vector-int32,$(bmarks)) $(filter %-vector-int64,$(bmarks)) \
+	$(filter %-vector-sew32,$(bmarks)) $(filter %-vector-sew64,$(bmarks)) \
+	$(filter %-vfmin-scalar-fp32,$(bmarks)) $(filter %-vfmin-scalar-fp64,$(bmarks)) \
 	peak-vsetvl-e32 lat-vsetvl-e32 peak-vsetvl-e64 lat-vsetvl-e64 \
 	$(filter %vmv-sew32,$(bmarks)) $(filter %vmv-sew64,$(bmarks)) \
 	$(filter %vmv_sx-sew32,$(bmarks)) $(filter %vmv_sx-sew64,$(bmarks)) \

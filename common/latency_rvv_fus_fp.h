@@ -619,6 +619,132 @@ static long lat_rvv_vfsgnjn_double(long iterations) {
   return 30;
 }
 
+// vfmin_vf (FP32)
+static long lat_rvv_vfmin_vf_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vfloat32m1_t dest = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  float src = 65456.0f;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src);
+
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src); _RVV_min_vf_fp_single_(dest, src);
+    _RVV_min_vf_fp_single_(dest, src);
+  }
+
+  volatile vfloat32m1_t sink = dest;
+  (void)sink;
+  return 30;
+}
+
+// vfmin_vf (FP64)
+static long lat_rvv_vfmin_vf_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vfloat64m1_t dest = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  double src = 65456.0;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src);
+
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src); _RVV_min_vf_fp_double_(dest, src);
+    _RVV_min_vf_fp_double_(dest, src);
+  }
+
+  volatile vfloat64m1_t sink = dest;
+  (void)sink;
+  return 30;
+}
+
+// vfmin_vv (FP32)
+static long lat_rvv_vfmin_vv_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vfloat32m1_t a = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t b = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
+  vfloat32m1_t dest;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b);
+
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b); _RVV_min_vv_fp_single_(dest, a, b);
+    _RVV_min_vv_fp_single_(dest, a, b);
+  }
+
+  volatile vfloat32m1_t sink = dest;
+  (void)sink;
+  return 30;
+}
+
+// vfmin_vv (FP64)
+static long lat_rvv_vfmin_vv_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vfloat64m1_t a = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t b = __riscv_vfmv_v_f_f64m1(65456.0, vl);
+  vfloat64m1_t dest;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b);
+
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b); _RVV_min_vv_fp_double_(dest, a, b);
+    _RVV_min_vv_fp_double_(dest, a, b);
+  }
+
+  volatile vfloat64m1_t sink = dest;
+  (void)sink;
+  return 30;
+}
+
 // vfsqrt_v (FP32)
 static long lat_rvv_vfsqrt_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

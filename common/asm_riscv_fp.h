@@ -181,6 +181,16 @@
         :);                                                  /* clobbered */   \
   })
 
+// ********* Min (scalar implementation, fp32): dest = min(dest, src1) *********
+#define _min_fp_single_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fmin.s %[dest], %[dest], %[src1] \n\t"                                \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
 // ******** Max (vector implementation, fp32): dest = max(dest, src1) **********
 #define _RVV_max_fp_single_(destination, source_1)                             \
   ({                                                                           \
@@ -189,6 +199,25 @@
         : [dest] "+vr"(destination)         /* vector destination register*/   \
         : [src1] "vr"(source_1)             /* vector source register     */   \
         :);                                                  /* clobbered */   \
+  })
+
+// ******** Min (vector-scalar implementation, fp32): dest = min(dest, src1) ***
+#define _RVV_min_vf_fp_single_(destination, source_1)                          \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmin.vf %[dest], %[dest], %[src1] \n\t"                              \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "f"(source_1)                                                 \
+        :);                                                                    \
+  })
+
+// ******** Min (vector-vector implementation, fp32): dest = min(src1, src2) ***
+#define _RVV_min_vv_fp_single_(destination, source_1, source_2)                \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmin.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
 // ******** MACC (scalar implementation, fp32): dest = src1 * src2 + src2 ******
@@ -427,6 +456,16 @@
         :);                                                  /* clobbered */   \
   })
 
+// ********* Min (scalar implementation, fp64): dest = min(dest, src1) *********
+#define _min_fp_double_(destination, source_1)                                 \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "fmin.d %[dest], %[dest], %[src1] \n\t"                                \
+        : [dest] "+fp"(destination)                          /* output    */   \
+        : [src1] "fp"(source_1)                              /* input     */   \
+        :);                                                  /* clobbered */   \
+  })
+
 // ********* Max (vector implementation, fp64): dest = max(dest, src1) *********
 #define _RVV_max_fp_double_(destination, source_1)                             \
   ({                                                                           \
@@ -435,6 +474,25 @@
         : [dest] "+vr"(destination)         /* vector destination register*/   \
         : [src1] "vr"(source_1)             /* vector source register     */   \
         :);                                                  /* clobbered */   \
+  })
+
+// ******** Min (vector-scalar implementation, fp64): dest = min(dest, src1) ***
+#define _RVV_min_vf_fp_double_(destination, source_1)                          \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmin.vf %[dest], %[dest], %[src1] \n\t"                              \
+        : [dest] "+vr"(destination)                                            \
+        : [src1] "f"(source_1)                                                 \
+        :);                                                                    \
+  })
+
+// ******** Min (vector-vector implementation, fp64): dest = min(src1, src2) ***
+#define _RVV_min_vv_fp_double_(destination, source_1, source_2)                \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmin.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
 // ****** MACC (scalar implementation, fp64): dest += src1 * src2 + src2 ********

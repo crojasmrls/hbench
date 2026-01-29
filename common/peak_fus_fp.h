@@ -1208,6 +1208,90 @@ static long peak_flw_double(long iterations) {
   return 30;
 }
 
+// fmin (FP32)
+static long peak_fmin_single(long iterations) {
+  register float src = 65456.0f;
+
+  register float dest1  = 654.0f;
+  register float dest2  = 456.0f;
+  register float dest3  = 123.0f;
+  register float dest4  = 852.0f;
+  register float dest5  = 478.0f;
+  register float dest6  = 196.0f;
+  register float dest7  = 798.0f;
+  register float dest8  = 4156.0f;
+  register float dest9  = 1223.0f;
+  register float dest10 = 789.0f;
+  register float dest11 = 457.0f;
+  register float dest12 = 7893.0f;
+  register float dest13 = 55651.0f;
+  register float dest14 = 784893.0f;
+  register float dest15 = 789365.0f;
+
+  for (long i = 0; i < iterations; ++i) {
+    _min_fp_single_(dest1,  src); _min_fp_single_(dest2,  src);
+    _min_fp_single_(dest3,  src); _min_fp_single_(dest4,  src);
+    _min_fp_single_(dest5,  src); _min_fp_single_(dest6,  src);
+    _min_fp_single_(dest7,  src); _min_fp_single_(dest8,  src);
+    _min_fp_single_(dest9,  src); _min_fp_single_(dest10, src);
+    _min_fp_single_(dest11, src); _min_fp_single_(dest12, src);
+    _min_fp_single_(dest13, src); _min_fp_single_(dest14, src);
+    _min_fp_single_(dest15, src);
+
+    _min_fp_single_(dest1,  src); _min_fp_single_(dest2,  src);
+    _min_fp_single_(dest3,  src); _min_fp_single_(dest4,  src);
+    _min_fp_single_(dest5,  src); _min_fp_single_(dest6,  src);
+    _min_fp_single_(dest7,  src); _min_fp_single_(dest8,  src);
+    _min_fp_single_(dest9,  src); _min_fp_single_(dest10, src);
+    _min_fp_single_(dest11, src); _min_fp_single_(dest12, src);
+    _min_fp_single_(dest13, src); _min_fp_single_(dest14, src);
+    _min_fp_single_(dest15, src);
+  }
+  return 30;
+}
+
+// fmin (FP64)
+static long peak_fmin_double(long iterations) {
+  register double src = 65456.0;
+
+  register double dest1  = 654.0;
+  register double dest2  = 456.0;
+  register double dest3  = 123.0;
+  register double dest4  = 852.0;
+  register double dest5  = 478.0;
+  register double dest6  = 196.0;
+  register double dest7  = 798.0;
+  register double dest8  = 4156.0;
+  register double dest9  = 1223.0;
+  register double dest10 = 789.0;
+  register double dest11 = 457.0;
+  register double dest12 = 7893.0;
+  register double dest13 = 55651.0;
+  register double dest14 = 784893.0;
+  register double dest15 = 789365.0;
+
+  for (long i = 0; i < iterations; ++i) {
+    _min_fp_double_(dest1,  src); _min_fp_double_(dest2,  src);
+    _min_fp_double_(dest3,  src); _min_fp_double_(dest4,  src);
+    _min_fp_double_(dest5,  src); _min_fp_double_(dest6,  src);
+    _min_fp_double_(dest7,  src); _min_fp_double_(dest8,  src);
+    _min_fp_double_(dest9,  src); _min_fp_double_(dest10, src);
+    _min_fp_double_(dest11, src); _min_fp_double_(dest12, src);
+    _min_fp_double_(dest13, src); _min_fp_double_(dest14, src);
+    _min_fp_double_(dest15, src);
+
+    _min_fp_double_(dest1,  src); _min_fp_double_(dest2,  src);
+    _min_fp_double_(dest3,  src); _min_fp_double_(dest4,  src);
+    _min_fp_double_(dest5,  src); _min_fp_double_(dest6,  src);
+    _min_fp_double_(dest7,  src); _min_fp_double_(dest8,  src);
+    _min_fp_double_(dest9,  src); _min_fp_double_(dest10, src);
+    _min_fp_double_(dest11, src); _min_fp_double_(dest12, src);
+    _min_fp_double_(dest13, src); _min_fp_double_(dest14, src);
+    _min_fp_double_(dest15, src);
+  }
+  return 30;
+}
+
 // vfcvt_f_x_v (FP32)
 static long peak_vfcvt_single(long iterations) {
 #ifdef __RISCV

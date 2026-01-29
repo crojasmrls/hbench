@@ -399,6 +399,58 @@ static long lat_max_double(long iterations) {
   return 30;
 }
 
+// fmin (FP32)
+static long lat_fmin_single(long iterations) {
+  register float src = 65456.0f;
+
+  for (long i = 0; i < iterations; ++i) {
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src);
+
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src); _min_fp_single_(src, src);
+    _min_fp_single_(src, src);
+  }
+  return 30;
+}
+
+// fmin (FP64)
+static long lat_fmin_double(long iterations) {
+  register double src = 65456.0;
+
+  for (long i = 0; i < iterations; ++i) {
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src);
+
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src); _min_fp_double_(src, src);
+    _min_fp_double_(src, src);
+  }
+  return 30;
+}
+
 // flw (FP32)
 static long lat_flw_single(long iterations) {
   static const float data[64] = {
