@@ -411,11 +411,42 @@ build_dir = $(src_dir)/build
 	lat-vfmin-vector-sew64   \
 # --------------------------- vfmin.vv ------------------------------
 # SIMDFLOATCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfmin-vector-fp32  \
 	lat-vfmin-vector-fp32   \
 	peak-vfmin-vector-fp64  \
 	lat-vfmin-vector-fp64   \
+
+# ---------------------------VMERGE----------------------------------
+# ------------------------ vmerge.vvm -------------------------------
+# SIMDMISCOP
+bmarks +=	\
+	peak-vmerge-vector-fp32  \
+	lat-vmerge-vector-fp32   \
+	peak-vmerge-vector-fp64  \
+	lat-vmerge-vector-fp64   \
+# SIMDMISCOP
+bmarks +=	\
+	peak-vmerge-vector-int32  \
+	lat-vmerge-vector-int32   \
+	peak-vmerge-vector-int64  \
+	lat-vmerge-vector-int64   \
+
+# ----------------------------VMFLT----------------------------------
+# -------------------------- flt.s / flt.d---------------------------
+# FLOATCMPOP
+#bmarks +=	\
+	peak-flt-scalar-fp32  \
+	lat-flt-scalar-fp32   \
+	peak-flt-scalar-fp64  \
+	lat-flt-scalar-fp64   \
+# -------------------------- vmflt.vv -------------------------------
+# SIMDFLOATCMPOP
+#bmarks +=	\
+	peak-vmflt-vector-fp32  \
+	lat-vmflt-vector-fp32   \
+	peak-vmflt-vector-fp64  \
+	lat-vmflt-vector-fp64   \
 
 # ---------------------------FSW-------------------------------------
 # STRIDEDSTOREOP

@@ -745,6 +745,100 @@ static long lat_rvv_vfmin_vv_double(long iterations) {
   return 30;
 }
 
+// vmerge.vvm (FP32)
+static long lat_rvv_vmerge_fp_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vfloat32m1_t src1 = __riscv_vfmv_v_f_f32m1(654.0f, vl);
+  vfloat32m1_t src2 = __riscv_vfmv_v_f_f32m1(456.0f, vl);
+  vbool32_t mask = __riscv_vmfne_vv_f32m1_b32(src1, src2, vl);
+  vfloat32m1_t dest = src1;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_single_(dest, dest, src2, mask);
+  }
+
+  volatile float sink = __riscv_vfmv_f_s_f32m1_f32(dest);
+  (void)sink;
+  return 30;
+}
+
+// vmerge.vvm (FP64)
+static long lat_rvv_vmerge_fp_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vfloat64m1_t src1 = __riscv_vfmv_v_f_f64m1(654.0, vl);
+  vfloat64m1_t src2 = __riscv_vfmv_v_f_f64m1(456.0, vl);
+  vbool64_t mask = __riscv_vmfne_vv_f64m1_b64(src1, src2, vl);
+  vfloat64m1_t dest = src1;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+    _RVV_vmerge_vvm_fp_double_(dest, dest, src2, mask);
+  }
+
+  volatile double sink = __riscv_vfmv_f_s_f64m1_f64(dest);
+  (void)sink;
+  return 30;
+}
+
 // vfsqrt_v (FP32)
 static long lat_rvv_vfsqrt_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

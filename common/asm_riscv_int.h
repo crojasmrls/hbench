@@ -193,6 +193,15 @@
         : [src1] "vr"(source_1));                                              \
   })
 
+// *********** Merge (vector implementation, int32): dest = merge(src1, src2) *
+#define _RVV_vmerge_vvm_int32_(destination, source_1, source_2, mask)           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmerge.vvm %[dest], %[src1], %[src2], %[mask] \n\t"                   \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask));    \
+  })
+
 // ***************************************************************************** 
 // ********************************* INT64 *************************************
 
@@ -383,6 +392,15 @@
         "vmax.vv %[dest], %[dest], %[src1] \n\t"                               \
         : [dest] "+vr"(destination)                                            \
         : [src1] "vr"(source_1));                                              \
+  })
+
+// *********** Merge (vector implementation, int64): dest = merge(src1, src2) *
+#define _RVV_vmerge_vvm_int64_(destination, source_1, source_2, mask)           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmerge.vvm %[dest], %[src1], %[src2], %[mask] \n\t"                   \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask));    \
   })
 
 // ************* Load (scalar implementation, int64): dest = *src **************

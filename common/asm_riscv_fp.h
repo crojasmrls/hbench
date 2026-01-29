@@ -220,6 +220,15 @@
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
+// ******** Merge (vector implementation, fp32): dest = merge(src1, src2) *****
+#define _RVV_vmerge_vvm_fp_single_(destination, source_1, source_2, mask)       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmerge.vvm %[dest], %[src1], %[src2], %[mask] \n\t"                   \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask));    \
+  })
+
 // ******** MACC (scalar implementation, fp32): dest = src1 * src2 + src2 ******
 #define _macc_fp_single_(destination, source_1, source_2)                      \
   ({                                                                           \
@@ -493,6 +502,15 @@
         "vfmin.vv %[dest], %[src1], %[src2] \n\t"                              \
         : [dest] "=vr"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ******** Merge (vector implementation, fp64): dest = merge(src1, src2) *****
+#define _RVV_vmerge_vvm_fp_double_(destination, source_1, source_2, mask)       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmerge.vvm %[dest], %[src1], %[src2], %[mask] \n\t"                   \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask));    \
   })
 
 // ****** MACC (scalar implementation, fp64): dest += src1 * src2 + src2 ********
