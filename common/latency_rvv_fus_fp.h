@@ -745,6 +745,70 @@ static long lat_rvv_vfmin_vv_double(long iterations) {
   return 30;
 }
 
+// vmflt_vv (FP32)
+static long lat_rvv_vmflt_vv_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vfloat32m1_t a = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  vfloat32m1_t b = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
+  vbool32_t mask;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b);
+
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b); _RVV_vmflt_vv_fp_single_(mask, a, b);
+    _RVV_vmflt_vv_fp_single_(mask, a, b);
+  }
+
+  volatile size_t sink = __riscv_vcpop_m_b32(mask, vl);
+  (void)sink;
+  return 30;
+}
+
+// vmflt_vv (FP64)
+static long lat_rvv_vmflt_vv_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vfloat64m1_t a = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  vfloat64m1_t b = __riscv_vfmv_v_f_f64m1(65456.0, vl);
+  vbool64_t mask;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b);
+
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b); _RVV_vmflt_vv_fp_double_(mask, a, b);
+    _RVV_vmflt_vv_fp_double_(mask, a, b);
+  }
+
+  volatile size_t sink = __riscv_vcpop_m_b64(mask, vl);
+  (void)sink;
+  return 30;
+}
+
 // vmerge.vvm (FP32)
 static long lat_rvv_vmerge_fp_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

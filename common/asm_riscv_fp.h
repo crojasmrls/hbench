@@ -191,6 +191,16 @@
         :);                                                  /* clobbered */   \
   })
 
+// ********* Flt (scalar implementation, fp32): dest = (src1 < src2) ***********
+#define _flt_fp_single_(destination, source_1, source_2)                       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "flt.s %[dest], %[src1], %[src2] \n\t"                                 \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
+        :);                                                                    \
+  })
+
 // ******** Max (vector implementation, fp32): dest = max(dest, src1) **********
 #define _RVV_max_fp_single_(destination, source_1)                             \
   ({                                                                           \
@@ -217,6 +227,15 @@
     __asm__ __volatile__(                                                      \
         "vfmin.vv %[dest], %[src1], %[src2] \n\t"                              \
         : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ********* Flt (vector implementation, fp32): dest = (src1 < src2) ***********
+#define _RVV_vmflt_vv_fp_single_(destination, source_1, source_2)              \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmflt.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vm"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
@@ -475,6 +494,16 @@
         :);                                                  /* clobbered */   \
   })
 
+// ********* Flt (scalar implementation, fp64): dest = (src1 < src2) ***********
+#define _flt_fp_double_(destination, source_1, source_2)                       \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "flt.d %[dest], %[src1], %[src2] \n\t"                                 \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
+        :);                                                                    \
+  })
+
 // ********* Max (vector implementation, fp64): dest = max(dest, src1) *********
 #define _RVV_max_fp_double_(destination, source_1)                             \
   ({                                                                           \
@@ -501,6 +530,15 @@
     __asm__ __volatile__(                                                      \
         "vfmin.vv %[dest], %[src1], %[src2] \n\t"                              \
         : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ********* Flt (vector implementation, fp64): dest = (src1 < src2) ***********
+#define _RVV_vmflt_vv_fp_double_(destination, source_1, source_2)              \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmflt.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vm"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 

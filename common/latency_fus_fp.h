@@ -451,6 +451,66 @@ static long lat_fmin_double(long iterations) {
   return 30;
 }
 
+// flt (FP32)
+static long lat_flt_single(long iterations) {
+  register float src1 = 65456.0f;
+  register float src2 = 123.0f;
+  register int dest = 0;
+
+  for (long i = 0; i < iterations; ++i) {
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2);
+
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2); _flt_fp_single_(dest, src1, src2);
+    _flt_fp_single_(dest, src1, src2);
+  }
+  volatile int sink = dest;
+  (void)sink;
+  return 30;
+}
+
+// flt (FP64)
+static long lat_flt_double(long iterations) {
+  register double src1 = 65456.0;
+  register double src2 = 123.0;
+  register int dest = 0;
+
+  for (long i = 0; i < iterations; ++i) {
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2);
+
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2); _flt_fp_double_(dest, src1, src2);
+    _flt_fp_double_(dest, src1, src2);
+  }
+  volatile int sink = dest;
+  (void)sink;
+  return 30;
+}
+
 // flw (FP32)
 static long lat_flw_single(long iterations) {
   static const float data[64] = {

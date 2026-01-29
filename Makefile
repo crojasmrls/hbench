@@ -420,13 +420,13 @@ build_dir = $(src_dir)/build
 # ---------------------------VMERGE----------------------------------
 # ------------------------ vmerge.vvm -------------------------------
 # SIMDMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vmerge-vector-fp32  \
 	lat-vmerge-vector-fp32   \
 	peak-vmerge-vector-fp64  \
 	lat-vmerge-vector-fp64   \
 # SIMDMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vmerge-vector-int32  \
 	lat-vmerge-vector-int32   \
 	peak-vmerge-vector-int64  \
@@ -442,7 +442,7 @@ bmarks +=	\
 	lat-flt-scalar-fp64   \
 # -------------------------- vmflt.vv -------------------------------
 # SIMDFLOATCMPOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vmflt-vector-fp32  \
 	lat-vmflt-vector-fp32   \
 	peak-vmflt-vector-fp64  \
