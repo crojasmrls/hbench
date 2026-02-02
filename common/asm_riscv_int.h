@@ -166,6 +166,7 @@
   })
 
 // ************* Max (scalar implementation, int32): dest = max(dest, src) ****
+#if defined(__riscv_zbb)
 #define _max_int32_(destination, source_1)                                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -173,6 +174,30 @@
         : [dest] "+r"(destination)                                             \
         : [src1] "r"(source_1));                                               \
   })
+#else
+#define _max_int32_(destination, source_1)                                     \
+  ({                                                                           \
+    register long _tmp0;                                                       \
+    register long _tmp1;                                                       \
+    register long _tmp2;                                                       \
+    register long _mask;                                                       \
+    __asm__ __volatile__(                                                      \
+        /* Emulate signed 32-bit max without Zbb. */                           \
+        "sext.w %[tmp0], %[dest] \n\t"                                         \
+        "sext.w %[tmp1], %[src1] \n\t"                                         \
+        "slt %[mask], %[tmp0], %[tmp1] \n\t"                                   \
+        "neg %[mask], %[mask] \n\t"                                            \
+        "xor %[tmp2], %[tmp0], %[tmp1] \n\t"                                   \
+        "and %[tmp2], %[tmp2], %[mask] \n\t"                                   \
+        "xor %[dest], %[tmp0], %[tmp2] \n\t"                                   \
+        : [dest] "+r"(destination),                                            \
+          [tmp0] "=&r"(_tmp0),                                                  \
+          [tmp1] "=&r"(_tmp1),                                                  \
+          [tmp2] "=&r"(_tmp2),                                                  \
+          [mask] "=&r"(_mask)                                                   \
+        : [src1] "r"(source_1));                                               \
+  })
+#endif
 
 // ************* AND (vector implementation, int32): dest &= src ***************
 #define _RVV_and_int32_(destination, source_1)                                 \
@@ -367,6 +392,7 @@
   })
 
 // ************* Max (scalar implementation, int64): dest = max(dest, src) ****
+#if defined(__riscv_zbb)
 #define _max_int64_(destination, source_1)                                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
@@ -374,6 +400,24 @@
         : [dest] "+r"(destination)                                             \
         : [src1] "r"(source_1));                                               \
   })
+#else
+#define _max_int64_(destination, source_1)                                     \
+  ({                                                                           \
+    register long _tmp0;                                                       \
+    register long _mask;                                                       \
+    __asm__ __volatile__(                                                      \
+        /* Emulate signed 64-bit max without Zbb. */                           \
+        "slt %[mask], %[dest], %[src1] \n\t"                                   \
+        "neg %[mask], %[mask] \n\t"                                            \
+        "xor %[tmp0], %[dest], %[src1] \n\t"                                   \
+        "and %[tmp0], %[tmp0], %[mask] \n\t"                                   \
+        "xor %[dest], %[dest], %[tmp0] \n\t"                                   \
+        : [dest] "+r"(destination),                                            \
+          [tmp0] "=&r"(_tmp0),                                                  \
+          [mask] "=&r"(_mask)                                                   \
+        : [src1] "r"(source_1));                                               \
+  })
+#endif
 
 // ************* AND (vector implementation, int64): dest &= src ***************
 #define _RVV_and_int64_(destination, source_1)                                 \

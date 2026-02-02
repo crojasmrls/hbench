@@ -151,13 +151,13 @@ build_dir = $(src_dir)/build
 	peak-max-vector-fp64  \
 	lat-max-vector-fp64   \
 # CMPOP
-#bmarks +=	\
+bmarks +=	\
 	peak-max-scalar-int32  \
 	lat-max-scalar-int32   \
 	peak-max-scalar-int64  \
 	lat-max-scalar-int64   \
-# SIMDCMPOP <--------------------- Pending --------------------------
-#bmarks +=	\
+# SIMDCMPOP
+bmarks +=	\
 	peak-max-vector-int32  \
 	lat-max-vector-int32   \
 	peak-max-vector-int64  \
@@ -442,7 +442,7 @@ build_dir = $(src_dir)/build
 	lat-flt-scalar-fp64   \
 # -------------------------- vmflt.vv -------------------------------
 # SIMDFLOATCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vmflt-vector-fp32  \
 	lat-vmflt-vector-fp32   \
 	peak-vmflt-vector-fp64  \
