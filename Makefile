@@ -151,13 +151,13 @@ build_dir = $(src_dir)/build
 	peak-max-vector-fp64  \
 	lat-max-vector-fp64   \
 # CMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-max-scalar-int32  \
 	lat-max-scalar-int32   \
 	peak-max-scalar-int64  \
 	lat-max-scalar-int64   \
 # SIMDCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-max-vector-int32  \
 	lat-max-vector-int32   \
 	peak-max-vector-int64  \
@@ -462,6 +462,13 @@ bmarks +=	\
 	peak-fsw-vector-fp64  \
 	lat-fsw-vector-fp64   \
 
+# ---------------------------vle8ff.v-------------------------------------
+#SIMDUNITSTRIDEFAULTONLYFIRSTLOADOP
+bmarks  +=      \
+	lat-load-vector-e8ff   \
+	peak-load-vector-e8ff   \
+
+
 #	int-matmul \
 	int-matmul-block \
 
@@ -555,13 +562,21 @@ endif
 define compile_template
 $(build_dir)/$(1): $(wildcard $(src_dir)/$(1)/*) $(wildcard $(src_dir)/common/*)
 	@mkdir -p $$(dir $$@)
-	$$(GCC) $$(incs) -o $$@ $(wildcard $(src_dir)/$(1)/*.c) $(wildcard $(src_dir)/$(1)/*.S) $(wildcard $(src_dir)/common/*.c) $(wildcard $(src_dir)/common/*.S) $$(LINK_OPTS) $$(GCC_OPTS)
+	$$(GCC) $$(incs) -o $$@ \
+	  $$(if $$(wildcard $(src_dir)/$(1)/$(1).c),$$(wildcard $(src_dir)/$(1)/$(1).c),$$(wildcard $(src_dir)/$(1)/*.c)) \
+	  $$(wildcard $(src_dir)/$(1)/*.S) \
+	  $$(wildcard $(src_dir)/common/*.c) $$(wildcard $(src_dir)/common/*.S) \
+	  $$(LINK_OPTS) $$(GCC_OPTS)
 	$$(OBJDUMP) $$(OBJDUMP_OPTS) $$@ > $$@.dump
 endef
 
 define asm_template
 $(build_dir)/$(1).s: $(wildcard $(src_dir)/$(1)/*) $(wildcard $(src_dir)/common/*) $(build_dir)/$(1)
-	$$(GCC) $$(incs) $$(GCC_OPTS) -S $(wildcard $(src_dir)/$(1)/*.c) $(wildcard $(src_dir)/$(1)/*.S) $(wildcard $(src_dir)/common/*.c) $(wildcard $(src_dir)/common/*.S) $$(LINK_OPTS)
+	$$(GCC) $$(incs) $$(GCC_OPTS) -S \
+	  $$(if $$(wildcard $(src_dir)/$(1)/$(1).c),$$(wildcard $(src_dir)/$(1)/$(1).c),$$(wildcard $(src_dir)/$(1)/*.c)) \
+	  $$(wildcard $(src_dir)/$(1)/*.S) \
+	  $$(wildcard $(src_dir)/common/*.c) $$(wildcard $(src_dir)/common/*.S) \
+	  $$(LINK_OPTS)
 	@mkdir -p $$(dir $$@)
 	mv $(1).s $$@
 endef
@@ -572,6 +587,7 @@ rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)
 	$(filter %-vector-sew32,$(bmarks)) $(filter %-vector-sew64,$(bmarks)) \
 	$(filter %-vfmin-scalar-fp32,$(bmarks)) $(filter %-vfmin-scalar-fp64,$(bmarks)) \
 	peak-vsetvl-e32 lat-vsetvl-e32 peak-vsetvl-e64 lat-vsetvl-e64 \
+	peak-load-vector-e8ff lat-load-vector-e8ff \
 	$(filter %vmv-sew32,$(bmarks)) $(filter %vmv-sew64,$(bmarks)) \
 	$(filter %vmv_sx-sew32,$(bmarks)) $(filter %vmv_sx-sew64,$(bmarks)) \
 	$(filter %vfmv_fs-fp32,$(bmarks)) $(filter %vfmv_fs-fp64,$(bmarks)) \

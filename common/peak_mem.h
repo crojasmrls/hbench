@@ -460,6 +460,70 @@ static long peak_load_vector_e32(long iterations, data_t *C) {
 #endif
 }
 
+// load (vector, E8FF)
+static long peak_load_vector_e8ff(long iterations, data_t *C) {
+  register data_t address1 = C[0];
+  register data_t address2 = C[1];
+  register data_t address3 = C[2];
+  register data_t address4 = C[3];
+  register data_t address5 = C[4];
+  register data_t address6 = C[5];
+  register data_t address7 = C[6];
+
+  register data_t address8  = C[7];
+  register data_t address9  = C[8];
+  register data_t address10 = C[9];
+  register data_t address11 = C[10];
+  register data_t address12 = C[11];
+  register data_t address13 = C[12];
+  register data_t address14 = C[13];
+  register data_t address15 = C[14];
+
+#if defined(__RISCV) && defined(USE_RVV)
+  size_t vl = __riscv_vsetvlmax_e8m1();
+  (void)vl;
+
+  for (long iter = 0; iter < iterations; ++iter) {
+    _RVV_vle_e8ff_("v1",  (const uint8_t *)address1,  vl);
+    _RVV_vle_e8ff_("v2",  (const uint8_t *)address2,  vl);
+    _RVV_vle_e8ff_("v3",  (const uint8_t *)address3,  vl);
+    _RVV_vle_e8ff_("v4",  (const uint8_t *)address4,  vl);
+    _RVV_vle_e8ff_("v5",  (const uint8_t *)address5,  vl);
+    _RVV_vle_e8ff_("v6",  (const uint8_t *)address6,  vl);
+    _RVV_vle_e8ff_("v7",  (const uint8_t *)address7,  vl);
+    _RVV_vle_e8ff_("v8",  (const uint8_t *)address8,  vl);
+    _RVV_vle_e8ff_("v9",  (const uint8_t *)address9,  vl);
+    _RVV_vle_e8ff_("v10", (const uint8_t *)address10, vl);
+    _RVV_vle_e8ff_("v11", (const uint8_t *)address11, vl);
+    _RVV_vle_e8ff_("v12", (const uint8_t *)address12, vl);
+    _RVV_vle_e8ff_("v13", (const uint8_t *)address13, vl);
+    _RVV_vle_e8ff_("v14", (const uint8_t *)address14, vl);
+    _RVV_vle_e8ff_("v15", (const uint8_t *)address15, vl);
+
+    _RVV_vle_e8ff_("v1",  (const uint8_t *)address1,  vl);
+    _RVV_vle_e8ff_("v2",  (const uint8_t *)address2,  vl);
+    _RVV_vle_e8ff_("v3",  (const uint8_t *)address3,  vl);
+    _RVV_vle_e8ff_("v4",  (const uint8_t *)address4,  vl);
+    _RVV_vle_e8ff_("v5",  (const uint8_t *)address5,  vl);
+    _RVV_vle_e8ff_("v6",  (const uint8_t *)address6,  vl);
+    _RVV_vle_e8ff_("v7",  (const uint8_t *)address7,  vl);
+    _RVV_vle_e8ff_("v8",  (const uint8_t *)address8,  vl);
+    _RVV_vle_e8ff_("v9",  (const uint8_t *)address9,  vl);
+    _RVV_vle_e8ff_("v10", (const uint8_t *)address10, vl);
+    _RVV_vle_e8ff_("v11", (const uint8_t *)address11, vl);
+    _RVV_vle_e8ff_("v12", (const uint8_t *)address12, vl);
+    _RVV_vle_e8ff_("v13", (const uint8_t *)address13, vl);
+    _RVV_vle_e8ff_("v14", (const uint8_t *)address14, vl);
+    _RVV_vle_e8ff_("v15", (const uint8_t *)address15, vl);
+  }
+  return 30;
+#else
+  (void)iterations;
+  (void)C;
+  return 0;
+#endif
+}
+
 // load (vector, E64)
 static long peak_load_vector_e64(long iterations, data_t *C) {
   register data_t address1 = C[0];

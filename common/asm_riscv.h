@@ -210,6 +210,16 @@
         : "memory");                                                           \
   })
 
+// ****** Fault-only-first load (vector implementation, e8): dest = *src ******
+#define _RVV_vle_e8ff_(destination, source_1, vl)                              \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vle8ff.v "destination", (%[src]) \n\t"                                \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src] "r"(source_1), "r"(vl)                                         \
+        : "memory");                                                           \
+  })
+
 // *********** Load stride (vector implementation, fp64): dest = *src **********
 #define _RVV_vle_e64_(destination, source_1, vl)                               \
   ({                                                                           \
