@@ -263,6 +263,72 @@ static long lat_rvv_vmor_mm_sew64(long iterations) {
   return 30;
 }
 
+// vfirst.m (SEW32 mask)
+static long lat_rvv_vfirst_m_sew32(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vuint32m1_t a = __riscv_vmv_v_x_u32m1(0x1u, vl);
+  vuint32m1_t b = __riscv_vmv_v_x_u32m1(0x2u, vl);
+  vbool32_t mask = __riscv_vmsne_vv_u32m1_b32(a, b, vl);
+  long dest = 0;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask);
+
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask);
+  }
+
+  volatile long sink = dest;
+  (void)sink;
+  return 30;
+}
+
+// vfirst.m (SEW64 mask)
+static long lat_rvv_vfirst_m_sew64(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vuint64m1_t a = __riscv_vmv_v_x_u64m1(0x1ULL, vl);
+  vuint64m1_t b = __riscv_vmv_v_x_u64m1(0x2ULL, vl);
+  vbool64_t mask = __riscv_vmsne_vv_u64m1_b64(a, b, vl);
+  long dest = 0;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask);
+
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask); _RVV_vfirst_m_(dest, mask);
+    _RVV_vfirst_m_(dest, mask);
+  }
+
+  volatile long sink = dest;
+  (void)sink;
+  return 30;
+}
+
 // vmerge.vvm (INT32)
 static long lat_rvv_vmerge_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

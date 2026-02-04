@@ -187,6 +187,14 @@ build_dir = $(src_dir)/build
 	peak-vmor_mm-mask-sew64 \
 	lat-vmor_mm-mask-sew64  \
 
+# ---------------------------VFIRST.M--------------------------------
+# SIMDMISCOP
+#bmarks += \
+	peak-vfirst_mm-vector-int32 \
+	lat-vfirst_mm-vector-int32  \
+	peak-vfirst_mm-vector-int64 \
+	lat-vfirst_mm-vector-int64  \
+
 # ---------------------------VMV-------------------------------------
 # MISCOP
 #bmarks +=	\

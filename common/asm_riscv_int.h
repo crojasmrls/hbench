@@ -474,6 +474,15 @@
         : [src1] "vm"(source_1), [src2] "vm"(source_2));                       \
   })
 
+// ************* VFIRST (mask implementation): dest = first true bit **********
+#define _RVV_vfirst_m_(destination, source_1)                                  \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfirst.m %[dest], %[src1] \n\t"                                       \
+        : [dest] "=r"(destination)                                             \
+        : [src1] "vm"(source_1));                                              \
+  })
+
 // ************* Max (vector implementation, int64): dest = max(dest, src) *****
 #define _RVV_max_int64_(destination, source_1)                                 \
   ({                                                                           \
