@@ -77,7 +77,8 @@ build_dir = $(src_dir)/build
 	peak-add-vector-int64  \
 	lat-add-vector-int64   \
 
-# ---------------------------MUL-------------------------------------
+# ******************************* mul *******************************
+# -------- Integer Multiply (register–register) ---------------------
 # FLOATMULTOP
 #bmarks +=	\
 	peak-mul-scalar-fp32  \
@@ -103,7 +104,8 @@ build_dir = $(src_dir)/build
 	peak-mul-vector-int64  \
 	lat-mul-vector-int64   \
 
-# --------------------------REDOSUM----------------------------------
+# *************************** vredosum ******************************
+# -------- Vector Ordered Reduction Sum -----------------------------
 # FLOATREDUCEADDOP
 #bmarks +=	\
 	peak-redosum-scalar-fp32  \
@@ -129,7 +131,8 @@ build_dir = $(src_dir)/build
 	peak-redosum-vector-int64  \
 	lat-redosum-vector-int64   \
 
-# -------------------------VSETVL------------------------------------
+# ***************************** vsetvl *******************************
+# -------- Vector Set Vector Length ---------------------------------
 # SIMDCONFIGOP
 #bmarks +=	\
 	peak-vsetvl-e32  \
@@ -137,7 +140,8 @@ build_dir = $(src_dir)/build
 	peak-vsetvl-e64  \
 	lat-vsetvl-e64   \
 
-# ---------------------------MAX-------------------------------------
+# ******************************* max *******************************
+# -------- Integer Maximum (register–register) ----------------------
 # FLOATCMPOP
 #bmarks +=	\
 	peak-max-scalar-fp32  \
@@ -163,39 +167,8 @@ build_dir = $(src_dir)/build
 	peak-max-vector-int64  \
 	lat-max-vector-int64   \
 
-# ---------------------------VMSNE.VV--------------------------------
-# SIMDCMPOP
-#bmarks  +=      \
-	peak-vmsne_vv-vector-sew32   \
-	lat-vmsne_vv-vector-sew32   \
-	peak-vmsne_vv-vector-sew64   \
-	lat-vmsne_vv-vector-sew64   \
-
-# ---------------------------VMSEQ.VI--------------------------------
-# SIMDCMPOP
-#bmarks  +=      \
-	peak-vmseq_vi-vector-sew32   \
-	lat-vmseq_vi-vector-sew32   \
-	peak-vmseq_vi-vector-sew64   \
-	lat-vmseq_vi-vector-sew64   \
-
-# ---------------------------VMOR.MM---------------------------------
-# SIMDALUOP
-#bmarks += \
-	peak-vmor_mm-mask-sew32 \
-	lat-vmor_mm-mask-sew32  \
-	peak-vmor_mm-mask-sew64 \
-	lat-vmor_mm-mask-sew64  \
-
-# ---------------------------VFIRST.M--------------------------------
-# SIMDMISCOP
-#bmarks += \
-	peak-vfirst_mm-vector-int32 \
-	lat-vfirst_mm-vector-int32  \
-	peak-vfirst_mm-vector-int64 \
-	lat-vfirst_mm-vector-int64  \
-
-# ---------------------------VMV-------------------------------------
+# **************************** vmv **********************************
+# -------- Vector Move (vector–vector) ------------------------------
 # MISCOP
 #bmarks +=	\
 	peak-move-scalar-fp32  \
@@ -236,23 +209,8 @@ build_dir = $(src_dir)/build
 	peak-vmv_vi-sew64  \
 	lat-vmv_vi-sew64   \
 
-# -----------------------VFSLIDE1UP.VF-------------------------------
-# SIMDMISCOP
-#bmarks += \
-	peak-vfslide1up_vf-vector-fp32 \
-	lat-vfslide1up_vf-vector-fp32  \
-	peak-vfslide1up_vf-vector-fp64 \
-	lat-vfslide1up_vf-vector-fp64  \
-
-# ----------------------VFSLIDE1DOWN.VF------------------------------
-# SIMDMISCOP
-#bmarks += \
-	peak-vfslide1down_vf-vector-fp32 \
-	lat-vfslide1down_vf-vector-fp32  \
-	peak-vfslide1down_vf-vector-fp64 \
-	lat-vfslide1down_vf-vector-fp64  \
-
-# ---------------------------DIV-------------------------------------
+# ******************************* div *******************************
+# -------- Integer Divide (register–register) -----------------------
 # FLOATDIVOP
 #bmarks +=	\
 	peak-div-scalar-fp32  \
@@ -278,7 +236,9 @@ build_dir = $(src_dir)/build
 	peak-div-vector-int64  \
 	lat-div-vector-int64   \
 
-# ------------------------VSLL (vsll.vv)----------------------------
+# **************************** vsll.vv ******************************
+# -------- Vector Shift Left Logical (vector–vector) ----------------
+# --------------------------- sll.vv --------------------------------
 # SHIFTOP
 #bmarks +=	\
 	peak-vsll-scalar-int32  \
@@ -291,7 +251,7 @@ build_dir = $(src_dir)/build
 	lat-vsll-vector-int32   \
 	peak-vsll-vector-int64  \
 	lat-vsll-vector-int64   \
-# ---------------------- vsll.vi--------------------------------
+# ------------------------- vsll.vi----------------------------------
 # SHIFTOP
 #bmarks +=	\
 	peak-vsll_vi-scalar-int32  \
@@ -305,7 +265,8 @@ build_dir = $(src_dir)/build
 	peak-vsll_vi-vector-int64  \
 	lat-vsll_vi-vector-int64   \
 
-#-----------------LOAD (flw, fld, lw, ld, vle32, vle64)--------------
+# ******************************* load ******************************
+# ---- Scalar Load from Memory (flw, fld, lw, ld, vle32, vle64) -----
 #FLOATMEMREAD
 #bmarks +=	\
 	peak-load-scalar-fp32  \
@@ -325,7 +286,8 @@ build_dir = $(src_dir)/build
 	peak-load-vector-e64  \
 	lat-load-vector-e64   \
 
-# -------------------------VFSQRT------------------------------------
+# *************************** vfsqrt ********************************
+# -------- Vector Floating-Point Square Root ------------------------
 # FLOATSQRTOP
 #bmarks +=	\
 	peak-vfsqrt-scalar-fp32  \
@@ -340,7 +302,8 @@ build_dir = $(src_dir)/build
 	peak-vfsqrt-vector-fp64  \
 	lat-vfsqrt-vector-fp64   \
 
-# ---------------------------VFSUB-----------------------------------
+# **************************** vfsub ********************************
+# -------- Vector Floating-Point Subtract (vector–vector) -----------
 # FLOATSUBOP
 #bmarks +=	\
 	peak-sub-scalar-fp32  \
@@ -366,7 +329,8 @@ build_dir = $(src_dir)/build
 	peak-sub-vector-int64  \
 	lat-sub-vector-int64   \
 
-# -------------------------VSLIDEUP----------------------------------
+# ************************* vslideup ********************************
+# ------------ Vector Slide Up (by scalar offset) -------------------
 # ---------------------- vslideup.vx --------------------------------
 # SIMDMISCOP
 #bmarks +=	\
@@ -382,7 +346,8 @@ build_dir = $(src_dir)/build
 	peak-vslideup_vi-vector-sew64  \
 	lat-vslideup_vi-vector-sew64  \
 
-# ------------------------VSLIDEDOWN---------------------------------
+# ************************ vslidedown *******************************
+# ----------- Vector Slide Down (by scalar offset) ------------------
 # ---------------------- vslidedown.vx ------------------------------
 # SIMDMISCOP
 #bmarks +=	\
@@ -398,7 +363,8 @@ build_dir = $(src_dir)/build
 	peak-vslidedown_vi-vector-sew64  \
 	lat-vslidedown_vi-vector-sew64  \
 
-# -------------------------- VFCVT ----------------------------------
+# **************************** vfcvt ********************************
+# ------ Vector Floating-Point Convert (type conversion) ------------
 # FLOATCVTOP
 #bmarks +=	\
 	peak-vfcvt-scalar-fp32  \
@@ -412,7 +378,8 @@ build_dir = $(src_dir)/build
 	lat-vfcvt-vector-fp32   \
 	lat-vfcvt-vector-fp64   \
 
-# -------------------------- VFSGNJN --------------------------------
+# *************************** vfsgnjn *******************************
+# ---- Vector Floating-Point Sign Inject Negated (vector–vector) ----
 # ---------------------- fsgnjn.s / fsgnjn.d ------------------------
 # FLOATMISCOP
 #bmarks +=	\
@@ -428,7 +395,8 @@ build_dir = $(src_dir)/build
 	lat-vfsgnjn-vector-fp32   \
 	lat-vfsgnjn-vector-fp64   \
 
-# ---------------------------AND-------------------------------------
+# ******************************* and *******************************
+# -------- Logical AND (register–register) --------------------------
 # ALUOP
 #bmarks +=	\
 	peak-and-scalar-int32  \
@@ -442,7 +410,8 @@ build_dir = $(src_dir)/build
 	peak-and-vector-int64  \
 	lat-and-vector-int64   \
 
-# ---------------------------VFMIN-----------------------------------
+# **************************** vfmin ********************************
+# -------- Vector Floating-Point Minimum (vector–vector) ------------
 # --------------------- fmin.s / fmin.d -----------------------------
 # FLOATCMPOP
 #bmarks +=	\
@@ -465,8 +434,8 @@ build_dir = $(src_dir)/build
 	peak-vfmin-vector-fp64  \
 	lat-vfmin-vector-fp64   \
 
-# ---------------------------VMERGE----------------------------------
-# ------------------------ vmerge.vvm -------------------------------
+# **************************** vmerge.vvm ***************************
+# -------- Vector Merge (mask, vector–vector) -----------------------
 # SIMDMISCOP
 #bmarks +=	\
 	peak-vmerge-vector-fp32  \
@@ -480,7 +449,8 @@ build_dir = $(src_dir)/build
 	peak-vmerge-vector-int64  \
 	lat-vmerge-vector-int64   \
 
-# ----------------------------VMFLT----------------------------------
+# **************************** vmflt ********************************
+# -------- Vector Mask Set Less Than (float–float) ------------------
 # -------------------------- flt.s / flt.d---------------------------
 # FLOATCMPOP
 #bmarks +=	\
@@ -496,7 +466,8 @@ build_dir = $(src_dir)/build
 	peak-vmflt-vector-fp64  \
 	lat-vmflt-vector-fp64   \
 
-# ---------------------------FSW-------------------------------------
+# ******************************* fsw *******************************
+# -------- Store Floating-Point Word (32 bits) ----------------------
 # STRIDEDSTOREOP
 #bmarks  +=      \
 	peak-fsw-scalar-fp32  \
@@ -544,7 +515,6 @@ build_dir = $(src_dir)/build
 	peak-vmor_mm-mask-sew64 \
 	lat-vmor_mm-mask-sew64  \
 
-
 # *************************** vfirst.mm *****************************
 # ----------------------- Vector First Set Bit ----------------------
 #SIMDMISCOP
@@ -571,10 +541,6 @@ bmarks += \
 	lat-vfslide1down_vf-vector-fp32  \
 	peak-vfslide1down_vf-vector-fp64 \
 	lat-vfslide1down_vf-vector-fp64  \
-
-
-#	int-matmul \
-	int-matmul-block \
 
 #--------------------------------------------------------------------
 # Build rules
