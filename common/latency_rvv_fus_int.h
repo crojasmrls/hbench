@@ -69,6 +69,132 @@ static long lat_rvv_max_int64(long iterations) {
   return 30;
 }
 
+// vmsne.vv (SEW32)
+static long lat_rvv_vmsne_vv_sew32(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vuint32m1_t a = __riscv_vmv_v_x_u32m1(0x0u, vl);
+  vuint32m1_t b = __riscv_vmv_v_x_u32m1(0x89ABCDEFu, vl);
+  vbool32_t mask;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b);
+
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b); _RVV_vmsne_vv_int32_(mask, a, b);
+    _RVV_vmsne_vv_int32_(mask, a, b);
+  }
+
+  volatile size_t sink = __riscv_vcpop_m_b32(mask, vl);
+  (void)sink;
+  return 30;
+}
+
+// vmsne.vv (SEW64)
+static long lat_rvv_vmsne_vv_sew64(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vuint64m1_t a = __riscv_vmv_v_x_u64m1(0x0ULL, vl);
+  vuint64m1_t b = __riscv_vmv_v_x_u64m1(0x89ABCDEF01234567ULL, vl);
+  vbool64_t mask;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b);
+
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b); _RVV_vmsne_vv_int64_(mask, a, b);
+    _RVV_vmsne_vv_int64_(mask, a, b);
+  }
+
+  volatile size_t sink = __riscv_vcpop_m_b64(mask, vl);
+  (void)sink;
+  return 30;
+}
+
+// vmseq.vi (SEW32)
+static long lat_rvv_vmseq_vi_sew32(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vuint32m1_t a = __riscv_vmv_v_x_u32m1(0x1u, vl);
+  vbool32_t mask;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1);
+
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1); _RVV_vmseq_vi_int32_(mask, a, 1);
+    _RVV_vmseq_vi_int32_(mask, a, 1);
+  }
+
+  volatile size_t sink = __riscv_vcpop_m_b32(mask, vl);
+  (void)sink;
+  return 30;
+}
+
+// vmseq.vi (SEW64)
+static long lat_rvv_vmseq_vi_sew64(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vuint64m1_t a = __riscv_vmv_v_x_u64m1(0x1ULL, vl);
+  vbool64_t mask;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1);
+
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1); _RVV_vmseq_vi_int64_(mask, a, 1);
+    _RVV_vmseq_vi_int64_(mask, a, 1);
+  }
+
+  volatile size_t sink = __riscv_vcpop_m_b64(mask, vl);
+  (void)sink;
+  return 30;
+}
+
 // vmerge.vvm (INT32)
 static long lat_rvv_vmerge_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

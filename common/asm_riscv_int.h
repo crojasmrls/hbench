@@ -209,6 +209,24 @@
         :);                                                  /* clobbered */   \
   })
 
+// ************* MSNE (vector implementation, int32): dest = (src1 != src2) ***
+#define _RVV_vmsne_vv_int32_(destination, source_1, source_2)                  \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmsne.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vm"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ************* MSEQ (vector implementation, int32): dest = (src == imm) ****
+#define _RVV_vmseq_vi_int32_(destination, source_1, imm_val)                   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmseq.vi %[dest], %[src1], %[imm] \n\t"                               \
+        : [dest] "=vm"(destination)                                            \
+        : [src1] "vr"(source_1), [imm] "i"(imm_val));                          \
+  })
+
 // ************* Max (vector implementation, int32): dest = max(dest, src) *****
 #define _RVV_max_int32_(destination, source_1)                                 \
   ({                                                                           \
@@ -427,6 +445,24 @@
         : [dest] "+vr"(destination)                          /* output    */   \
         : [src1] "vr"(source_1)                               /* input    */   \
         :);                                                  /* clobbered */   \
+  })
+
+// ************* MSNE (vector implementation, int64): dest = (src1 != src2) ***
+#define _RVV_vmsne_vv_int64_(destination, source_1, source_2)                  \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmsne.vv %[dest], %[src1], %[src2] \n\t"                              \
+        : [dest] "=vm"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ************* MSEQ (vector implementation, int64): dest = (src == imm) ****
+#define _RVV_vmseq_vi_int64_(destination, source_1, imm_val)                   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmseq.vi %[dest], %[src1], %[imm] \n\t"                               \
+        : [dest] "=vm"(destination)                                            \
+        : [src1] "vr"(source_1), [imm] "i"(imm_val));                          \
   })
 
 // ************* Max (vector implementation, int64): dest = max(dest, src) *****

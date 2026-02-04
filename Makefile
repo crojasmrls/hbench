@@ -163,6 +163,22 @@ build_dir = $(src_dir)/build
 	peak-max-vector-int64  \
 	lat-max-vector-int64   \
 
+# ---------------------------VMSNE.VV--------------------------------
+# SIMDCMPOP
+#bmarks  +=      \
+	peak-vmsne_vv-vector-sew32   \
+	lat-vmsne_vv-vector-sew32   \
+	peak-vmsne_vv-vector-sew64   \
+	lat-vmsne_vv-vector-sew64   \
+
+# ---------------------------VMSEQ.VI--------------------------------
+# SIMDCMPOP
+#bmarks  +=      \
+	peak-vmseq_vi-vector-sew32   \
+	lat-vmseq_vi-vector-sew32   \
+	peak-vmseq_vi-vector-sew64   \
+	lat-vmseq_vi-vector-sew64   \
+
 # ---------------------------VMV-------------------------------------
 # MISCOP
 #bmarks +=	\
@@ -462,11 +478,67 @@ build_dir = $(src_dir)/build
 	peak-fsw-vector-fp64  \
 	lat-fsw-vector-fp64   \
 
-# ---------------------------vle8ff.v-------------------------------------
+# **************************** vle8ff.v *****************************
+# ----------- Vector Load, Element = 8 bits, Fault-Only-First -------
 #SIMDUNITSTRIDEFAULTONLYFIRSTLOADOP
 bmarks  +=      \
 	lat-load-vector-e8ff   \
 	peak-load-vector-e8ff   \
+
+# **************************** vmsne.vv *****************************
+# ---------- Vector Mask Set Not Equal (vector–vector) --------------
+#SIMDCMPOP
+bmarks  +=      \
+	peak-vmsne_vv-vector-sew32   \
+	lat-vmsne_vv-vector-sew32   \
+	peak-vmsne_vv-vector-sew64   \
+	lat-vmsne_vv-vector-sew64   \
+
+# **************************** vmseq.vi *****************************
+# ---------- Vector Mask Set Equal (vector–immediate) ---------------
+#SIMDCMPOP
+bmarks  +=      \
+	peak-vmseq_vi-vector-sew32   \
+	lat-vmseq_vi-vector-sew32   \
+	peak-vmseq_vi-vector-sew64   \
+	lat-vmseq_vi-vector-sew64   \
+
+# *************************** vmor.mm *******************************
+# -------------------- Vector Mask OR (mask–mask) -------------------
+#SIMDALUOP
+#bmarks += \
+	peak-vmor_mm-mask-sew32 \
+	lat-vmor_mm-mask-sew32  \
+	peak-vmor_mm-mask-sew64 \
+	lat-vmor_mm-mask-sew64  \
+
+
+# *************************** vfirst.mm *****************************
+# ----------------------- Vector First Set Bit ----------------------
+#SIMDMISCOP
+#bmarks += \
+	peak-vfirst_mm-vector-int32 \
+	lat-vfirst_mm-vector-int32  \
+	peak-vfirst_mm-vector-int64 \
+	lat-vfirst_mm-vector-int64  \
+
+# ************************* vfslide1up.vf ***************************
+# ------------ Vector Floating-Point Slide Up by 1 ------------------
+#SIMDMISCOP
+#bmarks += \
+	peak-vfslide1up_vf-vector-fp32 \
+	lat-vfslide1up_vf-vector-fp32  \
+	peak-vfslide1up_vf-vector-fp64 \
+	lat-vfslide1up_vf-vector-fp64  \
+
+# ************************ vfslide1down.vf **************************
+# -------------- Vector Floating-Point Slide Down by 1 --------------
+#SIMDMISCOP
+#bmarks += \
+	peak-vfslide1down_vf-vector-fp32 \
+	lat-vfslide1down_vf-vector-fp32  \
+	peak-vfslide1down_vf-vector-fp64 \
+	lat-vfslide1down_vf-vector-fp64  \
 
 
 #	int-matmul \
