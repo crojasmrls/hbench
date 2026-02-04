@@ -195,6 +195,74 @@ static long lat_rvv_vmseq_vi_sew64(long iterations) {
   return 30;
 }
 
+// vmor.mm (SEW32 mask)
+static long lat_rvv_vmor_mm_sew32(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vuint32m1_t a = __riscv_vmv_v_x_u32m1(0x1u, vl);
+  vuint32m1_t b = __riscv_vmv_v_x_u32m1(0x2u, vl);
+  vbool32_t mask1 = __riscv_vmsne_vv_u32m1_b32(a, b, vl);
+  vbool32_t mask2 = __riscv_vmsne_vv_u32m1_b32(b, a, vl);
+  vbool32_t dest;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2);
+
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2);
+  }
+
+  volatile size_t sink = __riscv_vcpop_m_b32(dest, vl);
+  (void)sink;
+  return 30;
+}
+
+// vmor.mm (SEW64 mask)
+static long lat_rvv_vmor_mm_sew64(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vuint64m1_t a = __riscv_vmv_v_x_u64m1(0x1ULL, vl);
+  vuint64m1_t b = __riscv_vmv_v_x_u64m1(0x2ULL, vl);
+  vbool64_t mask1 = __riscv_vmsne_vv_u64m1_b64(a, b, vl);
+  vbool64_t mask2 = __riscv_vmsne_vv_u64m1_b64(b, a, vl);
+  vbool64_t dest;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2);
+
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2); _RVV_vmor_mm_(dest, mask1, mask2);
+    _RVV_vmor_mm_(dest, mask1, mask2);
+  }
+
+  volatile size_t sink = __riscv_vcpop_m_b64(dest, vl);
+  (void)sink;
+  return 30;
+}
+
 // vmerge.vvm (INT32)
 static long lat_rvv_vmerge_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

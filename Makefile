@@ -179,6 +179,14 @@ build_dir = $(src_dir)/build
 	peak-vmseq_vi-vector-sew64   \
 	lat-vmseq_vi-vector-sew64   \
 
+# ---------------------------VMOR.MM---------------------------------
+# SIMDALUOP
+#bmarks += \
+	peak-vmor_mm-mask-sew32 \
+	lat-vmor_mm-mask-sew32  \
+	peak-vmor_mm-mask-sew64 \
+	lat-vmor_mm-mask-sew64  \
+
 # ---------------------------VMV-------------------------------------
 # MISCOP
 #bmarks +=	\
@@ -481,14 +489,14 @@ build_dir = $(src_dir)/build
 # **************************** vle8ff.v *****************************
 # ----------- Vector Load, Element = 8 bits, Fault-Only-First -------
 #SIMDUNITSTRIDEFAULTONLYFIRSTLOADOP
-bmarks  +=      \
+#bmarks  +=      \
 	lat-load-vector-e8ff   \
 	peak-load-vector-e8ff   \
 
 # **************************** vmsne.vv *****************************
 # ---------- Vector Mask Set Not Equal (vector–vector) --------------
 #SIMDCMPOP
-bmarks  +=      \
+#bmarks  +=      \
 	peak-vmsne_vv-vector-sew32   \
 	lat-vmsne_vv-vector-sew32   \
 	peak-vmsne_vv-vector-sew64   \
@@ -497,7 +505,7 @@ bmarks  +=      \
 # **************************** vmseq.vi *****************************
 # ---------- Vector Mask Set Equal (vector–immediate) ---------------
 #SIMDCMPOP
-bmarks  +=      \
+#bmarks  +=      \
 	peak-vmseq_vi-vector-sew32   \
 	lat-vmseq_vi-vector-sew32   \
 	peak-vmseq_vi-vector-sew64   \
@@ -506,7 +514,7 @@ bmarks  +=      \
 # *************************** vmor.mm *******************************
 # -------------------- Vector Mask OR (mask–mask) -------------------
 #SIMDALUOP
-#bmarks += \
+bmarks += \
 	peak-vmor_mm-mask-sew32 \
 	lat-vmor_mm-mask-sew32  \
 	peak-vmor_mm-mask-sew64 \
@@ -657,6 +665,7 @@ endef
 rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)) \
 	$(filter %-vector-int32,$(bmarks)) $(filter %-vector-int64,$(bmarks)) \
 	$(filter %-vector-sew32,$(bmarks)) $(filter %-vector-sew64,$(bmarks)) \
+	$(filter %-mask-sew32,$(bmarks)) $(filter %-mask-sew64,$(bmarks)) \
 	$(filter %-vfmin-scalar-fp32,$(bmarks)) $(filter %-vfmin-scalar-fp64,$(bmarks)) \
 	peak-vsetvl-e32 lat-vsetvl-e32 peak-vsetvl-e64 lat-vsetvl-e64 \
 	peak-load-vector-e8ff lat-load-vector-e8ff \

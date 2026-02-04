@@ -465,6 +465,15 @@
         : [src1] "vr"(source_1), [imm] "i"(imm_val));                          \
   })
 
+// ************* MOR (mask implementation): dest = src1 OR src2 ***************
+#define _RVV_vmor_mm_(destination, source_1, source_2)                         \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmor.mm %[dest], %[src1], %[src2] \n\t"                               \
+        : [dest] "=vm"(destination)                                            \
+        : [src1] "vm"(source_1), [src2] "vm"(source_2));                       \
+  })
+
 // ************* Max (vector implementation, int64): dest = max(dest, src) *****
 #define _RVV_max_int64_(destination, source_1)                                 \
   ({                                                                           \
