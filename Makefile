@@ -244,6 +244,14 @@ build_dir = $(src_dir)/build
 	peak-vfslide1up_vf-vector-fp64 \
 	lat-vfslide1up_vf-vector-fp64  \
 
+# ----------------------VFSLIDE1DOWN.VF------------------------------
+# SIMDMISCOP
+#bmarks += \
+	peak-vfslide1down_vf-vector-fp32 \
+	lat-vfslide1down_vf-vector-fp32  \
+	peak-vfslide1down_vf-vector-fp64 \
+	lat-vfslide1down_vf-vector-fp64  \
+
 # ---------------------------DIV-------------------------------------
 # FLOATDIVOP
 #bmarks +=	\
@@ -540,7 +548,7 @@ build_dir = $(src_dir)/build
 # *************************** vfirst.mm *****************************
 # ----------------------- Vector First Set Bit ----------------------
 #SIMDMISCOP
-bmarks += \
+#bmarks += \
 	peak-vfirst_mm-vector-int32 \
 	lat-vfirst_mm-vector-int32  \
 	peak-vfirst_mm-vector-int64 \
@@ -558,7 +566,7 @@ bmarks += \
 # ************************ vfslide1down.vf **************************
 # -------------- Vector Floating-Point Slide Down by 1 --------------
 #SIMDMISCOP
-#bmarks += \
+bmarks += \
 	peak-vfslide1down_vf-vector-fp32 \
 	lat-vfslide1down_vf-vector-fp32  \
 	peak-vfslide1down_vf-vector-fp64 \

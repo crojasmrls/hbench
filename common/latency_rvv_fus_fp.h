@@ -901,6 +901,98 @@ static long lat_rvv_vfslide1up_vf_double(long iterations) {
   return 30;
 }
 
+// vfslide1down.vf (FP32)
+static long lat_rvv_vfslide1down_vf_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vfloat32m1_t a = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  float b = 65456.0f;
+  vfloat32m1_t dest;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_single_(dest, a, b);
+  }
+
+  volatile float sink = __riscv_vfmv_f_s_f32m1_f32(dest);
+  (void)sink;
+  return 30;
+}
+
+// vfslide1down.vf (FP64)
+static long lat_rvv_vfslide1down_vf_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  vfloat64m1_t a = __riscv_vfmv_v_f_f64m1(0.0, vl);
+  double b = 65456.0;
+  vfloat64m1_t dest;
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+    _RVV_vfslide1down_vf_fp_double_(dest, a, b);
+  }
+
+  volatile double sink = __riscv_vfmv_f_s_f64m1_f64(dest);
+  (void)sink;
+  return 30;
+}
+
 // vmerge.vvm (FP32)
 static long lat_rvv_vmerge_fp_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
