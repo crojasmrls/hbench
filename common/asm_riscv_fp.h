@@ -239,6 +239,15 @@
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
+// ******** VFSLIDE1UP.VF (vector implementation, fp32) ************************
+#define _RVV_vfslide1up_vf_fp_single_(destination, source_1, source_2)         \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfslide1up.vf %[dest], %[src1], %[src2] \n\t"                         \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "f"(source_2));                        \
+  })
+
 // ******** Merge (vector implementation, fp32): dest = merge(src1, src2) *****
 #define _RVV_vmerge_vvm_fp_single_(destination, source_1, source_2, mask)       \
   ({                                                                           \
@@ -540,6 +549,15 @@
         "vmflt.vv %[dest], %[src1], %[src2] \n\t"                              \
         : [dest] "=vm"(destination)                                            \
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+  })
+
+// ******** VFSLIDE1UP.VF (vector implementation, fp64) ************************
+#define _RVV_vfslide1up_vf_fp_double_(destination, source_1, source_2)         \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfslide1up.vf %[dest], %[src1], %[src2] \n\t"                         \
+        : [dest] "=vr"(destination)                                            \
+        : [src1] "vr"(source_1), [src2] "f"(source_2));                        \
   })
 
 // ******** Merge (vector implementation, fp64): dest = merge(src1, src2) *****

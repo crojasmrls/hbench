@@ -236,6 +236,14 @@ build_dir = $(src_dir)/build
 	peak-vmv_vi-sew64  \
 	lat-vmv_vi-sew64   \
 
+# -----------------------VFSLIDE1UP.VF-------------------------------
+# SIMDMISCOP
+#bmarks += \
+	peak-vfslide1up_vf-vector-fp32 \
+	lat-vfslide1up_vf-vector-fp32  \
+	peak-vfslide1up_vf-vector-fp64 \
+	lat-vfslide1up_vf-vector-fp64  \
+
 # ---------------------------DIV-------------------------------------
 # FLOATDIVOP
 #bmarks +=	\
@@ -498,8 +506,8 @@ build_dir = $(src_dir)/build
 # ----------- Vector Load, Element = 8 bits, Fault-Only-First -------
 #SIMDUNITSTRIDEFAULTONLYFIRSTLOADOP
 #bmarks  +=      \
-	lat-load-vector-e8ff   \
-	peak-load-vector-e8ff   \
+	lat-load-vector-e8ff	\
+	peak-load-vector-e8ff	\
 
 # **************************** vmsne.vv *****************************
 # ---------- Vector Mask Set Not Equal (vector–vector) --------------
@@ -522,7 +530,7 @@ build_dir = $(src_dir)/build
 # *************************** vmor.mm *******************************
 # -------------------- Vector Mask OR (mask–mask) -------------------
 #SIMDALUOP
-bmarks += \
+#bmarks += \
 	peak-vmor_mm-mask-sew32 \
 	lat-vmor_mm-mask-sew32  \
 	peak-vmor_mm-mask-sew64 \
@@ -532,7 +540,7 @@ bmarks += \
 # *************************** vfirst.mm *****************************
 # ----------------------- Vector First Set Bit ----------------------
 #SIMDMISCOP
-#bmarks += \
+bmarks += \
 	peak-vfirst_mm-vector-int32 \
 	lat-vfirst_mm-vector-int32  \
 	peak-vfirst_mm-vector-int64 \
