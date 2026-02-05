@@ -484,15 +484,6 @@ build_dir = $(src_dir)/build
 	lat-load-vector-e8ff	\
 	peak-load-vector-e8ff	\
 
-# **************************** vmseq.vi *****************************
-# ---------- Vector Mask Set Equal (vector–immediate) ---------------
-#SIMDCMPOP
-#bmarks  +=      \
-	peak-vmseq_vi-vector-sew32   \
-	lat-vmseq_vi-vector-sew32   \
-	peak-vmseq_vi-vector-sew64   \
-	lat-vmseq_vi-vector-sew64   \
-
 # *************************** vmor.mm *******************************
 # -------------------- Vector Mask OR (mask–mask) -------------------
 #SIMDALUOP
@@ -550,6 +541,15 @@ bmarks  +=      \
 	lat-vmsne_vv-vector-int32   \
 	peak-vmsne_vv-vector-int64   \
 	lat-vmsne_vv-vector-int64   \
+
+# **************************** vmseq.vi *****************************
+# ---------- Vector Mask Set Equal (vector–immediate) ---------------
+#SIMDCMPOP
+bmarks  +=      \
+	peak-vmseq_vi-vector-int32   \
+	lat-vmseq_vi-vector-int32   \
+	peak-vmseq_vi-vector-int64   \
+	lat-vmseq_vi-vector-int64   \
 
 #--------------------------------------------------------------------
 # Build rules

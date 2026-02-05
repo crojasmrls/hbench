@@ -218,12 +218,12 @@
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
-// ************* MSEQ (vector implementation, int32): dest = (src == imm) ****
-#define _RVV_vmseq_vi_int32_(destination, source_1, imm_val)                   \
+// ************* MSEQ (vector implementation, int32): dest reg name ***********
+#define _RVV_vmseq_vi_int32_reg_(destination, source_1, imm_val)               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmseq.vi %[dest], %[src1], %[imm] \n\t"                               \
-        : [dest] "=vm"(destination)                                            \
+        "vmseq.vi "destination", %[src1], %[imm] \n\t"                         \
+        :                                                                       \
         : [src1] "vr"(source_1), [imm] "i"(imm_val));                          \
   })
 
@@ -456,12 +456,12 @@
         : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
-// ************* MSEQ (vector implementation, int64): dest = (src == imm) ****
-#define _RVV_vmseq_vi_int64_(destination, source_1, imm_val)                   \
+// ************* MSEQ (vector implementation, int64): dest reg name ***********
+#define _RVV_vmseq_vi_int64_reg_(destination, source_1, imm_val)               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmseq.vi %[dest], %[src1], %[imm] \n\t"                               \
-        : [dest] "=vm"(destination)                                            \
+        "vmseq.vi "destination", %[src1], %[imm] \n\t"                         \
+        :                                                                       \
         : [src1] "vr"(source_1), [imm] "i"(imm_val));                          \
   })
 
