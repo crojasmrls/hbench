@@ -267,8 +267,8 @@ build_dir = $(src_dir)/build
 	peak-vsll_vi-vector-int64  \
 	lat-vsll_vi-vector-int64   \
 
-# ******************************* load ******************************
-# ---- Scalar Load from Memory (flw, fld, lw, ld, vle32, vle64) -----
+# ************************ load-scalar ******************************
+# --------- Scalar Load from Memory (flw, fld, lw, ld) --------------
 #FLOATMEMREAD
 #bmarks +=	\
 	peak-load-scalar-fp32  \
@@ -281,12 +281,6 @@ build_dir = $(src_dir)/build
 	lat-load-scalar-int32   \
 	peak-load-scalar-int64  \
 	lat-load-scalar-int64   \
-#SIMDUNITSTRIDELOADOP
-#bmarks +=	\
-	peak-load-vector-e32  \
-	lat-load-vector-e32   \
-	peak-load-vector-e64  \
-	lat-load-vector-e64   \
 
 # *************************** vfsqrt ********************************
 # -------- Vector Floating-Point Square Root ------------------------
@@ -490,15 +484,6 @@ build_dir = $(src_dir)/build
 	lat-load-vector-e8ff	\
 	peak-load-vector-e8ff	\
 
-# **************************** vmsne.vv *****************************
-# ---------- Vector Mask Set Not Equal (vector–vector) --------------
-#SIMDCMPOP
-bmarks  +=      \
-	peak-vmsne_vv-vector-sew32   \
-	lat-vmsne_vv-vector-sew32   \
-	peak-vmsne_vv-vector-sew64   \
-	lat-vmsne_vv-vector-sew64   \
-
 # **************************** vmseq.vi *****************************
 # ---------- Vector Mask Set Equal (vector–immediate) ---------------
 #SIMDCMPOP
@@ -543,6 +528,28 @@ bmarks  +=      \
 	lat-vfslide1down_vf-vector-fp32  \
 	peak-vfslide1down_vf-vector-fp64 \
 	lat-vfslide1down_vf-vector-fp64  \
+
+# *******************************************************************
+# ********** forcing explicit vector destination registers **********
+# *******************************************************************
+
+# ************************ load-vector ******************************
+# ------------ Vector Load from Memory (vle32, vle64) ---------------
+#SIMDUNITSTRIDELOADOP
+#bmarks +=	\
+	peak-load-vector-e32  \
+	lat-load-vector-e32   \
+	peak-load-vector-e64  \
+	lat-load-vector-e64   \
+
+# **************************** vmsne.vv *****************************
+# ---------- Vector Mask Set Not Equal (vector–vector) --------------
+#SIMDCMPOP
+bmarks  +=      \
+	peak-vmsne_vv-vector-int32   \
+	lat-vmsne_vv-vector-int32   \
+	peak-vmsne_vv-vector-int64   \
+	lat-vmsne_vv-vector-int64   \
 
 #--------------------------------------------------------------------
 # Build rules

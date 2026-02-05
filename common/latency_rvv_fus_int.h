@@ -74,7 +74,6 @@ static long lat_rvv_vmsne_vv_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
   vuint32m1_t a = __riscv_vmv_v_x_u32m1(0x0u, vl);
   vuint32m1_t b = __riscv_vmv_v_x_u32m1(0x89ABCDEFu, vl);
-  vbool32_t mask;
 
   for (long i = 0; i < iterations; ++i) {
     _RVV_vmsne_vv_int32_reg_("v1", a, b);
@@ -108,12 +107,7 @@ static long lat_rvv_vmsne_vv_sew32(long iterations) {
     _RVV_vmsne_vv_int32_reg_("v1", b, a);
     _RVV_vmsne_vv_int32_reg_("v1", b, a);
     _RVV_vmsne_vv_int32_reg_("v1", b, a);
-
-    _RVV_vmsne_vv_int32_(mask, a, b);
   }
-
-  volatile size_t sink = __riscv_vcpop_m_b32(mask, vl);
-  (void)sink;
   return 30;
 }
 
@@ -122,7 +116,6 @@ static long lat_rvv_vmsne_vv_sew64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
   vuint64m1_t a = __riscv_vmv_v_x_u64m1(0x0ULL, vl);
   vuint64m1_t b = __riscv_vmv_v_x_u64m1(0x89ABCDEF01234567ULL, vl);
-  vbool64_t mask;
 
   for (long i = 0; i < iterations; ++i) {
     _RVV_vmsne_vv_int64_reg_("v1", a, b);
@@ -156,12 +149,7 @@ static long lat_rvv_vmsne_vv_sew64(long iterations) {
     _RVV_vmsne_vv_int64_reg_("v1", b, a);
     _RVV_vmsne_vv_int64_reg_("v1", b, a);
     _RVV_vmsne_vv_int64_reg_("v1", b, a);
-
-    _RVV_vmsne_vv_int64_(mask, a, b);
   }
-
-  volatile size_t sink = __riscv_vcpop_m_b64(mask, vl);
-  (void)sink;
   return 30;
 }
 

@@ -209,15 +209,6 @@
         :);                                                  /* clobbered */   \
   })
 
-// ************* MSNE (vector implementation, int32): dest = (src1 != src2) ***
-#define _RVV_vmsne_vv_int32_(destination, source_1, source_2)                  \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vmsne.vv %[dest], %[src1], %[src2] \n\t"                              \
-        : [dest] "=vm"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
-  })
-
 // ************* MSNE (vector implementation, int32): dest reg name ***********
 #define _RVV_vmsne_vv_int32_reg_(destination, source_1, source_2)              \
   ({                                                                           \
@@ -454,15 +445,6 @@
         : [dest] "+vr"(destination)                          /* output    */   \
         : [src1] "vr"(source_1)                               /* input    */   \
         :);                                                  /* clobbered */   \
-  })
-
-// ************* MSNE (vector implementation, int64): dest = (src1 != src2) ***
-#define _RVV_vmsne_vv_int64_(destination, source_1, source_2)                  \
-  ({                                                                           \
-    __asm__ __volatile__(                                                      \
-        "vmsne.vv %[dest], %[src1], %[src2] \n\t"                              \
-        : [dest] "=vm"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
   })
 
 // ************* MSNE (vector implementation, int64): dest reg name ***********

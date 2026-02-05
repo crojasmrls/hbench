@@ -139,10 +139,6 @@ static long peak_rvv_vmsne_vv_sew32(long iterations) {
     _RVV_vmsne_vv_int32_reg_("v14", src2, src1);
     _RVV_vmsne_vv_int32_reg_("v15", src2, src1);
   }
-  vbool32_t mask;
-  _RVV_vmsne_vv_int32_(mask, src1, src2);
-  volatile size_t sink = __riscv_vcpop_m_b32(mask, vl);
-  (void)sink;
   return 30;
 }
 
@@ -186,10 +182,6 @@ static long peak_rvv_vmsne_vv_sew64(long iterations) {
     _RVV_vmsne_vv_int64_reg_("v14", src2, src1);
     _RVV_vmsne_vv_int64_reg_("v15", src2, src1);
   }
-  vbool64_t mask;
-  _RVV_vmsne_vv_int64_(mask, src1, src2);
-  volatile size_t sink = __riscv_vcpop_m_b64(mask, vl);
-  (void)sink;
   return 30;
 }
 
