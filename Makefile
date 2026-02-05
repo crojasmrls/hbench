@@ -415,7 +415,7 @@ build_dir = $(src_dir)/build
 	lat-fmin-scalar-fp32   \
 	peak-fmin-scalar-fp64  \
 	lat-fmin-scalar-fp64   \
-# ------------------------- vfmin.v.f -------------------------------
+# ------------------------- vfmin.vf -------------------------------
 # SIMDFLOATCMPOP
 #bmarks +=	\
 	peak-vfmin-vector-sew32  \
@@ -487,7 +487,7 @@ build_dir = $(src_dir)/build
 # *************************** vmor.mm *******************************
 # -------------------- Vector Mask OR (mask–mask) -------------------
 #SIMDALUOP
-#bmarks += \
+bmarks += \
 	peak-vmor_mm-mask-sew32 \
 	lat-vmor_mm-mask-sew32  \
 	peak-vmor_mm-mask-sew64 \
@@ -536,7 +536,7 @@ build_dir = $(src_dir)/build
 # **************************** vmsne.vv *****************************
 # ---------- Vector Mask Set Not Equal (vector–vector) --------------
 #SIMDCMPOP
-bmarks  +=      \
+#bmarks  +=      \
 	peak-vmsne_vv-vector-int32   \
 	lat-vmsne_vv-vector-int32   \
 	peak-vmsne_vv-vector-int64   \
@@ -545,7 +545,7 @@ bmarks  +=      \
 # **************************** vmseq.vi *****************************
 # ---------- Vector Mask Set Equal (vector–immediate) ---------------
 #SIMDCMPOP
-bmarks  +=      \
+#bmarks  +=      \
 	peak-vmseq_vi-vector-int32   \
 	lat-vmseq_vi-vector-int32   \
 	peak-vmseq_vi-vector-int64   \

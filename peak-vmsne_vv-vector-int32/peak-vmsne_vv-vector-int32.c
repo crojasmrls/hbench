@@ -43,7 +43,7 @@ int main() {
   n_asms = 0; // No X86 implementation for vmsne.vv
 #elif defined(__RISCV)
   vector_elements = 8;
-  n_asms = peak_rvv_vmsne_vv_sew32(ITERATIONS); // RISCV
+  n_asms = peak_rvv_vmsne_vv_int32(ITERATIONS); // RISCV
 #else
   n_asms = 0;
 #endif
