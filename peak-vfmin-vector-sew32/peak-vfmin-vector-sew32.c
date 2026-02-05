@@ -20,7 +20,7 @@ int main() {
 #ifdef __X86
   printf("intrinsic = minps (broadcast)\n");
 #elif defined(__RISCV)
-  printf("intrinsic = vfmin.v.f\n");
+  printf("intrinsic = vfmin.vf\n");
 #else
   printf("intrinsic = n/a\n");
 #endif

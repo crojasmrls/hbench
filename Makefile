@@ -410,21 +410,21 @@ build_dir = $(src_dir)/build
 # -------- Vector Floating-Point Minimum (vector–vector) ------------
 # --------------------- fmin.s / fmin.d -----------------------------
 # FLOATCMPOP
-#bmarks +=	\
+bmarks +=	\
 	peak-fmin-scalar-fp32  \
 	lat-fmin-scalar-fp32   \
 	peak-fmin-scalar-fp64  \
 	lat-fmin-scalar-fp64   \
 # ------------------------- vfmin.vf -------------------------------
 # SIMDFLOATCMPOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vfmin-vector-sew32  \
 	lat-vfmin-vector-sew32   \
 	peak-vfmin-vector-sew64  \
 	lat-vfmin-vector-sew64   \
 # --------------------------- vfmin.vv ------------------------------
 # SIMDFLOATCMPOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vfmin-vector-fp32  \
 	lat-vfmin-vector-fp32   \
 	peak-vfmin-vector-fp64  \
@@ -484,23 +484,14 @@ build_dir = $(src_dir)/build
 	lat-load-vector-e8ff	\
 	peak-load-vector-e8ff	\
 
-# *************************** vmor.mm *******************************
-# -------------------- Vector Mask OR (mask–mask) -------------------
-#SIMDALUOP
-bmarks += \
-	peak-vmor_mm-mask-sew32 \
-	lat-vmor_mm-mask-sew32  \
-	peak-vmor_mm-mask-sew64 \
-	lat-vmor_mm-mask-sew64  \
-
-# *************************** vfirst.mm *****************************
+# *************************** vfirst.m ******************************
 # ----------------------- Vector First Set Bit ----------------------
 #SIMDMISCOP
 #bmarks += \
-	peak-vfirst_mm-vector-int32 \
-	lat-vfirst_mm-vector-int32  \
-	peak-vfirst_mm-vector-int64 \
-	lat-vfirst_mm-vector-int64  \
+	peak-vfirst_m-vector-int32 \
+	lat-vfirst_m-vector-int32  \
+	peak-vfirst_m-vector-int64 \
+	lat-vfirst_m-vector-int64  \
 
 # ************************* vfslide1up.vf ***************************
 # ------------ Vector Floating-Point Slide Up by 1 ------------------
@@ -550,6 +541,15 @@ bmarks += \
 	lat-vmseq_vi-vector-int32   \
 	peak-vmseq_vi-vector-int64   \
 	lat-vmseq_vi-vector-int64   \
+
+# *************************** vmor.mm *******************************
+# -------------------- Vector Mask OR (mask–mask) -------------------
+#SIMDALUOP
+#bmarks += \
+	peak-vmor_mm-mask-sew32 \
+	lat-vmor_mm-mask-sew32  \
+	peak-vmor_mm-mask-sew64 \
+	lat-vmor_mm-mask-sew64  \
 
 #--------------------------------------------------------------------
 # Build rules
