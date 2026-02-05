@@ -18,7 +18,8 @@ build_dir = $(src_dir)/build
 	peak-cache-loads-int64 \
 	peak-cache-loads-fp64  \
 
-# --------------------------MACC-------------------------------------
+# ******************************* macc ******************************
+# -------- Multiply-Accumulate -------------------------------------
 # FLOATMULTACCOP
 #bmarks +=       \
 	peak-macc-scalar-fp32  \
@@ -43,7 +44,7 @@ build_dir = $(src_dir)/build
 	lat-macc-vector-int32   \
 	peak-macc-vector-int64  \
 	lat-macc-vector-int64   \
-# --------------------------MACC_VF-------------------------------------
+# --------------------------MACC_VF----------------------------------
 # SIMDFLOATMULTACCOP
 #bmarks +=       \
 	peak-macc_vf-vector-fp32  \
@@ -51,7 +52,8 @@ build_dir = $(src_dir)/build
 	peak-macc_vf-vector-fp64  \
 	lat-macc_vf-vector-fp64   \
 
-# ---------------------------ADD-------------------------------------
+# ******************************* add *******************************
+# -------- Integer Addition (register–register) ---------------------
 # FLOATADDOP
 #bmarks +=	\
 	peak-add-scalar-fp32  \
@@ -491,7 +493,7 @@ build_dir = $(src_dir)/build
 # **************************** vmsne.vv *****************************
 # ---------- Vector Mask Set Not Equal (vector–vector) --------------
 #SIMDCMPOP
-#bmarks  +=      \
+bmarks  +=      \
 	peak-vmsne_vv-vector-sew32   \
 	lat-vmsne_vv-vector-sew32   \
 	peak-vmsne_vv-vector-sew64   \
@@ -536,7 +538,7 @@ build_dir = $(src_dir)/build
 # ************************ vfslide1down.vf **************************
 # -------------- Vector Floating-Point Slide Down by 1 --------------
 #SIMDMISCOP
-bmarks += \
+#bmarks += \
 	peak-vfslide1down_vf-vector-fp32 \
 	lat-vfslide1down_vf-vector-fp32  \
 	peak-vfslide1down_vf-vector-fp64 \
