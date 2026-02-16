@@ -21,23 +21,23 @@ static long lat_vsetvl_e32(long iterations) {
   register long vl = 15;
 
   for (long i = 0; i < iterations; ++i) {
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl);
 
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl); _config_vsetvl_e32_(vl, vl);
-    _config_vsetvl_e32_(vl, vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl); _config_vsetvl_e32_("a1", vl);
+    _config_vsetvl_e32_("a1", vl);
   }
   return 30;
 }
@@ -47,23 +47,23 @@ static long lat_vsetvl_e64(long iterations) {
   register long vl = 15;
 
   for (long i = 0; i < iterations; ++i) {
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl);
 
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl); _config_vsetvl_e64_(vl, vl);
-    _config_vsetvl_e64_(vl, vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl); _config_vsetvl_e64_("a1", vl);
+    _config_vsetvl_e64_("a1", vl);
   }
   return 30;
 }
