@@ -1,21 +1,21 @@
 #ifndef __ASM_RISCV_H
 #define __ASM_RISCV_H
 
-// **** Config (config implementation, e32, fixed dest reg) *******************
+// ************* Config (config implementation, e32) **************************
 #define _config_vsetvl_e32_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vsetvli " destination ", %[src], e32, m1 \n\t"                        \
-        : /*[dest] "+r"(destination)*/                                         \
+        "vsetvli %[dest], %[src], e32, m1 \n\t"                                \
+        : [dest] "+r"(destination)                                             \
         : [src] "r"(source_1));                                                \
   })
 
-// **** Config (config implementation, e64, fixed dest reg) *******************
+// ************ Config (config implementation, e64) ***************************
 #define _config_vsetvl_e64_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vsetvli " destination ", %[src], e64, m1 \n\t"                        \
-        : /*[dest] "+r"(destination)*/                                         \
+        "vsetvli %[dest], %[src], e64, m1 \n\t"                                \
+        : [dest] "+r"(destination)                                             \
         : [src] "r"(source_1));                                                \
   })
 
@@ -41,8 +41,8 @@
 #define _RV_vmv_sew32_(destination, source_1)                                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmv.v.v %[dest], %[src1] \n\t"                                        \
-        : [dest] "=vr"(destination)         /* vector destination register*/   \
+        "vmv.v.v " destination ", %[src1] \n\t"                               \
+        : /*[dest] "=vr"(destination)*/                                        \
         : [src1] "vr"(source_1));           /* vector source register     */   \
   })
 
@@ -50,8 +50,8 @@
 #define _RV_vmv_sew64_(destination, source_1)                                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmv.v.v %[dest], %[src1] \n\t"                                        \
-        : [dest] "=vr"(destination)         /* vector destination register*/   \
+        "vmv.v.v " destination ", %[src1] \n\t"                               \
+        : /*[dest] "=vr"(destination)*/                                        \
         : [src1] "vr"(source_1));           /* vector source register     */   \
   })
 
@@ -77,8 +77,8 @@
 #define _RV_vmv_s_x_sew32_(destination, source_1)                              \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmv.s.x %[dest], %[src1] \n\t"                                        \
-        : [dest] "+vr"(destination)                                            \
+        "vmv.s.x " destination ", %[src1] \n\t"                               \
+        : /*[dest] "+vr"(destination)*/                                       \
         : [src1] "r"(source_1));                                               \
   })
 
@@ -86,8 +86,8 @@
 #define _RV_vmv_s_x_sew64_(destination, source_1)                              \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmv.s.x %[dest], %[src1] \n\t"                                        \
-        : [dest] "+vr"(destination)                                            \
+        "vmv.s.x " destination ", %[src1] \n\t"                               \
+        : /*[dest] "+vr"(destination)*/                                       \
         : [src1] "r"(source_1));                                               \
   })
 
@@ -95,8 +95,8 @@
 #define _RV_vmv_vi_sew32_(destination, imm_val)                               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmv.v.i %[dest], %[imm] \n\t"                                         \
-        : [dest] "=vr"(destination)                                            \
+        "vmv.v.i " destination ", %[imm] \n\t"                                \
+        : /*[dest] "=vr"(destination)*/                                        \
         : [imm] "i"(imm_val)                                                   \
         : "memory");                                                           \
   })
@@ -105,8 +105,8 @@
 #define _RV_vmv_vi_sew64_(destination, imm_val)                               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmv.v.i %[dest], %[imm] \n\t"                                         \
-        : [dest] "=vr"(destination)                                            \
+        "vmv.v.i " destination ", %[imm] \n\t"                                \
+        : /*[dest] "=vr"(destination)*/                                        \
         : [imm] "i"(imm_val)                                                   \
         : "memory");                                                           \
   })
@@ -115,8 +115,8 @@
 #define _RV_vmv1r_(destination, source_1)                                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmv1r.v %[dest], %[src1] \n\t"                                        \
-        : [dest] "=vr"(destination)                                            \
+        "vmv1r.v " destination ", %[src1] \n\t"                               \
+        : /*[dest] "=vr"(destination)*/                                        \
         : [src1] "vr"(source_1));                                              \
   })
 
