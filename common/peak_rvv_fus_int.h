@@ -283,54 +283,24 @@ static long peak_rvv_vfirst_m_sew32(long iterations) {
   vuint32m1_t src2 = __riscv_vmv_v_x_u32m1(0x2u, vl);
   vbool32_t mask = __riscv_vmsne_vv_u32m1_b32(src1, src2, vl);
 
-  long dest1;
-  long dest2;
-  long dest3;
-  long dest4;
-  long dest5;
-  long dest6;
-  long dest7;
-  long dest8;
-  long dest9;
-  long dest10;
-  long dest11;
-  long dest12;
-  long dest13;
-  long dest14;
-  long dest15;
-
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vfirst_m_(dest1,  mask);
-    _RVV_vfirst_m_(dest2,  mask);
-    _RVV_vfirst_m_(dest3,  mask);
-    _RVV_vfirst_m_(dest4,  mask);
-    _RVV_vfirst_m_(dest5,  mask);
-    _RVV_vfirst_m_(dest6,  mask);
-    _RVV_vfirst_m_(dest7,  mask);
-    _RVV_vfirst_m_(dest8,  mask);
-    _RVV_vfirst_m_(dest9,  mask);
-    _RVV_vfirst_m_(dest10, mask);
-    _RVV_vfirst_m_(dest11, mask);
-    _RVV_vfirst_m_(dest12, mask);
-    _RVV_vfirst_m_(dest13, mask);
-    _RVV_vfirst_m_(dest14, mask);
-    _RVV_vfirst_m_(dest15, mask);
+    _RVV_vfirst_m_("a1", mask); _RVV_vfirst_m_("a2", mask);
+    _RVV_vfirst_m_("a3", mask); _RVV_vfirst_m_("a4", mask);
+    _RVV_vfirst_m_("a5", mask); _RVV_vfirst_m_("a6", mask);
+    _RVV_vfirst_m_("a7", mask); _RVV_vfirst_m_("t0", mask);
+    _RVV_vfirst_m_("t1", mask); _RVV_vfirst_m_("t2", mask);
+    _RVV_vfirst_m_("t3", mask); _RVV_vfirst_m_("t4", mask);
+    _RVV_vfirst_m_("t5", mask); _RVV_vfirst_m_("t6", mask);
+    _RVV_vfirst_m_("a0", mask);
 
-    _RVV_vfirst_m_(dest1,  mask);
-    _RVV_vfirst_m_(dest2,  mask);
-    _RVV_vfirst_m_(dest3,  mask);
-    _RVV_vfirst_m_(dest4,  mask);
-    _RVV_vfirst_m_(dest5,  mask);
-    _RVV_vfirst_m_(dest6,  mask);
-    _RVV_vfirst_m_(dest7,  mask);
-    _RVV_vfirst_m_(dest8,  mask);
-    _RVV_vfirst_m_(dest9,  mask);
-    _RVV_vfirst_m_(dest10, mask);
-    _RVV_vfirst_m_(dest11, mask);
-    _RVV_vfirst_m_(dest12, mask);
-    _RVV_vfirst_m_(dest13, mask);
-    _RVV_vfirst_m_(dest14, mask);
-    _RVV_vfirst_m_(dest15, mask);
+    _RVV_vfirst_m_("a1", mask); _RVV_vfirst_m_("a2", mask);
+    _RVV_vfirst_m_("a3", mask); _RVV_vfirst_m_("a4", mask);
+    _RVV_vfirst_m_("a5", mask); _RVV_vfirst_m_("a6", mask);
+    _RVV_vfirst_m_("a7", mask); _RVV_vfirst_m_("t0", mask);
+    _RVV_vfirst_m_("t1", mask); _RVV_vfirst_m_("t2", mask);
+    _RVV_vfirst_m_("t3", mask); _RVV_vfirst_m_("t4", mask);
+    _RVV_vfirst_m_("t5", mask); _RVV_vfirst_m_("t6", mask);
+    _RVV_vfirst_m_("a0", mask);
   }
   return 30;
 }
@@ -343,54 +313,24 @@ static long peak_rvv_vfirst_m_sew64(long iterations) {
   vuint64m1_t src2 = __riscv_vmv_v_x_u64m1(0x2ULL, vl);
   vbool64_t mask = __riscv_vmsne_vv_u64m1_b64(src1, src2, vl);
 
-  long dest1;
-  long dest2;
-  long dest3;
-  long dest4;
-  long dest5;
-  long dest6;
-  long dest7;
-  long dest8;
-  long dest9;
-  long dest10;
-  long dest11;
-  long dest12;
-  long dest13;
-  long dest14;
-  long dest15;
-
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vfirst_m_(dest1,  mask);
-    _RVV_vfirst_m_(dest2,  mask);
-    _RVV_vfirst_m_(dest3,  mask);
-    _RVV_vfirst_m_(dest4,  mask);
-    _RVV_vfirst_m_(dest5,  mask);
-    _RVV_vfirst_m_(dest6,  mask);
-    _RVV_vfirst_m_(dest7,  mask);
-    _RVV_vfirst_m_(dest8,  mask);
-    _RVV_vfirst_m_(dest9,  mask);
-    _RVV_vfirst_m_(dest10, mask);
-    _RVV_vfirst_m_(dest11, mask);
-    _RVV_vfirst_m_(dest12, mask);
-    _RVV_vfirst_m_(dest13, mask);
-    _RVV_vfirst_m_(dest14, mask);
-    _RVV_vfirst_m_(dest15, mask);
+    _RVV_vfirst_m_("a1", mask); _RVV_vfirst_m_("a2", mask);
+    _RVV_vfirst_m_("a3", mask); _RVV_vfirst_m_("a4", mask);
+    _RVV_vfirst_m_("a5", mask); _RVV_vfirst_m_("a6", mask);
+    _RVV_vfirst_m_("a7", mask); _RVV_vfirst_m_("t0", mask);
+    _RVV_vfirst_m_("t1", mask); _RVV_vfirst_m_("t2", mask);
+    _RVV_vfirst_m_("t3", mask); _RVV_vfirst_m_("t4", mask);
+    _RVV_vfirst_m_("t5", mask); _RVV_vfirst_m_("t6", mask);
+    _RVV_vfirst_m_("a0", mask);
 
-    _RVV_vfirst_m_(dest1,  mask);
-    _RVV_vfirst_m_(dest2,  mask);
-    _RVV_vfirst_m_(dest3,  mask);
-    _RVV_vfirst_m_(dest4,  mask);
-    _RVV_vfirst_m_(dest5,  mask);
-    _RVV_vfirst_m_(dest6,  mask);
-    _RVV_vfirst_m_(dest7,  mask);
-    _RVV_vfirst_m_(dest8,  mask);
-    _RVV_vfirst_m_(dest9,  mask);
-    _RVV_vfirst_m_(dest10, mask);
-    _RVV_vfirst_m_(dest11, mask);
-    _RVV_vfirst_m_(dest12, mask);
-    _RVV_vfirst_m_(dest13, mask);
-    _RVV_vfirst_m_(dest14, mask);
-    _RVV_vfirst_m_(dest15, mask);
+    _RVV_vfirst_m_("a1", mask); _RVV_vfirst_m_("a2", mask);
+    _RVV_vfirst_m_("a3", mask); _RVV_vfirst_m_("a4", mask);
+    _RVV_vfirst_m_("a5", mask); _RVV_vfirst_m_("a6", mask);
+    _RVV_vfirst_m_("a7", mask); _RVV_vfirst_m_("t0", mask);
+    _RVV_vfirst_m_("t1", mask); _RVV_vfirst_m_("t2", mask);
+    _RVV_vfirst_m_("t3", mask); _RVV_vfirst_m_("t4", mask);
+    _RVV_vfirst_m_("t5", mask); _RVV_vfirst_m_("t6", mask);
+    _RVV_vfirst_m_("a0", mask);
   }
   return 30;
 }

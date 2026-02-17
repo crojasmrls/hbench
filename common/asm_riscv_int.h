@@ -474,13 +474,17 @@
         : [src1] "vm"(source_1), [src2] "vm"(source_2));                       \
   })
 
-// ************* VFIRST (mask implementation): dest = first true bit **********
+// ************* VFIRST (mask implementation, fixed dest reg + clobbers) ******
+/*Fixed it by adding GPR clobbers to the fixed‑dest vfirst.m asm so the compiler
+ doesn’t reuse those registers.*/
 #define _RVV_vfirst_m_(destination, source_1)                                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfirst.m %[dest], %[src1] \n\t"                                       \
-        : [dest] "=r"(destination)                                             \
-        : [src1] "vm"(source_1));                                              \
+        "vfirst.m " destination ", %[src1] \n\t"                               \
+        :                                                                      \
+        : [src1] "vm"(source_1)                                                \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                           \
   })
 
 // ************* Max (vector implementation, int64): dest = max(dest, src) *****

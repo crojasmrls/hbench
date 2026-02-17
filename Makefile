@@ -7,7 +7,9 @@ src_dir = .
 build_dir = $(src_dir)/build
 
 #--------------------------------------------------------------------
-# Sources
+# Sources: 
+# To run a specific kernel
+# make run -j1 bmarks="peak-vfirst_m-vector-int32"
 #--------------------------------------------------------------------
 
 # CACHE
@@ -492,24 +494,6 @@ build_dir = $(src_dir)/build
 	lat-load-vector-e8ff	\
 	peak-load-vector-e8ff	\
 
-# ************************* vfslide1up.vf ***************************
-# ------------ Vector Floating-Point Slide Up by 1 ------------------
-#SIMDMISCOP
-#bmarks += \
-	peak-vfslide1up_vf-vector-fp32 \
-	lat-vfslide1up_vf-vector-fp32  \
-	peak-vfslide1up_vf-vector-fp64 \
-	lat-vfslide1up_vf-vector-fp64  \
-
-# ************************ vfslide1down.vf **************************
-# -------------- Vector Floating-Point Slide Down by 1 --------------
-#SIMDMISCOP
-#bmarks += \
-	peak-vfslide1down_vf-vector-fp32 \
-	lat-vfslide1down_vf-vector-fp32  \
-	peak-vfslide1down_vf-vector-fp64 \
-	lat-vfslide1down_vf-vector-fp64  \
-
 # **************************** vmsne.vv *****************************
 # ---------- Vector Mask Set Not Equal (vector–vector) --------------
 #SIMDCMPOP
@@ -545,6 +529,24 @@ bmarks += \
 	lat-vfirst_m-vector-int32  \
 	peak-vfirst_m-vector-int64 \
 	lat-vfirst_m-vector-int64  \
+
+# ************************* vfslide1up.vf ***************************
+# ------------ Vector Floating-Point Slide Up by 1 ------------------
+#SIMDMISCOP
+#bmarks += \
+	peak-vfslide1up_vf-vector-fp32 \
+	lat-vfslide1up_vf-vector-fp32  \
+	peak-vfslide1up_vf-vector-fp64 \
+	lat-vfslide1up_vf-vector-fp64  \
+
+# ************************ vfslide1down.vf **************************
+# -------------- Vector Floating-Point Slide Down by 1 --------------
+#SIMDMISCOP
+#bmarks += \
+	peak-vfslide1down_vf-vector-fp32 \
+	lat-vfslide1down_vf-vector-fp32  \
+	peak-vfslide1down_vf-vector-fp64 \
+	lat-vfslide1down_vf-vector-fp64  \
 
 #--------------------------------------------------------------------
 # Build rules
