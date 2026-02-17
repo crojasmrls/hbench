@@ -125,8 +125,8 @@
 #define _flw_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "flw %[dest], 0(%[src]) \n\t"                                          \
-        : [dest] "=f"(destination)                                             \
+        "flw " destination ", 0(%[src]) \n\t"                                  \
+        : /*[dest] "=f"(destination)*/                                         \
         : [src] "r"(source_1)                                                  \
         : "memory");                                                           \
   })
@@ -446,8 +446,8 @@
 #define _flw_fp_double_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fld %[dest], 0(%[src]) \n\t"                                          \
-        : [dest] "=f"(destination)                                             \
+        "fld " destination ", 0(%[src]) \n\t"                                  \
+        : /*[dest] "=f"(destination)*/                                         \
         : [src] "r"(source_1)                                                  \
         : "memory");                                                           \
   })

@@ -81,29 +81,26 @@ static long lat_load_fp_single(long iterations) {
       40.0f, 41.0f, 42.0f, 43.0f, 44.0f, 45.0f, 46.0f, 47.0f,
       48.0f, 49.0f, 50.0f, 51.0f, 52.0f, 53.0f, 54.0f, 55.0f,
       56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
-  register float dest = 0.0f;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _flw_fp_single_(dest, &data[0]);  _flw_fp_single_(dest, &data[1]);
-    _flw_fp_single_(dest, &data[2]);  _flw_fp_single_(dest, &data[3]);
-    _flw_fp_single_(dest, &data[4]);  _flw_fp_single_(dest, &data[5]);
-    _flw_fp_single_(dest, &data[6]);  _flw_fp_single_(dest, &data[7]);
-    _flw_fp_single_(dest, &data[8]);  _flw_fp_single_(dest, &data[9]);
-    _flw_fp_single_(dest, &data[10]); _flw_fp_single_(dest, &data[11]);
-    _flw_fp_single_(dest, &data[12]); _flw_fp_single_(dest, &data[13]);
-    _flw_fp_single_(dest, &data[14]);
+    _flw_fp_single_("fa1", &data[0]);  _flw_fp_single_("fa1", &data[1]);
+    _flw_fp_single_("fa1", &data[2]);  _flw_fp_single_("fa1", &data[3]);
+    _flw_fp_single_("fa1", &data[4]);  _flw_fp_single_("fa1", &data[5]);
+    _flw_fp_single_("fa1", &data[6]);  _flw_fp_single_("fa1", &data[7]);
+    _flw_fp_single_("fa1", &data[8]);  _flw_fp_single_("fa1", &data[9]);
+    _flw_fp_single_("fa1", &data[10]); _flw_fp_single_("fa1", &data[11]);
+    _flw_fp_single_("fa1", &data[12]); _flw_fp_single_("fa1", &data[13]);
+    _flw_fp_single_("fa1", &data[14]);
 
-    _flw_fp_single_(dest, &data[0]);  _flw_fp_single_(dest, &data[1]);
-    _flw_fp_single_(dest, &data[2]);  _flw_fp_single_(dest, &data[3]);
-    _flw_fp_single_(dest, &data[4]);  _flw_fp_single_(dest, &data[5]);
-    _flw_fp_single_(dest, &data[6]);  _flw_fp_single_(dest, &data[7]);
-    _flw_fp_single_(dest, &data[8]);  _flw_fp_single_(dest, &data[9]);
-    _flw_fp_single_(dest, &data[10]); _flw_fp_single_(dest, &data[11]);
-    _flw_fp_single_(dest, &data[12]); _flw_fp_single_(dest, &data[13]);
-    _flw_fp_single_(dest, &data[14]);
+    _flw_fp_single_("fa1", &data[0]);  _flw_fp_single_("fa1", &data[1]);
+    _flw_fp_single_("fa1", &data[2]);  _flw_fp_single_("fa1", &data[3]);
+    _flw_fp_single_("fa1", &data[4]);  _flw_fp_single_("fa1", &data[5]);
+    _flw_fp_single_("fa1", &data[6]);  _flw_fp_single_("fa1", &data[7]);
+    _flw_fp_single_("fa1", &data[8]);  _flw_fp_single_("fa1", &data[9]);
+    _flw_fp_single_("fa1", &data[10]); _flw_fp_single_("fa1", &data[11]);
+    _flw_fp_single_("fa1", &data[12]); _flw_fp_single_("fa1", &data[13]);
+    _flw_fp_single_("fa1", &data[14]);
   }
-  volatile float sink = dest;
-  (void)sink;
   return 30;
 }
 
@@ -118,29 +115,26 @@ static long lat_load_fp_double(long iterations) {
       40.0, 41.0, 42.0, 43.0, 44.0, 45.0, 46.0, 47.0,
       48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0,
       56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
-  register double dest = 0.0;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _flw_fp_double_(dest, &data[0]);  _flw_fp_double_(dest, &data[1]);
-    _flw_fp_double_(dest, &data[2]);  _flw_fp_double_(dest, &data[3]);
-    _flw_fp_double_(dest, &data[4]);  _flw_fp_double_(dest, &data[5]);
-    _flw_fp_double_(dest, &data[6]);  _flw_fp_double_(dest, &data[7]);
-    _flw_fp_double_(dest, &data[8]);  _flw_fp_double_(dest, &data[9]);
-    _flw_fp_double_(dest, &data[10]); _flw_fp_double_(dest, &data[11]);
-    _flw_fp_double_(dest, &data[12]); _flw_fp_double_(dest, &data[13]);
-    _flw_fp_double_(dest, &data[14]);
+    _flw_fp_double_("fa1", &data[0]);  _flw_fp_double_("fa1", &data[1]);
+    _flw_fp_double_("fa1", &data[2]);  _flw_fp_double_("fa1", &data[3]);
+    _flw_fp_double_("fa1", &data[4]);  _flw_fp_double_("fa1", &data[5]);
+    _flw_fp_double_("fa1", &data[6]);  _flw_fp_double_("fa1", &data[7]);
+    _flw_fp_double_("fa1", &data[8]);  _flw_fp_double_("fa1", &data[9]);
+    _flw_fp_double_("fa1", &data[10]); _flw_fp_double_("fa1", &data[11]);
+    _flw_fp_double_("fa1", &data[12]); _flw_fp_double_("fa1", &data[13]);
+    _flw_fp_double_("fa1", &data[14]);
 
-    _flw_fp_double_(dest, &data[0]);  _flw_fp_double_(dest, &data[1]);
-    _flw_fp_double_(dest, &data[2]);  _flw_fp_double_(dest, &data[3]);
-    _flw_fp_double_(dest, &data[4]);  _flw_fp_double_(dest, &data[5]);
-    _flw_fp_double_(dest, &data[6]);  _flw_fp_double_(dest, &data[7]);
-    _flw_fp_double_(dest, &data[8]);  _flw_fp_double_(dest, &data[9]);
-    _flw_fp_double_(dest, &data[10]); _flw_fp_double_(dest, &data[11]);
-    _flw_fp_double_(dest, &data[12]); _flw_fp_double_(dest, &data[13]);
-    _flw_fp_double_(dest, &data[14]);
+    _flw_fp_double_("fa1", &data[0]);  _flw_fp_double_("fa1", &data[1]);
+    _flw_fp_double_("fa1", &data[2]);  _flw_fp_double_("fa1", &data[3]);
+    _flw_fp_double_("fa1", &data[4]);  _flw_fp_double_("fa1", &data[5]);
+    _flw_fp_double_("fa1", &data[6]);  _flw_fp_double_("fa1", &data[7]);
+    _flw_fp_double_("fa1", &data[8]);  _flw_fp_double_("fa1", &data[9]);
+    _flw_fp_double_("fa1", &data[10]); _flw_fp_double_("fa1", &data[11]);
+    _flw_fp_double_("fa1", &data[12]); _flw_fp_double_("fa1", &data[13]);
+    _flw_fp_double_("fa1", &data[14]);
   }
-  volatile double sink = dest;
-  (void)sink;
   return 30;
 }
 
@@ -155,29 +149,26 @@ static long lat_load_int32(long iterations) {
       41, 42, 43, 44, 45, 46, 47, 48,
       49, 50, 51, 52, 53, 54, 55, 56,
       57, 58, 59, 60, 61, 62, 63, 64};
-  register int32_t dest = 0;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _ld_4_bytes_(dest, &data[0]);  _ld_4_bytes_(dest, &data[1]);
-    _ld_4_bytes_(dest, &data[2]);  _ld_4_bytes_(dest, &data[3]);
-    _ld_4_bytes_(dest, &data[4]);  _ld_4_bytes_(dest, &data[5]);
-    _ld_4_bytes_(dest, &data[6]);  _ld_4_bytes_(dest, &data[7]);
-    _ld_4_bytes_(dest, &data[8]);  _ld_4_bytes_(dest, &data[9]);
-    _ld_4_bytes_(dest, &data[10]); _ld_4_bytes_(dest, &data[11]);
-    _ld_4_bytes_(dest, &data[12]); _ld_4_bytes_(dest, &data[13]);
-    _ld_4_bytes_(dest, &data[14]);
+    _ld_4_bytes_("a1", &data[0]);  _ld_4_bytes_("a1", &data[1]);
+    _ld_4_bytes_("a1", &data[2]);  _ld_4_bytes_("a1", &data[3]);
+    _ld_4_bytes_("a1", &data[4]);  _ld_4_bytes_("a1", &data[5]);
+    _ld_4_bytes_("a1", &data[6]);  _ld_4_bytes_("a1", &data[7]);
+    _ld_4_bytes_("a1", &data[8]);  _ld_4_bytes_("a1", &data[9]);
+    _ld_4_bytes_("a1", &data[10]); _ld_4_bytes_("a1", &data[11]);
+    _ld_4_bytes_("a1", &data[12]); _ld_4_bytes_("a1", &data[13]);
+    _ld_4_bytes_("a1", &data[14]);
 
-    _ld_4_bytes_(dest, &data[0]);  _ld_4_bytes_(dest, &data[1]);
-    _ld_4_bytes_(dest, &data[2]);  _ld_4_bytes_(dest, &data[3]);
-    _ld_4_bytes_(dest, &data[4]);  _ld_4_bytes_(dest, &data[5]);
-    _ld_4_bytes_(dest, &data[6]);  _ld_4_bytes_(dest, &data[7]);
-    _ld_4_bytes_(dest, &data[8]);  _ld_4_bytes_(dest, &data[9]);
-    _ld_4_bytes_(dest, &data[10]); _ld_4_bytes_(dest, &data[11]);
-    _ld_4_bytes_(dest, &data[12]); _ld_4_bytes_(dest, &data[13]);
-    _ld_4_bytes_(dest, &data[14]);
+    _ld_4_bytes_("a1", &data[0]);  _ld_4_bytes_("a1", &data[1]);
+    _ld_4_bytes_("a1", &data[2]);  _ld_4_bytes_("a1", &data[3]);
+    _ld_4_bytes_("a1", &data[4]);  _ld_4_bytes_("a1", &data[5]);
+    _ld_4_bytes_("a1", &data[6]);  _ld_4_bytes_("a1", &data[7]);
+    _ld_4_bytes_("a1", &data[8]);  _ld_4_bytes_("a1", &data[9]);
+    _ld_4_bytes_("a1", &data[10]); _ld_4_bytes_("a1", &data[11]);
+    _ld_4_bytes_("a1", &data[12]); _ld_4_bytes_("a1", &data[13]);
+    _ld_4_bytes_("a1", &data[14]);
   }
-  volatile int32_t sink = dest;
-  (void)sink;
   return 30;
 }
 
@@ -192,29 +183,26 @@ static long lat_load_int64(long iterations) {
       41, 42, 43, 44, 45, 46, 47, 48,
       49, 50, 51, 52, 53, 54, 55, 56,
       57, 58, 59, 60, 61, 62, 63, 64};
-  register int64_t dest = 0;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _ld_8_bytes_(dest, &data[0]);  _ld_8_bytes_(dest, &data[1]);
-    _ld_8_bytes_(dest, &data[2]);  _ld_8_bytes_(dest, &data[3]);
-    _ld_8_bytes_(dest, &data[4]);  _ld_8_bytes_(dest, &data[5]);
-    _ld_8_bytes_(dest, &data[6]);  _ld_8_bytes_(dest, &data[7]);
-    _ld_8_bytes_(dest, &data[8]);  _ld_8_bytes_(dest, &data[9]);
-    _ld_8_bytes_(dest, &data[10]); _ld_8_bytes_(dest, &data[11]);
-    _ld_8_bytes_(dest, &data[12]); _ld_8_bytes_(dest, &data[13]);
-    _ld_8_bytes_(dest, &data[14]);
+    _ld_8_bytes_("a1", &data[0]);  _ld_8_bytes_("a1", &data[1]);
+    _ld_8_bytes_("a1", &data[2]);  _ld_8_bytes_("a1", &data[3]);
+    _ld_8_bytes_("a1", &data[4]);  _ld_8_bytes_("a1", &data[5]);
+    _ld_8_bytes_("a1", &data[6]);  _ld_8_bytes_("a1", &data[7]);
+    _ld_8_bytes_("a1", &data[8]);  _ld_8_bytes_("a1", &data[9]);
+    _ld_8_bytes_("a1", &data[10]); _ld_8_bytes_("a1", &data[11]);
+    _ld_8_bytes_("a1", &data[12]); _ld_8_bytes_("a1", &data[13]);
+    _ld_8_bytes_("a1", &data[14]);
 
-    _ld_8_bytes_(dest, &data[0]);  _ld_8_bytes_(dest, &data[1]);
-    _ld_8_bytes_(dest, &data[2]);  _ld_8_bytes_(dest, &data[3]);
-    _ld_8_bytes_(dest, &data[4]);  _ld_8_bytes_(dest, &data[5]);
-    _ld_8_bytes_(dest, &data[6]);  _ld_8_bytes_(dest, &data[7]);
-    _ld_8_bytes_(dest, &data[8]);  _ld_8_bytes_(dest, &data[9]);
-    _ld_8_bytes_(dest, &data[10]); _ld_8_bytes_(dest, &data[11]);
-    _ld_8_bytes_(dest, &data[12]); _ld_8_bytes_(dest, &data[13]);
-    _ld_8_bytes_(dest, &data[14]);
+    _ld_8_bytes_("a1", &data[0]);  _ld_8_bytes_("a1", &data[1]);
+    _ld_8_bytes_("a1", &data[2]);  _ld_8_bytes_("a1", &data[3]);
+    _ld_8_bytes_("a1", &data[4]);  _ld_8_bytes_("a1", &data[5]);
+    _ld_8_bytes_("a1", &data[6]);  _ld_8_bytes_("a1", &data[7]);
+    _ld_8_bytes_("a1", &data[8]);  _ld_8_bytes_("a1", &data[9]);
+    _ld_8_bytes_("a1", &data[10]); _ld_8_bytes_("a1", &data[11]);
+    _ld_8_bytes_("a1", &data[12]); _ld_8_bytes_("a1", &data[13]);
+    _ld_8_bytes_("a1", &data[14]);
   }
-  volatile int64_t sink = dest;
-  (void)sink;
   return 30;
 }
 
@@ -281,15 +269,15 @@ static long lat_load_vector_e32(long iterations, data_t *C) {
   (void)vl;
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e32_("v1",  (float *)address1,  vl);
-    _RVV_vle_e32_("v1",  (float *)address2,  vl);
-    _RVV_vle_e32_("v1",  (float *)address3,  vl);
-    _RVV_vle_e32_("v1",  (float *)address4,  vl);
-    _RVV_vle_e32_("v1",  (float *)address5,  vl);
-    _RVV_vle_e32_("v1",  (float *)address6,  vl);
-    _RVV_vle_e32_("v1",  (float *)address7,  vl);
-    _RVV_vle_e32_("v1",  (float *)address8,  vl);
-    _RVV_vle_e32_("v1",  (float *)address9,  vl);
+    _RVV_vle_e32_("v1", (float *)address1,  vl);
+    _RVV_vle_e32_("v1", (float *)address2,  vl);
+    _RVV_vle_e32_("v1", (float *)address3,  vl);
+    _RVV_vle_e32_("v1", (float *)address4,  vl);
+    _RVV_vle_e32_("v1", (float *)address5,  vl);
+    _RVV_vle_e32_("v1", (float *)address6,  vl);
+    _RVV_vle_e32_("v1", (float *)address7,  vl);
+    _RVV_vle_e32_("v1", (float *)address8,  vl);
+    _RVV_vle_e32_("v1", (float *)address9,  vl);
     _RVV_vle_e32_("v1", (float *)address10, vl);
     _RVV_vle_e32_("v1", (float *)address11, vl);
     _RVV_vle_e32_("v1", (float *)address12, vl);
@@ -297,15 +285,15 @@ static long lat_load_vector_e32(long iterations, data_t *C) {
     _RVV_vle_e32_("v1", (float *)address14, vl);
     _RVV_vle_e32_("v1", (float *)address15, vl);
 
-    _RVV_vle_e32_("v1",  (float *)address1,  vl);
-    _RVV_vle_e32_("v1",  (float *)address2,  vl);
-    _RVV_vle_e32_("v1",  (float *)address3,  vl);
-    _RVV_vle_e32_("v1",  (float *)address4,  vl);
-    _RVV_vle_e32_("v1",  (float *)address5,  vl);
-    _RVV_vle_e32_("v1",  (float *)address6,  vl);
-    _RVV_vle_e32_("v1",  (float *)address7,  vl);
-    _RVV_vle_e32_("v1",  (float *)address8,  vl);
-    _RVV_vle_e32_("v1",  (float *)address9,  vl);
+    _RVV_vle_e32_("v1", (float *)address1,  vl);
+    _RVV_vle_e32_("v1", (float *)address2,  vl);
+    _RVV_vle_e32_("v1", (float *)address3,  vl);
+    _RVV_vle_e32_("v1", (float *)address4,  vl);
+    _RVV_vle_e32_("v1", (float *)address5,  vl);
+    _RVV_vle_e32_("v1", (float *)address6,  vl);
+    _RVV_vle_e32_("v1", (float *)address7,  vl);
+    _RVV_vle_e32_("v1", (float *)address8,  vl);
+    _RVV_vle_e32_("v1", (float *)address9,  vl);
     _RVV_vle_e32_("v1", (float *)address10, vl);
     _RVV_vle_e32_("v1", (float *)address11, vl);
     _RVV_vle_e32_("v1", (float *)address12, vl);

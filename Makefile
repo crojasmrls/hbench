@@ -206,7 +206,7 @@ build_dir = $(src_dir)/build
 
 # ---------------------- MOVE_I_TO_V --------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vmv_vi-sew32  \
 	lat-vmv_vi-sew32   \
 	peak-vmv_vi-sew64  \
@@ -282,6 +282,13 @@ bmarks +=       \
 	lat-load-scalar-int32   \
 	peak-load-scalar-int64  \
 	lat-load-scalar-int64   \
+# ------------ Vector Load from Memory (vle32, vle64) ---------------
+#SIMDUNITSTRIDELOADOP
+#bmarks +=	\
+	peak-load-vector-e32  \
+	lat-load-vector-e32   \
+	peak-load-vector-e64  \
+	lat-load-vector-e64   \
 
 # *************************** vfsqrt ********************************
 # -------- Vector Floating-Point Square Root ------------------------
@@ -512,19 +519,6 @@ bmarks +=       \
 	peak-vfslide1down_vf-vector-fp64 \
 	lat-vfslide1down_vf-vector-fp64  \
 
-# *******************************************************************
-# ********** forcing explicit vector destination registers **********
-# *******************************************************************
-
-# ************************ load-vector ******************************
-# ------------ Vector Load from Memory (vle32, vle64) ---------------
-#SIMDUNITSTRIDELOADOP
-#bmarks +=	\
-	peak-load-vector-e32  \
-	lat-load-vector-e32   \
-	peak-load-vector-e64  \
-	lat-load-vector-e64   \
-
 # **************************** vmsne.vv *****************************
 # ---------- Vector Mask Set Not Equal (vector–vector) --------------
 #SIMDCMPOP
@@ -546,7 +540,7 @@ bmarks +=       \
 # *************************** vmor.mm *******************************
 # -------------------- Vector Mask OR (mask–mask) -------------------
 #SIMDALUOP
-#bmarks += \
+bmarks += \
 	peak-vmor_mm-mask-sew32 \
 	lat-vmor_mm-mask-sew32  \
 	peak-vmor_mm-mask-sew64 \

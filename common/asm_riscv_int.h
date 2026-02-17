@@ -505,8 +505,8 @@
 #define _ld_8_bytes_(destination, source_1)                                    \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "ld %[dest], 0(%[src1]) \n\t"                                          \
-        : [dest] "+r"(destination)                          /* output     */   \
+        "ld " destination ", 0(%[src1]) \n\t"                                  \
+        : /*[dest] "+r"(destination)*/                                         \
         : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
         :);                                                 /* clobbered  */   \
   })
@@ -515,8 +515,8 @@
 #define _ld_4_bytes_(destination, source_1)                                    \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "lw %[dest], 0(%[src1]) \n\t"                                          \
-        : [dest] "+r"(destination)                          /* output     */   \
+        "lw " destination ", 0(%[src1]) \n\t"                                  \
+        : /*[dest] "+r"(destination)*/                                         \
         : [src1] "r"(source_1)                                /* input     */  \
         :);                                                 /* clobbered  */   \
   })

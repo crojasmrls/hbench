@@ -82,58 +82,25 @@ static long peak_load_fp_single(long iterations) {
       48.0f, 49.0f, 50.0f, 51.0f, 52.0f, 53.0f, 54.0f, 55.0f,
       56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
 
-  register float dest1  = 654;
-  register float dest2  = 456;
-  register float dest3  = 123;
-  register float dest4  = 852;
-  register float dest5  = 478;
-  register float dest6  = 196;
-  register float dest7  = 798;
-  register float dest8  = 4156;
-  register float dest9  = 1223;
-  register float dest10 = 789;
-  register float dest11 = 457;
-  register float dest12 = 7893;
-  register float dest13 = 55651;
-  register float dest14 = 784893;
-  register float dest15 = 789365;
-
   for (long iter = 0; iter < iterations; ++iter) {
-    _flw_fp_single_(dest1,  &data[0]);   _flw_fp_single_(dest2,  &data[1]);
-    _flw_fp_single_(dest3,  &data[2]);   _flw_fp_single_(dest4,  &data[3]);
-    _flw_fp_single_(dest5,  &data[4]);   _flw_fp_single_(dest6,  &data[5]);
-    _flw_fp_single_(dest7,  &data[6]);   _flw_fp_single_(dest8,  &data[7]);
-    _flw_fp_single_(dest9,  &data[8]);   _flw_fp_single_(dest10, &data[9]);
-    _flw_fp_single_(dest11, &data[10]);  _flw_fp_single_(dest12, &data[11]);
-    _flw_fp_single_(dest13, &data[12]);  _flw_fp_single_(dest14, &data[13]);
-    _flw_fp_single_(dest15, &data[14]);
+    _flw_fp_single_("fa1", &data[0]);  _flw_fp_single_("fa2", &data[1]);
+    _flw_fp_single_("fa3", &data[2]);  _flw_fp_single_("fa4", &data[3]);
+    _flw_fp_single_("fa5", &data[4]);  _flw_fp_single_("fa6", &data[5]);
+    _flw_fp_single_("fa7", &data[6]);  _flw_fp_single_("ft0", &data[7]);
+    _flw_fp_single_("ft1", &data[8]);  _flw_fp_single_("ft2", &data[9]);
+    _flw_fp_single_("ft3", &data[10]); _flw_fp_single_("ft4", &data[11]);
+    _flw_fp_single_("ft5", &data[12]); _flw_fp_single_("ft6", &data[13]);
+    _flw_fp_single_("fa0", &data[14]);
 
-    _flw_fp_single_(dest1,  &data[0]);   _flw_fp_single_(dest2,  &data[1]);
-    _flw_fp_single_(dest3,  &data[2]);   _flw_fp_single_(dest4,  &data[3]);
-    _flw_fp_single_(dest5,  &data[4]);   _flw_fp_single_(dest6,  &data[5]);
-    _flw_fp_single_(dest7,  &data[6]);   _flw_fp_single_(dest8,  &data[7]);
-    _flw_fp_single_(dest9,  &data[8]);   _flw_fp_single_(dest10, &data[9]);
-    _flw_fp_single_(dest11, &data[10]);  _flw_fp_single_(dest12, &data[11]);
-    _flw_fp_single_(dest13, &data[12]);  _flw_fp_single_(dest14, &data[13]);
-    _flw_fp_single_(dest15, &data[14]);
+    _flw_fp_single_("fa1", &data[0]);  _flw_fp_single_("fa2", &data[1]);
+    _flw_fp_single_("fa3", &data[2]);  _flw_fp_single_("fa4", &data[3]);
+    _flw_fp_single_("fa5", &data[4]);  _flw_fp_single_("fa6", &data[5]);
+    _flw_fp_single_("fa7", &data[6]);  _flw_fp_single_("ft0", &data[7]);
+    _flw_fp_single_("ft1", &data[8]);  _flw_fp_single_("ft2", &data[9]);
+    _flw_fp_single_("ft3", &data[10]); _flw_fp_single_("ft4", &data[11]);
+    _flw_fp_single_("ft5", &data[12]); _flw_fp_single_("ft6", &data[13]);
+    _flw_fp_single_("fa0", &data[14]);
   }
-  volatile float sink = 0.0f;
-  sink += dest1;
-  sink += dest2;
-  sink += dest3;
-  sink += dest4;
-  sink += dest5;
-  sink += dest6;
-  sink += dest7;
-  sink += dest8;
-  sink += dest9;
-  sink += dest10;
-  sink += dest11;
-  sink += dest12;
-  sink += dest13;
-  sink += dest14;
-  sink += dest15;
-  (void)sink;
   return 30;
 }
 
@@ -149,58 +116,25 @@ static long peak_load_fp_double(long iterations) {
       48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0,
       56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
 
-  register double dest1  = 654;
-  register double dest2  = 456;
-  register double dest3  = 123;
-  register double dest4  = 852;
-  register double dest5  = 478;
-  register double dest6  = 196;
-  register double dest7  = 798;
-  register double dest8  = 4156;
-  register double dest9  = 1223;
-  register double dest10 = 789;
-  register double dest11 = 457;
-  register double dest12 = 7893;
-  register double dest13 = 55651;
-  register double dest14 = 784893;
-  register double dest15 = 789365;
-
   for (long iter = 0; iter < iterations; ++iter) {
-    _flw_fp_double_(dest1,  &data[0]);   _flw_fp_double_(dest2,  &data[1]);
-    _flw_fp_double_(dest3,  &data[2]);   _flw_fp_double_(dest4,  &data[3]);
-    _flw_fp_double_(dest5,  &data[4]);   _flw_fp_double_(dest6,  &data[5]);
-    _flw_fp_double_(dest7,  &data[6]);   _flw_fp_double_(dest8,  &data[7]);
-    _flw_fp_double_(dest9,  &data[8]);   _flw_fp_double_(dest10, &data[9]);
-    _flw_fp_double_(dest11, &data[10]);  _flw_fp_double_(dest12, &data[11]);
-    _flw_fp_double_(dest13, &data[12]);  _flw_fp_double_(dest14, &data[13]);
-    _flw_fp_double_(dest15, &data[14]);
+    _flw_fp_double_("fa1", &data[0]);  _flw_fp_double_("fa2", &data[1]);
+    _flw_fp_double_("fa3", &data[2]);  _flw_fp_double_("fa4", &data[3]);
+    _flw_fp_double_("fa5", &data[4]);  _flw_fp_double_("fa6", &data[5]);
+    _flw_fp_double_("fa7", &data[6]);  _flw_fp_double_("ft0", &data[7]);
+    _flw_fp_double_("ft1", &data[8]);  _flw_fp_double_("ft2", &data[9]);
+    _flw_fp_double_("ft3", &data[10]); _flw_fp_double_("ft4", &data[11]);
+    _flw_fp_double_("ft5", &data[12]); _flw_fp_double_("ft6", &data[13]);
+    _flw_fp_double_("fa0", &data[14]);
 
-    _flw_fp_double_(dest1,  &data[0]);   _flw_fp_double_(dest2,  &data[1]);
-    _flw_fp_double_(dest3,  &data[2]);   _flw_fp_double_(dest4,  &data[3]);
-    _flw_fp_double_(dest5,  &data[4]);   _flw_fp_double_(dest6,  &data[5]);
-    _flw_fp_double_(dest7,  &data[6]);   _flw_fp_double_(dest8,  &data[7]);
-    _flw_fp_double_(dest9,  &data[8]);   _flw_fp_double_(dest10, &data[9]);
-    _flw_fp_double_(dest11, &data[10]);  _flw_fp_double_(dest12, &data[11]);
-    _flw_fp_double_(dest13, &data[12]);  _flw_fp_double_(dest14, &data[13]);
-    _flw_fp_double_(dest15, &data[14]);
+    _flw_fp_double_("fa1", &data[0]);  _flw_fp_double_("fa2", &data[1]);
+    _flw_fp_double_("fa3", &data[2]);  _flw_fp_double_("fa4", &data[3]);
+    _flw_fp_double_("fa5", &data[4]);  _flw_fp_double_("fa6", &data[5]);
+    _flw_fp_double_("fa7", &data[6]);  _flw_fp_double_("ft0", &data[7]);
+    _flw_fp_double_("ft1", &data[8]);  _flw_fp_double_("ft2", &data[9]);
+    _flw_fp_double_("ft3", &data[10]); _flw_fp_double_("ft4", &data[11]);
+    _flw_fp_double_("ft5", &data[12]); _flw_fp_double_("ft6", &data[13]);
+    _flw_fp_double_("fa0", &data[14]);
   }
-  volatile double sink = 0.0;
-  sink += dest1;
-  sink += dest2;
-  sink += dest3;
-  sink += dest4;
-  sink += dest5;
-  sink += dest6;
-  sink += dest7;
-  sink += dest8;
-  sink += dest9;
-  sink += dest10;
-  sink += dest11;
-  sink += dest12;
-  sink += dest13;
-  sink += dest14;
-  sink += dest15;
-  (void)sink;
   return 30;
 }
 
@@ -216,45 +150,25 @@ static long peak_load_int32(long iterations) {
       49, 50, 51, 52, 53, 54, 55, 56,
       57, 58, 59, 60, 61, 62, 63, 64};
 
-  register int32_t dest1  = 0x7FFFFFFF;
-  register int32_t dest2  = 0x70000000;
-  register int32_t dest3  = 0x55555555;
-  register int32_t dest4  = 0x33333333;
-  register int32_t dest5  = 0x12345678;
-  register int32_t dest6  = 0x23456789;
-  register int32_t dest7  = 0x0F0F0F0F;
-  register int32_t dest8  = 0x1F1F1F1F;
-  register int32_t dest9  = 0x3B9ACA00;
-  register int32_t dest10 = 0x075BCD15;
-  register int32_t dest11 = 0x08000000;
-  register int32_t dest12 = 0x00ABCDEF;
-  register int32_t dest13 = 0x2AAAAAAA;
-  register int32_t dest14 = 0x40000000;
-  register int32_t dest15 = 0x00000001;
-
   for (long iter = 0; iter < iterations; ++iter) {
-    _ld_4_bytes_(dest1,  &data[0]);   _ld_4_bytes_(dest2,  &data[1]);
-    _ld_4_bytes_(dest3,  &data[2]);   _ld_4_bytes_(dest4,  &data[3]);
-    _ld_4_bytes_(dest5,  &data[4]);   _ld_4_bytes_(dest6,  &data[5]);
-    _ld_4_bytes_(dest7,  &data[6]);   _ld_4_bytes_(dest8,  &data[7]);
-    _ld_4_bytes_(dest9,  &data[8]);   _ld_4_bytes_(dest10, &data[9]);
-    _ld_4_bytes_(dest11, &data[10]);  _ld_4_bytes_(dest12, &data[11]);
-    _ld_4_bytes_(dest13, &data[12]);  _ld_4_bytes_(dest14, &data[13]);
-    _ld_4_bytes_(dest15, &data[14]);
+    _ld_4_bytes_("a1", &data[0]);  _ld_4_bytes_("a2", &data[1]);
+    _ld_4_bytes_("a3", &data[2]);  _ld_4_bytes_("a4", &data[3]);
+    _ld_4_bytes_("a5", &data[4]);  _ld_4_bytes_("a6", &data[5]);
+    _ld_4_bytes_("a7", &data[6]);  _ld_4_bytes_("t0", &data[7]);
+    _ld_4_bytes_("t1", &data[8]);  _ld_4_bytes_("t2", &data[9]);
+    _ld_4_bytes_("t3", &data[10]); _ld_4_bytes_("t4", &data[11]);
+    _ld_4_bytes_("t5", &data[12]); _ld_4_bytes_("t6", &data[13]);
+    _ld_4_bytes_("a0", &data[14]);
 
-    _ld_4_bytes_(dest1,  &data[0]);   _ld_4_bytes_(dest2,  &data[1]);
-    _ld_4_bytes_(dest3,  &data[2]);   _ld_4_bytes_(dest4,  &data[3]);
-    _ld_4_bytes_(dest5,  &data[4]);   _ld_4_bytes_(dest6,  &data[5]);
-    _ld_4_bytes_(dest7,  &data[6]);   _ld_4_bytes_(dest8,  &data[7]);
-    _ld_4_bytes_(dest9,  &data[8]);   _ld_4_bytes_(dest10, &data[9]);
-    _ld_4_bytes_(dest11, &data[10]);  _ld_4_bytes_(dest12, &data[11]);
-    _ld_4_bytes_(dest13, &data[12]);  _ld_4_bytes_(dest14, &data[13]);
-    _ld_4_bytes_(dest15, &data[14]);
+    _ld_4_bytes_("a1", &data[0]);  _ld_4_bytes_("a2", &data[1]);
+    _ld_4_bytes_("a3", &data[2]);  _ld_4_bytes_("a4", &data[3]);
+    _ld_4_bytes_("a5", &data[4]);  _ld_4_bytes_("a6", &data[5]);
+    _ld_4_bytes_("a7", &data[6]);  _ld_4_bytes_("t0", &data[7]);
+    _ld_4_bytes_("t1", &data[8]);  _ld_4_bytes_("t2", &data[9]);
+    _ld_4_bytes_("t3", &data[10]); _ld_4_bytes_("t4", &data[11]);
+    _ld_4_bytes_("t5", &data[12]); _ld_4_bytes_("t6", &data[13]);
+    _ld_4_bytes_("a0", &data[14]);
   }
-  volatile int32_t sink = dest1 + dest2 + dest3 + dest4 + dest5 +
-                          dest6 + dest7 + dest8 + dest9 + dest10 +
-                          dest11 + dest12 + dest13 + dest14 + dest15;
-  (void)sink;
   return 30;
 }
 
@@ -270,45 +184,25 @@ static long peak_load_int64(long iterations) {
       49, 50, 51, 52, 53, 54, 55, 56,
       57, 58, 59, 60, 61, 62, 63, 64};
 
-  register int64_t dest1  = 0x7FFFFFFFFFFFFFFFLL;
-  register int64_t dest2  = 0x7000000000000000LL;
-  register int64_t dest3  = 0x5555555555555555LL;
-  register int64_t dest4  = 0x3333333333333333LL;
-  register int64_t dest5  = 0x123456789ABCDEF0LL;
-  register int64_t dest6  = 0x23456789ABCDEF01LL;
-  register int64_t dest7  = 0x00FF00FF00FF00FFLL;
-  register int64_t dest8  = 0x0F0F0F0F0F0F0F0FLL;
-  register int64_t dest9  = 0x3B9ACA0000000000LL;
-  register int64_t dest10 = 0x075BCD1500000000LL;
-  register int64_t dest11 = 0x0800000000000000LL;
-  register int64_t dest12 = 0x00000000ABCDEF01LL;
-  register int64_t dest13 = 0x2AAAAAAAAAAAAAAALL;
-  register int64_t dest14 = 0x4000000000000000LL;
-  register int64_t dest15 = 0x0000000000000001LL;
-
   for (long iter = 0; iter < iterations; ++iter) {
-    _ld_8_bytes_(dest1,  &data[0]);   _ld_8_bytes_(dest2,  &data[1]);
-    _ld_8_bytes_(dest3,  &data[2]);   _ld_8_bytes_(dest4,  &data[3]);
-    _ld_8_bytes_(dest5,  &data[4]);   _ld_8_bytes_(dest6,  &data[5]);
-    _ld_8_bytes_(dest7,  &data[6]);   _ld_8_bytes_(dest8,  &data[7]);
-    _ld_8_bytes_(dest9,  &data[8]);   _ld_8_bytes_(dest10, &data[9]);
-    _ld_8_bytes_(dest11, &data[10]);  _ld_8_bytes_(dest12, &data[11]);
-    _ld_8_bytes_(dest13, &data[12]);  _ld_8_bytes_(dest14, &data[13]);
-    _ld_8_bytes_(dest15, &data[14]);
+    _ld_8_bytes_("a1", &data[0]);  _ld_8_bytes_("a2", &data[1]);
+    _ld_8_bytes_("a3", &data[2]);  _ld_8_bytes_("a4", &data[3]);
+    _ld_8_bytes_("a5", &data[4]);  _ld_8_bytes_("a6", &data[5]);
+    _ld_8_bytes_("a7", &data[6]);  _ld_8_bytes_("t0", &data[7]);
+    _ld_8_bytes_("t1", &data[8]);  _ld_8_bytes_("t2", &data[9]);
+    _ld_8_bytes_("t3", &data[10]); _ld_8_bytes_("t4", &data[11]);
+    _ld_8_bytes_("t5", &data[12]); _ld_8_bytes_("t6", &data[13]);
+    _ld_8_bytes_("a0", &data[14]);
 
-    _ld_8_bytes_(dest1,  &data[0]);   _ld_8_bytes_(dest2,  &data[1]);
-    _ld_8_bytes_(dest3,  &data[2]);   _ld_8_bytes_(dest4,  &data[3]);
-    _ld_8_bytes_(dest5,  &data[4]);   _ld_8_bytes_(dest6,  &data[5]);
-    _ld_8_bytes_(dest7,  &data[6]);   _ld_8_bytes_(dest8,  &data[7]);
-    _ld_8_bytes_(dest9,  &data[8]);   _ld_8_bytes_(dest10, &data[9]);
-    _ld_8_bytes_(dest11, &data[10]);  _ld_8_bytes_(dest12, &data[11]);
-    _ld_8_bytes_(dest13, &data[12]);  _ld_8_bytes_(dest14, &data[13]);
-    _ld_8_bytes_(dest15, &data[14]);
+    _ld_8_bytes_("a1", &data[0]);  _ld_8_bytes_("a2", &data[1]);
+    _ld_8_bytes_("a3", &data[2]);  _ld_8_bytes_("a4", &data[3]);
+    _ld_8_bytes_("a5", &data[4]);  _ld_8_bytes_("a6", &data[5]);
+    _ld_8_bytes_("a7", &data[6]);  _ld_8_bytes_("t0", &data[7]);
+    _ld_8_bytes_("t1", &data[8]);  _ld_8_bytes_("t2", &data[9]);
+    _ld_8_bytes_("t3", &data[10]); _ld_8_bytes_("t4", &data[11]);
+    _ld_8_bytes_("t5", &data[12]); _ld_8_bytes_("t6", &data[13]);
+    _ld_8_bytes_("a0", &data[14]);
   }
-  volatile int64_t sink = dest1 + dest2 + dest3 + dest4 + dest5 +
-                          dest6 + dest7 + dest8 + dest9 + dest10 +
-                          dest11 + dest12 + dest13 + dest14 + dest15;
-  (void)sink;
   return 30;
 }
 

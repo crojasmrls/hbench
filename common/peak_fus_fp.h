@@ -1084,59 +1084,25 @@ static long peak_flw_single(long iterations) {
       48.0f, 49.0f, 50.0f, 51.0f, 52.0f, 53.0f, 54.0f, 55.0f,
       56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
 
-  register float dest1  = 654;
-  register float dest2  = 456;
-  register float dest3  = 123;
-  register float dest4  = 852;
-  register float dest5  = 478;
-  register float dest6  = 196;
-  register float dest7  = 798;
-  register float dest8  = 4156;
-  register float dest9  = 1223;
-  register float dest10 = 789;
-  register float dest11 = 457;
-  register float dest12 = 7893;
-  register float dest13 = 55651;
-  register float dest14 = 784893;
-  register float dest15 = 789365;
-
   for (long iter = 0; iter < iterations; ++iter) {
-    _flw_fp_single_(dest1,  &data[0]);  _flw_fp_single_(dest2,  &data[1]);
-    _flw_fp_single_(dest3,  &data[2]);  _flw_fp_single_(dest4,  &data[3]);
-    _flw_fp_single_(dest5,  &data[4]);  _flw_fp_single_(dest6,  &data[5]);
-    _flw_fp_single_(dest7,  &data[6]);  _flw_fp_single_(dest8,  &data[7]);
-    _flw_fp_single_(dest9,  &data[8]);  _flw_fp_single_(dest10, &data[9]);
-    _flw_fp_single_(dest11, &data[10]); _flw_fp_single_(dest12, &data[11]);
-    _flw_fp_single_(dest13, &data[12]); _flw_fp_single_(dest14, &data[13]);
-    _flw_fp_single_(dest15, &data[14]);
+    _flw_fp_single_("fa1", &data[0]);  _flw_fp_single_("fa2", &data[1]);
+    _flw_fp_single_("fa3", &data[2]);  _flw_fp_single_("fa4", &data[3]);
+    _flw_fp_single_("fa5", &data[4]);  _flw_fp_single_("fa6", &data[5]);
+    _flw_fp_single_("fa7", &data[6]);  _flw_fp_single_("ft0", &data[7]);
+    _flw_fp_single_("ft1", &data[8]);  _flw_fp_single_("ft2", &data[9]);
+    _flw_fp_single_("ft3", &data[10]); _flw_fp_single_("ft4", &data[11]);
+    _flw_fp_single_("ft5", &data[12]); _flw_fp_single_("ft6", &data[13]);
+    _flw_fp_single_("fa0", &data[14]);
 
-    _flw_fp_single_(dest1,  &data[0]);  _flw_fp_single_(dest2,  &data[1]);
-    _flw_fp_single_(dest3,  &data[2]);  _flw_fp_single_(dest4,  &data[3]);
-    _flw_fp_single_(dest5,  &data[4]);  _flw_fp_single_(dest6,  &data[5]);
-    _flw_fp_single_(dest7,  &data[6]);  _flw_fp_single_(dest8,  &data[7]);
-    _flw_fp_single_(dest9,  &data[8]);  _flw_fp_single_(dest10, &data[9]);
-    _flw_fp_single_(dest11, &data[10]); _flw_fp_single_(dest12, &data[11]);
-    _flw_fp_single_(dest13, &data[12]); _flw_fp_single_(dest14, &data[13]);
-    _flw_fp_single_(dest15, &data[14]);
+    _flw_fp_single_("fa1", &data[0]);  _flw_fp_single_("fa2", &data[1]);
+    _flw_fp_single_("fa3", &data[2]);  _flw_fp_single_("fa4", &data[3]);
+    _flw_fp_single_("fa5", &data[4]);  _flw_fp_single_("fa6", &data[5]);
+    _flw_fp_single_("fa7", &data[6]);  _flw_fp_single_("ft0", &data[7]);
+    _flw_fp_single_("ft1", &data[8]);  _flw_fp_single_("ft2", &data[9]);
+    _flw_fp_single_("ft3", &data[10]); _flw_fp_single_("ft4", &data[11]);
+    _flw_fp_single_("ft5", &data[12]); _flw_fp_single_("ft6", &data[13]);
+    _flw_fp_single_("fa0", &data[14]);
   }
-
-  volatile float sink = 0.0f;
-  sink += dest1;
-  sink += dest2;
-  sink += dest3;
-  sink += dest4;
-  sink += dest5;
-  sink += dest6;
-  sink += dest7;
-  sink += dest8;
-  sink += dest9;
-  sink += dest10;
-  sink += dest11;
-  sink += dest12;
-  sink += dest13;
-  sink += dest14;
-  sink += dest15;
-  (void)sink;
   return 30;
 }
 
@@ -1152,59 +1118,25 @@ static long peak_flw_double(long iterations) {
       48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0,
       56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
 
-  register double dest1  = 654;
-  register double dest2  = 456;
-  register double dest3  = 123;
-  register double dest4  = 852;
-  register double dest5  = 478;
-  register double dest6  = 196;
-  register double dest7  = 798;
-  register double dest8  = 4156;
-  register double dest9  = 1223;
-  register double dest10 = 789;
-  register double dest11 = 457;
-  register double dest12 = 7893;
-  register double dest13 = 55651;
-  register double dest14 = 784893;
-  register double dest15 = 789365;
-
   for (long iter = 0; iter < iterations; ++iter) {
-    _flw_fp_double_(dest1,  &data[0]);  _flw_fp_double_(dest2,  &data[1]);
-    _flw_fp_double_(dest3,  &data[2]);  _flw_fp_double_(dest4,  &data[3]);
-    _flw_fp_double_(dest5,  &data[4]);  _flw_fp_double_(dest6,  &data[5]);
-    _flw_fp_double_(dest7,  &data[6]);  _flw_fp_double_(dest8,  &data[7]);
-    _flw_fp_double_(dest9,  &data[8]);  _flw_fp_double_(dest10, &data[9]);
-    _flw_fp_double_(dest11, &data[10]); _flw_fp_double_(dest12, &data[11]);
-    _flw_fp_double_(dest13, &data[12]); _flw_fp_double_(dest14, &data[13]);
-    _flw_fp_double_(dest15, &data[14]);
+    _flw_fp_double_("fa1", &data[0]);  _flw_fp_double_("fa2", &data[1]);
+    _flw_fp_double_("fa3", &data[2]);  _flw_fp_double_("fa4", &data[3]);
+    _flw_fp_double_("fa5", &data[4]);  _flw_fp_double_("fa6", &data[5]);
+    _flw_fp_double_("fa7", &data[6]);  _flw_fp_double_("ft0", &data[7]);
+    _flw_fp_double_("ft1", &data[8]);  _flw_fp_double_("ft2", &data[9]);
+    _flw_fp_double_("ft3", &data[10]); _flw_fp_double_("ft4", &data[11]);
+    _flw_fp_double_("ft5", &data[12]); _flw_fp_double_("ft6", &data[13]);
+    _flw_fp_double_("fa0", &data[14]);
 
-    _flw_fp_double_(dest1,  &data[0]);  _flw_fp_double_(dest2,  &data[1]);
-    _flw_fp_double_(dest3,  &data[2]);  _flw_fp_double_(dest4,  &data[3]);
-    _flw_fp_double_(dest5,  &data[4]);  _flw_fp_double_(dest6,  &data[5]);
-    _flw_fp_double_(dest7,  &data[6]);  _flw_fp_double_(dest8,  &data[7]);
-    _flw_fp_double_(dest9,  &data[8]);  _flw_fp_double_(dest10, &data[9]);
-    _flw_fp_double_(dest11, &data[10]); _flw_fp_double_(dest12, &data[11]);
-    _flw_fp_double_(dest13, &data[12]); _flw_fp_double_(dest14, &data[13]);
-    _flw_fp_double_(dest15, &data[14]);
+    _flw_fp_double_("fa1", &data[0]);  _flw_fp_double_("fa2", &data[1]);
+    _flw_fp_double_("fa3", &data[2]);  _flw_fp_double_("fa4", &data[3]);
+    _flw_fp_double_("fa5", &data[4]);  _flw_fp_double_("fa6", &data[5]);
+    _flw_fp_double_("fa7", &data[6]);  _flw_fp_double_("ft0", &data[7]);
+    _flw_fp_double_("ft1", &data[8]);  _flw_fp_double_("ft2", &data[9]);
+    _flw_fp_double_("ft3", &data[10]); _flw_fp_double_("ft4", &data[11]);
+    _flw_fp_double_("ft5", &data[12]); _flw_fp_double_("ft6", &data[13]);
+    _flw_fp_double_("fa0", &data[14]);
   }
-
-  volatile double sink = 0.0;
-  sink += dest1;
-  sink += dest2;
-  sink += dest3;
-  sink += dest4;
-  sink += dest5;
-  sink += dest6;
-  sink += dest7;
-  sink += dest8;
-  sink += dest9;
-  sink += dest10;
-  sink += dest11;
-  sink += dest12;
-  sink += dest13;
-  sink += dest14;
-  sink += dest15;
-  (void)sink;
   return 30;
 }
 

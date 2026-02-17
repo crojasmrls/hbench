@@ -523,30 +523,25 @@ static long lat_flw_single(long iterations) {
       48.0f, 49.0f, 50.0f, 51.0f, 52.0f, 53.0f, 54.0f, 55.0f,
       56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
 
-  register float dest = 0.0f;
-
   for (long i = 0; i < iterations; ++i) {
-    _flw_fp_single_(dest, &data[0]);  _flw_fp_single_(dest, &data[1]);
-    _flw_fp_single_(dest, &data[2]);  _flw_fp_single_(dest, &data[3]);
-    _flw_fp_single_(dest, &data[4]);  _flw_fp_single_(dest, &data[5]);
-    _flw_fp_single_(dest, &data[6]);  _flw_fp_single_(dest, &data[7]);
-    _flw_fp_single_(dest, &data[8]);  _flw_fp_single_(dest, &data[9]);
-    _flw_fp_single_(dest, &data[10]); _flw_fp_single_(dest, &data[11]);
-    _flw_fp_single_(dest, &data[12]); _flw_fp_single_(dest, &data[13]);
-    _flw_fp_single_(dest, &data[14]);
+    _flw_fp_single_("fa1", &data[0]);  _flw_fp_single_("fa1", &data[1]);
+    _flw_fp_single_("fa1", &data[2]);  _flw_fp_single_("fa1", &data[3]);
+    _flw_fp_single_("fa1", &data[4]);  _flw_fp_single_("fa1", &data[5]);
+    _flw_fp_single_("fa1", &data[6]);  _flw_fp_single_("fa1", &data[7]);
+    _flw_fp_single_("fa1", &data[8]);  _flw_fp_single_("fa1", &data[9]);
+    _flw_fp_single_("fa1", &data[10]); _flw_fp_single_("fa1", &data[11]);
+    _flw_fp_single_("fa1", &data[12]); _flw_fp_single_("fa1", &data[13]);
+    _flw_fp_single_("fa1", &data[14]);
 
-    _flw_fp_single_(dest, &data[0]);  _flw_fp_single_(dest, &data[1]);
-    _flw_fp_single_(dest, &data[2]);  _flw_fp_single_(dest, &data[3]);
-    _flw_fp_single_(dest, &data[4]);  _flw_fp_single_(dest, &data[5]);
-    _flw_fp_single_(dest, &data[6]);  _flw_fp_single_(dest, &data[7]);
-    _flw_fp_single_(dest, &data[8]);  _flw_fp_single_(dest, &data[9]);
-    _flw_fp_single_(dest, &data[10]); _flw_fp_single_(dest, &data[11]);
-    _flw_fp_single_(dest, &data[12]); _flw_fp_single_(dest, &data[13]);
-    _flw_fp_single_(dest, &data[14]);
+    _flw_fp_single_("fa1", &data[0]);  _flw_fp_single_("fa1", &data[1]);
+    _flw_fp_single_("fa1", &data[2]);  _flw_fp_single_("fa1", &data[3]);
+    _flw_fp_single_("fa1", &data[4]);  _flw_fp_single_("fa1", &data[5]);
+    _flw_fp_single_("fa1", &data[6]);  _flw_fp_single_("fa1", &data[7]);
+    _flw_fp_single_("fa1", &data[8]);  _flw_fp_single_("fa1", &data[9]);
+    _flw_fp_single_("fa1", &data[10]); _flw_fp_single_("fa1", &data[11]);
+    _flw_fp_single_("fa1", &data[12]); _flw_fp_single_("fa1", &data[13]);
+    _flw_fp_single_("fa1", &data[14]);
   }
-
-  volatile float sink = dest;
-  (void)sink;
   return 30;
 }
 
@@ -562,30 +557,25 @@ static long lat_flw_double(long iterations) {
       48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0,
       56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
 
-  register double dest = 0.0;
-
   for (long i = 0; i < iterations; ++i) {
-    _flw_fp_double_(dest, &data[0]);  _flw_fp_double_(dest, &data[1]);
-    _flw_fp_double_(dest, &data[2]);  _flw_fp_double_(dest, &data[3]);
-    _flw_fp_double_(dest, &data[4]);  _flw_fp_double_(dest, &data[5]);
-    _flw_fp_double_(dest, &data[6]);  _flw_fp_double_(dest, &data[7]);
-    _flw_fp_double_(dest, &data[8]);  _flw_fp_double_(dest, &data[9]);
-    _flw_fp_double_(dest, &data[10]); _flw_fp_double_(dest, &data[11]);
-    _flw_fp_double_(dest, &data[12]); _flw_fp_double_(dest, &data[13]);
-    _flw_fp_double_(dest, &data[14]);
+    _flw_fp_double_("fa1", &data[0]);  _flw_fp_double_("fa1", &data[1]);
+    _flw_fp_double_("fa1", &data[2]);  _flw_fp_double_("fa1", &data[3]);
+    _flw_fp_double_("fa1", &data[4]);  _flw_fp_double_("fa1", &data[5]);
+    _flw_fp_double_("fa1", &data[6]);  _flw_fp_double_("fa1", &data[7]);
+    _flw_fp_double_("fa1", &data[8]);  _flw_fp_double_("fa1", &data[9]);
+    _flw_fp_double_("fa1", &data[10]); _flw_fp_double_("fa1", &data[11]);
+    _flw_fp_double_("fa1", &data[12]); _flw_fp_double_("fa1", &data[13]);
+    _flw_fp_double_("fa1", &data[14]);
 
-    _flw_fp_double_(dest, &data[0]);  _flw_fp_double_(dest, &data[1]);
-    _flw_fp_double_(dest, &data[2]);  _flw_fp_double_(dest, &data[3]);
-    _flw_fp_double_(dest, &data[4]);  _flw_fp_double_(dest, &data[5]);
-    _flw_fp_double_(dest, &data[6]);  _flw_fp_double_(dest, &data[7]);
-    _flw_fp_double_(dest, &data[8]);  _flw_fp_double_(dest, &data[9]);
-    _flw_fp_double_(dest, &data[10]); _flw_fp_double_(dest, &data[11]);
-    _flw_fp_double_(dest, &data[12]); _flw_fp_double_(dest, &data[13]);
-    _flw_fp_double_(dest, &data[14]);
+    _flw_fp_double_("fa1", &data[0]);  _flw_fp_double_("fa1", &data[1]);
+    _flw_fp_double_("fa1", &data[2]);  _flw_fp_double_("fa1", &data[3]);
+    _flw_fp_double_("fa1", &data[4]);  _flw_fp_double_("fa1", &data[5]);
+    _flw_fp_double_("fa1", &data[6]);  _flw_fp_double_("fa1", &data[7]);
+    _flw_fp_double_("fa1", &data[8]);  _flw_fp_double_("fa1", &data[9]);
+    _flw_fp_double_("fa1", &data[10]); _flw_fp_double_("fa1", &data[11]);
+    _flw_fp_double_("fa1", &data[12]); _flw_fp_double_("fa1", &data[13]);
+    _flw_fp_double_("fa1", &data[14]);
   }
-
-  volatile double sink = dest;
-  (void)sink;
   return 30;
 }
 
