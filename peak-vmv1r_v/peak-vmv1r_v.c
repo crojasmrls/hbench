@@ -38,6 +38,7 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
+
 #ifdef __RISCV
   vector_elements = 8;
   n_asms = peak_rv_vmv1r(ITERATIONS); // RISCV

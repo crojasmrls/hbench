@@ -203,9 +203,10 @@ build_dir = $(src_dir)/build
 #bmarks +=       \
 	lat-vmv1r_v   \
 	peak-vmv1r_v  \
+
 # ---------------------- MOVE_I_TO_V --------------------------------
 # SIMDMISCOP
-#bmarks +=       \
+bmarks +=       \
 	peak-vmv_vi-sew32  \
 	lat-vmv_vi-sew32   \
 	peak-vmv_vi-sew64  \
@@ -410,21 +411,21 @@ build_dir = $(src_dir)/build
 # -------- Vector Floating-Point Minimum (vector–vector) ------------
 # --------------------- fmin.s / fmin.d -----------------------------
 # FLOATCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-fmin-scalar-fp32  \
 	lat-fmin-scalar-fp32   \
 	peak-fmin-scalar-fp64  \
 	lat-fmin-scalar-fp64   \
 # ------------------------- vfmin.vf -------------------------------
 # SIMDFLOATCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfmin-vector-sew32  \
 	lat-vfmin-vector-sew32   \
 	peak-vfmin-vector-sew64  \
 	lat-vfmin-vector-sew64   \
 # --------------------------- vfmin.vv ------------------------------
 # SIMDFLOATCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfmin-vector-fp32  \
 	lat-vfmin-vector-fp32   \
 	peak-vfmin-vector-fp64  \

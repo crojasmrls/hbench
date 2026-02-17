@@ -23,8 +23,8 @@
 #define _move_fp_single_(destination, source_1)                                \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fsgnj.s %[dest], %[src1], %[src1] \n\t"                               \
-        : [dest] "+fp"(destination)                                            \
+        "fsgnj.s " destination ", %[src1], %[src1] \n\t"                       \
+        : /*[dest] "+fp"(destination)*/                                        \
         : [src1] "fp"(source_1));                                              \
   })
 
@@ -32,8 +32,8 @@
 #define _move_fp_double_(destination, source_1)                                \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fsgnj.d %[dest], %[src1], %[src1] \n\t"                               \
-        : [dest] "+fp"(destination)                                            \
+        "fsgnj.d " destination ", %[src1], %[src1] \n\t"                       \
+        : /*[dest] "+fp"(destination)*/                                        \
         : [src1] "fp"(source_1));                                              \
   })
 
@@ -59,8 +59,8 @@
 #define _RV_vfmv_f_s_fp_single_(destination, source_1)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmv.f.s %[dest], %[src1] \n\t"                                       \
-        : [dest] "=f"(destination)                                             \
+        "vfmv.f.s " destination ", %[src1] \n\t"                               \
+        : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1));                                              \
   })
 
@@ -68,8 +68,8 @@
 #define _RV_vfmv_f_s_fp_double_(destination, source_1)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmv.f.s %[dest], %[src1] \n\t"                                       \
-        : [dest] "=f"(destination)                                             \
+        "vfmv.f.s " destination ", %[src1] \n\t"                               \
+        : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1));                                              \
   })
 

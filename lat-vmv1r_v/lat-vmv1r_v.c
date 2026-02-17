@@ -28,7 +28,7 @@ int main() {
   printf("implementation = Move\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms = 0;
-  long vector_elements = 8;
+  long vector_elements = 1;
 
 #ifdef __PERF
   perf_result_t r;
@@ -40,10 +40,12 @@ int main() {
   _sim_magic_1_();
 #endif //__PERF
 
-#ifdef __X86
-  n_asms = lat_x86_vmv1r(ITERATIONS); // X86
-#elif defined(__RISCV)
+#ifdef __RISCV
+  vector_elements = 8;
   n_asms = lat_rv_vmv1r(ITERATIONS);  // RISCV
+#elif defined(__X86)
+  vector_elements = 8;
+  n_asms = lat_x86_vmv1r(ITERATIONS); // X86
 #endif
 
 #ifdef __PERF
