@@ -492,15 +492,6 @@ build_dir = $(src_dir)/build
 	lat-load-vector-e8ff	\
 	peak-load-vector-e8ff	\
 
-# *************************** vfirst.m ******************************
-# ----------------------- Vector First Set Bit ----------------------
-#SIMDMISCOP
-#bmarks += \
-	peak-vfirst_m-vector-int32 \
-	lat-vfirst_m-vector-int32  \
-	peak-vfirst_m-vector-int64 \
-	lat-vfirst_m-vector-int64  \
-
 # ************************* vfslide1up.vf ***************************
 # ------------ Vector Floating-Point Slide Up by 1 ------------------
 #SIMDMISCOP
@@ -540,11 +531,20 @@ build_dir = $(src_dir)/build
 # *************************** vmor.mm *******************************
 # -------------------- Vector Mask OR (mask–mask) -------------------
 #SIMDALUOP
-bmarks += \
+#bmarks += \
 	peak-vmor_mm-mask-sew32 \
 	lat-vmor_mm-mask-sew32  \
 	peak-vmor_mm-mask-sew64 \
 	lat-vmor_mm-mask-sew64  \
+
+# *************************** vfirst.m ******************************
+# ----------------------- Vector First Set Bit ----------------------
+#SIMDMISCOP
+bmarks += \
+	peak-vfirst_m-vector-int32 \
+	lat-vfirst_m-vector-int32  \
+	peak-vfirst_m-vector-int64 \
+	lat-vfirst_m-vector-int64  \
 
 #--------------------------------------------------------------------
 # Build rules

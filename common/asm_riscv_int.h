@@ -469,8 +469,8 @@
 #define _RVV_vmor_mm_(destination, source_1, source_2)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmor.mm %[dest], %[src1], %[src2] \n\t"                               \
-        : [dest] "=vm"(destination)                                            \
+        "vmor.mm " destination ", %[src1], %[src2] \n\t"                       \
+        : /*[dest] "=vm"(destination)*/                                        \
         : [src1] "vm"(source_1), [src2] "vm"(source_2));                       \
   })
 

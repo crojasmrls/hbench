@@ -222,54 +222,24 @@ static long peak_rvv_vmor_mm_sew32(long iterations) {
   vbool32_t mask1 = __riscv_vmsne_vv_u32m1_b32(src1, src2, vl);
   vbool32_t mask2 = __riscv_vmsne_vv_u32m1_b32(src2, src1, vl);
 
-  vbool32_t dest1;
-  vbool32_t dest2;
-  vbool32_t dest3;
-  vbool32_t dest4;
-  vbool32_t dest5;
-  vbool32_t dest6;
-  vbool32_t dest7;
-  vbool32_t dest8;
-  vbool32_t dest9;
-  vbool32_t dest10;
-  vbool32_t dest11;
-  vbool32_t dest12;
-  vbool32_t dest13;
-  vbool32_t dest14;
-  vbool32_t dest15;
-
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vmor_mm_(dest1,  mask1, mask2);
-    _RVV_vmor_mm_(dest2,  mask1, mask2);
-    _RVV_vmor_mm_(dest3,  mask1, mask2);
-    _RVV_vmor_mm_(dest4,  mask1, mask2);
-    _RVV_vmor_mm_(dest5,  mask1, mask2);
-    _RVV_vmor_mm_(dest6,  mask1, mask2);
-    _RVV_vmor_mm_(dest7,  mask1, mask2);
-    _RVV_vmor_mm_(dest8,  mask1, mask2);
-    _RVV_vmor_mm_(dest9,  mask1, mask2);
-    _RVV_vmor_mm_(dest10, mask1, mask2);
-    _RVV_vmor_mm_(dest11, mask1, mask2);
-    _RVV_vmor_mm_(dest12, mask1, mask2);
-    _RVV_vmor_mm_(dest13, mask1, mask2);
-    _RVV_vmor_mm_(dest14, mask1, mask2);
-    _RVV_vmor_mm_(dest15, mask1, mask2);
+    _RVV_vmor_mm_("v1",  mask1, mask2); _RVV_vmor_mm_("v2",  mask1, mask2);
+    _RVV_vmor_mm_("v3",  mask1, mask2); _RVV_vmor_mm_("v4",  mask1, mask2);
+    _RVV_vmor_mm_("v5",  mask1, mask2); _RVV_vmor_mm_("v6",  mask1, mask2);
+    _RVV_vmor_mm_("v7",  mask1, mask2); _RVV_vmor_mm_("v8",  mask1, mask2);
+    _RVV_vmor_mm_("v9",  mask1, mask2); _RVV_vmor_mm_("v10", mask1, mask2);
+    _RVV_vmor_mm_("v11", mask1, mask2); _RVV_vmor_mm_("v12", mask1, mask2);
+    _RVV_vmor_mm_("v13", mask1, mask2); _RVV_vmor_mm_("v14", mask1, mask2);
+    _RVV_vmor_mm_("v15", mask1, mask2);
 
-    _RVV_vmor_mm_(dest1,  mask2, mask1);
-    _RVV_vmor_mm_(dest2,  mask2, mask1);
-    _RVV_vmor_mm_(dest3,  mask2, mask1);
-    _RVV_vmor_mm_(dest4,  mask2, mask1);
-    _RVV_vmor_mm_(dest5,  mask2, mask1);
-    _RVV_vmor_mm_(dest6,  mask2, mask1);
-    _RVV_vmor_mm_(dest7,  mask2, mask1);
-    _RVV_vmor_mm_(dest8,  mask2, mask1);
-    _RVV_vmor_mm_(dest9,  mask2, mask1);
-    _RVV_vmor_mm_(dest10, mask2, mask1);
-    _RVV_vmor_mm_(dest11, mask2, mask1);
-    _RVV_vmor_mm_(dest12, mask2, mask1);
-    _RVV_vmor_mm_(dest13, mask2, mask1);
-    _RVV_vmor_mm_(dest14, mask2, mask1);
-    _RVV_vmor_mm_(dest15, mask2, mask1);
+    _RVV_vmor_mm_("v1",  mask1, mask2); _RVV_vmor_mm_("v2",  mask1, mask2);
+    _RVV_vmor_mm_("v3",  mask1, mask2); _RVV_vmor_mm_("v4",  mask1, mask2);
+    _RVV_vmor_mm_("v5",  mask1, mask2); _RVV_vmor_mm_("v6",  mask1, mask2);
+    _RVV_vmor_mm_("v7",  mask1, mask2); _RVV_vmor_mm_("v8",  mask1, mask2);
+    _RVV_vmor_mm_("v9",  mask1, mask2); _RVV_vmor_mm_("v10", mask1, mask2);
+    _RVV_vmor_mm_("v11", mask1, mask2); _RVV_vmor_mm_("v12", mask1, mask2);
+    _RVV_vmor_mm_("v13", mask1, mask2); _RVV_vmor_mm_("v14", mask1, mask2);
+    _RVV_vmor_mm_("v15", mask1, mask2);
   }
   return 30;
 }
@@ -283,54 +253,24 @@ static long peak_rvv_vmor_mm_sew64(long iterations) {
   vbool64_t mask1 = __riscv_vmsne_vv_u64m1_b64(src1, src2, vl);
   vbool64_t mask2 = __riscv_vmsne_vv_u64m1_b64(src2, src1, vl);
 
-  vbool64_t dest1;
-  vbool64_t dest2;
-  vbool64_t dest3;
-  vbool64_t dest4;
-  vbool64_t dest5;
-  vbool64_t dest6;
-  vbool64_t dest7;
-  vbool64_t dest8;
-  vbool64_t dest9;
-  vbool64_t dest10;
-  vbool64_t dest11;
-  vbool64_t dest12;
-  vbool64_t dest13;
-  vbool64_t dest14;
-  vbool64_t dest15;
-
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vmor_mm_(dest1,  mask1, mask2);
-    _RVV_vmor_mm_(dest2,  mask1, mask2);
-    _RVV_vmor_mm_(dest3,  mask1, mask2);
-    _RVV_vmor_mm_(dest4,  mask1, mask2);
-    _RVV_vmor_mm_(dest5,  mask1, mask2);
-    _RVV_vmor_mm_(dest6,  mask1, mask2);
-    _RVV_vmor_mm_(dest7,  mask1, mask2);
-    _RVV_vmor_mm_(dest8,  mask1, mask2);
-    _RVV_vmor_mm_(dest9,  mask1, mask2);
-    _RVV_vmor_mm_(dest10, mask1, mask2);
-    _RVV_vmor_mm_(dest11, mask1, mask2);
-    _RVV_vmor_mm_(dest12, mask1, mask2);
-    _RVV_vmor_mm_(dest13, mask1, mask2);
-    _RVV_vmor_mm_(dest14, mask1, mask2);
-    _RVV_vmor_mm_(dest15, mask1, mask2);
+    _RVV_vmor_mm_("v1",  mask1, mask2); _RVV_vmor_mm_("v2",  mask1, mask2);
+    _RVV_vmor_mm_("v3",  mask1, mask2); _RVV_vmor_mm_("v4",  mask1, mask2);
+    _RVV_vmor_mm_("v5",  mask1, mask2); _RVV_vmor_mm_("v6",  mask1, mask2);
+    _RVV_vmor_mm_("v7",  mask1, mask2); _RVV_vmor_mm_("v8",  mask1, mask2);
+    _RVV_vmor_mm_("v9",  mask1, mask2); _RVV_vmor_mm_("v10", mask1, mask2);
+    _RVV_vmor_mm_("v11", mask1, mask2); _RVV_vmor_mm_("v12", mask1, mask2);
+    _RVV_vmor_mm_("v13", mask1, mask2); _RVV_vmor_mm_("v14", mask1, mask2);
+    _RVV_vmor_mm_("v15", mask1, mask2);
 
-    _RVV_vmor_mm_(dest1,  mask2, mask1);
-    _RVV_vmor_mm_(dest2,  mask2, mask1);
-    _RVV_vmor_mm_(dest3,  mask2, mask1);
-    _RVV_vmor_mm_(dest4,  mask2, mask1);
-    _RVV_vmor_mm_(dest5,  mask2, mask1);
-    _RVV_vmor_mm_(dest6,  mask2, mask1);
-    _RVV_vmor_mm_(dest7,  mask2, mask1);
-    _RVV_vmor_mm_(dest8,  mask2, mask1);
-    _RVV_vmor_mm_(dest9,  mask2, mask1);
-    _RVV_vmor_mm_(dest10, mask2, mask1);
-    _RVV_vmor_mm_(dest11, mask2, mask1);
-    _RVV_vmor_mm_(dest12, mask2, mask1);
-    _RVV_vmor_mm_(dest13, mask2, mask1);
-    _RVV_vmor_mm_(dest14, mask2, mask1);
-    _RVV_vmor_mm_(dest15, mask2, mask1);
+    _RVV_vmor_mm_("v1",  mask1, mask2); _RVV_vmor_mm_("v2",  mask1, mask2);
+    _RVV_vmor_mm_("v3",  mask1, mask2); _RVV_vmor_mm_("v4",  mask1, mask2);
+    _RVV_vmor_mm_("v5",  mask1, mask2); _RVV_vmor_mm_("v6",  mask1, mask2);
+    _RVV_vmor_mm_("v7",  mask1, mask2); _RVV_vmor_mm_("v8",  mask1, mask2);
+    _RVV_vmor_mm_("v9",  mask1, mask2); _RVV_vmor_mm_("v10", mask1, mask2);
+    _RVV_vmor_mm_("v11", mask1, mask2); _RVV_vmor_mm_("v12", mask1, mask2);
+    _RVV_vmor_mm_("v13", mask1, mask2); _RVV_vmor_mm_("v14", mask1, mask2);
+    _RVV_vmor_mm_("v15", mask1, mask2);
   }
   return 30;
 }
