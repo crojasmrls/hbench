@@ -270,40 +270,6 @@ build_dir = $(src_dir)/build
 	peak-sub-vector-int64  \
 	lat-sub-vector-int64   \
 
-# ************************* vslideup ********************************
-# ------------ Vector Slide Up (by scalar offset) -------------------
-# ---------------------- vslideup.vx --------------------------------
-# SIMDMISCOP
-#bmarks +=	\
-	peak-vslideup_vx-vector-sew32  \
-	lat-vslideup_vx-vector-sew32  \
-	peak-vslideup_vx-vector-sew64  \
-	lat-vslideup_vx-vector-sew64  \
-# ---------------------- vslideup.vi --------------------------------
-# SIMDMISCOP
-#bmarks +=	\
-	peak-vslideup_vi-vector-sew32  \
-	lat-vslideup_vi-vector-sew32  \
-	peak-vslideup_vi-vector-sew64  \
-	lat-vslideup_vi-vector-sew64  \
-
-# ************************ vslidedown *******************************
-# ----------- Vector Slide Down (by scalar offset) ------------------
-# ---------------------- vslidedown.vx ------------------------------
-# SIMDMISCOP
-#bmarks +=	\
-	peak-vslidedown_vx-vector-sew32  \
-	lat-vslidedown_vx-vector-sew32  \
-	peak-vslidedown_vx-vector-sew64  \
-	lat-vslidedown_vx-vector-sew64  \
-# ---------------------- vslidedown.vi ------------------------------
-# SIMDMISCOP
-#bmarks +=	\
-	peak-vslidedown_vi-vector-sew32  \
-	lat-vslidedown_vi-vector-sew32  \
-	peak-vslidedown_vi-vector-sew64  \
-	lat-vslidedown_vi-vector-sew64  \
-
 # *************************** vfsgnjn *******************************
 # ---- Vector Floating-Point Sign Inject Negated (vector–vector) ----
 # ---------------------- fsgnjn.s / fsgnjn.d ------------------------
@@ -547,11 +513,45 @@ build_dir = $(src_dir)/build
 # ************************ vfslide1down.vf **************************
 # -------------- Vector Floating-Point Slide Down by 1 --------------
 #SIMDMISCOP
-bmarks += \
+#bmarks += \
 	peak-vfslide1down_vf-vector-fp32 \
 	lat-vfslide1down_vf-vector-fp32  \
 	peak-vfslide1down_vf-vector-fp64 \
 	lat-vfslide1down_vf-vector-fp64  \
+
+# ************************* vslideup ********************************
+# ------------ Vector Slide Up (by scalar offset) -------------------
+# ---------------------- vslideup.vx --------------------------------
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vslideup_vx-vector-sew32  \
+	lat-vslideup_vx-vector-sew32  \
+	peak-vslideup_vx-vector-sew64  \
+	lat-vslideup_vx-vector-sew64  \
+# ---------------------- vslideup.vi --------------------------------
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vslideup_vi-vector-sew32  \
+	lat-vslideup_vi-vector-sew32  \
+	peak-vslideup_vi-vector-sew64  \
+	lat-vslideup_vi-vector-sew64  \
+
+# ************************ vslidedown *******************************
+# ----------- Vector Slide Down (by scalar offset) ------------------
+# ---------------------- vslidedown.vx ------------------------------
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vslidedown_vx-vector-sew32  \
+	lat-vslidedown_vx-vector-sew32  \
+	peak-vslidedown_vx-vector-sew64  \
+	lat-vslidedown_vx-vector-sew64  \
+# ---------------------- vslidedown.vi ------------------------------
+# SIMDMISCOP
+bmarks +=	\
+	peak-vslidedown_vi-vector-sew32  \
+	lat-vslidedown_vi-vector-sew32  \
+	peak-vslidedown_vi-vector-sew64  \
+	lat-vslidedown_vi-vector-sew64  \
 
 #--------------------------------------------------------------------
 # Build rules
