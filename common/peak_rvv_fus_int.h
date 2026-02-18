@@ -343,51 +343,22 @@ static long peak_rvv_vmerge_int32(long iterations) {
   vuint32m1_t src2 = __riscv_vmv_v_x_u32m1(0x89ABCDEFu, vl);
   vbool32_t mask = __riscv_vmsne_vv_u32m1_b32(src1, src2, vl);
 
-  vuint32m1_t dest1;
-  vuint32m1_t dest2;
-  vuint32m1_t dest3;
-  vuint32m1_t dest4;
-  vuint32m1_t dest5;
-  vuint32m1_t dest6;
-  vuint32m1_t dest7;
-  vuint32m1_t dest8;
-  vuint32m1_t dest9;
-  vuint32m1_t dest10;
-  vuint32m1_t dest11;
-  vuint32m1_t dest12;
-  vuint32m1_t dest13;
-  vuint32m1_t dest14;
-
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vmerge_vvm_int32_(dest1,  src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest2,  src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest3,  src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest4,  src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest5,  src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest6,  src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest7,  src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest8,  src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest9,  src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest10, src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest11, src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest12, src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest13, src1, src2, mask);
-    _RVV_vmerge_vvm_int32_(dest14, src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v1",  src1, src2, mask); _RVV_vmerge_vvm_int32_("v2",  src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v3",  src1, src2, mask); _RVV_vmerge_vvm_int32_("v4",  src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v5",  src1, src2, mask); _RVV_vmerge_vvm_int32_("v6",  src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v7",  src1, src2, mask); _RVV_vmerge_vvm_int32_("v8",  src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v9",  src1, src2, mask); _RVV_vmerge_vvm_int32_("v10", src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v11", src1, src2, mask); _RVV_vmerge_vvm_int32_("v12", src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v13", src1, src2, mask); _RVV_vmerge_vvm_int32_("v14", src1, src2, mask);
 
-    _RVV_vmerge_vvm_int32_(dest1,  src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest2,  src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest3,  src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest4,  src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest5,  src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest6,  src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest7,  src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest8,  src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest9,  src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest10, src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest11, src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest12, src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest13, src2, src1, mask);
-    _RVV_vmerge_vvm_int32_(dest14, src2, src1, mask);
+    _RVV_vmerge_vvm_int32_("v1",  src1, src2, mask); _RVV_vmerge_vvm_int32_("v2",  src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v3",  src1, src2, mask); _RVV_vmerge_vvm_int32_("v4",  src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v5",  src1, src2, mask); _RVV_vmerge_vvm_int32_("v6",  src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v7",  src1, src2, mask); _RVV_vmerge_vvm_int32_("v8",  src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v9",  src1, src2, mask); _RVV_vmerge_vvm_int32_("v10", src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v11", src1, src2, mask); _RVV_vmerge_vvm_int32_("v12", src1, src2, mask);
+    _RVV_vmerge_vvm_int32_("v13", src1, src2, mask); _RVV_vmerge_vvm_int32_("v14", src1, src2, mask);
   }
   return 28;
 }
@@ -400,51 +371,22 @@ static long peak_rvv_vmerge_int64(long iterations) {
   vuint64m1_t src2 = __riscv_vmv_v_x_u64m1(0x89ABCDEF01234567ULL, vl);
   vbool64_t mask = __riscv_vmsne_vv_u64m1_b64(src1, src2, vl);
 
-  vuint64m1_t dest1;
-  vuint64m1_t dest2;
-  vuint64m1_t dest3;
-  vuint64m1_t dest4;
-  vuint64m1_t dest5;
-  vuint64m1_t dest6;
-  vuint64m1_t dest7;
-  vuint64m1_t dest8;
-  vuint64m1_t dest9;
-  vuint64m1_t dest10;
-  vuint64m1_t dest11;
-  vuint64m1_t dest12;
-  vuint64m1_t dest13;
-  vuint64m1_t dest14;
-
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vmerge_vvm_int64_(dest1,  src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest2,  src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest3,  src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest4,  src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest5,  src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest6,  src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest7,  src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest8,  src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest9,  src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest10, src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest11, src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest12, src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest13, src1, src2, mask);
-    _RVV_vmerge_vvm_int64_(dest14, src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v1",  src1, src2, mask); _RVV_vmerge_vvm_int64_("v2",  src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v3",  src1, src2, mask); _RVV_vmerge_vvm_int64_("v4",  src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v5",  src1, src2, mask); _RVV_vmerge_vvm_int64_("v6",  src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v7",  src1, src2, mask); _RVV_vmerge_vvm_int64_("v8",  src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v9",  src1, src2, mask); _RVV_vmerge_vvm_int64_("v10", src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v11", src1, src2, mask); _RVV_vmerge_vvm_int64_("v12", src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v13", src1, src2, mask); _RVV_vmerge_vvm_int64_("v14", src1, src2, mask);
 
-    _RVV_vmerge_vvm_int64_(dest1,  src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest2,  src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest3,  src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest4,  src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest5,  src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest6,  src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest7,  src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest8,  src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest9,  src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest10, src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest11, src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest12, src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest13, src2, src1, mask);
-    _RVV_vmerge_vvm_int64_(dest14, src2, src1, mask);
+    _RVV_vmerge_vvm_int64_("v1",  src1, src2, mask); _RVV_vmerge_vvm_int64_("v2",  src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v3",  src1, src2, mask); _RVV_vmerge_vvm_int64_("v4",  src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v5",  src1, src2, mask); _RVV_vmerge_vvm_int64_("v6",  src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v7",  src1, src2, mask); _RVV_vmerge_vvm_int64_("v8",  src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v9",  src1, src2, mask); _RVV_vmerge_vvm_int64_("v10", src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v11", src1, src2, mask); _RVV_vmerge_vvm_int64_("v12", src1, src2, mask);
+    _RVV_vmerge_vvm_int64_("v13", src1, src2, mask); _RVV_vmerge_vvm_int64_("v14", src1, src2, mask);
   }
   return 28;
 }

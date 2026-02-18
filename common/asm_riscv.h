@@ -25,7 +25,9 @@
     __asm__ __volatile__(                                                      \
         "fsgnj.s " destination ", %[src1], %[src1] \n\t"                       \
         : /*[dest] "+fp"(destination)*/                                        \
-        : [src1] "fp"(source_1));                                              \
+        : [src1] "fp"(source_1)                                                \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ************* Move (scalar implementation, fp64): dest = src1 ***************
@@ -34,16 +36,20 @@
     __asm__ __volatile__(                                                      \
         "fsgnj.d " destination ", %[src1], %[src1] \n\t"                       \
         : /*[dest] "+fp"(destination)*/                                        \
-        : [src1] "fp"(source_1));                                              \
+        : [src1] "fp"(source_1)                                                \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ************* Move (vector implementation, fp32): dest = src1 ***************
 #define _RV_vmv_sew32_(destination, source_1)                                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmv.v.v " destination ", %[src1] \n\t"                               \
+        "vmv.v.v " destination ", %[src1] \n\t"                                \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1));           /* vector source register     */   \
+        : [src1] "vr"(source_1)                                                \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ************* Move (vector implementation, fp64): dest = src1 ***************
@@ -52,7 +58,9 @@
     __asm__ __volatile__(                                                      \
         "vmv.v.v " destination ", %[src1] \n\t"                               \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1));           /* vector source register     */   \
+        : [src1] "vr"(source_1)                                                \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Move (vector -> scalar, fp32): dest = src[0] ********************
@@ -61,7 +69,9 @@
     __asm__ __volatile__(                                                      \
         "vfmv.f.s " destination ", %[src1] \n\t"                               \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1));                                              \
+        : [src1] "vr"(source_1)                                                \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ********** Move (vector -> scalar, fp64): dest = src[0] ********************
@@ -70,7 +80,9 @@
     __asm__ __volatile__(                                                      \
         "vfmv.f.s " destination ", %[src1] \n\t"                               \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1));                                              \
+        : [src1] "vr"(source_1)                                                \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ********** Move (scalar -> vector element 0, fp32): dest[0] = src **********
@@ -79,7 +91,9 @@
     __asm__ __volatile__(                                                      \
         "vmv.s.x " destination ", %[src1] \n\t"                               \
         : /*[dest] "+vr"(destination)*/                                       \
-        : [src1] "r"(source_1));                                               \
+        : [src1] "r"(source_1)                                                 \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Move (scalar -> vector element 0, fp64): dest[0] = src **********
@@ -88,7 +102,9 @@
     __asm__ __volatile__(                                                      \
         "vmv.s.x " destination ", %[src1] \n\t"                               \
         : /*[dest] "+vr"(destination)*/                                       \
-        : [src1] "r"(source_1));                                               \
+        : [src1] "r"(source_1)                                                 \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Move (vector = immediate, fp32): dest = imm *********************
@@ -98,7 +114,9 @@
         "vmv.v.i " destination ", %[imm] \n\t"                                \
         : /*[dest] "=vr"(destination)*/                                        \
         : [imm] "i"(imm_val)                                                   \
-        : "memory");                                                           \
+        : "memory",                                                            \
+          "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Move (vector = immediate, fp64): dest = imm *********************
@@ -108,7 +126,9 @@
         "vmv.v.i " destination ", %[imm] \n\t"                                \
         : /*[dest] "=vr"(destination)*/                                        \
         : [imm] "i"(imm_val)                                                   \
-        : "memory");                                                           \
+        : "memory",                                                            \
+          "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Move (vector copy, vmv1r.v) fp32 ********************************
@@ -117,7 +137,9 @@
     __asm__ __volatile__(                                                      \
         "vmv1r.v " destination ", %[src1] \n\t"                               \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1));                                              \
+        : [src1] "vr"(source_1)                                                \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ******** VSLIDEUP.VX (vector implementation, SEW32) **********************
@@ -207,7 +229,9 @@
         "vle32.v "destination", (%[src]) \n\t"                                 \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src] "r"(source_1), "r"(vl)                                         \
-        : "memory");                                                           \
+        : "memory",                                                            \
+          "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ****** Fault-only-first load (vector implementation, e8): dest = *src ******
@@ -217,7 +241,9 @@
         "vle8ff.v "destination", (%[src]) \n\t"                                \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src] "r"(source_1), "r"(vl)                                         \
-        : "memory");                                                           \
+        : "memory",                                                            \
+          "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // *********** Load stride (vector implementation, fp64): dest = *src **********
@@ -227,7 +253,9 @@
         "vle64.v "destination", (%[src]) \n\t"                                       \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src] "r"(source_1), "r"(vl)                                         \
-        : "memory");                                                           \
+        : "memory",                                                            \
+          "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 #endif // __ASM_RISCV_H

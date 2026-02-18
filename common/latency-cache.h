@@ -143,14 +143,6 @@ static long peak_loads_fp64(long iterations, data_t *C) {
 
 static long peak_loads_int64(long iterations, data_t *C) {
 
-  register long dest1 = 654;
-  register long dest2 = 456;
-  register long dest3 = 123;
-  register long dest4 = 852;
-  register long dest5 = 478;
-  register long dest6 = 196;
-  register long dest7 = 798;
-
   register data_t address1 = C[0];
   register data_t address2 = C[1];
   register data_t address3 = C[2];
@@ -160,36 +152,30 @@ static long peak_loads_int64(long iterations, data_t *C) {
   register data_t address7 = C[6];
 
   for (long i = 0; i < iterations; ++i) {
-    _ld_8_bytes_(dest1, address1); _ld_8_bytes_(dest2, address2);
-    _ld_8_bytes_(dest3, address3); _ld_8_bytes_(dest4, address4);
-    _ld_8_bytes_(dest5, address5); _ld_8_bytes_(dest6, address6);
-    _ld_8_bytes_(dest7, address7);
+    _ld_8_bytes_reg_("a1", address1); _ld_8_bytes_reg_("a2", address2);
+    _ld_8_bytes_reg_("a3", address3); _ld_8_bytes_reg_("a4", address4);
+    _ld_8_bytes_reg_("a5", address5); _ld_8_bytes_reg_("a6", address6);
+    _ld_8_bytes_reg_("a7", address7);
 
-    _ld_8_bytes_(dest1, address1); _ld_8_bytes_(dest2, address2);
-    _ld_8_bytes_(dest3, address3); _ld_8_bytes_(dest4, address4);
-    _ld_8_bytes_(dest5, address5); _ld_8_bytes_(dest6, address6);
-    _ld_8_bytes_(dest7, address7);
+    _ld_8_bytes_reg_("a1", address1); _ld_8_bytes_reg_("a2", address2);
+    _ld_8_bytes_reg_("a3", address3); _ld_8_bytes_reg_("a4", address4);
+    _ld_8_bytes_reg_("a5", address5); _ld_8_bytes_reg_("a6", address6);
+    _ld_8_bytes_reg_("a7", address7);
 
-    _ld_8_bytes_(dest1, address1); _ld_8_bytes_(dest2, address2);
-    _ld_8_bytes_(dest3, address3); _ld_8_bytes_(dest4, address4);
-    _ld_8_bytes_(dest5, address5); _ld_8_bytes_(dest6, address6);
-    _ld_8_bytes_(dest7, address7);
+    _ld_8_bytes_reg_("a1", address1); _ld_8_bytes_reg_("a2", address2);
+    _ld_8_bytes_reg_("a3", address3); _ld_8_bytes_reg_("a4", address4);
+    _ld_8_bytes_reg_("a5", address5); _ld_8_bytes_reg_("a6", address6);
+    _ld_8_bytes_reg_("a7", address7);
 
-    _ld_8_bytes_(dest1, address1); _ld_8_bytes_(dest2, address2);
-    _ld_8_bytes_(dest3, address3); _ld_8_bytes_(dest4, address4);
-    _ld_8_bytes_(dest5, address5); _ld_8_bytes_(dest6, address6);
-    _ld_8_bytes_(dest7, address7);
+    _ld_8_bytes_reg_("a1", address1); _ld_8_bytes_reg_("a2", address2);
+    _ld_8_bytes_reg_("a3", address3); _ld_8_bytes_reg_("a4", address4);
+    _ld_8_bytes_reg_("a5", address5); _ld_8_bytes_reg_("a6", address6);
+    _ld_8_bytes_reg_("a7", address7);
   }
   return 28;
 }
 
 static long peak_loads_mixed(long iterations, data_t *C) {
-
-  register long dest1 = 654;
-  register long dest2 = 456;
-  register long dest3 = 123;
-  register long dest4 = 852;
-  register long dest5 = 478;
 
   register double dest6  = 654;
   register double dest7  = 456;
@@ -209,23 +195,23 @@ static long peak_loads_mixed(long iterations, data_t *C) {
   register data_t address10 = C[9];
 
   for (long i = 0; i < iterations; ++i) {
-    _ld_8_bytes_(dest1, address1); _ld_fp_double_(dest6,  address6);
-    _ld_8_bytes_(dest2, address2); _ld_fp_double_(dest7,  address7);
-    _ld_8_bytes_(dest3, address3); _ld_fp_double_(dest8,  address8);
-    _ld_8_bytes_(dest4, address4); _ld_fp_double_(dest9,  address9);
-    _ld_8_bytes_(dest5, address5); _ld_fp_double_(dest10, address10);
+    _ld_8_bytes_reg_("a1", address1); _ld_fp_double_(dest6,  address6);
+    _ld_8_bytes_reg_("a2", address2); _ld_fp_double_(dest7,  address7);
+    _ld_8_bytes_reg_("a3", address3); _ld_fp_double_(dest8,  address8);
+    _ld_8_bytes_reg_("a4", address4); _ld_fp_double_(dest9,  address9);
+    _ld_8_bytes_reg_("a5", address5); _ld_fp_double_(dest10, address10);
 
-    _ld_8_bytes_(dest1, address1); _ld_fp_double_(dest6,  address6);
-    _ld_8_bytes_(dest2, address2); _ld_fp_double_(dest7,  address7);
-    _ld_8_bytes_(dest3, address3); _ld_fp_double_(dest8,  address8);
-    _ld_8_bytes_(dest4, address4); _ld_fp_double_(dest9,  address9);
-    _ld_8_bytes_(dest5, address5); _ld_fp_double_(dest10, address10);
+    _ld_8_bytes_reg_("a1", address1); _ld_fp_double_(dest6,  address6);
+    _ld_8_bytes_reg_("a2", address2); _ld_fp_double_(dest7,  address7);
+    _ld_8_bytes_reg_("a3", address3); _ld_fp_double_(dest8,  address8);
+    _ld_8_bytes_reg_("a4", address4); _ld_fp_double_(dest9,  address9);
+    _ld_8_bytes_reg_("a5", address5); _ld_fp_double_(dest10, address10);
 
-    _ld_8_bytes_(dest1, address1); _ld_fp_double_(dest6,  address6);
-    _ld_8_bytes_(dest2, address2); _ld_fp_double_(dest7,  address7);
-    _ld_8_bytes_(dest3, address3); _ld_fp_double_(dest8,  address8);
-    _ld_8_bytes_(dest4, address4); _ld_fp_double_(dest9,  address9);
-    _ld_8_bytes_(dest5, address5); _ld_fp_double_(dest10, address10);
+    _ld_8_bytes_reg_("a1", address1); _ld_fp_double_(dest6,  address6);
+    _ld_8_bytes_reg_("a2", address2); _ld_fp_double_(dest7,  address7);
+    _ld_8_bytes_reg_("a3", address3); _ld_fp_double_(dest8,  address8);
+    _ld_8_bytes_reg_("a4", address4); _ld_fp_double_(dest9,  address9);
+    _ld_8_bytes_reg_("a5", address5); _ld_fp_double_(dest10, address10);
   }
   return 30;
 }

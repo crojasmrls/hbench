@@ -1229,46 +1229,25 @@ static long peak_flt_single(long iterations) {
   register float src1 = 65456.0f;
   register float src2 = 123.0f;
 
-  register int dest1  = 0;
-  register int dest2  = 1;
-  register int dest3  = 0;
-  register int dest4  = 1;
-  register int dest5  = 0;
-  register int dest6  = 1;
-  register int dest7  = 0;
-  register int dest8  = 1;
-  register int dest9  = 0;
-  register int dest10 = 1;
-  register int dest11 = 0;
-  register int dest12 = 1;
-  register int dest13 = 0;
-  register int dest14 = 1;
-  register int dest15 = 0;
-
   for (long i = 0; i < iterations; ++i) {
-    _flt_fp_single_(dest1,  src1, src2); _flt_fp_single_(dest2,  src1, src2);
-    _flt_fp_single_(dest3,  src1, src2); _flt_fp_single_(dest4,  src1, src2);
-    _flt_fp_single_(dest5,  src1, src2); _flt_fp_single_(dest6,  src1, src2);
-    _flt_fp_single_(dest7,  src1, src2); _flt_fp_single_(dest8,  src1, src2);
-    _flt_fp_single_(dest9,  src1, src2); _flt_fp_single_(dest10, src1, src2);
-    _flt_fp_single_(dest11, src1, src2); _flt_fp_single_(dest12, src1, src2);
-    _flt_fp_single_(dest13, src1, src2); _flt_fp_single_(dest14, src1, src2);
-    _flt_fp_single_(dest15, src1, src2);
+    _flt_fp_single_("a1", src1, src2); _flt_fp_single_("a2", src1, src2);
+    _flt_fp_single_("a3", src1, src2); _flt_fp_single_("a4", src1, src2);
+    _flt_fp_single_("a5", src1, src2); _flt_fp_single_("a6", src1, src2);
+    _flt_fp_single_("a7", src1, src2); _flt_fp_single_("t0", src1, src2);
+    _flt_fp_single_("t1", src1, src2); _flt_fp_single_("t2", src1, src2);
+    _flt_fp_single_("t3", src1, src2); _flt_fp_single_("t4", src1, src2);
+    _flt_fp_single_("t5", src1, src2); _flt_fp_single_("t6", src1, src2);
+    _flt_fp_single_("a0", src1, src2);
 
-    _flt_fp_single_(dest1,  src2, src1); _flt_fp_single_(dest2,  src2, src1);
-    _flt_fp_single_(dest3,  src2, src1); _flt_fp_single_(dest4,  src2, src1);
-    _flt_fp_single_(dest5,  src2, src1); _flt_fp_single_(dest6,  src2, src1);
-    _flt_fp_single_(dest7,  src2, src1); _flt_fp_single_(dest8,  src2, src1);
-    _flt_fp_single_(dest9,  src2, src1); _flt_fp_single_(dest10, src2, src1);
-    _flt_fp_single_(dest11, src2, src1); _flt_fp_single_(dest12, src2, src1);
-    _flt_fp_single_(dest13, src2, src1); _flt_fp_single_(dest14, src2, src1);
-    _flt_fp_single_(dest15, src2, src1);
+    _flt_fp_single_("a1", src1, src2); _flt_fp_single_("a2", src1, src2);
+    _flt_fp_single_("a3", src1, src2); _flt_fp_single_("a4", src1, src2);
+    _flt_fp_single_("a5", src1, src2); _flt_fp_single_("a6", src1, src2);
+    _flt_fp_single_("a7", src1, src2); _flt_fp_single_("t0", src1, src2);
+    _flt_fp_single_("t1", src1, src2); _flt_fp_single_("t2", src1, src2);
+    _flt_fp_single_("t3", src1, src2); _flt_fp_single_("t4", src1, src2);
+    _flt_fp_single_("t5", src1, src2); _flt_fp_single_("t6", src1, src2);
+    _flt_fp_single_("a0", src1, src2);
   }
-  volatile int sink = 0;
-  sink += dest1 + dest2 + dest3 + dest4 + dest5;
-  sink += dest6 + dest7 + dest8 + dest9 + dest10;
-  sink += dest11 + dest12 + dest13 + dest14 + dest15;
-  (void)sink;
   return 30;
 }
 
@@ -1277,46 +1256,25 @@ static long peak_flt_double(long iterations) {
   register double src1 = 65456.0;
   register double src2 = 123.0;
 
-  register int dest1  = 0;
-  register int dest2  = 1;
-  register int dest3  = 0;
-  register int dest4  = 1;
-  register int dest5  = 0;
-  register int dest6  = 1;
-  register int dest7  = 0;
-  register int dest8  = 1;
-  register int dest9  = 0;
-  register int dest10 = 1;
-  register int dest11 = 0;
-  register int dest12 = 1;
-  register int dest13 = 0;
-  register int dest14 = 1;
-  register int dest15 = 0;
-
   for (long i = 0; i < iterations; ++i) {
-    _flt_fp_double_(dest1,  src1, src2); _flt_fp_double_(dest2,  src1, src2);
-    _flt_fp_double_(dest3,  src1, src2); _flt_fp_double_(dest4,  src1, src2);
-    _flt_fp_double_(dest5,  src1, src2); _flt_fp_double_(dest6,  src1, src2);
-    _flt_fp_double_(dest7,  src1, src2); _flt_fp_double_(dest8,  src1, src2);
-    _flt_fp_double_(dest9,  src1, src2); _flt_fp_double_(dest10, src1, src2);
-    _flt_fp_double_(dest11, src1, src2); _flt_fp_double_(dest12, src1, src2);
-    _flt_fp_double_(dest13, src1, src2); _flt_fp_double_(dest14, src1, src2);
-    _flt_fp_double_(dest15, src1, src2);
+    _flt_fp_double_("a1", src1, src2); _flt_fp_double_("a2",  src1, src2);
+    _flt_fp_double_("a3", src1, src2); _flt_fp_double_("a4",  src1, src2);
+    _flt_fp_double_("a5", src1, src2); _flt_fp_double_("a6",  src1, src2);
+    _flt_fp_double_("a7", src1, src2); _flt_fp_double_("t0",  src1, src2);
+    _flt_fp_double_("t1", src1, src2); _flt_fp_double_("t2", src1, src2);
+    _flt_fp_double_("t3", src1, src2); _flt_fp_double_("t4", src1, src2);
+    _flt_fp_double_("t5", src1, src2); _flt_fp_double_("t6", src1, src2);
+    _flt_fp_double_("a0", src1, src2);
 
-    _flt_fp_double_(dest1,  src2, src1); _flt_fp_double_(dest2,  src2, src1);
-    _flt_fp_double_(dest3,  src2, src1); _flt_fp_double_(dest4,  src2, src1);
-    _flt_fp_double_(dest5,  src2, src1); _flt_fp_double_(dest6,  src2, src1);
-    _flt_fp_double_(dest7,  src2, src1); _flt_fp_double_(dest8,  src2, src1);
-    _flt_fp_double_(dest9,  src2, src1); _flt_fp_double_(dest10, src2, src1);
-    _flt_fp_double_(dest11, src2, src1); _flt_fp_double_(dest12, src2, src1);
-    _flt_fp_double_(dest13, src2, src1); _flt_fp_double_(dest14, src2, src1);
-    _flt_fp_double_(dest15, src2, src1);
+    _flt_fp_double_("a1", src1, src2); _flt_fp_double_("a2",  src1, src2);
+    _flt_fp_double_("a3", src1, src2); _flt_fp_double_("a4",  src1, src2);
+    _flt_fp_double_("a5", src1, src2); _flt_fp_double_("a6",  src1, src2);
+    _flt_fp_double_("a7", src1, src2); _flt_fp_double_("t0",  src1, src2);
+    _flt_fp_double_("t1", src1, src2); _flt_fp_double_("t2", src1, src2);
+    _flt_fp_double_("t3", src1, src2); _flt_fp_double_("t4", src1, src2);
+    _flt_fp_double_("t5", src1, src2); _flt_fp_double_("t6", src1, src2);
+    _flt_fp_double_("a0", src1, src2);
   }
-  volatile int sink = 0;
-  sink += dest1 + dest2 + dest3 + dest4 + dest5;
-  sink += dest6 + dest7 + dest8 + dest9 + dest10;
-  sink += dest11 + dest12 + dest13 + dest14 + dest15;
-  (void)sink;
   return 30;
 }
 

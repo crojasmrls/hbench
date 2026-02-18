@@ -185,23 +185,23 @@ static long lat_load_int64(long iterations) {
       57, 58, 59, 60, 61, 62, 63, 64};
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _ld_8_bytes_("a1", &data[0]);  _ld_8_bytes_("a1", &data[1]);
-    _ld_8_bytes_("a1", &data[2]);  _ld_8_bytes_("a1", &data[3]);
-    _ld_8_bytes_("a1", &data[4]);  _ld_8_bytes_("a1", &data[5]);
-    _ld_8_bytes_("a1", &data[6]);  _ld_8_bytes_("a1", &data[7]);
-    _ld_8_bytes_("a1", &data[8]);  _ld_8_bytes_("a1", &data[9]);
-    _ld_8_bytes_("a1", &data[10]); _ld_8_bytes_("a1", &data[11]);
-    _ld_8_bytes_("a1", &data[12]); _ld_8_bytes_("a1", &data[13]);
-    _ld_8_bytes_("a1", &data[14]);
+    _ld_8_bytes_reg_("a1", &data[0]);  _ld_8_bytes_reg_("a1", &data[1]);
+    _ld_8_bytes_reg_("a1", &data[2]);  _ld_8_bytes_reg_("a1", &data[3]);
+    _ld_8_bytes_reg_("a1", &data[4]);  _ld_8_bytes_reg_("a1", &data[5]);
+    _ld_8_bytes_reg_("a1", &data[6]);  _ld_8_bytes_reg_("a1", &data[7]);
+    _ld_8_bytes_reg_("a1", &data[8]);  _ld_8_bytes_reg_("a1", &data[9]);
+    _ld_8_bytes_reg_("a1", &data[10]); _ld_8_bytes_reg_("a1", &data[11]);
+    _ld_8_bytes_reg_("a1", &data[12]); _ld_8_bytes_reg_("a1", &data[13]);
+    _ld_8_bytes_reg_("a1", &data[14]);
 
-    _ld_8_bytes_("a1", &data[0]);  _ld_8_bytes_("a1", &data[1]);
-    _ld_8_bytes_("a1", &data[2]);  _ld_8_bytes_("a1", &data[3]);
-    _ld_8_bytes_("a1", &data[4]);  _ld_8_bytes_("a1", &data[5]);
-    _ld_8_bytes_("a1", &data[6]);  _ld_8_bytes_("a1", &data[7]);
-    _ld_8_bytes_("a1", &data[8]);  _ld_8_bytes_("a1", &data[9]);
-    _ld_8_bytes_("a1", &data[10]); _ld_8_bytes_("a1", &data[11]);
-    _ld_8_bytes_("a1", &data[12]); _ld_8_bytes_("a1", &data[13]);
-    _ld_8_bytes_("a1", &data[14]);
+    _ld_8_bytes_reg_("a1", &data[0]);  _ld_8_bytes_reg_("a1", &data[1]);
+    _ld_8_bytes_reg_("a1", &data[2]);  _ld_8_bytes_reg_("a1", &data[3]);
+    _ld_8_bytes_reg_("a1", &data[4]);  _ld_8_bytes_reg_("a1", &data[5]);
+    _ld_8_bytes_reg_("a1", &data[6]);  _ld_8_bytes_reg_("a1", &data[7]);
+    _ld_8_bytes_reg_("a1", &data[8]);  _ld_8_bytes_reg_("a1", &data[9]);
+    _ld_8_bytes_reg_("a1", &data[10]); _ld_8_bytes_reg_("a1", &data[11]);
+    _ld_8_bytes_reg_("a1", &data[12]); _ld_8_bytes_reg_("a1", &data[13]);
+    _ld_8_bytes_reg_("a1", &data[14]);
   }
   return 30;
 }

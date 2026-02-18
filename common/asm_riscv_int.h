@@ -214,8 +214,10 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmsne.vv "destination", %[src1], %[src2] \n\t"                        \
-        :                                                                       \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        : /*[dest] "=f"(destination)*/                                         \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2)                         \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ************* MSEQ (vector implementation, int32): dest reg name ***********
@@ -223,8 +225,10 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmseq.vi "destination", %[src1], %[imm] \n\t"                         \
-        :                                                                       \
-        : [src1] "vr"(source_1), [imm] "i"(imm_val));                          \
+        : /*[dest] "=vm"(destination)*/                                        \
+        : [src1] "vr"(source_1), [imm] "i"(imm_val)                            \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ************* Max (vector implementation, int32): dest = max(dest, src) *****
@@ -240,9 +244,11 @@
 #define _RVV_vmerge_vvm_int32_(destination, source_1, source_2, mask)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmerge.vvm %[dest], %[src1], %[src2], %[mask] \n\t"                   \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask));    \
+        "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
+        : /*[dest] "=f"(destination)*/                                         \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask)       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ***************************************************************************** 
@@ -452,8 +458,10 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmsne.vv "destination", %[src1], %[src2] \n\t"                        \
-        :                                                                       \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        : /*[dest] "=f"(destination)*/                                         \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2)                         \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ************* MSEQ (vector implementation, int64): dest reg name ***********
@@ -461,8 +469,10 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmseq.vi "destination", %[src1], %[imm] \n\t"                         \
-        :                                                                       \
-        : [src1] "vr"(source_1), [imm] "i"(imm_val));                          \
+        : /*[dest] "=vm"(destination)*/                                        \
+        : [src1] "vr"(source_1), [imm] "i"(imm_val)                            \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ************* MOR (mask implementation): dest = src1 OR src2 ***************
@@ -471,7 +481,9 @@
     __asm__ __volatile__(                                                      \
         "vmor.mm " destination ", %[src1], %[src2] \n\t"                       \
         : /*[dest] "=vm"(destination)*/                                        \
-        : [src1] "vm"(source_1), [src2] "vm"(source_2));                       \
+        : [src1] "vm"(source_1), [src2] "vm"(source_2)                         \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ************* VFIRST (mask implementation, fixed dest reg + clobbers) ******
@@ -481,7 +493,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfirst.m " destination ", %[src1] \n\t"                               \
-        :                                                                      \
+        : /*[dest] "+r"(destination)*/                                         \
         : [src1] "vm"(source_1)                                                \
         : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
           "t0", "t1", "t2", "t3", "t4", "t5", "t6");                           \
@@ -500,19 +512,32 @@
 #define _RVV_vmerge_vvm_int64_(destination, source_1, source_2, mask)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmerge.vvm %[dest], %[src1], %[src2], %[mask] \n\t"                   \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask));    \
+        "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
+        : /*[dest] "=f"(destination)*/                                         \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask)       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// ************* Load (scalar implementation, int64): dest = *src **************
+#define _ld_8_bytes_reg_(destination, source_1)                                \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "ld " destination ", 0(%[src1]) \n\t"                                  \
+        : /*[dest] "+r"(destination)*/                                         \
+        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");        /* clobbered  */   \
   })
 
 // ************* Load (scalar implementation, int64): dest = *src **************
 #define _ld_8_bytes_(destination, source_1)                                    \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "ld " destination ", 0(%[src1]) \n\t"                                  \
-        : /*[dest] "+r"(destination)*/                                         \
+        "ld %[dest], 0(%[src1]) \n\t"                                          \
+        : [dest] "+r"(destination)                          /* output     */   \
         : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
-        :);                                                 /* clobbered  */   \
+        :);                            \
   })
 
 // ************* Load (scalar implementation, int32): dest = *src **************
@@ -522,7 +547,8 @@
         "lw " destination ", 0(%[src1]) \n\t"                                  \
         : /*[dest] "+r"(destination)*/                                         \
         : [src1] "r"(source_1)                                /* input     */  \
-        :);                                                 /* clobbered  */   \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");        /* clobbered  */   \
   })
 
 // *****************************************************************************
