@@ -171,33 +171,6 @@ build_dir = $(src_dir)/build
 	peak-max-vector-int64  \
 	lat-max-vector-int64   \
 
-# ******************************* div *******************************
-# -------- Integer Divide (register–register) -----------------------
-# FLOATDIVOP
-#bmarks +=	\
-	peak-div-scalar-fp32  \
-	lat-div-scalar-fp32   \
-	peak-div-scalar-fp64  \
-	lat-div-scalar-fp64   \
-# SIMDFLOATDIVOP
-#bmarks +=	\
-	peak-div-vector-fp32  \
-	lat-div-vector-fp32   \
-	peak-div-vector-fp64  \
-	lat-div-vector-fp64   \
-# DIVOP
-#bmarks +=	\
-	peak-div-scalar-int32  \
-	lat-div-scalar-int32   \
-	peak-div-scalar-int64  \
-	lat-div-scalar-int64   \
-# SIMDDIVOP
-#bmarks +=	\
-	peak-div-vector-int32  \
-	lat-div-vector-int32   \
-	peak-div-vector-int64  \
-	lat-div-vector-int64   \
-
 # **************************** vsll.vv ******************************
 # -------- Vector Shift Left Logical (vector–vector) ----------------
 # --------------------------- sll.vv --------------------------------
@@ -226,22 +199,6 @@ build_dir = $(src_dir)/build
 	lat-vsll_vi-vector-int32   \
 	peak-vsll_vi-vector-int64  \
 	lat-vsll_vi-vector-int64   \
-
-# *************************** vfsqrt ********************************
-# -------- Vector Floating-Point Square Root ------------------------
-# FLOATSQRTOP
-#bmarks +=	\
-	peak-vfsqrt-scalar-fp32  \
-	lat-vfsqrt-scalar-fp32   \
-	peak-vfsqrt-scalar-fp64  \
-	lat-vfsqrt-scalar-fp64   \
-
-# SIMDFLOATSQRTOP
-#bmarks +=	\
-	peak-vfsqrt-vector-fp32  \
-	lat-vfsqrt-vector-fp32   \
-	peak-vfsqrt-vector-fp64  \
-	lat-vfsqrt-vector-fp64   \
 
 # **************************** vfsub ********************************
 # -------- Vector Floating-Point Subtract (vector–vector) -----------
@@ -318,7 +275,9 @@ build_dir = $(src_dir)/build
 	lat-fsw-vector-fp64   \
 
 # *******************************************************************
+# *******************************************************************
 # ********** forcing explicit vector destination registers **********
+# *******************************************************************
 # *******************************************************************
 
 # **************************** vmv **********************************
@@ -457,10 +416,10 @@ build_dir = $(src_dir)/build
 # SIMDFLOATCVTOP
 # -- The BananaPi F3 does NOT support the vfwcvt.f.f.v instruction --
 #bmarks +=	\
-#	lat-vfcvt-vector-fp32   \
-#	lat-vfcvt-vector-fp64   \
-#	peak-vfcvt-vector-fp32  \
-#	peak-vfcvt-vector-fp64  \
+	lat-vfcvt-vector-fp32   \
+	lat-vfcvt-vector-fp64   \
+	peak-vfcvt-vector-fp32  \
+	peak-vfcvt-vector-fp64  \
 
 # **************************** vfmin ********************************
 # -------- Vector Floating-Point Minimum (vector–vector) ------------
@@ -547,11 +506,54 @@ build_dir = $(src_dir)/build
 	lat-vslidedown_vx-vector-sew64  \
 # ---------------------- vslidedown.vi ------------------------------
 # SIMDMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vslidedown_vi-vector-sew32  \
 	lat-vslidedown_vi-vector-sew32  \
 	peak-vslidedown_vi-vector-sew64  \
 	lat-vslidedown_vi-vector-sew64  \
+
+# *************************** vfsqrt ********************************
+# -------- Vector Floating-Point Square Root ------------------------
+# FLOATSQRTOP
+#bmarks +=	\
+	peak-vfsqrt-scalar-fp32  \
+	lat-vfsqrt-scalar-fp32   \
+	peak-vfsqrt-scalar-fp64  \
+	lat-vfsqrt-scalar-fp64   \
+
+# SIMDFLOATSQRTOP
+#bmarks +=	\
+	peak-vfsqrt-vector-fp32  \
+	lat-vfsqrt-vector-fp32   \
+	peak-vfsqrt-vector-fp64  \
+	lat-vfsqrt-vector-fp64   \
+
+# ******************************* div *******************************
+# -------- Integer Divide (register–register) -----------------------
+# FLOATDIVOP
+#bmarks +=	\
+	peak-div-scalar-fp32  \
+	lat-div-scalar-fp32   \
+	peak-div-scalar-fp64  \
+	lat-div-scalar-fp64   \
+# SIMDFLOATDIVOP
+bmarks +=	\
+	peak-div-vector-fp32  \
+	lat-div-vector-fp32   \
+	peak-div-vector-fp64  \
+	lat-div-vector-fp64   \
+# DIVOP
+#bmarks +=	\
+	peak-div-scalar-int32  \
+	lat-div-scalar-int32   \
+	peak-div-scalar-int64  \
+	lat-div-scalar-int64   \
+# SIMDDIVOP
+#bmarks +=	\
+	peak-div-vector-int32  \
+	lat-div-vector-int32   \
+	peak-div-vector-int64  \
+	lat-div-vector-int64   \
 
 #--------------------------------------------------------------------
 # Build rules

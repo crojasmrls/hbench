@@ -11,6 +11,7 @@
 // vslideup.vx (SEW32)
 static long lat_rvv_vslideup_vx_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
+  (void)vl;
   vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
   uint32_t offset1  = 1;
   uint32_t offset2  = 2;
@@ -29,23 +30,23 @@ static long lat_rvv_vslideup_vx_sew32(long iterations) {
   uint32_t offset15 = 15;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslideup_vx_sew32_("v1", src, offset1);  _RVV_vslideup_vx_sew32_("v1", src, offset2);
-    _RVV_vslideup_vx_sew32_("v1", src, offset3);  _RVV_vslideup_vx_sew32_("v1", src, offset4);
-    _RVV_vslideup_vx_sew32_("v1", src, offset5);  _RVV_vslideup_vx_sew32_("v1", src, offset6);
-    _RVV_vslideup_vx_sew32_("v1", src, offset7);  _RVV_vslideup_vx_sew32_("v1", src, offset8);
-    _RVV_vslideup_vx_sew32_("v1", src, offset9);  _RVV_vslideup_vx_sew32_("v1", src, offset10);
-    _RVV_vslideup_vx_sew32_("v1", src, offset11); _RVV_vslideup_vx_sew32_("v1", src, offset12);
-    _RVV_vslideup_vx_sew32_("v1", src, offset13); _RVV_vslideup_vx_sew32_("v1", src, offset14);
-    _RVV_vslideup_vx_sew32_("v1", src, offset15);
+    _RVV_vslideup_vx_sew32_("v1", src, offset1,  vl); _RVV_vslideup_vx_sew32_("v1", src, offset2,  vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset3,  vl); _RVV_vslideup_vx_sew32_("v1", src, offset4,  vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset5,  vl); _RVV_vslideup_vx_sew32_("v1", src, offset6,  vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset7,  vl); _RVV_vslideup_vx_sew32_("v1", src, offset8,  vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset9,  vl); _RVV_vslideup_vx_sew32_("v1", src, offset10, vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset11, vl); _RVV_vslideup_vx_sew32_("v1", src, offset12, vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset13, vl); _RVV_vslideup_vx_sew32_("v1", src, offset14, vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset15, vl);
 
-    _RVV_vslideup_vx_sew32_("v1", src, offset1);  _RVV_vslideup_vx_sew32_("v1", src, offset2);
-    _RVV_vslideup_vx_sew32_("v1", src, offset3);  _RVV_vslideup_vx_sew32_("v1", src, offset4);
-    _RVV_vslideup_vx_sew32_("v1", src, offset5);  _RVV_vslideup_vx_sew32_("v1", src, offset6);
-    _RVV_vslideup_vx_sew32_("v1", src, offset7);  _RVV_vslideup_vx_sew32_("v1", src, offset8);
-    _RVV_vslideup_vx_sew32_("v1", src, offset9);  _RVV_vslideup_vx_sew32_("v1", src, offset10);
-    _RVV_vslideup_vx_sew32_("v1", src, offset11); _RVV_vslideup_vx_sew32_("v1", src, offset12);
-    _RVV_vslideup_vx_sew32_("v1", src, offset13); _RVV_vslideup_vx_sew32_("v1", src, offset14);
-    _RVV_vslideup_vx_sew32_("v1", src, offset15);
+    _RVV_vslideup_vx_sew32_("v1", src, offset1,  vl); _RVV_vslideup_vx_sew32_("v1", src, offset2,  vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset3,  vl); _RVV_vslideup_vx_sew32_("v1", src, offset4,  vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset5,  vl); _RVV_vslideup_vx_sew32_("v1", src, offset6,  vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset7,  vl); _RVV_vslideup_vx_sew32_("v1", src, offset8,  vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset9,  vl); _RVV_vslideup_vx_sew32_("v1", src, offset10, vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset11, vl); _RVV_vslideup_vx_sew32_("v1", src, offset12, vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset13, vl); _RVV_vslideup_vx_sew32_("v1", src, offset14, vl);
+    _RVV_vslideup_vx_sew32_("v1", src, offset15, vl);
   }
   return 30;
 }
@@ -53,6 +54,7 @@ static long lat_rvv_vslideup_vx_sew32(long iterations) {
 // vslideup.vx (SEW64)
 static long lat_rvv_vslideup_vx_sew64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
+  (void)vl;
   vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
   uint64_t offset1  = 1;
   uint64_t offset2  = 2;
@@ -71,23 +73,23 @@ static long lat_rvv_vslideup_vx_sew64(long iterations) {
   uint64_t offset15 = 15;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslideup_vx_sew64_("v1", src, offset1);  _RVV_vslideup_vx_sew64_("v1", src, offset2);
-    _RVV_vslideup_vx_sew64_("v1", src, offset3);  _RVV_vslideup_vx_sew64_("v1", src, offset4);
-    _RVV_vslideup_vx_sew64_("v1", src, offset5);  _RVV_vslideup_vx_sew64_("v1", src, offset6);
-    _RVV_vslideup_vx_sew64_("v1", src, offset7);  _RVV_vslideup_vx_sew64_("v1", src, offset8);
-    _RVV_vslideup_vx_sew64_("v1", src, offset9);  _RVV_vslideup_vx_sew64_("v1", src, offset10);
-    _RVV_vslideup_vx_sew64_("v1", src, offset11); _RVV_vslideup_vx_sew64_("v1", src, offset12);
-    _RVV_vslideup_vx_sew64_("v1", src, offset13); _RVV_vslideup_vx_sew64_("v1", src, offset14);
-    _RVV_vslideup_vx_sew64_("v1", src, offset15);
+    _RVV_vslideup_vx_sew64_("v1", src, offset1,  vl); _RVV_vslideup_vx_sew64_("v1", src, offset2,  vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset3,  vl); _RVV_vslideup_vx_sew64_("v1", src, offset4,  vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset5,  vl); _RVV_vslideup_vx_sew64_("v1", src, offset6,  vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset7,  vl); _RVV_vslideup_vx_sew64_("v1", src, offset8,  vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset9,  vl); _RVV_vslideup_vx_sew64_("v1", src, offset10, vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset11, vl); _RVV_vslideup_vx_sew64_("v1", src, offset12, vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset13, vl); _RVV_vslideup_vx_sew64_("v1", src, offset14, vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset15, vl);
 
-    _RVV_vslideup_vx_sew64_("v1", src, offset1);  _RVV_vslideup_vx_sew64_("v1", src, offset2);
-    _RVV_vslideup_vx_sew64_("v1", src, offset3);  _RVV_vslideup_vx_sew64_("v1", src, offset4);
-    _RVV_vslideup_vx_sew64_("v1", src, offset5);  _RVV_vslideup_vx_sew64_("v1", src, offset6);
-    _RVV_vslideup_vx_sew64_("v1", src, offset7);  _RVV_vslideup_vx_sew64_("v1", src, offset8);
-    _RVV_vslideup_vx_sew64_("v1", src, offset9);  _RVV_vslideup_vx_sew64_("v1", src, offset10);
-    _RVV_vslideup_vx_sew64_("v1", src, offset11); _RVV_vslideup_vx_sew64_("v1", src, offset12);
-    _RVV_vslideup_vx_sew64_("v1", src, offset13); _RVV_vslideup_vx_sew64_("v1", src, offset14);
-    _RVV_vslideup_vx_sew64_("v1", src, offset15);
+    _RVV_vslideup_vx_sew64_("v1", src, offset1,  vl); _RVV_vslideup_vx_sew64_("v1", src, offset2,  vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset3,  vl); _RVV_vslideup_vx_sew64_("v1", src, offset4,  vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset5,  vl); _RVV_vslideup_vx_sew64_("v1", src, offset6,  vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset7,  vl); _RVV_vslideup_vx_sew64_("v1", src, offset8,  vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset9,  vl); _RVV_vslideup_vx_sew64_("v1", src, offset10, vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset11, vl); _RVV_vslideup_vx_sew64_("v1", src, offset12, vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset13, vl); _RVV_vslideup_vx_sew64_("v1", src, offset14, vl);
+    _RVV_vslideup_vx_sew64_("v1", src, offset15, vl);
   }
   return 30;
 }
@@ -95,26 +97,27 @@ static long lat_rvv_vslideup_vx_sew64(long iterations) {
 // vslideup.vi (SEW32)
 static long lat_rvv_vslideup_vi_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
+  (void)vl;
   vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslideup_vi_sew32_("v1", src, 1);  _RVV_vslideup_vi_sew32_("v1", src, 2);
-    _RVV_vslideup_vi_sew32_("v1", src, 3);  _RVV_vslideup_vi_sew32_("v1", src, 4);
-    _RVV_vslideup_vi_sew32_("v1", src, 5);  _RVV_vslideup_vi_sew32_("v1", src, 6);
-    _RVV_vslideup_vi_sew32_("v1", src, 7);  _RVV_vslideup_vi_sew32_("v1", src, 8);
-    _RVV_vslideup_vi_sew32_("v1", src, 9);  _RVV_vslideup_vi_sew32_("v1", src, 10);
-    _RVV_vslideup_vi_sew32_("v1", src, 11); _RVV_vslideup_vi_sew32_("v1", src, 12);
-    _RVV_vslideup_vi_sew32_("v1", src, 13); _RVV_vslideup_vi_sew32_("v1", src, 14);
-    _RVV_vslideup_vi_sew32_("v1", src, 15);
+    _RVV_vslideup_vi_sew32_("v1", src, 1,  vl); _RVV_vslideup_vi_sew32_("v1", src, 2,  vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 3,  vl); _RVV_vslideup_vi_sew32_("v1", src, 4,  vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 5,  vl); _RVV_vslideup_vi_sew32_("v1", src, 6,  vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 7,  vl); _RVV_vslideup_vi_sew32_("v1", src, 8,  vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 9,  vl); _RVV_vslideup_vi_sew32_("v1", src, 10, vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 11, vl); _RVV_vslideup_vi_sew32_("v1", src, 12, vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 13, vl); _RVV_vslideup_vi_sew32_("v1", src, 14, vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 15, vl);
 
-    _RVV_vslideup_vi_sew32_("v1", src, 1);  _RVV_vslideup_vi_sew32_("v1", src, 2);
-    _RVV_vslideup_vi_sew32_("v1", src, 3);  _RVV_vslideup_vi_sew32_("v1", src, 4);
-    _RVV_vslideup_vi_sew32_("v1", src, 5);  _RVV_vslideup_vi_sew32_("v1", src, 6);
-    _RVV_vslideup_vi_sew32_("v1", src, 7);  _RVV_vslideup_vi_sew32_("v1", src, 8);
-    _RVV_vslideup_vi_sew32_("v1", src, 9);  _RVV_vslideup_vi_sew32_("v1", src, 10);
-    _RVV_vslideup_vi_sew32_("v1", src, 11); _RVV_vslideup_vi_sew32_("v1", src, 12);
-    _RVV_vslideup_vi_sew32_("v1", src, 13); _RVV_vslideup_vi_sew32_("v1", src, 14);
-    _RVV_vslideup_vi_sew32_("v1", src, 15);
+    _RVV_vslideup_vi_sew32_("v1", src, 1,  vl); _RVV_vslideup_vi_sew32_("v1", src, 2,  vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 3,  vl); _RVV_vslideup_vi_sew32_("v1", src, 4,  vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 5,  vl); _RVV_vslideup_vi_sew32_("v1", src, 6,  vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 7,  vl); _RVV_vslideup_vi_sew32_("v1", src, 8,  vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 9,  vl); _RVV_vslideup_vi_sew32_("v1", src, 10, vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 11, vl); _RVV_vslideup_vi_sew32_("v1", src, 12, vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 13, vl); _RVV_vslideup_vi_sew32_("v1", src, 14, vl);
+    _RVV_vslideup_vi_sew32_("v1", src, 15, vl);
   }
   return 30;
 }
@@ -122,26 +125,27 @@ static long lat_rvv_vslideup_vi_sew32(long iterations) {
 // vslideup.vi (SEW64)
 static long lat_rvv_vslideup_vi_sew64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
+  (void)vl;
   vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslideup_vi_sew64_("v1", src, 1);  _RVV_vslideup_vi_sew64_("v1", src, 2);
-    _RVV_vslideup_vi_sew64_("v1", src, 3);  _RVV_vslideup_vi_sew64_("v1", src, 4);
-    _RVV_vslideup_vi_sew64_("v1", src, 5);  _RVV_vslideup_vi_sew64_("v1", src, 6);
-    _RVV_vslideup_vi_sew64_("v1", src, 7);  _RVV_vslideup_vi_sew64_("v1", src, 8);
-    _RVV_vslideup_vi_sew64_("v1", src, 9);  _RVV_vslideup_vi_sew64_("v1", src, 10);
-    _RVV_vslideup_vi_sew64_("v1", src, 11); _RVV_vslideup_vi_sew64_("v1", src, 12);
-    _RVV_vslideup_vi_sew64_("v1", src, 13); _RVV_vslideup_vi_sew64_("v1", src, 14);
-    _RVV_vslideup_vi_sew64_("v1", src, 15);
+    _RVV_vslideup_vi_sew64_("v1", src, 1,  vl); _RVV_vslideup_vi_sew64_("v1", src, 2,  vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 3,  vl); _RVV_vslideup_vi_sew64_("v1", src, 4,  vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 5,  vl); _RVV_vslideup_vi_sew64_("v1", src, 6,  vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 7,  vl); _RVV_vslideup_vi_sew64_("v1", src, 8,  vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 9,  vl); _RVV_vslideup_vi_sew64_("v1", src, 10, vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 11, vl); _RVV_vslideup_vi_sew64_("v1", src, 12, vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 13, vl); _RVV_vslideup_vi_sew64_("v1", src, 14, vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 15, vl);
 
-    _RVV_vslideup_vi_sew64_("v1", src, 1);  _RVV_vslideup_vi_sew64_("v1", src, 2);
-    _RVV_vslideup_vi_sew64_("v1", src, 3);  _RVV_vslideup_vi_sew64_("v1", src, 4);
-    _RVV_vslideup_vi_sew64_("v1", src, 5);  _RVV_vslideup_vi_sew64_("v1", src, 6);
-    _RVV_vslideup_vi_sew64_("v1", src, 7);  _RVV_vslideup_vi_sew64_("v1", src, 8);
-    _RVV_vslideup_vi_sew64_("v1", src, 9);  _RVV_vslideup_vi_sew64_("v1", src, 10);
-    _RVV_vslideup_vi_sew64_("v1", src, 11); _RVV_vslideup_vi_sew64_("v1", src, 12);
-    _RVV_vslideup_vi_sew64_("v1", src, 13); _RVV_vslideup_vi_sew64_("v1", src, 14);
-    _RVV_vslideup_vi_sew64_("v1", src, 15);
+    _RVV_vslideup_vi_sew64_("v1", src, 1,  vl); _RVV_vslideup_vi_sew64_("v1", src, 2,  vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 3,  vl); _RVV_vslideup_vi_sew64_("v1", src, 4,  vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 5,  vl); _RVV_vslideup_vi_sew64_("v1", src, 6,  vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 7,  vl); _RVV_vslideup_vi_sew64_("v1", src, 8,  vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 9,  vl); _RVV_vslideup_vi_sew64_("v1", src, 10, vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 11, vl); _RVV_vslideup_vi_sew64_("v1", src, 12, vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 13, vl); _RVV_vslideup_vi_sew64_("v1", src, 14, vl);
+    _RVV_vslideup_vi_sew64_("v1", src, 15, vl);
   }
   return 30;
 }
@@ -149,6 +153,7 @@ static long lat_rvv_vslideup_vi_sew64(long iterations) {
 // vslidedown.vx (SEW32)
 static long lat_rvv_vslidedown_vx_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
+  (void)vl;
   vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
   uint32_t offset1  = 1;
   uint32_t offset2  = 2;
@@ -167,23 +172,23 @@ static long lat_rvv_vslidedown_vx_sew32(long iterations) {
   uint32_t offset15 = 15;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslidedown_vx_sew32_("v1", src, offset1);  _RVV_vslidedown_vx_sew32_("v1", src, offset2);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset3);  _RVV_vslidedown_vx_sew32_("v1", src, offset4);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset5);  _RVV_vslidedown_vx_sew32_("v1", src, offset6);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset7);  _RVV_vslidedown_vx_sew32_("v1", src, offset8);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset9);  _RVV_vslidedown_vx_sew32_("v1", src, offset10);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset11); _RVV_vslidedown_vx_sew32_("v1", src, offset12);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset13); _RVV_vslidedown_vx_sew32_("v1", src, offset14);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset15);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset1,  vl); _RVV_vslidedown_vx_sew32_("v1", src, offset2,  vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset3,  vl); _RVV_vslidedown_vx_sew32_("v1", src, offset4,  vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset5,  vl); _RVV_vslidedown_vx_sew32_("v1", src, offset6,  vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset7,  vl); _RVV_vslidedown_vx_sew32_("v1", src, offset8,  vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset9,  vl); _RVV_vslidedown_vx_sew32_("v1", src, offset10, vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset11, vl); _RVV_vslidedown_vx_sew32_("v1", src, offset12, vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset13, vl); _RVV_vslidedown_vx_sew32_("v1", src, offset14, vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset15, vl);
 
-    _RVV_vslidedown_vx_sew32_("v1", src, offset1);  _RVV_vslidedown_vx_sew32_("v1", src, offset2);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset3);  _RVV_vslidedown_vx_sew32_("v1", src, offset4);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset5);  _RVV_vslidedown_vx_sew32_("v1", src, offset6);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset7);  _RVV_vslidedown_vx_sew32_("v1", src, offset8);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset9);  _RVV_vslidedown_vx_sew32_("v1", src, offset10);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset11); _RVV_vslidedown_vx_sew32_("v1", src, offset12);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset13); _RVV_vslidedown_vx_sew32_("v1", src, offset14);
-    _RVV_vslidedown_vx_sew32_("v1", src, offset15);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset1,  vl); _RVV_vslidedown_vx_sew32_("v1", src, offset2,  vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset3,  vl); _RVV_vslidedown_vx_sew32_("v1", src, offset4,  vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset5,  vl); _RVV_vslidedown_vx_sew32_("v1", src, offset6,  vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset7,  vl); _RVV_vslidedown_vx_sew32_("v1", src, offset8,  vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset9,  vl); _RVV_vslidedown_vx_sew32_("v1", src, offset10, vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset11, vl); _RVV_vslidedown_vx_sew32_("v1", src, offset12, vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset13, vl); _RVV_vslidedown_vx_sew32_("v1", src, offset14, vl);
+    _RVV_vslidedown_vx_sew32_("v1", src, offset15, vl);
   }
   return 30;
 }
@@ -191,6 +196,7 @@ static long lat_rvv_vslidedown_vx_sew32(long iterations) {
 // vslidedown.vx (SEW64)
 static long lat_rvv_vslidedown_vx_sew64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
+  (void)vl;
   vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
   uint64_t offset1  = 1;
   uint64_t offset2  = 2;
@@ -209,23 +215,23 @@ static long lat_rvv_vslidedown_vx_sew64(long iterations) {
   uint64_t offset15 = 15;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslidedown_vx_sew64_("v1", src, offset1);  _RVV_vslidedown_vx_sew64_("v1", src, offset2);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset3);  _RVV_vslidedown_vx_sew64_("v1", src, offset4);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset5);  _RVV_vslidedown_vx_sew64_("v1", src, offset6);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset7);  _RVV_vslidedown_vx_sew64_("v1", src, offset8);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset9);  _RVV_vslidedown_vx_sew64_("v1", src, offset10);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset11); _RVV_vslidedown_vx_sew64_("v1", src, offset12);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset13); _RVV_vslidedown_vx_sew64_("v1", src, offset14);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset15);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset1,  vl); _RVV_vslidedown_vx_sew64_("v1", src, offset2,  vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset3,  vl); _RVV_vslidedown_vx_sew64_("v1", src, offset4,  vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset5,  vl); _RVV_vslidedown_vx_sew64_("v1", src, offset6,  vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset7,  vl); _RVV_vslidedown_vx_sew64_("v1", src, offset8,  vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset9,  vl); _RVV_vslidedown_vx_sew64_("v1", src, offset10, vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset11, vl); _RVV_vslidedown_vx_sew64_("v1", src, offset12, vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset13, vl); _RVV_vslidedown_vx_sew64_("v1", src, offset14, vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset15, vl);
 
-    _RVV_vslidedown_vx_sew64_("v1", src, offset1);  _RVV_vslidedown_vx_sew64_("v1", src, offset2);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset3);  _RVV_vslidedown_vx_sew64_("v1", src, offset4);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset5);  _RVV_vslidedown_vx_sew64_("v1", src, offset6);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset7);  _RVV_vslidedown_vx_sew64_("v1", src, offset8);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset9);  _RVV_vslidedown_vx_sew64_("v1", src, offset10);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset11); _RVV_vslidedown_vx_sew64_("v1", src, offset12);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset13); _RVV_vslidedown_vx_sew64_("v1", src, offset14);
-    _RVV_vslidedown_vx_sew64_("v1", src, offset15);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset1,  vl); _RVV_vslidedown_vx_sew64_("v1", src, offset2,  vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset3,  vl); _RVV_vslidedown_vx_sew64_("v1", src, offset4,  vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset5,  vl); _RVV_vslidedown_vx_sew64_("v1", src, offset6,  vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset7,  vl); _RVV_vslidedown_vx_sew64_("v1", src, offset8,  vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset9,  vl); _RVV_vslidedown_vx_sew64_("v1", src, offset10, vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset11, vl); _RVV_vslidedown_vx_sew64_("v1", src, offset12, vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset13, vl); _RVV_vslidedown_vx_sew64_("v1", src, offset14, vl);
+    _RVV_vslidedown_vx_sew64_("v1", src, offset15, vl);
   }
   return 30;
 }
@@ -233,26 +239,27 @@ static long lat_rvv_vslidedown_vx_sew64(long iterations) {
 // vslidedown.vi (SEW32)
 static long lat_rvv_vslidedown_vi_sew32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
+  (void)vl;
   vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslidedown_vi_sew32_("v1", src, 1);  _RVV_vslidedown_vi_sew32_("v1", src, 2);
-    _RVV_vslidedown_vi_sew32_("v1", src, 3);  _RVV_vslidedown_vi_sew32_("v1", src, 4);
-    _RVV_vslidedown_vi_sew32_("v1", src, 5);  _RVV_vslidedown_vi_sew32_("v1", src, 6);
-    _RVV_vslidedown_vi_sew32_("v1", src, 7);  _RVV_vslidedown_vi_sew32_("v1", src, 8);
-    _RVV_vslidedown_vi_sew32_("v1", src, 9);  _RVV_vslidedown_vi_sew32_("v1", src, 10);
-    _RVV_vslidedown_vi_sew32_("v1", src, 11); _RVV_vslidedown_vi_sew32_("v1", src, 12);
-    _RVV_vslidedown_vi_sew32_("v1", src, 13); _RVV_vslidedown_vi_sew32_("v1", src, 14);
-    _RVV_vslidedown_vi_sew32_("v1", src, 15);
+    _RVV_vslidedown_vi_sew32_("v1", src, 1,  vl); _RVV_vslidedown_vi_sew32_("v1", src, 2,  vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 3,  vl); _RVV_vslidedown_vi_sew32_("v1", src, 4,  vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 5,  vl); _RVV_vslidedown_vi_sew32_("v1", src, 6,  vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 7,  vl); _RVV_vslidedown_vi_sew32_("v1", src, 8,  vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 9,  vl); _RVV_vslidedown_vi_sew32_("v1", src, 10, vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 11, vl); _RVV_vslidedown_vi_sew32_("v1", src, 12, vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 13, vl); _RVV_vslidedown_vi_sew32_("v1", src, 14, vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 15, vl);
 
-    _RVV_vslidedown_vi_sew32_("v1", src, 1);  _RVV_vslidedown_vi_sew32_("v1", src, 2);
-    _RVV_vslidedown_vi_sew32_("v1", src, 3);  _RVV_vslidedown_vi_sew32_("v1", src, 4);
-    _RVV_vslidedown_vi_sew32_("v1", src, 5);  _RVV_vslidedown_vi_sew32_("v1", src, 6);
-    _RVV_vslidedown_vi_sew32_("v1", src, 7);  _RVV_vslidedown_vi_sew32_("v1", src, 8);
-    _RVV_vslidedown_vi_sew32_("v1", src, 9);  _RVV_vslidedown_vi_sew32_("v1", src, 10);
-    _RVV_vslidedown_vi_sew32_("v1", src, 11); _RVV_vslidedown_vi_sew32_("v1", src, 12);
-    _RVV_vslidedown_vi_sew32_("v1", src, 13); _RVV_vslidedown_vi_sew32_("v1", src, 14);
-    _RVV_vslidedown_vi_sew32_("v1", src, 15);
+    _RVV_vslidedown_vi_sew32_("v1", src, 1,  vl); _RVV_vslidedown_vi_sew32_("v1", src, 2,  vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 3,  vl); _RVV_vslidedown_vi_sew32_("v1", src, 4,  vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 5,  vl); _RVV_vslidedown_vi_sew32_("v1", src, 6,  vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 7,  vl); _RVV_vslidedown_vi_sew32_("v1", src, 8,  vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 9,  vl); _RVV_vslidedown_vi_sew32_("v1", src, 10, vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 11, vl); _RVV_vslidedown_vi_sew32_("v1", src, 12, vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 13, vl); _RVV_vslidedown_vi_sew32_("v1", src, 14, vl);
+    _RVV_vslidedown_vi_sew32_("v1", src, 15, vl);
   }
   return 30;
 }
@@ -260,26 +267,27 @@ static long lat_rvv_vslidedown_vi_sew32(long iterations) {
 // vslidedown.vi (SEW64)
 static long lat_rvv_vslidedown_vi_sew64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
+  (void)vl;
   vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vslidedown_vi_sew64_("v1", src, 1);  _RVV_vslidedown_vi_sew64_("v1", src, 2);
-    _RVV_vslidedown_vi_sew64_("v1", src, 3);  _RVV_vslidedown_vi_sew64_("v1", src, 4);
-    _RVV_vslidedown_vi_sew64_("v1", src, 5);  _RVV_vslidedown_vi_sew64_("v1", src, 6);
-    _RVV_vslidedown_vi_sew64_("v1", src, 7);  _RVV_vslidedown_vi_sew64_("v1", src, 8);
-    _RVV_vslidedown_vi_sew64_("v1", src, 9);  _RVV_vslidedown_vi_sew64_("v1", src, 10);
-    _RVV_vslidedown_vi_sew64_("v1", src, 11); _RVV_vslidedown_vi_sew64_("v1", src, 12);
-    _RVV_vslidedown_vi_sew64_("v1", src, 13); _RVV_vslidedown_vi_sew64_("v1", src, 14);
-    _RVV_vslidedown_vi_sew64_("v1", src, 15);
+    _RVV_vslidedown_vi_sew64_("v1", src, 1,  vl); _RVV_vslidedown_vi_sew64_("v1", src, 2,  vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 3,  vl); _RVV_vslidedown_vi_sew64_("v1", src, 4,  vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 5,  vl); _RVV_vslidedown_vi_sew64_("v1", src, 6,  vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 7,  vl); _RVV_vslidedown_vi_sew64_("v1", src, 8,  vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 9,  vl); _RVV_vslidedown_vi_sew64_("v1", src, 10, vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 11, vl); _RVV_vslidedown_vi_sew64_("v1", src, 12, vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 13, vl); _RVV_vslidedown_vi_sew64_("v1", src, 14, vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 15, vl);
 
-    _RVV_vslidedown_vi_sew64_("v1", src, 1);  _RVV_vslidedown_vi_sew64_("v1", src, 2);
-    _RVV_vslidedown_vi_sew64_("v1", src, 3);  _RVV_vslidedown_vi_sew64_("v1", src, 4);
-    _RVV_vslidedown_vi_sew64_("v1", src, 5);  _RVV_vslidedown_vi_sew64_("v1", src, 6);
-    _RVV_vslidedown_vi_sew64_("v1", src, 7);  _RVV_vslidedown_vi_sew64_("v1", src, 8);
-    _RVV_vslidedown_vi_sew64_("v1", src, 9);  _RVV_vslidedown_vi_sew64_("v1", src, 10);
-    _RVV_vslidedown_vi_sew64_("v1", src, 11); _RVV_vslidedown_vi_sew64_("v1", src, 12);
-    _RVV_vslidedown_vi_sew64_("v1", src, 13); _RVV_vslidedown_vi_sew64_("v1", src, 14);
-    _RVV_vslidedown_vi_sew64_("v1", src, 15);
+    _RVV_vslidedown_vi_sew64_("v1", src, 1,  vl); _RVV_vslidedown_vi_sew64_("v1", src, 2,  vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 3,  vl); _RVV_vslidedown_vi_sew64_("v1", src, 4,  vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 5,  vl); _RVV_vslidedown_vi_sew64_("v1", src, 6,  vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 7,  vl); _RVV_vslidedown_vi_sew64_("v1", src, 8,  vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 9,  vl); _RVV_vslidedown_vi_sew64_("v1", src, 10, vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 11, vl); _RVV_vslidedown_vi_sew64_("v1", src, 12, vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 13, vl); _RVV_vslidedown_vi_sew64_("v1", src, 14, vl);
+    _RVV_vslidedown_vi_sew64_("v1", src, 15, vl);
   }
   return 30;
 }

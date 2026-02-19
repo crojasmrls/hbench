@@ -210,23 +210,23 @@
   })
 
 // ************* MSNE (vector implementation, int32): dest reg name ***********
-#define _RVV_vmsne_vv_int32_reg_(destination, source_1, source_2)              \
+#define _RVV_vmsne_vv_int32_reg_(destination, source_1, source_2, vl)          \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmsne.vv "destination", %[src1], %[src2] \n\t"                        \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2)                         \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ************* MSEQ (vector implementation, int32): dest reg name ***********
-#define _RVV_vmseq_vi_int32_reg_(destination, source_1, imm_val)               \
+#define _RVV_vmseq_vi_int32_reg_(destination, source_1, imm_val, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmseq.vi "destination", %[src1], %[imm] \n\t"                         \
         : /*[dest] "=vm"(destination)*/                                        \
-        : [src1] "vr"(source_1), [imm] "i"(imm_val)                            \
+        : [src1] "vr"(source_1), [imm] "i"(imm_val), "r"(vl)                   \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
@@ -241,12 +241,13 @@
   })
 
 // *********** Merge (vector implementation, int32): dest = merge(src1, src2) *
-#define _RVV_vmerge_vvm_int32_(destination, source_1, source_2, mask)           \
+#define _RVV_vmerge_vvm_int32_(destination, source_1, source_2, mask, vl)       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask)       \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),      \
+          "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
@@ -454,34 +455,34 @@
   })
 
 // ************* MSNE (vector implementation, int64): dest reg name ***********
-#define _RVV_vmsne_vv_int64_reg_(destination, source_1, source_2)              \
+#define _RVV_vmsne_vv_int64_reg_(destination, source_1, source_2, vl)          \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmsne.vv "destination", %[src1], %[src2] \n\t"                        \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2)                         \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ************* MSEQ (vector implementation, int64): dest reg name ***********
-#define _RVV_vmseq_vi_int64_reg_(destination, source_1, imm_val)               \
+#define _RVV_vmseq_vi_int64_reg_(destination, source_1, imm_val, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmseq.vi "destination", %[src1], %[imm] \n\t"                         \
         : /*[dest] "=vm"(destination)*/                                        \
-        : [src1] "vr"(source_1), [imm] "i"(imm_val)                            \
+        : [src1] "vr"(source_1), [imm] "i"(imm_val), "r"(vl)                   \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ************* MOR (mask implementation): dest = src1 OR src2 ***************
-#define _RVV_vmor_mm_(destination, source_1, source_2)                         \
+#define _RVV_vmor_mm_(destination, source_1, source_2, vl)                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmor.mm " destination ", %[src1], %[src2] \n\t"                       \
         : /*[dest] "=vm"(destination)*/                                        \
-        : [src1] "vm"(source_1), [src2] "vm"(source_2)                         \
+        : [src1] "vm"(source_1), [src2] "vm"(source_2), "r"(vl)                \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
@@ -509,12 +510,13 @@
   })
 
 // *********** Merge (vector implementation, int64): dest = merge(src1, src2) *
-#define _RVV_vmerge_vvm_int64_(destination, source_1, source_2, mask)           \
+#define _RVV_vmerge_vvm_int64_(destination, source_1, source_2, mask, vl)       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask)       \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),      \
+          "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
