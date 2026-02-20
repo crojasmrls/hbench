@@ -788,47 +788,25 @@ static long peak_vsll_int64(long iterations) {
 static long peak_div_int32(long iterations) {
   register int32_t src = 3;
 
-register int32_t dest1  = 0x7FFFFFFF;
-register int32_t dest2  = 0x70000000;
-register int32_t dest3  = 0x55555555;
-register int32_t dest4  = 0x33333333;
-register int32_t dest5  = 0x12345678;
-register int32_t dest6  = 0x23456789;
-register int32_t dest7  = 0x0F0F0F0F;
-register int32_t dest8  = 0x1F1F1F1F;
-register int32_t dest9  = 0x3B9ACA00;
-register int32_t dest10 = 0x075BCD15;
-register int32_t dest11 = 0x08000000;
-register int32_t dest12 = 0x00ABCDEF;
-register int32_t dest13 = 0x2AAAAAAA;
-register int32_t dest14 = 0x40000000;
-register int32_t dest15 = 0x00000001;
-
-
   for (long i = 0; i < iterations; ++i) {
-    _div_int32_(dest1,  dest1,  src); _div_int32_(dest2,  dest2,  src);
-    _div_int32_(dest3,  dest3,  src); _div_int32_(dest4,  dest4,  src);
-    _div_int32_(dest5,  dest5,  src); _div_int32_(dest6,  dest6,  src);
-    _div_int32_(dest7,  dest7,  src); _div_int32_(dest8,  dest8,  src);
-    _div_int32_(dest9,  dest9,  src); _div_int32_(dest10, dest10, src);
-    _div_int32_(dest11, dest11, src); _div_int32_(dest12, dest12, src);
-    _div_int32_(dest13, dest13, src); _div_int32_(dest14, dest14, src);
-    _div_int32_(dest15, dest15, src);
+    _div_int32_("a1", src, src); _div_int32_("a2", src, src);
+    _div_int32_("a3", src, src); _div_int32_("a4", src, src);
+    _div_int32_("a5", src, src); _div_int32_("a6", src, src);
+    _div_int32_("a7", src, src); _div_int32_("t0", src, src);
+    _div_int32_("t1", src, src); _div_int32_("t2", src, src);
+    _div_int32_("t3", src, src); _div_int32_("t4", src, src);
+    _div_int32_("t5", src, src); _div_int32_("t6", src, src);
+    _div_int32_("a0", src, src);
 
-    _div_int32_(dest1,  dest1,  src); _div_int32_(dest2,  dest2,  src);
-    _div_int32_(dest3,  dest3,  src); _div_int32_(dest4,  dest4,  src);
-    _div_int32_(dest5,  dest5,  src); _div_int32_(dest6,  dest6,  src);
-    _div_int32_(dest7,  dest7,  src); _div_int32_(dest8,  dest8,  src);
-    _div_int32_(dest9,  dest9,  src); _div_int32_(dest10, dest10, src);
-    _div_int32_(dest11, dest11, src); _div_int32_(dest12, dest12, src);
-    _div_int32_(dest13, dest13, src); _div_int32_(dest14, dest14, src);
-    _div_int32_(dest15, dest15, src);
+    _div_int32_("a1", src, src); _div_int32_("a2", src, src);
+    _div_int32_("a3", src, src); _div_int32_("a4", src, src);
+    _div_int32_("a5", src, src); _div_int32_("a6", src, src);
+    _div_int32_("a7", src, src); _div_int32_("t0", src, src);
+    _div_int32_("t1", src, src); _div_int32_("t2", src, src);
+    _div_int32_("t3", src, src); _div_int32_("t4", src, src);
+    _div_int32_("t5", src, src); _div_int32_("t6", src, src);
+    _div_int32_("a0", src, src);
   }
-
-  volatile int32_t sink = dest1 + dest2 + dest3 + dest4 + dest5 + dest6 +
-                          dest7 + dest8 + dest9 + dest10 + dest11 + dest12 +
-                          dest13 + dest14 + dest15;
-  (void)sink;
   return 30;
 }
 
@@ -836,47 +814,25 @@ register int32_t dest15 = 0x00000001;
 static long peak_div_int64(long iterations) {
   register int64_t src = 5;
 
-register int64_t dest1  = 0x7FFFFFFFFFFFFFFFLL;
-register int64_t dest2  = 0x7000000000000000LL;
-register int64_t dest3  = 0x5555555555555555LL;
-register int64_t dest4  = 0x3333333333333333LL;
-register int64_t dest5  = 0x123456789ABCDEF0LL;
-register int64_t dest6  = 0x23456789ABCDEF01LL;
-register int64_t dest7  = 0x00FF00FF00FF00FFLL;
-register int64_t dest8  = 0x0F0F0F0F0F0F0F0FLL;
-register int64_t dest9  = 0x3B9ACA0000000000LL;
-register int64_t dest10 = 0x075BCD1500000000LL;
-register int64_t dest11 = 0x0800000000000000LL;
-register int64_t dest12 = 0x00000000ABCDEF01LL;
-register int64_t dest13 = 0x2AAAAAAAAAAAAAAALL;
-register int64_t dest14 = 0x4000000000000000LL;
-register int64_t dest15 = 0x0000000000000001LL;
-
-
   for (long i = 0; i < iterations; ++i) {
-    _div_int64_(dest1,  dest1,  src); _div_int64_(dest2,  dest2,  src);
-    _div_int64_(dest3,  dest3,  src); _div_int64_(dest4,  dest4,  src);
-    _div_int64_(dest5,  dest5,  src); _div_int64_(dest6,  dest6,  src);
-    _div_int64_(dest7,  dest7,  src); _div_int64_(dest8,  dest8,  src);
-    _div_int64_(dest9,  dest9,  src); _div_int64_(dest10, dest10, src);
-    _div_int64_(dest11, dest11, src); _div_int64_(dest12, dest12, src);
-    _div_int64_(dest13, dest13, src); _div_int64_(dest14, dest14, src);
-    _div_int64_(dest15, dest15, src);
+    _div_int64_("a1", src, src); _div_int64_("a2", src, src);
+    _div_int64_("a3", src, src); _div_int64_("a4", src, src);
+    _div_int64_("a5", src, src); _div_int64_("a6", src, src);
+    _div_int64_("a7", src, src); _div_int64_("t0", src, src);
+    _div_int64_("t1", src, src); _div_int64_("t2", src, src);
+    _div_int64_("t3", src, src); _div_int64_("t4", src, src);
+    _div_int64_("t5", src, src); _div_int64_("t6", src, src);
+    _div_int64_("a0", src, src);
 
-    _div_int64_(dest1,  dest1,  src); _div_int64_(dest2,  dest2,  src);
-    _div_int64_(dest3,  dest3,  src); _div_int64_(dest4,  dest4,  src);
-    _div_int64_(dest5,  dest5,  src); _div_int64_(dest6,  dest6,  src);
-    _div_int64_(dest7,  dest7,  src); _div_int64_(dest8,  dest8,  src);
-    _div_int64_(dest9,  dest9,  src); _div_int64_(dest10, dest10, src);
-    _div_int64_(dest11, dest11, src); _div_int64_(dest12, dest12, src);
-    _div_int64_(dest13, dest13, src); _div_int64_(dest14, dest14, src);
-    _div_int64_(dest15, dest15, src);
+    _div_int64_("a1", src, src); _div_int64_("a2", src, src);
+    _div_int64_("a3", src, src); _div_int64_("a4", src, src);
+    _div_int64_("a5", src, src); _div_int64_("a6", src, src);
+    _div_int64_("a7", src, src); _div_int64_("t0", src, src);
+    _div_int64_("t1", src, src); _div_int64_("t2", src, src);
+    _div_int64_("t3", src, src); _div_int64_("t4", src, src);
+    _div_int64_("t5", src, src); _div_int64_("t6", src, src);
+    _div_int64_("a0", src, src);
   }
-
-  volatile int64_t sink = dest1 + dest2 + dest3 + dest4 + dest5 + dest6 +
-                          dest7 + dest8 + dest9 + dest10 + dest11 + dest12 +
-                          dest13 + dest14 + dest15;
-  (void)sink;
   return 30;
 }
 

@@ -537,13 +537,13 @@ build_dir = $(src_dir)/build
 	peak-div-scalar-fp64  \
 	lat-div-scalar-fp64   \
 # SIMDFLOATDIVOP
-bmarks +=	\
+#bmarks +=	\
 	peak-div-vector-fp32  \
 	lat-div-vector-fp32   \
 	peak-div-vector-fp64  \
 	lat-div-vector-fp64   \
 # DIVOP
-#bmarks +=	\
+bmarks +=	\
 	peak-div-scalar-int32  \
 	lat-div-scalar-int32   \
 	peak-div-scalar-int64  \

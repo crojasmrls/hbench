@@ -109,9 +109,11 @@
 #define _div_int32_(destination, source_1, source_2)                           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "divw %[dest], %[src1], %[src2] \n\t"                                  \
-        : [dest] "=r"(destination)                                             \
-        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+        "divw " destination ", %[src1], %[src2] \n\t"                          \
+        : /*[dest] "=r"(destination)*/                                         \
+        : [src1] "r"(source_1), [src2] "r"(source_2)                           \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // *********** SLLI (scalar implementation, int32): dest <<= imm ***********
@@ -360,9 +362,11 @@
 #define _div_int64_(destination, source_1, source_2)                           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "div %[dest], %[src1], %[src2] \n\t"                                   \
-        : [dest] "=r"(destination)                                             \
-        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+        "div " destination ", %[src1], %[src2] \n\t"                           \
+        : /*[dest] "=r"(destination)*/                                         \
+        : [src1] "r"(source_1), [src2] "r"(source_2)                           \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // *********** SLLI (scalar implementation, int64): dest <<= imm ***********

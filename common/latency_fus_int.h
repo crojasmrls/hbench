@@ -530,58 +530,52 @@ static long lat_vsll_int64(long iterations) {
 // div (INT32)
 static long lat_div_int32(long iterations) {
   register int32_t src = 3;
-  register int32_t dest = 987654321;
 
   for (long i = 0; i < iterations; ++i) {
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src);
 
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src); _div_int32_(dest, dest, src);
-    _div_int32_(dest, dest, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src); _div_int32_("a1", src, src);
+    _div_int32_("a1", src, src);
   }
-  volatile int32_t sink = dest;
-  (void)sink;
   return 30;
 }
 
 // div (INT64)
 static long lat_div_int64(long iterations) {
   register int64_t src = 7;
-  register int64_t dest = 0x123456789ABCDEFLL;
 
   for (long i = 0; i < iterations; ++i) {
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src);
 
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src); _div_int64_(dest, dest, src);
-    _div_int64_(dest, dest, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src); _div_int64_("a1", src, src);
+    _div_int64_("a1", src, src);
   }
-  volatile int64_t sink = dest;
-  (void)sink;
   return 30;
 }
 
