@@ -827,60 +827,56 @@ static long lat_rvv_vsll_int64(long iterations) {
 // div (INT32 vector)
 static long lat_rv_div_vector_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vint32m1_t dest = __riscv_vmv_v_x_i32m1(987654321, vl);
+  (void)vl;
   int32_t divisor = 3;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl);
 
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor); _RVV_div_vx_int32_(dest, dest, divisor);
-    _RVV_div_vx_int32_(dest, dest, divisor);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl); _RVV_div_vx_int32_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int32_("v1", "v1", divisor, vl);
   }
-  volatile int32_t sink = __riscv_vmv_x_s_i32m1_i32(dest);
-  (void)sink;
   return 30;
 }
 
 // div (INT64 vector)
 static long lat_rv_div_vector_int64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
-  vint64m1_t dest = __riscv_vmv_v_x_i64m1(0x123456789ABCLL, vl);
+  (void)vl;
   int64_t divisor = 5;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl);
 
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor); _RVV_div_vx_int64_(dest, dest, divisor);
-    _RVV_div_vx_int64_(dest, dest, divisor);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl); _RVV_div_vx_int64_("v1", "v1", divisor, vl);
+    _RVV_div_vx_int64_("v1", "v1", divisor, vl);
   }
-  volatile int64_t sink = __riscv_vmv_x_s_i64m1_i64(dest);
-  (void)sink;
   return 30;
 }
 

@@ -1102,47 +1102,57 @@ static long peak_rvv_slli_int64(long iterations) {
 // div (INT32 vector)
 static long peak_rvv_div_vector_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vint32m1_t dest1 = __riscv_vmv_v_x_i32m1(987654321, vl);
-  vint32m1_t dest2 = __riscv_vmv_v_x_i32m1(123456789, vl);
+  (void)vl;
   int32_t divisor = 3;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_div_vx_int32_(dest1, dest1, divisor);
-    _RVV_div_vx_int32_(dest2, dest2, divisor);
-    _RVV_div_vx_int32_(dest1, dest1, divisor);
-    _RVV_div_vx_int32_(dest2, dest2, divisor);
-    _RVV_div_vx_int32_(dest1, dest1, divisor);
-    _RVV_div_vx_int32_(dest2, dest2, divisor);
-    _RVV_div_vx_int32_(dest1, dest1, divisor);
-    _RVV_div_vx_int32_(dest2, dest2, divisor);
-  }
+    _RVV_div_vx_int32_("v1",  "v2",  divisor, vl);
+    _RVV_div_vx_int32_("v3",  "v4",  divisor, vl);
+    _RVV_div_vx_int32_("v5",  "v6",  divisor, vl);
+    _RVV_div_vx_int32_("v7",  "v8",  divisor, vl);
+    _RVV_div_vx_int32_("v9",  "v10", divisor, vl);
+    _RVV_div_vx_int32_("v11", "v12", divisor, vl);
+    _RVV_div_vx_int32_("v13", "v14", divisor, vl);
+    _RVV_div_vx_int32_("v15", "v2",  divisor, vl);
 
-  volatile int32_t sink = __riscv_vmv_x_s_i32m1_i32(dest1);
-  (void)sink;
-  return 8;
+    _RVV_div_vx_int32_("v1",  "v2",  divisor, vl);
+    _RVV_div_vx_int32_("v3",  "v4",  divisor, vl);
+    _RVV_div_vx_int32_("v5",  "v6",  divisor, vl);
+    _RVV_div_vx_int32_("v7",  "v8",  divisor, vl);
+    _RVV_div_vx_int32_("v9",  "v10", divisor, vl);
+    _RVV_div_vx_int32_("v11", "v12", divisor, vl);
+    _RVV_div_vx_int32_("v13", "v14", divisor, vl);
+    _RVV_div_vx_int32_("v15", "v2",  divisor, vl);
+  }
+  return 16;
 }
 
 // div (INT64 vector)
 static long peak_rvv_div_vector_int64(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
-  vint64m1_t dest1 = __riscv_vmv_v_x_i64m1(0x123456789ABCLL, vl);
-  vint64m1_t dest2 = __riscv_vmv_v_x_i64m1(0xFEDCBA98765LL, vl);
+  (void)vl;
   int64_t divisor = 5;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_div_vx_int64_(dest1, dest1, divisor);
-    _RVV_div_vx_int64_(dest2, dest2, divisor);
-    _RVV_div_vx_int64_(dest1, dest1, divisor);
-    _RVV_div_vx_int64_(dest2, dest2, divisor);
-    _RVV_div_vx_int64_(dest1, dest1, divisor);
-    _RVV_div_vx_int64_(dest2, dest2, divisor);
-    _RVV_div_vx_int64_(dest1, dest1, divisor);
-    _RVV_div_vx_int64_(dest2, dest2, divisor);
-  }
+    _RVV_div_vx_int64_("v1",  "v2",  divisor, vl);
+    _RVV_div_vx_int64_("v3",  "v4",  divisor, vl);
+    _RVV_div_vx_int64_("v5",  "v6",  divisor, vl);
+    _RVV_div_vx_int64_("v7",  "v8",  divisor, vl);
+    _RVV_div_vx_int64_("v9",  "v10", divisor, vl);
+    _RVV_div_vx_int64_("v11", "v12", divisor, vl);
+    _RVV_div_vx_int64_("v13", "v14", divisor, vl);
+    _RVV_div_vx_int64_("v15", "v2",  divisor, vl);
 
-  volatile int64_t sink = __riscv_vmv_x_s_i64m1_i64(dest1);
-  (void)sink;
-  return 8;
+    _RVV_div_vx_int64_("v1",  "v2",  divisor, vl);
+    _RVV_div_vx_int64_("v3",  "v4",  divisor, vl);
+    _RVV_div_vx_int64_("v5",  "v6",  divisor, vl);
+    _RVV_div_vx_int64_("v7",  "v8",  divisor, vl);
+    _RVV_div_vx_int64_("v9",  "v10", divisor, vl);
+    _RVV_div_vx_int64_("v11", "v12", divisor, vl);
+    _RVV_div_vx_int64_("v13", "v14", divisor, vl);
+    _RVV_div_vx_int64_("v15", "v2",  divisor, vl);
+  }
+  return 16;
 }
 
 #endif // defined(__RISCV) && defined(__riscv_vector)

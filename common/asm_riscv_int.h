@@ -97,12 +97,14 @@
   })
 
 // ********** Div (vector implementation, int32): dest = src1 / src2 **********
-#define _RVV_div_vx_int32_(destination, source_1, source_2)                    \
+#define _RVV_div_vx_int32_(destination, source_1, source_2, vl)                \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vdiv.vx %[dest], %[src1], %[src2] \n\t"                               \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "r"(source_2));                        \
+        "vdiv.vx "destination", "source_1", %[src2] \n\t"                      \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "r"(source_2), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // *********** Div (scalar implementation, int32): dest = src1 / src2 *********
@@ -350,12 +352,14 @@
   })
 
 // ********** Div (vector implementation, int64): dest = src1 / src2 **********
-#define _RVV_div_vx_int64_(destination, source_1, source_2)                    \
+#define _RVV_div_vx_int64_(destination, source_1, source_2, vl)                \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vdiv.vx %[dest], %[src1], %[src2] \n\t"                               \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "r"(source_2));                        \
+        "vdiv.vx "destination", "source_1", %[src2] \n\t"                      \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "r"(source_2), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // *********** Div (scalar implementation, int64): dest = src1 / src2 *********
