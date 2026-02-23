@@ -20,40 +20,6 @@ build_dir = $(src_dir)/build
 	peak-cache-loads-int64 \
 	peak-cache-loads-fp64  \
 
-# ******************************* macc ******************************
-# -------- Multiply-Accumulate -------------------------------------
-# FLOATMULTACCOP
-#bmarks +=       \
-	peak-macc-scalar-fp32  \
-	lat-macc-scalar-fp32   \
-	peak-macc-scalar-fp64  \
-	lat-macc-scalar-fp64   \
-# SIMDFLOATMULTACCOP
-#bmarks +=       \
-	peak-macc-vector-fp32  \
-	lat-macc-vector-fp32   \
-	peak-macc-vector-fp64  \
-	lat-macc-vector-fp64   \
-# MULTACCOP
-#bmarks +=	\
-	peak-macc-scalar-int32  \
-	lat-macc-scalar-int32   \
-	peak-macc-scalar-int64  \
-	lat-macc-scalar-int64   \
-# SIMDMULTACCOP
-#bmarks +=	\
-	peak-macc-vector-int32  \
-	lat-macc-vector-int32   \
-	peak-macc-vector-int64  \
-	lat-macc-vector-int64   \
-# --------------------------MACC_VF----------------------------------
-# SIMDFLOATMULTACCOP
-#bmarks +=       \
-	peak-macc_vf-vector-fp32  \
-	lat-macc_vf-vector-fp32   \
-	peak-macc_vf-vector-fp64  \
-	lat-macc_vf-vector-fp64   \
-
 # **************************** vsll.vv ******************************
 # -------- Vector Shift Left Logical (vector–vector) ----------------
 # --------------------------- sll.vv --------------------------------
@@ -303,6 +269,12 @@ build_dir = $(src_dir)/build
 	lat-vfcvt-vector-fp64   \
 	peak-vfcvt-vector-fp32  \
 	peak-vfcvt-vector-fp64  \
+# SIMDFLOATCVTOP
+bmarks +=	\
+	lat-vfcvt_xfv-vector-fp32   \
+	lat-vfcvt_xfv-vector-fp64   \
+	peak-vfcvt_xfv-vector-fp32  \
+	peak-vfcvt_xfv-vector-fp64  \
 
 # **************************** vfmin ********************************
 # -------- Vector Floating-Point Minimum (vector–vector) ------------
@@ -573,11 +545,52 @@ build_dir = $(src_dir)/build
 	peak-add-vector-int64  \
 	lat-add-vector-int64   \
 #SIMDADDOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vadd_vx-vector-int32  \
 	lat-vadd_vx-vector-int32   \
 	peak-vadd_vx-vector-int64  \
 	lat-vadd_vx-vector-int64   \
+
+# ******************************* macc ******************************
+# -------- Multiply-Accumulate -------------------------------------
+# FLOATMULTACCOP
+#bmarks +=       \
+	peak-macc-scalar-fp32  \
+	lat-macc-scalar-fp32   \
+	peak-macc-scalar-fp64  \
+	lat-macc-scalar-fp64   \
+# SIMDFLOATMULTACCOP
+#bmarks +=       \
+	peak-macc-vector-fp32  \
+	lat-macc-vector-fp32   \
+	peak-macc-vector-fp64  \
+	lat-macc-vector-fp64   \
+# MULTACCOP
+#bmarks +=	\
+	peak-macc-scalar-int32  \
+	lat-macc-scalar-int32   \
+	peak-macc-scalar-int64  \
+	lat-macc-scalar-int64   \
+# SIMDMULTACCOP
+#bmarks +=	\
+	peak-macc-vector-int32  \
+	lat-macc-vector-int32   \
+	peak-macc-vector-int64  \
+	lat-macc-vector-int64   \
+# --------------------------MACC_VF----------------------------------
+# SIMDFLOATMULTACCOP
+#bmarks +=       \
+	peak-macc_vf-vector-fp32  \
+	lat-macc_vf-vector-fp32   \
+	peak-macc_vf-vector-fp64  \
+	lat-macc_vf-vector-fp64   \
+# --------------------------VFMADD_VV--------------------------------
+# SIMDFLOATMULTACCOP
+#bmarks +=       \
+	peak-vfmadd_vv-vector-fp32  \
+	lat-vfmadd_vv-vector-fp32   \
+	peak-vfmadd_vv-vector-fp64  \
+	lat-vfmadd_vv-vector-fp64   \
 
 #--------------------------------------------------------------------
 # Build rules

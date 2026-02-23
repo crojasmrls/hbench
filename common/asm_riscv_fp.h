@@ -336,14 +336,25 @@
   })
 
 // ********** MACC (vector implementation, fp32): dest += src1 * src2 **********
-#define _RVV_macc_fp_single_(destination, source_1, source_2)                  \
+#define _RVV_macc_fp_single_(destination, source_1, source_2, vl)              \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmacc.vv %[dest], %[src1], %[src2] \n\t"                             \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1),                                               \
-          [src2] "vr"(source_2)                                                \
-        :);                                                                    \
+        "vfmacc.vv " destination ", %[src1], %[src2] \n\t"                     \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// ********* FMADD (vector implementation, fp32): dest = dest + src1*src2 ******
+#define _RVV_fmadd_fp_single_(destination, source_1, source_2, vl)             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmadd.vv " destination ", %[src1], %[src2] \n\t"                     \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // *********** Mul (scalar implementation, fp32): dest = dest * src1 ***********
@@ -461,21 +472,25 @@
   })
 
 // *********** macc vf (vector implementation, fp32): dest += scalar * src ****
-#define _RVV_macc_vf_fp_single_(destination, source_1, source_2)               \
+#define _RVV_macc_vf_fp_single_(destination, source_1, source_2, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmacc.vf %[dest], %[s1], %[src2] \n\t"                               \
-        : [dest] "+vr"(destination)                                            \
-        : [s1] "f"(source_1), [src2] "vr"(source_2));                          \
+        "vfmacc.vf " destination ", %[s1], %[src2] \n\t"                       \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [s1] "f"(source_1), [src2] "vr"(source_2), "r"(vl)                   \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // *********** macc vf (vector implementation, fp64): dest += scalar * src ****
-#define _RVV_macc_vf_fp_double_(destination, source_1, source_2)               \
+#define _RVV_macc_vf_fp_double_(destination, source_1, source_2, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmacc.vf %[dest], %[s1], %[src2] \n\t"                               \
-        : [dest] "+vr"(destination)                                            \
-        : [s1] "f"(source_1), [src2] "vr"(source_2));                          \
+        "vfmacc.vf " destination ", %[s1], %[src2] \n\t"                       \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [s1] "f"(source_1), [src2] "vr"(source_2), "r"(vl)                   \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // *********** Div (scalar implementation, fp64): dest = dest / src2 ***********
@@ -719,14 +734,25 @@
   })
 
 // ********** MACC (vector implementation, fp64): dest += src1 * src2 **********
-#define _RVV_macc_fp_double_(destination, source_1, source_2)                  \
+#define _RVV_macc_fp_double_(destination, source_1, source_2, vl)              \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmacc.vv %[dest], %[src1], %[src2]\n\t"                              \
-        : [dest] "+vr"(destination)                          /* output    */   \
-        : [src1] "vr"(source_1),                                               \
-          [src2] "vr"(source_2) /* [src3] "fp"  (source_3)*/ /* input     */   \
-        :);                                                  /* clobbered */   \
+        "vfmacc.vv " destination ", %[src1], %[src2]\n\t"                      \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// ********* FMADD (vector implementation, fp64): dest = dest + src1*src2 ******
+#define _RVV_fmadd_fp_double_(destination, source_1, source_2, vl)             \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmadd.vv " destination ", %[src1], %[src2] \n\t"                     \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ************* Load (scalar implementation, fp64): dest = *src ***************
