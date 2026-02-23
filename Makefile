@@ -54,60 +54,6 @@ build_dir = $(src_dir)/build
 	peak-macc_vf-vector-fp64  \
 	lat-macc_vf-vector-fp64   \
 
-# ******************************* add *******************************
-# -------- Integer Addition (register–register) ---------------------
-# FLOATADDOP
-#bmarks +=	\
-	peak-add-scalar-fp32  \
-	lat-add-scalar-fp32   \
-	peak-add-scalar-fp64  \
-	lat-add-scalar-fp64   \
-# SIMDFLOATADDOP
-#bmarks +=	\
-	peak-add-vector-fp32  \
-	lat-add-vector-fp32   \
-	peak-add-vector-fp64  \
-	lat-add-vector-fp64   \
-#ADDOP
-#bmarks +=	\
-	peak-add-scalar-int32  \
-	lat-add-scalar-int32   \
-	peak-add-scalar-int64  \
-	lat-add-scalar-int64   \
-#SIMDADDOP
-#bmarks +=	\
-	peak-add-vector-int32  \
-	lat-add-vector-int32   \
-	peak-add-vector-int64  \
-	lat-add-vector-int64   \
-
-# ******************************* mul *******************************
-# -------- Integer Multiply (register–register) ---------------------
-# FLOATMULTOP
-#bmarks +=	\
-	peak-mul-scalar-fp32  \
-	lat-mul-scalar-fp32   \
-	peak-mul-scalar-fp64  \
-	lat-mul-scalar-fp64   \
-# SIMDFLOATMULTOP
-#bmarks +=	\
-	peak-mul-vector-fp32  \
-	lat-mul-vector-fp32   \
-	peak-mul-vector-fp64  \
-	lat-mul-vector-fp64   \
-# MULTOP
-#bmarks +=	\
-	peak-mul-scalar-int32  \
-	lat-mul-scalar-int32   \
-	peak-mul-scalar-int64  \
-	lat-mul-scalar-int64   \
-# SIMDMULTOP
-#bmarks +=	\
-	peak-mul-vector-int32  \
-	lat-mul-vector-int32   \
-	peak-mul-vector-int64  \
-	lat-mul-vector-int64   \
-
 # **************************** vsll.vv ******************************
 # -------- Vector Shift Left Logical (vector–vector) ----------------
 # --------------------------- sll.vv --------------------------------
@@ -543,7 +489,7 @@ build_dir = $(src_dir)/build
 	peak-max-vector-fp64  \
 	lat-max-vector-fp64   \
 # SIMDFLOATCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vfmax_vf-vector-fp32  \
 	lat-vfmax_vf-vector-fp32   \
 	peak-vfmax_vf-vector-fp64  \
@@ -560,6 +506,78 @@ bmarks +=	\
 	lat-max-vector-int32   \
 	peak-max-vector-int64  \
 	lat-max-vector-int64   \
+
+# ******************************* mul *******************************
+# -------- Integer Multiply (register–register) ---------------------
+# FLOATMULTOP
+#bmarks +=	\
+	peak-mul-scalar-fp32  \
+	lat-mul-scalar-fp32   \
+	peak-mul-scalar-fp64  \
+	lat-mul-scalar-fp64   \
+# SIMDFLOATMULTOP
+#bmarks +=	\
+	peak-mul-vector-fp32  \
+	lat-mul-vector-fp32   \
+	peak-mul-vector-fp64  \
+	lat-mul-vector-fp64   \
+# SIMDFLOATMULTOP
+#bmarks +=	\
+	peak-vfmul_vf-vector-fp32  \
+	lat-vfmul_vf-vector-fp32   \
+	peak-vfmul_vf-vector-fp64  \
+	lat-vfmul_vf-vector-fp64   \
+# MULTOP
+#bmarks +=	\
+	peak-mul-scalar-int32  \
+	lat-mul-scalar-int32   \
+	peak-mul-scalar-int64  \
+	lat-mul-scalar-int64   \
+# SIMDMULTOP
+#bmarks +=	\
+	peak-mul-vector-int32  \
+	lat-mul-vector-int32   \
+	peak-mul-vector-int64  \
+	lat-mul-vector-int64   \
+
+# ******************************* add *******************************
+# -------- Integer Addition (register–register) ---------------------
+# FLOATADDOP
+#bmarks +=	\
+	peak-add-scalar-fp32  \
+	lat-add-scalar-fp32   \
+	peak-add-scalar-fp64  \
+	lat-add-scalar-fp64   \
+# SIMDFLOATADDOP
+#bmarks +=	\
+	peak-add-vector-fp32  \
+	lat-add-vector-fp32   \
+	peak-add-vector-fp64  \
+	lat-add-vector-fp64   \
+# SIMDFLOATADDOP
+#bmarks +=	\
+	peak-vfadd_vf-vector-fp32  \
+	lat-vfadd_vf-vector-fp32   \
+	peak-vfadd_vf-vector-fp64  \
+	lat-vfadd_vf-vector-fp64   \
+#ADDOP
+#bmarks +=	\
+	peak-add-scalar-int32  \
+	lat-add-scalar-int32   \
+	peak-add-scalar-int64  \
+	lat-add-scalar-int64   \
+#SIMDADDOP
+#bmarks +=	\
+	peak-add-vector-int32  \
+	lat-add-vector-int32   \
+	peak-add-vector-int64  \
+	lat-add-vector-int64   \
+#SIMDADDOP
+bmarks +=	\
+	peak-vadd_vx-vector-int32  \
+	lat-vadd_vx-vector-int32   \
+	peak-vadd_vx-vector-int64  \
+	lat-vadd_vx-vector-int64   \
 
 #--------------------------------------------------------------------
 # Build rules

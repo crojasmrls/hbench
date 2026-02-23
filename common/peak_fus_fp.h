@@ -628,6 +628,7 @@ static long peak_sub_double(long iterations) {
 static long peak_mul_single(long iterations) {
   register float src = 65456;
 
+#ifdef __X86
   register float dest1  = 654;
   register float dest2  = 456;
   register float dest3  = 123;
@@ -653,7 +654,6 @@ static long peak_mul_single(long iterations) {
     _mul_fp_single_(dest11, src); _mul_fp_single_(dest12, src);
     _mul_fp_single_(dest13, src); _mul_fp_single_(dest14, src);
     _mul_fp_single_(dest15, src);
-
     _mul_fp_single_(dest1,  src); _mul_fp_single_(dest2,  src);
     _mul_fp_single_(dest3,  src); _mul_fp_single_(dest4,  src);
     _mul_fp_single_(dest5,  src); _mul_fp_single_(dest6,  src);
@@ -663,6 +663,27 @@ static long peak_mul_single(long iterations) {
     _mul_fp_single_(dest13, src); _mul_fp_single_(dest14, src);
     _mul_fp_single_(dest15, src);
   }
+#else
+    for (long i = 0; i < iterations; ++i) {
+    _mul_fp_single_("fa1", src); _mul_fp_single_("fa2", src);
+    _mul_fp_single_("fa3", src); _mul_fp_single_("fa4", src);
+    _mul_fp_single_("fa5", src); _mul_fp_single_("fa6", src);
+    _mul_fp_single_("fa7", src); _mul_fp_single_("ft0", src);
+    _mul_fp_single_("ft1", src); _mul_fp_single_("ft2", src);
+    _mul_fp_single_("ft3", src); _mul_fp_single_("ft4", src);
+    _mul_fp_single_("ft5", src); _mul_fp_single_("ft6", src);
+    _mul_fp_single_("fa0", src);
+
+    _mul_fp_single_("fa1", src); _mul_fp_single_("fa2", src);
+    _mul_fp_single_("fa3", src); _mul_fp_single_("fa4", src);
+    _mul_fp_single_("fa5", src); _mul_fp_single_("fa6", src);
+    _mul_fp_single_("fa7", src); _mul_fp_single_("ft0", src);
+    _mul_fp_single_("ft1", src); _mul_fp_single_("ft2", src);
+    _mul_fp_single_("ft3", src); _mul_fp_single_("ft4", src);
+    _mul_fp_single_("ft5", src); _mul_fp_single_("ft6", src);
+    _mul_fp_single_("fa0", src);
+  }
+#endif
   return 30;
 }
 
@@ -670,6 +691,7 @@ static long peak_mul_single(long iterations) {
 static long peak_mul_double(long iterations) {
   register double src = 65456;
 
+#ifdef __X86
   register double dest1  = 654;
   register double dest2  = 456;
   register double dest3  = 123;
@@ -695,7 +717,6 @@ static long peak_mul_double(long iterations) {
     _mul_fp_double_(dest11, src); _mul_fp_double_(dest12, src);
     _mul_fp_double_(dest13, src); _mul_fp_double_(dest14, src);
     _mul_fp_double_(dest15, src);
-
     _mul_fp_double_(dest1,  src); _mul_fp_double_(dest2,  src);
     _mul_fp_double_(dest3,  src); _mul_fp_double_(dest4,  src);
     _mul_fp_double_(dest5,  src); _mul_fp_double_(dest6,  src);
@@ -705,6 +726,27 @@ static long peak_mul_double(long iterations) {
     _mul_fp_double_(dest13, src); _mul_fp_double_(dest14, src);
     _mul_fp_double_(dest15, src);
   }
+#else
+  for (long i = 0; i < iterations; ++i) {
+    _mul_fp_double_("fa1", src); _mul_fp_double_("fa2", src);
+    _mul_fp_double_("fa3", src); _mul_fp_double_("fa4", src);
+    _mul_fp_double_("fa5", src); _mul_fp_double_("fa6", src);
+    _mul_fp_double_("fa7", src); _mul_fp_double_("ft0", src);
+    _mul_fp_double_("ft1", src); _mul_fp_double_("ft2", src);
+    _mul_fp_double_("ft3", src); _mul_fp_double_("ft4", src);
+    _mul_fp_double_("ft5", src); _mul_fp_double_("ft6", src);
+    _mul_fp_double_("fa0", src);
+
+    _mul_fp_double_("fa1", src); _mul_fp_double_("fa2", src);
+    _mul_fp_double_("fa3", src); _mul_fp_double_("fa4", src);
+    _mul_fp_double_("fa5", src); _mul_fp_double_("fa6", src);
+    _mul_fp_double_("fa7", src); _mul_fp_double_("ft0", src);
+    _mul_fp_double_("ft1", src); _mul_fp_double_("ft2", src);
+    _mul_fp_double_("ft3", src); _mul_fp_double_("ft4", src);
+    _mul_fp_double_("ft5", src); _mul_fp_double_("ft6", src);
+    _mul_fp_double_("fa0", src);
+  }
+#endif
   return 30;
 }
 
