@@ -728,25 +728,6 @@ static long peak_redosum_single(long iterations) {
   register __m128 dest13 = _mm_set_ss( 55651.0f);
   register __m128 dest14 = _mm_set_ss(784893.0f);
   register __m128 dest15 = _mm_set_ss(789365.0f);
-#else
-  register float src = 65456;
-
-  register float dest1  = 654;
-  register float dest2  = 456;
-  register float dest3  = 123;
-  register float dest4  = 852;
-  register float dest5  = 478;
-  register float dest6  = 196;
-  register float dest7  = 798;
-  register float dest8  = 4156;
-  register float dest9  = 1223;
-  register float dest10 = 789;
-  register float dest11 = 457;
-  register float dest12 = 7893;
-  register float dest13 = 55651;
-  register float dest14 = 784893;
-  register float dest15 = 789365;
-#endif
 
   for (long i = 0; i < iterations; ++i) {
     _redosum_fp_single_(dest1,  src);  _redosum_fp_single_(dest2,  src);
@@ -767,42 +748,29 @@ static long peak_redosum_single(long iterations) {
     _redosum_fp_single_(dest13, src);  _redosum_fp_single_(dest14, src);
     _redosum_fp_single_(dest15, src);
   }
-#ifdef __X86
-  volatile float sink = 0.0f;
-  sink += _mm_cvtss_f32(dest1);
-  sink += _mm_cvtss_f32(dest2);
-  sink += _mm_cvtss_f32(dest3);
-  sink += _mm_cvtss_f32(dest4);
-  sink += _mm_cvtss_f32(dest5);
-  sink += _mm_cvtss_f32(dest6);
-  sink += _mm_cvtss_f32(dest7);
-  sink += _mm_cvtss_f32(dest8);
-  sink += _mm_cvtss_f32(dest9);
-  sink += _mm_cvtss_f32(dest10);
-  sink += _mm_cvtss_f32(dest11);
-  sink += _mm_cvtss_f32(dest12);
-  sink += _mm_cvtss_f32(dest13);
-  sink += _mm_cvtss_f32(dest14);
-  sink += _mm_cvtss_f32(dest15);
 #else
-  volatile float sink = 0.0f;
-  sink += dest1;
-  sink += dest2;
-  sink += dest3;
-  sink += dest4;
-  sink += dest5;
-  sink += dest6;
-  sink += dest7;
-  sink += dest8;
-  sink += dest9;
-  sink += dest10;
-  sink += dest11;
-  sink += dest12;
-  sink += dest13;
-  sink += dest14;
-  sink += dest15;
+  register float src = 65456;
+
+  for (long i = 0; i < iterations; ++i) {
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa2", src);
+    _redosum_fp_single_("fa3", src); _redosum_fp_single_("fa4", src);
+    _redosum_fp_single_("fa5", src); _redosum_fp_single_("fa6", src);
+    _redosum_fp_single_("fa7", src); _redosum_fp_single_("ft0", src);
+    _redosum_fp_single_("ft1", src); _redosum_fp_single_("ft2", src);
+    _redosum_fp_single_("ft3", src); _redosum_fp_single_("ft4", src);
+    _redosum_fp_single_("ft5", src); _redosum_fp_single_("ft6", src);
+    _redosum_fp_single_("fa0", src);
+
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa2", src);
+    _redosum_fp_single_("fa3", src); _redosum_fp_single_("fa4", src);
+    _redosum_fp_single_("fa5", src); _redosum_fp_single_("fa6", src);
+    _redosum_fp_single_("fa7", src); _redosum_fp_single_("ft0", src);
+    _redosum_fp_single_("ft1", src); _redosum_fp_single_("ft2", src);
+    _redosum_fp_single_("ft3", src); _redosum_fp_single_("ft4", src);
+    _redosum_fp_single_("ft5", src); _redosum_fp_single_("ft6", src);
+    _redosum_fp_single_("fa0", src);
+  }
 #endif
-  (void)sink;
   return 30;
 }
 
@@ -826,25 +794,6 @@ static long peak_redosum_double(long iterations) {
   register __m128d dest13 = _mm_set_sd( 55651.0);
   register __m128d dest14 = _mm_set_sd(784893.0);
   register __m128d dest15 = _mm_set_sd(789365.0);
-#else
-  register double src = 65456;
-
-  register double dest1  = 654;
-  register double dest2  = 456;
-  register double dest3  = 123;
-  register double dest4  = 852;
-  register double dest5  = 478;
-  register double dest6  = 196;
-  register double dest7  = 798;
-  register double dest8  = 4156;
-  register double dest9  = 1223;
-  register double dest10 = 789;
-  register double dest11 = 457;
-  register double dest12 = 7893;
-  register double dest13 = 55651;
-  register double dest14 = 784893;
-  register double dest15 = 789365;
-#endif
 
   for (long i = 0; i < iterations; ++i) {
     _redosum_fp_double_(dest1,  src);  _redosum_fp_double_(dest2,  src);
@@ -865,42 +814,29 @@ static long peak_redosum_double(long iterations) {
     _redosum_fp_double_(dest13, src);  _redosum_fp_double_(dest14, src);
     _redosum_fp_double_(dest15, src);
   }
-#ifdef __X86
-  volatile double sink = 0.0;
-  sink += _mm_cvtsd_f64(dest1);
-  sink += _mm_cvtsd_f64(dest2);
-  sink += _mm_cvtsd_f64(dest3);
-  sink += _mm_cvtsd_f64(dest4);
-  sink += _mm_cvtsd_f64(dest5);
-  sink += _mm_cvtsd_f64(dest6);
-  sink += _mm_cvtsd_f64(dest7);
-  sink += _mm_cvtsd_f64(dest8);
-  sink += _mm_cvtsd_f64(dest9);
-  sink += _mm_cvtsd_f64(dest10);
-  sink += _mm_cvtsd_f64(dest11);
-  sink += _mm_cvtsd_f64(dest12);
-  sink += _mm_cvtsd_f64(dest13);
-  sink += _mm_cvtsd_f64(dest14);
-  sink += _mm_cvtsd_f64(dest15);
 #else
-  volatile double sink = 0.0;
-  sink += dest1;
-  sink += dest2;
-  sink += dest3;
-  sink += dest4;
-  sink += dest5;
-  sink += dest6;
-  sink += dest7;
-  sink += dest8;
-  sink += dest9;
-  sink += dest10;
-  sink += dest11;
-  sink += dest12;
-  sink += dest13;
-  sink += dest14;
-  sink += dest15;
+  register double src = 65456;
+
+  for (long i = 0; i < iterations; ++i) {
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa2", src);
+    _redosum_fp_double_("fa3", src); _redosum_fp_double_("fa4", src);
+    _redosum_fp_double_("fa5", src); _redosum_fp_double_("fa6", src);
+    _redosum_fp_double_("fa7", src); _redosum_fp_double_("ft0", src);
+    _redosum_fp_double_("ft1", src); _redosum_fp_double_("ft2", src);
+    _redosum_fp_double_("ft3", src); _redosum_fp_double_("ft4", src);
+    _redosum_fp_double_("ft5", src); _redosum_fp_double_("ft6", src);
+    _redosum_fp_double_("fa0", src);
+
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa2", src);
+    _redosum_fp_double_("fa3", src); _redosum_fp_double_("fa4", src);
+    _redosum_fp_double_("fa5", src); _redosum_fp_double_("fa6", src);
+    _redosum_fp_double_("fa7", src); _redosum_fp_double_("ft0", src);
+    _redosum_fp_double_("ft1", src); _redosum_fp_double_("ft2", src);
+    _redosum_fp_double_("ft3", src); _redosum_fp_double_("ft4", src);
+    _redosum_fp_double_("ft5", src); _redosum_fp_double_("ft6", src);
+    _redosum_fp_double_("fa0", src);
+  }
 #endif
-  (void)sink;
   return 30;
 }
 

@@ -697,37 +697,50 @@ static long lat_vfcvt_double(long iterations) {
 static long lat_redosum_single(long iterations) {
 #ifdef __X86
   register __m128 acc = _mm_set_ss(65456.0f);
-  register __m128 val = _mm_set_ss(123.0f);
-#else
-  register float acc = 65456;
-  register float val = 123;
-#endif
+  register __m128 src = _mm_set_ss(123.0f);
 
   for (long i = 0; i < iterations; ++i) {
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src);
 
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val); _redosum_fp_single_(acc, val);
-    _redosum_fp_single_(acc, val);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src); _redosum_fp_single_(acc, src);
+    _redosum_fp_single_(acc, src);
   }
-#ifdef __X86
-  volatile float sink = _mm_cvtss_f32(acc);
 #else
-  volatile float sink = acc;
+  register float src = 123;
+
+  for (long i = 0; i < iterations; ++i) {
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src);
+
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src); _redosum_fp_single_("fa1", src);
+    _redosum_fp_single_("fa1", src);
+  }
 #endif
-  (void)sink;
   return 30;
 }
 
@@ -735,37 +748,50 @@ static long lat_redosum_single(long iterations) {
 static long lat_redosum_double(long iterations) {
 #ifdef __X86
   register __m128d acc = _mm_set_sd(65456.0);
-  register __m128d val = _mm_set_sd(123.0);
-#else
-  register double acc = 65456;
-  register double val = 123;
-#endif
+  register __m128d src = _mm_set_sd(123.0);
 
   for (long i = 0; i < iterations; ++i) {
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src);
 
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val); _redosum_fp_double_(acc, val);
-    _redosum_fp_double_(acc, val);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src); _redosum_fp_double_(acc, src);
+    _redosum_fp_double_(acc, src);
   }
-#ifdef __X86
-  volatile double sink = _mm_cvtsd_f64(acc);
 #else
-  volatile double sink = acc;
+  register double src = 123;
+
+  for (long i = 0; i < iterations; ++i) {
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src);
+
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src); _redosum_fp_double_("fa1", src);
+    _redosum_fp_double_("fa1", src);
+  }
 #endif
-  (void)sink;
   return 30;
 }
 

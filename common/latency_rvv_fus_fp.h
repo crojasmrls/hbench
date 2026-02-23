@@ -346,26 +346,27 @@ static long lat_rvv_div_double(long iterations) {
 // max (FP32)
 static long lat_rvv_max_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
+  (void)vl;
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl);
 
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src); _RVV_max_fp_single_(src, src);
-    _RVV_max_fp_single_(src, src);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl); _RVV_max_fp_single_("v1", src, vl);
+    _RVV_max_fp_single_("v1", src, vl);
   }
   return 30;
 }
@@ -373,26 +374,27 @@ static long lat_rvv_max_single(long iterations) {
 // max (FP64)
 static long lat_rvv_max_double(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
+  (void)vl;
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl);
 
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src); _RVV_max_fp_double_(src, src);
-    _RVV_max_fp_double_(src, src);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl); _RVV_max_fp_double_("v1", src, vl);
+    _RVV_max_fp_double_("v1", src, vl);
   }
   return 30;
 }
@@ -1020,27 +1022,27 @@ static long lat_rvv_vfsqrt_double(long iterations) {
 // redosum (FP32)
 static long lat_rvv_redosum_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
+  (void)vl;
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
-  vfloat32m1_t dest = src;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);  
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);  
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl);
 
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src); _RVV_redosum_fp_single_(dest, src);
-    _RVV_redosum_fp_single_(dest, src);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);  
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl); _RVV_redosum_fp_single_("v1", src, vl);
+    _RVV_redosum_fp_single_("v1", src, vl);
   }
   return 30;
 }
@@ -1048,27 +1050,27 @@ static long lat_rvv_redosum_single(long iterations) {
 // redosum (FP64)
 static long lat_rvv_redosum_double(long iterations) {
   size_t vl = __riscv_vsetvlmax_e64m1();
+  (void)vl;
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0f, vl);
-  vfloat64m1_t dest = src;
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl);
   
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src); _RVV_redosum_fp_double_(dest, src);
-    _RVV_redosum_fp_double_(dest, src);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl); _RVV_redosum_fp_double_("v1", src, vl);
+    _RVV_redosum_fp_double_("v1", src, vl);
   }
   return 30;
 }

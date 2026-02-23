@@ -108,69 +108,6 @@ build_dir = $(src_dir)/build
 	peak-mul-vector-int64  \
 	lat-mul-vector-int64   \
 
-# *************************** vredosum ******************************
-# -------- Vector Ordered Reduction Sum -----------------------------
-# FLOATREDUCEADDOP
-#bmarks +=	\
-	peak-redosum-scalar-fp32  \
-	lat-redosum-scalar-fp32   \
-	peak-redosum-scalar-fp64  \
-	lat-redosum-scalar-fp64   \
-# SIMDFLOATREDUCEADDOP
-#bmarks +=	\
-	peak-redosum-vector-fp32  \
-	lat-redosum-vector-fp32   \
-	peak-redosum-vector-fp64  \
-	lat-redosum-vector-fp64   \
-# REDUCEADDOP
-#bmarks +=	\
-	peak-redosum-scalar-int32  \
-	lat-redosum-scalar-int32   \
-	peak-redosum-scalar-int64  \
-	lat-redosum-scalar-int64   \
-# SIMDREDUCEADDOP
-#bmarks +=	\
-	peak-redosum-vector-int32  \
-	lat-redosum-vector-int32   \
-	peak-redosum-vector-int64  \
-	lat-redosum-vector-int64   \
-
-# ***************************** vsetvl *******************************
-# -------- Vector Set Vector Length ---------------------------------
-# SIMDCONFIGOP
-#bmarks +=	\
-	peak-vsetvl-e32  \
-	lat-vsetvl-e32   \
-	peak-vsetvl-e64  \
-	lat-vsetvl-e64   \
-
-# ******************************* max *******************************
-# -------- Integer Maximum (register–register) ----------------------
-# FLOATCMPOP
-#bmarks +=	\
-	peak-max-scalar-fp32  \
-	lat-max-scalar-fp32   \
-	peak-max-scalar-fp64  \
-	lat-max-scalar-fp64   \
-# SIMDFLOATCMPOP
-#bmarks +=	\
-	peak-max-vector-fp32  \
-	lat-max-vector-fp32   \
-	peak-max-vector-fp64  \
-	lat-max-vector-fp64   \
-# CMPOP
-#bmarks +=	\
-	peak-max-scalar-int32  \
-	lat-max-scalar-int32   \
-	peak-max-scalar-int64  \
-	lat-max-scalar-int64   \
-# SIMDCMPOP
-#bmarks +=	\
-	peak-max-vector-int32  \
-	lat-max-vector-int32   \
-	peak-max-vector-int64  \
-	lat-max-vector-int64   \
-
 # **************************** vsll.vv ******************************
 # -------- Vector Shift Left Logical (vector–vector) ----------------
 # --------------------------- sll.vv --------------------------------
@@ -549,11 +486,80 @@ build_dir = $(src_dir)/build
 	peak-div-scalar-int64  \
 	lat-div-scalar-int64   \
 # SIMDDIVOP
-bmarks +=	\
+#bmarks +=	\
 	peak-div-vector-int32  \
 	lat-div-vector-int32   \
 	peak-div-vector-int64  \
 	lat-div-vector-int64   \
+
+# ***************************** vsetvl *******************************
+# -------- Vector Set Vector Length ---------------------------------
+# SIMDCONFIGOP
+#bmarks +=	\
+	peak-vsetvl-e32  \
+	lat-vsetvl-e32   \
+	peak-vsetvl-e64  \
+	lat-vsetvl-e64   \
+
+# *************************** vredosum ******************************
+# -------- Vector Ordered Reduction Sum -----------------------------
+# FLOATREDUCEADDOP
+#bmarks +=	\
+	peak-redosum-scalar-fp32  \
+	lat-redosum-scalar-fp32   \
+	peak-redosum-scalar-fp64  \
+	lat-redosum-scalar-fp64   \
+# SIMDFLOATREDUCEADDOP
+#bmarks +=	\
+	peak-redosum-vector-fp32  \
+	lat-redosum-vector-fp32   \
+	peak-redosum-vector-fp64  \
+	lat-redosum-vector-fp64   \
+# REDUCEADDOP
+#bmarks +=	\
+	peak-redosum-scalar-int32  \
+	lat-redosum-scalar-int32   \
+	peak-redosum-scalar-int64  \
+	lat-redosum-scalar-int64   \
+# SIMDREDUCEADDOP
+#bmarks +=	\
+	peak-redosum-vector-int32  \
+	lat-redosum-vector-int32   \
+	peak-redosum-vector-int64  \
+	lat-redosum-vector-int64   \
+
+# ******************************* max *******************************
+# -------- Integer Maximum (register–register) ----------------------
+# FLOATCMPOP
+#bmarks +=	\
+	peak-max-scalar-fp32  \
+	lat-max-scalar-fp32   \
+	peak-max-scalar-fp64  \
+	lat-max-scalar-fp64   \
+# SIMDFLOATCMPOP
+#bmarks +=	\
+	peak-max-vector-fp32  \
+	lat-max-vector-fp32   \
+	peak-max-vector-fp64  \
+	lat-max-vector-fp64   \
+# SIMDFLOATCMPOP
+bmarks +=	\
+	peak-vfmax_vf-vector-fp32  \
+	lat-vfmax_vf-vector-fp32   \
+	peak-vfmax_vf-vector-fp64  \
+	lat-vfmax_vf-vector-fp64   \
+# CMPOP
+#bmarks +=	\
+	peak-max-scalar-int32  \
+	lat-max-scalar-int32   \
+	peak-max-scalar-int64  \
+	lat-max-scalar-int64   \
+# SIMDCMPOP
+#bmarks +=	\
+	peak-max-vector-int32  \
+	lat-max-vector-int32   \
+	peak-max-vector-int64  \
+	lat-max-vector-int64   \
 
 #--------------------------------------------------------------------
 # Build rules

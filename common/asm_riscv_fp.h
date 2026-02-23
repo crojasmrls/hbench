@@ -46,20 +46,22 @@
 #define _redosum_fp_single_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fadd.s %[dest], %[dest], %[src1] \n\t"                                \
-        : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
-        :);                                                  /* clobbered */   \
+        "fadd.s " destination ", " destination ", %[src1] \n\t"                \
+        : /*[dest] "+fp"(destination)*/                                        \
+        : [src1] "fp"(source_1)                                                \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ************ Reduce (vector implementation, fp32): dest += src1 *************
-#define _RVV_redosum_fp_single_(destination, source_1)                         \
+#define _RVV_redosum_fp_single_(destination, source_1, vl)                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfredosum.vs %[dest], %[src1], %[dest] \n\t"                          \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1)                                                \
-        :);                                                                    \
+        "vfredosum.vs " destination ", %[src1], " destination " \n\t"          \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** FSGNJN (scalar implementation, fp32): dest = fsgnjn.s ************
@@ -211,13 +213,14 @@
   })
 
 // ******** Max (vector implementation, fp32): dest = max(dest, src1) **********
-#define _RVV_max_fp_single_(destination, source_1)                             \
+#define _RVV_max_fp_single_(destination, source_1, vl)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmax.vv %[dest], %[dest], %[src1] \n\t"                              \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
+        "vfmax.vv " destination ", " destination ", %[src1] \n\t"              \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ******** Min (vector-scalar implementation, fp32): dest = min(dest, src1) ***
@@ -370,20 +373,22 @@
 #define _redosum_fp_double_(destination, source_1)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fadd.d %[dest], %[dest], %[src1] \n\t"                                \
-        : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
-        :);                                                  /* clobbered */   \
+        "fadd.d " destination ", " destination ", %[src1] \n\t"                \
+        : /*[dest] "+fp"(destination)*/                                        \
+        : [src1] "fp"(source_1)                                                \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ************ Reduce (vector implementation, fp64): dest += src1 *************
-#define _RVV_redosum_fp_double_(destination, source_1)                         \
+#define _RVV_redosum_fp_double_(destination, source_1, vl)                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfredosum.vs %[dest], %[src1], %[dest] \n\t"                          \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1)                                                \
-        :);                                                                    \
+        "vfredosum.vs " destination ", %[src1], " destination " \n\t"          \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** FSGNJN (scalar implementation, fp64): dest = fsgnjn.d ************
@@ -553,13 +558,14 @@
   })
 
 // ********* Max (vector implementation, fp64): dest = max(dest, src1) *********
-#define _RVV_max_fp_double_(destination, source_1)                             \
+#define _RVV_max_fp_double_(destination, source_1, vl)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmax.vv %[dest], %[dest], %[src1] \n\t"                              \
-        : [dest] "+vr"(destination)         /* vector destination register*/   \
-        : [src1] "vr"(source_1)             /* vector source register     */   \
-        :);                                                  /* clobbered */   \
+        "vfmax.vv " destination ", " destination ", %[src1] \n\t"              \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ******** Min (vector-scalar implementation, fp64): dest = min(dest, src1) ***
