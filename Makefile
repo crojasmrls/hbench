@@ -76,23 +76,6 @@ build_dir = $(src_dir)/build
 	peak-sub-vector-int64  \
 	lat-sub-vector-int64   \
 
-# *************************** vfsgnjn *******************************
-# ---- Vector Floating-Point Sign Inject Negated (vector–vector) ----
-# ---------------------- fsgnjn.s / fsgnjn.d ------------------------
-# FLOATMISCOP
-#bmarks +=	\
-	peak-vfsgnjn-scalar-fp32  \
-	lat-vfsgnjn-scalar-fp32   \
-	peak-vfsgnjn-scalar-fp64  \
-	lat-vfsgnjn-scalar-fp64   \
-# ---------------------- vfsgnjn.v.v --------------------------------
-# SIMDFLOATCVTOP
-#bmarks +=	\
-	peak-vfsgnjn-vector-fp32  \
-	peak-vfsgnjn-vector-fp64  \
-	lat-vfsgnjn-vector-fp32   \
-	lat-vfsgnjn-vector-fp64   \
-
 # ******************************* and *******************************
 # -------- Logical AND (register–register) --------------------------
 # ALUOP
@@ -171,6 +154,13 @@ build_dir = $(src_dir)/build
 	lat-vmv_vi-sew32   \
 	peak-vmv_vi-sew64  \
 	lat-vmv_vi-sew64   \
+# ---------------------- MOVE_F_TO_V --------------------------------
+# SIMDMISCOP
+bmarks +=       \
+	peak-vfmv_vf-fp32  \
+	lat-vfmv_vf-fp32   \
+	peak-vfmv_vf-fp64  \
+	lat-vfmv_vf-fp64   \
 
 # ************************ load-scalar ******************************
 # --------- Scalar Load from Memory (flw, fld, lw, ld) --------------
@@ -270,11 +260,17 @@ build_dir = $(src_dir)/build
 	peak-vfcvt-vector-fp32  \
 	peak-vfcvt-vector-fp64  \
 # SIMDFLOATCVTOP
-bmarks +=	\
+#bmarks +=	\
 	lat-vfcvt_xfv-vector-fp32   \
 	lat-vfcvt_xfv-vector-fp64   \
 	peak-vfcvt_xfv-vector-fp32  \
 	peak-vfcvt_xfv-vector-fp64  \
+# SIMDFLOATCVTOP
+#bmarks +=	\
+	lat-vfcvt_fxv-vector-fp32   \
+	lat-vfcvt_fxv-vector-fp64   \
+	peak-vfcvt_fxv-vector-fp32  \
+	peak-vfcvt_fxv-vector-fp64  \
 
 # **************************** vfmin ********************************
 # -------- Vector Floating-Point Minimum (vector–vector) ------------
@@ -299,21 +295,6 @@ bmarks +=	\
 	lat-vfmin-vector-fp32   \
 	peak-vfmin-vector-fp64  \
 	lat-vfmin-vector-fp64   \
-
-# **************************** vmerge.vvm ***************************
-# -------- Vector Merge (mask, vector–vector) -----------------------
-# SIMDMISCOP
-#bmarks +=	\
-	peak-vmerge-vector-fp32  \
-	lat-vmerge-vector-fp32   \
-	peak-vmerge-vector-fp64  \
-	lat-vmerge-vector-fp64   \
-# SIMDMISCOP
-#bmarks +=	\
-	peak-vmerge-vector-int32  \
-	lat-vmerge-vector-int32   \
-	peak-vmerge-vector-int64  \
-	lat-vmerge-vector-int64   \
 
 # ************************* vfslide1up.vf ***************************
 # ------------ Vector Floating-Point Slide Up by 1 ------------------
@@ -592,6 +573,51 @@ bmarks +=	\
 	peak-vfmadd_vv-vector-fp64  \
 	lat-vfmadd_vv-vector-fp64   \
 
+# *************************** vfsgnjn *******************************
+# ---- Vector Floating-Point Sign Inject Negated (vector–vector) ----
+# ---------------------- fsgnjn.s / fsgnjn.d ------------------------
+# FLOATMISCOP
+#bmarks +=	\
+	peak-vfsgnjn-scalar-fp32  \
+	lat-vfsgnjn-scalar-fp32   \
+	peak-vfsgnjn-scalar-fp64  \
+	lat-vfsgnjn-scalar-fp64   \
+# ---------------------- vfsgnjn.v.v --------------------------------
+# SIMDFLOATCVTOP
+#bmarks +=	\
+	peak-vfsgnjn-vector-fp32  \
+	peak-vfsgnjn-vector-fp64  \
+	lat-vfsgnjn-vector-fp32   \
+	lat-vfsgnjn-vector-fp64   \
+# ---------------------- vfsgnjx.vv ---------------------------------
+# SIMDFLOATCVTOP
+#bmarks +=	\
+	peak-vfsgnjx_vv-vector-fp32  \
+	peak-vfsgnjx_vv-vector-fp64  \
+	lat-vfsgnjx_vv-vector-fp32   \
+	lat-vfsgnjx_vv-vector-fp64   \
+
+# **************************** vmerge.vvm ***************************
+# -------- Vector Merge (mask, vector–vector) -----------------------
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vmerge-vector-fp32  \
+	lat-vmerge-vector-fp32   \
+	peak-vmerge-vector-fp64  \
+	lat-vmerge-vector-fp64   \
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vmerge-vector-int32  \
+	lat-vmerge-vector-int32   \
+	peak-vmerge-vector-int64  \
+	lat-vmerge-vector-int64   \
+# SIMDMISCOP
+#bmarks +=	\
+	peak-vmerge_vfm-vector-fp32  \
+	lat-vmerge_vfm-vector-fp32   \
+	peak-vmerge_vfm-vector-fp64  \
+	lat-vmerge_vfm-vector-fp64   \
+
 #--------------------------------------------------------------------
 # Build rules
 #--------------------------------------------------------------------
@@ -712,6 +738,7 @@ rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)
 	$(filter %vmv-sew32,$(bmarks)) $(filter %vmv-sew64,$(bmarks)) \
 	$(filter %vmv_sx-sew32,$(bmarks)) $(filter %vmv_sx-sew64,$(bmarks)) \
 	$(filter %vfmv_fs-fp32,$(bmarks)) $(filter %vfmv_fs-fp64,$(bmarks)) \
+	$(filter %vfmv_vf-fp32,$(bmarks)) $(filter %vfmv_vf-fp64,$(bmarks)) \
 	$(filter %vmv_vi-sew32,$(bmarks)) $(filter %vmv_vi-sew64,$(bmarks)) \
 	$(filter %vmv1r_v,$(bmarks)) \
 	$(filter %vslideup%,$(bmarks)) $(filter %vslidedown%,$(bmarks)) \

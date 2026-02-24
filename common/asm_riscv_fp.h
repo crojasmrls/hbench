@@ -87,12 +87,25 @@
   })
 
 // ********** FSGNJN (vector implementation, fp32): dest = vfsgnjn.vv **********
-#define _RVV_vfsgnjn_fp_single_(destination, source_1, source_2)               \
+#define _RVV_vfsgnjn_fp_single_(destination, source_1, source_2, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfsgnjn.vv %[dest], %[src1], %[src2] \n\t"                            \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        "vfsgnjn.vv " destination ", " source_1 ", %[src2] \n\t"               \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// ********** FSGNJX (vector implementation, fp32): dest = vfsgnjx.vv **********
+#define _RVV_vfsgnjx_fp_single_(destination, source_1, source_2, vl)           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfsgnjx.vv " destination ", " source_1 ", %[src2] \n\t"               \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // *********** Div (scalar implementation, fp32): dest = dest / src2 ***********
@@ -188,6 +201,28 @@
     __asm__ __volatile__(                                                      \
         "vfwcvt.f.f.v "destination", %[src] \n\t"                              \
         : /*[dest] "=f"(destination)*/                                         \
+        : [src] "vr"(source_1), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// *** Convert (vector implementation, fp32): dest = int32(source_fp32) *******
+#define _RVV_vfcvt_xfv_fp_single_(destination, source_1, vl)          \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfcvt.x.f.v "destination", %[src] \n\t"                               \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src] "vr"(source_1), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// *** Convert (vector implementation, fp32): dest = fp32(source_int32) *******
+#define _RVV_vfcvt_fxv_fp_single_(destination, source_1, vl)          \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfcvt.f.x.v "destination", %[src] \n\t"                               \
+        : /*[dest] "=vr"(destination)*/                                        \
         : [src] "vr"(source_1), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
@@ -320,6 +355,18 @@
         "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),      \
+          "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// ******** Merge (vector implementation, fp32): dest = merge(src1, fsrc) *****
+#define _RVV_vmerge_vfm_fp_single_(destination, source_1, source_2, mask, vl)   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"             \
+        : /*[dest] "=f"(destination)*/                                         \
+        : [src1] "vr"(source_1), [src2] "f"(source_2), [mask] "vm"(mask),       \
           "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
@@ -463,12 +510,25 @@
   })
 
 // ********** FSGNJN (vector implementation, fp64): dest = vfsgnjn.vv **********
-#define _RVV_vfsgnjn_fp_double_(destination, source_1, source_2)               \
+#define _RVV_vfsgnjn_fp_double_(destination, source_1, source_2, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfsgnjn.vv %[dest], %[src1], %[src2] \n\t"                            \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        "vfsgnjn.vv " destination ", " source_1 ", %[src2] \n\t"               \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// ********** FSGNJX (vector implementation, fp64): dest = vfsgnjx.vv **********
+#define _RVV_vfsgnjx_fp_double_(destination, source_1, source_2, vl)           \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfsgnjx.vv " destination ", " source_1 ", %[src2] \n\t"               \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // *********** macc vf (vector implementation, fp32): dest += scalar * src ****
@@ -586,6 +646,28 @@
     __asm__ __volatile__(                                                      \
         "vfwcvt.f.f.v "destination", %[src] \n\t"                              \
         : /*[dest] "=f"(destination)*/                                         \
+        : [src] "vr"(source_1), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// *** Convert (vector implementation, fp64): dest = int64(source_fp64) *******
+#define _RVV_vfcvt_xfv_fp_double_(destination, source_1, vl)          \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfcvt.x.f.v "destination", %[src] \n\t"                               \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src] "vr"(source_1), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// *** Convert (vector implementation, fp64): dest = fp64(source_int64) *******
+#define _RVV_vfcvt_fxv_fp_double_(destination, source_1, vl)          \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfcvt.f.x.v "destination", %[src] \n\t"                               \
+        : /*[dest] "=vr"(destination)*/                                        \
         : [src] "vr"(source_1), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
@@ -718,6 +800,18 @@
         "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),      \
+          "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// ******** Merge (vector implementation, fp64): dest = merge(src1, fsrc) *****
+#define _RVV_vmerge_vfm_fp_double_(destination, source_1, source_2, mask, vl)   \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"             \
+        : /*[dest] "=f"(destination)*/                                         \
+        : [src1] "vr"(source_1), [src2] "f"(source_2), [mask] "vm"(mask),       \
           "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \

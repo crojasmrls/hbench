@@ -366,6 +366,7 @@ static long lat_rvv_vmerge_int64(long iterations) {
   return 30;
 }
 
+
 // redosum (INT32)
 static long lat_rvv_redosum_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();

@@ -89,6 +89,28 @@
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
+// ********** Move (scalar -> vector, fp32): dest = broadcast(src) ************
+#define _RV_vfmv_v_f_fp_single_(destination, source_1, vl)                     \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmv.v.f " destination ", %[src1] \n\t"                               \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src1] "f"(source_1), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
+// ********** Move (scalar -> vector, fp64): dest = broadcast(src) ************
+#define _RV_vfmv_v_f_fp_double_(destination, source_1, vl)                     \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vfmv.v.f " destination ", %[src1] \n\t"                               \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src1] "f"(source_1), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+  })
+
 // ********** Move (scalar -> vector element 0, fp32): dest[0] = src **********
 #define _RV_vmv_s_x_sew32_(destination, source_1, vl)                          \
   ({                                                                           \

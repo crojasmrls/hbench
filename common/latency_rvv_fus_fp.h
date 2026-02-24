@@ -615,34 +615,142 @@ static long lat_rvv_vfcvt_double(long iterations) {
   return 30;
 }
 
-// vfsgnjn_vv (FP32)
-static long lat_rvv_vfsgnjn_single(long iterations) {
+// vfcvt_x_f_v (FP32)
+static long lat_rvv_vfcvt_xfv_single(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
-  vfloat32m1_t dest = __riscv_vfmv_v_f_f32m1(0.0f, vl);
+  (void)vl;
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
 
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src); _RVV_vfsgnjn_fp_single_(dest, dest, src);
-    _RVV_vfsgnjn_fp_single_(dest, dest, src);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl); _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_single_("v1", src, vl);
   }
+  return 30;
+}
 
-  volatile vfloat32m1_t sink = dest;
-  (void)sink;
+// vfcvt_x_f_v (FP64)
+static long lat_rvv_vfcvt_xfv_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  (void)vl;
+  vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(7654321.0, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl); _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_xfv_fp_double_("v1", src, vl);
+  }
+  return 30;
+}
+
+// vfcvt_f_x_v (FP32)
+static long lat_rvv_vfcvt_fxv_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  (void)vl;
+  vint32m1_t src = __riscv_vmv_v_x_i32m1(65456, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl); _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_single_("v1", src, vl);
+  }
+  return 30;
+}
+
+// vfcvt_f_x_v (FP64)
+static long lat_rvv_vfcvt_fxv_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  (void)vl;
+  vint64m1_t src = __riscv_vmv_v_x_i64m1(7654321, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl); _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+    _RVV_vfcvt_fxv_fp_double_("v1", src, vl);
+  }
+  return 30;
+}
+
+// vfsgnjn_vv (FP32)
+static long lat_rvv_vfsgnjn_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_single_("v1", "v1", src, vl);
+  }
   return 30;
 }
 
@@ -653,27 +761,80 @@ static long lat_rvv_vfsgnjn_double(long iterations) {
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(654567.0, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
 
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src); _RVV_vfsgnjn_fp_double_(dest, dest, src);
-    _RVV_vfsgnjn_fp_double_(dest, dest, src);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjn_fp_double_("v1", "v1", src, vl);
   }
+  return 30;
+}
 
-  volatile vfloat64m1_t sink = dest;
-  (void)sink;
+// vfsgnjx_vv (FP32)
+static long lat_rvv_vfsgnjx_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  (void)vl;
+  vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_single_("v1", "v1", src, vl);
+  }
+  return 30;
+}
+
+// vfsgnjx_vv (FP64)
+static long lat_rvv_vfsgnjx_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  (void)vl;
+  vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl); _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+    _RVV_vfsgnjx_fp_double_("v1", "v1", src, vl);
+  }
   return 30;
 }
 
@@ -1189,6 +1350,68 @@ static long lat_rvv_vmerge_fp_double(long iterations) {
     _RVV_vmerge_vvm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vvm_fp_double_("v1", src1, src2, mask, vl);
     _RVV_vmerge_vvm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vvm_fp_double_("v1", src1, src2, mask, vl);
     _RVV_vmerge_vvm_fp_double_("v1", src1, src2, mask, vl);
+  }
+  return 30;
+}
+
+// vmerge.vfm (FP32)
+static long lat_rvv_vmerge_vfm_fp_single(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e32m1();
+  (void)vl;
+  vfloat32m1_t src1 = __riscv_vfmv_v_f_f32m1(654.0f, vl);
+  vfloat32m1_t srcm = __riscv_vfmv_v_f_f32m1(456.0f, vl);
+  float src2 = 123.0f;
+  vbool32_t mask = __riscv_vmfne_vv_f32m1_b32(src1, srcm, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_single_("v1", src1, src2, mask, vl);
+  }
+  return 30;
+}
+
+// vmerge.vfm (FP64)
+static long lat_rvv_vmerge_vfm_fp_double(long iterations) {
+  size_t vl = __riscv_vsetvlmax_e64m1();
+  (void)vl;
+  vfloat64m1_t src1 = __riscv_vfmv_v_f_f64m1(654.0, vl);
+  vfloat64m1_t srcm = __riscv_vfmv_v_f_f64m1(456.0, vl);
+  double src2 = 123.0;
+  vbool64_t mask = __riscv_vmfne_vv_f64m1_b64(src1, srcm, vl);
+
+  for (long i = 0; i < iterations; ++i) {
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl); _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
+    _RVV_vmerge_vfm_fp_double_("v1", src1, src2, mask, vl);
   }
   return 30;
 }

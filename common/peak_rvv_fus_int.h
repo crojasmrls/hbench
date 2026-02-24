@@ -391,6 +391,7 @@ static long peak_rvv_vmerge_int64(long iterations) {
   return 28;
 }
 
+
 // redosum (INT32)
 static long peak_rvv_redosum_int32(long iterations) {
   size_t vl = __riscv_vsetvlmax_e32m1();
