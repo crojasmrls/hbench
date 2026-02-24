@@ -5,6 +5,8 @@ HMAT Benchmark is a collection of micro-kernels that stress arithmetic, logical,
 ## Key Capabilities
 
 - Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD, MACC, AND, VFMUL, REDOSUM, DIV, VMAX, VSLL/VSLL.VI, and VSETVL loops.
+- Vector move and mask/misc kernels (VMV, VFMV.F.S, VFMV.V.F, VMV.S.X, VMV.V.I, VMV1R, VFIRST.M, VMOR.MM).
+- RVV conversion, compare, merge, slide, and sign-inject families (VFCVT.{F.X.V,X.F.V}, VFMV, VFMADD/VFMACC, VFMUL.VF, VFADD.VF, VFMIN.{VF,VV}, VFSQRT.V, VFSLIDE1UP/VFSLIDE1DOWN, VSLIDEUP/VSLIDEDOWN, VMERGE.{VVM,VFM}, VFSGNJN/VFSGNJX).
 - Supports multiple ISA back ends (x86 scalar, AVX2, and RISC-V vector as the default targets).
 - Uses `perf` to capture architectural counters (instructions, cycles, IPC, LLC activity, runtime, avg frequency).
 - Ships an AWK post-processing script (`common/parse_outputs.awk`) that converts raw console logs into a CSV, making it easy to ingest results in spreadsheet or plotting tools.
@@ -95,13 +97,18 @@ The suite currently exercises the following instruction families (each available
 - `SIMDFLOATMULTOP`: VFMUL (vector floating multiply).
 - `SIMDFLOATREDUCEADDOP`: REDOSUM (vector reduction sum).
 - `SIMDFLOATDIVOP`: DIV (floating divide).
-- `SIMDFLOATCMPOP`: VMAX comparisons.
+- `SIMDFLOATCMPOP`: VMAX/VFMAX and VFMIN/VMFLT comparisons (vector-scalar + vector-vector).
 - `SIMDCONFIGOP`: VSETVL (vector-length configuration helper).
-- `SIMDMISCOP`: VMV.V.V register moves.
+- `SIMDMISCOP`: VMV.V.V register moves, VMV1R, VFMV.F.S (vector→scalar), VFMV.V.F (scalar→vector), VMV.S.X, VMV.V.I, VFIRST.M, VMOR.MM, VMERGE.VVM, and VMERGE.VFM.
 - `SIMDSHIFTOP`: VSLL and VSLL.VI integer shift-left logical loops (INT32/INT64).
 - `SIMDUNITSTRIDELOADOP`: VLE stride-1 loads.
-- `SIMDFLOATCVTOP`: VFCVT.F.X.V integer-to-float conversions.
+- `SIMDFLOATCVTOP`: VFCVT.F.X.V and VFCVT.X.F.V conversions (plus optional VFWCVT.F.F.V where supported).
 - `SIMDFLOATSQRTOP`: VFSQRT.V square roots.
+- `SIMDFLOATSUBOP`: floating-point SUB (scalar + vector).
+- `SIMDMULTOP`/`SIMDADDOP`/`SIMDDIVOP`: integer vector add/mul/div variants.
+- `SIMDUNITSTRIDEFAULTONLYFIRSTLOADOP`: VLE8FF fault-only-first loads.
+- `FLOATMISCOP`: scalar VFSGNJN (sign inject negated).
+- `SIMDFLOATCVTOP`: VFSGNJN/VFSGNJX (vector sign-inject variants).
 
 Each workload prints `Type = …` and `Instruction = …` so you can filter CSV output by family when comparing architectures.
 
