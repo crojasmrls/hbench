@@ -8,47 +8,56 @@
 #define _add_int32_(destination, source_1, source_2)                           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "addw %[dest], %[src1], %[src2] \n\t"                                  \
-        : [dest] "=r"(destination)                                             \
-        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+        "addw " destination ", %[src1], %[src2] \n\t"                          \
+        : /*[dest] "=r"(destination)*/                                         \
+        : [src1] "r"(source_1), [src2] "r"(source_2)                           \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // *********** Sub (scalar implementation, int32): dest = src1 - src2 **********
 #define _sub_int32_(destination, source_1, source_2)                           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "subw %[dest], %[src1], %[src2] \n\t"                                  \
-        : [dest] "=r"(destination)                                             \
-        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+        "subw " destination ", %[src1], %[src2] \n\t"                          \
+        : /*[dest] "=r"(destination)*/                                         \
+        : [src1] "r"(source_1), [src2] "r"(source_2)                           \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // ******** Reduce add (scalar implementation, int32): dest += src *********
 #define _redosum_int32_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "addw %[dest], %[dest], %[src1] \n\t"                                  \
-        : [dest] "+r"(destination)                                             \
-        : [src1] "r"(source_1));                                               \
+        "addw " destination ", " destination ", %[src1] \n\t"                  \
+        : /*[dest] "+r"(destination)*/                                         \
+        : [src1] "r"(source_1)                                                 \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // *********** Mul (scalar implementation, int32): dest = src1 * src2 **********
 #define _mul_int32_(destination, source_1, source_2)                           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "mulw %[dest], %[src1], %[src2] \n\t"                                  \
-        : [dest] "=r"(destination)                                             \
-        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+        "mulw " destination ", %[src1], %[src2] \n\t"                          \
+        : /*[dest] "=r"(destination)*/                                         \
+        : [src1] "r"(source_1), [src2] "r"(source_2)                           \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // ******** macc (scalar implementation, int32): dest += src1 * src2 **********
 #define _macc_int32_(destination, source_1, source_2)                          \
   ({                                                                           \
-    register long _tmp;                                                        \
     __asm__ __volatile__(                                                      \
-        "mulw %[tmp], %[src1], %[src2] \n\t"                                   \
-        "addw %[dest], %[dest], %[tmp] \n\t"                                   \
-        : [dest] "+r"(destination), [tmp] "=&r"(_tmp)                          \
-        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+        "mulw t0, %[src1], %[src2] \n\t"                                       \
+        "addw " destination ", " destination ", t0 \n\t"                       \
+        : /*[dest] "+r"(destination)*/                                         \
+        : [src1] "r"(source_1), [src2] "r"(source_2)                           \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // ********** Add (vector implementation, int32): dest = src1 + src2 ***********
@@ -74,39 +83,47 @@
   })
 
 // ********** Sub (vector implementation, int32): dest = src1 - src2 ***********
-#define _RVV_sub_int32_(destination, source_1, source_2)                       \
+#define _RVV_sub_int32_(destination, source_1, source_2, vl)                   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vsub.vv %[dest], %[src1], %[src2] \n\t"                               \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        "vsub.vv " destination ", " source_1 ", %[src2] \n\t"                  \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Reduce add (vector implementation, int32): dest += sum(src) *****
-#define _RVV_redosum_int32_(destination, source_1)                             \
+#define _RVV_redosum_int32_(destination, source_1, vl)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vredsum.vs %[dest], %[src1], %[dest] \n\t"                            \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1));                                              \
+        "vredsum.vs " destination ", %[src1], " destination " \n\t"            \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Mul (vector implementation, int32): dest = src1 * src2 ***********
-#define _RVV_mul_int32_(destination, source_1, source_2)                       \
+#define _RVV_mul_int32_(destination, source_1, source_2, vl)                   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmul.vv %[dest], %[src1], %[src2] \n\t"                               \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        "vmul.vv " destination ", " source_1 ", %[src2] \n\t"                  \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ******** macc (vector implementation, int32): dest += src1 * src2 ***********
-#define _RVV_macc_int32_(destination, source_1, source_2)                      \
+#define _RVV_macc_int32_(destination, source_1, source_2, vl)                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmacc.vv %[dest], %[src1], %[src2] \n\t"                              \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        "vmacc.vv " destination ", " source_1 ", %[src2] \n\t"                 \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Div (vector implementation, int32): dest = src1 / src2 **********
@@ -187,32 +204,28 @@
 #define _max_int32_(destination, source_1)                                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "maxw %[dest], %[dest], %[src1] \n\t"                                  \
-        : [dest] "+r"(destination)                                             \
-        : [src1] "r"(source_1));                                               \
+        "maxw " destination ", " destination ", %[src1] \n\t"                  \
+        : /*[dest] "+r"(destination)*/                                         \
+        : [src1] "r"(source_1)                                                 \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 #else
 #define _max_int32_(destination, source_1)                                     \
   ({                                                                           \
-    register long _tmp0;                                                       \
-    register long _tmp1;                                                       \
-    register long _tmp2;                                                       \
-    register long _mask;                                                       \
     __asm__ __volatile__(                                                      \
         /* Emulate signed 32-bit max without Zbb. */                           \
-        "sext.w %[tmp0], %[dest] \n\t"                                         \
-        "sext.w %[tmp1], %[src1] \n\t"                                         \
-        "slt %[mask], %[tmp0], %[tmp1] \n\t"                                   \
-        "neg %[mask], %[mask] \n\t"                                            \
-        "xor %[tmp2], %[tmp0], %[tmp1] \n\t"                                   \
-        "and %[tmp2], %[tmp2], %[mask] \n\t"                                   \
-        "xor %[dest], %[tmp0], %[tmp2] \n\t"                                   \
-        : [dest] "+r"(destination),                                            \
-          [tmp0] "=&r"(_tmp0),                                                  \
-          [tmp1] "=&r"(_tmp1),                                                  \
-          [tmp2] "=&r"(_tmp2),                                                  \
-          [mask] "=&r"(_mask)                                                   \
-        : [src1] "r"(source_1));                                               \
+        "sext.w t0, " destination " \n\t"                                      \
+        "sext.w t1, %[src1] \n\t"                                              \
+        "slt t2, t0, t1 \n\t"                                                  \
+        "neg t2, t2 \n\t"                                                      \
+        "xor t3, t0, t1 \n\t"                                                  \
+        "and t3, t3, t2 \n\t"                                                  \
+        "xor " destination ", t0, t3 \n\t"                                     \
+        : /*[dest] "+r"(destination)*/                                         \
+        : [src1] "r"(source_1)                                                 \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 #endif
 
@@ -249,12 +262,14 @@
   })
 
 // ************* Max (vector implementation, int32): dest = max(dest, src) *****
-#define _RVV_max_int32_(destination, source_1)                                 \
+#define _RVV_max_int32_(destination, source_1, vl)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmax.vv %[dest], %[dest], %[src1] \n\t"                               \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1));                                              \
+        "vmax.vv " destination ", " destination ", %[src1] \n\t"               \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // *********** Merge (vector implementation, int32): dest = merge(src1, src2) *
@@ -277,47 +292,56 @@
 #define _add_int64_(destination, source_1, source_2)                           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "add %[dest], %[src1], %[src2] \n\t"                                   \
-        : [dest] "=r"(destination)                                             \
-        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+        "add " destination ", %[src1], %[src2] \n\t"                           \
+        : /*[dest] "=r"(destination)*/                                         \
+        : [src1] "r"(source_1), [src2] "r"(source_2)                           \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // *********** Sub (scalar implementation, int64): dest = src1 - src2 **********
 #define _sub_int64_(destination, source_1, source_2)                           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "sub %[dest], %[src1], %[src2] \n\t"                                   \
-        : [dest] "=r"(destination)                                             \
-        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+        "sub " destination ", %[src1], %[src2] \n\t"                           \
+        : /*[dest] "=r"(destination)*/                                         \
+        : [src1] "r"(source_1), [src2] "r"(source_2)                           \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // ******** Reduce add (scalar implementation, int64): dest += src *********
 #define _redosum_int64_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "add %[dest], %[dest], %[src1] \n\t"                                   \
-        : [dest] "+r"(destination)                                             \
-        : [src1] "r"(source_1));                                               \
+        "add " destination ", " destination ", %[src1] \n\t"                   \
+        : /*[dest] "+r"(destination)*/                                         \
+        : [src1] "r"(source_1)                                                 \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // *********** Mul (scalar implementation, int64): dest = src1 * src2 **********
 #define _mul_int64_(destination, source_1, source_2)                           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "mul %[dest], %[src1], %[src2] \n\t"                                   \
-        : [dest] "=r"(destination)                                             \
-        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+        "mul " destination ", %[src1], %[src2] \n\t"                           \
+        : /*[dest] "=r"(destination)*/                                         \
+        : [src1] "r"(source_1), [src2] "r"(source_2)                           \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // ******** macc (scalar implementation, int64): dest += src1 * src2 **********
 #define _macc_int64_(destination, source_1, source_2)                          \
   ({                                                                           \
-    register long _tmp;                                                        \
     __asm__ __volatile__(                                                      \
-        "mul %[tmp], %[src1], %[src2] \n\t"                                    \
-        "add %[dest], %[dest], %[tmp] \n\t"                                    \
-        : [dest] "+r"(destination), [tmp] "=&r"(_tmp)                          \
-        : [src1] "r"(source_1), [src2] "r"(source_2));                         \
+        "mul t0, %[src1], %[src2] \n\t"                                        \
+        "add " destination ", " destination ", t0 \n\t"                        \
+        : /*[dest] "+r"(destination)*/                                         \
+        : [src1] "r"(source_1), [src2] "r"(source_2)                           \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 
 // ********** Add (vector implementation, int64): dest = src1 + src2 ***********
@@ -343,39 +367,47 @@
   })
 
 // ********** Sub (vector implementation, int64): dest = src1 - src2 ***********
-#define _RVV_sub_int64_(destination, source_1, source_2)                       \
+#define _RVV_sub_int64_(destination, source_1, source_2, vl)                   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vsub.vv %[dest], %[src1], %[src2] \n\t"                               \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        "vsub.vv " destination ", " source_1 ", %[src2] \n\t"                  \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Reduce add (vector implementation, int64): dest += sum(src) *****
-#define _RVV_redosum_int64_(destination, source_1)                             \
+#define _RVV_redosum_int64_(destination, source_1, vl)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vredsum.vs %[dest], %[src1], %[dest] \n\t"                            \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1));                                              \
+        "vredsum.vs " destination ", %[src1], " destination " \n\t"            \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Mul (vector implementation, int64): dest = src1 * src2 ***********
-#define _RVV_mul_int64_(destination, source_1, source_2)                       \
+#define _RVV_mul_int64_(destination, source_1, source_2, vl)                   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmul.vv %[dest], %[src1], %[src2] \n\t"                               \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        "vmul.vv " destination ", " source_1 ", %[src2] \n\t"                  \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ******** macc (vector implementation, int64): dest += src1 * src2 ***********
-#define _RVV_macc_int64_(destination, source_1, source_2)                      \
+#define _RVV_macc_int64_(destination, source_1, source_2, vl)                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmacc.vv %[dest], %[src1], %[src2] \n\t"                              \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        "vmacc.vv " destination ", " source_1 ", %[src2] \n\t"                 \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ********** Div (vector implementation, int64): dest = src1 / src2 **********
@@ -456,26 +488,26 @@
 #define _max_int64_(destination, source_1)                                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "max %[dest], %[dest], %[src1] \n\t"                                   \
-        : [dest] "+r"(destination)                                             \
-        : [src1] "r"(source_1));                                               \
+        "max " destination ", " destination ", %[src1] \n\t"                   \
+        : /*[dest] "+r"(destination)*/                                         \
+        : [src1] "r"(source_1)                                                 \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 #else
 #define _max_int64_(destination, source_1)                                     \
   ({                                                                           \
-    register long _tmp0;                                                       \
-    register long _mask;                                                       \
     __asm__ __volatile__(                                                      \
         /* Emulate signed 64-bit max without Zbb. */                           \
-        "slt %[mask], %[dest], %[src1] \n\t"                                   \
-        "neg %[mask], %[mask] \n\t"                                            \
-        "xor %[tmp0], %[dest], %[src1] \n\t"                                   \
-        "and %[tmp0], %[tmp0], %[mask] \n\t"                                   \
-        "xor %[dest], %[dest], %[tmp0] \n\t"                                   \
-        : [dest] "+r"(destination),                                            \
-          [tmp0] "=&r"(_tmp0),                                                  \
-          [mask] "=&r"(_mask)                                                   \
-        : [src1] "r"(source_1));                                               \
+        "slt t0, " destination ", %[src1] \n\t"                                \
+        "neg t0, t0 \n\t"                                                      \
+        "xor t1, " destination ", %[src1] \n\t"                                \
+        "and t1, t1, t0 \n\t"                                                  \
+        "xor " destination ", " destination ", t1 \n\t"                        \
+        : /*[dest] "+r"(destination)*/                                         \
+        : [src1] "r"(source_1)                                                 \
+        : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                            \
   })
 #endif
 
@@ -536,12 +568,14 @@
   })
 
 // ************* Max (vector implementation, int64): dest = max(dest, src) *****
-#define _RVV_max_int64_(destination, source_1)                                 \
+#define _RVV_max_int64_(destination, source_1, vl)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmax.vv %[dest], %[dest], %[src1] \n\t"                               \
-        : [dest] "+vr"(destination)                                            \
-        : [src1] "vr"(source_1));                                              \
+        "vmax.vv " destination ", " destination ", %[src1] \n\t"               \
+        : /*[dest] "+vr"(destination)*/                                        \
+        : [src1] "vr"(source_1), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // *********** Merge (vector implementation, int64): dest = merge(src1, src2) *

@@ -47,12 +47,14 @@
   })
 
 // ********** Sub (vector implementation, fp32): dest = src1 - src2 ************
-#define _RVV_sub_fp_single_(destination, source_1, source_2)                   \
+#define _RVV_sub_fp_single_(destination, source_1, source_2, vl)               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfsub.vv %[dest], %[src1], %[src2] \n\t"                              \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        "vfsub.vv " destination ", " source_1 ", %[src2] \n\t"                 \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ************* Reduce (scalar implementation, fp32): dest += src1 ************
@@ -470,12 +472,14 @@
   })
 
 // ********** Sub (vector implementation, fp64): dest = src1 - src2 ************
-#define _RVV_sub_fp_double_(destination, source_1, source_2)                   \
+#define _RVV_sub_fp_double_(destination, source_1, source_2, vl)               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfsub.vv %[dest], %[src1], %[src2] \n\t"                              \
-        : [dest] "=vr"(destination)                                            \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2));                       \
+        "vfsub.vv " destination ", " source_1 ", %[src2] \n\t"                 \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
 // ************* Reduce (scalar implementation, fp64): dest += src1 ************

@@ -49,33 +49,6 @@ build_dir = $(src_dir)/build
 	peak-vsll_vi-vector-int64  \
 	lat-vsll_vi-vector-int64   \
 
-# **************************** vfsub ********************************
-# -------- Vector Floating-Point Subtract (vector–vector) -----------
-# FLOATSUBOP
-#bmarks +=	\
-	peak-sub-scalar-fp32  \
-	lat-sub-scalar-fp32   \
-	peak-sub-scalar-fp64  \
-	lat-sub-scalar-fp64   \
-# SIMDFLOATSUBOP
-#bmarks +=	\
-	peak-sub-vector-fp32  \
-	lat-sub-vector-fp32   \
-	peak-sub-vector-fp64  \
-	lat-sub-vector-fp64   \
-#SUBOP
-#bmarks +=	\
-	peak-sub-scalar-int32  \
-	lat-sub-scalar-int32   \
-	peak-sub-scalar-int64  \
-	lat-sub-scalar-int64   \
-#SIMDSUBOP
-#bmarks +=	\
-	peak-sub-vector-int32  \
-	lat-sub-vector-int32   \
-	peak-sub-vector-int64  \
-	lat-sub-vector-int64   \
-
 # ******************************* and *******************************
 # -------- Logical AND (register–register) --------------------------
 # ALUOP
@@ -156,7 +129,7 @@ build_dir = $(src_dir)/build
 	lat-vmv_vi-sew64   \
 # ---------------------- MOVE_F_TO_V --------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vfmv_vf-fp32  \
 	lat-vfmv_vf-fp32   \
 	peak-vfmv_vf-fp64  \
@@ -535,7 +508,7 @@ bmarks +=       \
 # ******************************* macc ******************************
 # -------- Multiply-Accumulate -------------------------------------
 # FLOATMULTACCOP
-#bmarks +=       \
+bmarks +=       \
 	peak-macc-scalar-fp32  \
 	lat-macc-scalar-fp32   \
 	peak-macc-scalar-fp64  \
@@ -618,6 +591,33 @@ bmarks +=       \
 	peak-vmerge_vfm-vector-fp64  \
 	lat-vmerge_vfm-vector-fp64   \
 
+# **************************** vfsub ********************************
+# -------- Vector Floating-Point Subtract (vector–vector) -----------
+# FLOATSUBOP
+#bmarks +=	\
+	peak-sub-scalar-fp32  \
+	lat-sub-scalar-fp32   \
+	peak-sub-scalar-fp64  \
+	lat-sub-scalar-fp64   \
+# SIMDFLOATSUBOP
+#bmarks +=	\
+	peak-sub-vector-fp32  \
+	lat-sub-vector-fp32   \
+	peak-sub-vector-fp64  \
+	lat-sub-vector-fp64   \
+#SUBOP
+#bmarks +=	\
+	peak-sub-scalar-int32  \
+	lat-sub-scalar-int32   \
+	peak-sub-scalar-int64  \
+	lat-sub-scalar-int64   \
+#SIMDSUBOP
+#bmarks +=	\
+	peak-sub-vector-int32  \
+	lat-sub-vector-int32   \
+	peak-sub-vector-int64  \
+	lat-sub-vector-int64   \
+
 #--------------------------------------------------------------------
 # Build rules
 #--------------------------------------------------------------------
@@ -649,6 +649,11 @@ GCC_OPTS ?= \
 OBJDUMP_OPTS ?= -d -w --no-show-raw-insn --section=.text
 incs  += -I$(src_dir)/common $(addprefix -I$(src_dir)/, $(bmarks))
 
+ZBB_GCC_FLAGS = -march=rv64gc_zbb -mabi=lp64d -static
+ZBB_VEC_GCC_FLAGS = -march=rv64gcv_zbb -mabi=lp64d -static -DUSE_RVV
+NO_ZBB_GCC_FLAGS = -march=rv64gc -mabi=lp64d -static
+NO_ZBB_VEC_GCC_FLAGS = -march=rv64gcv -mabi=lp64d -static -DUSE_RVV
+
 ifeq ($(ARCH), __X86)
 	GCC = gcc
 	GCC_FLAGS = -mavx -mfma
@@ -660,17 +665,9 @@ ifeq ($(ARCH), __X86)
 	LINK_OPTS ?=
 else ifeq ($(ARCH), __RISCV)
 	# Enable Zbb (max/maxw, etc.) by setting ZBB=1 on the make command line.
-	ifeq ($(ZBB),1)
-		GCC_FLAGS = -march=rv64gc_zbb -mabi=lp64d -static
-		VEC_GCC_FLAGS = -march=rv64gcv_zbb -mabi=lp64d -static -DUSE_RVV
-	else
-		GCC_FLAGS = -march=rv64gc -mabi=lp64d -static
-		VEC_GCC_FLAGS = -march=rv64gcv -mabi=lp64d -static -DUSE_RVV
-	# Max integer kernels require Zbb; bail out early with guidance.
-	ifneq ($(filter %-max-%,$(bmarks)),)
-	$(error Max integer benchmarks need Zbb. Re-run with ARCH=__RISCV ZBB=1 (sets -march=rv64gc_zbb / rv64gcv_zbb) or drop those bmarks.)
-	endif
-	endif
+	# If any max benchmarks are present, force Zbb regardless of ZBB.
+	GCC_FLAGS = $(if $(filter %-max-%,$(bmarks)),$(ZBB_GCC_FLAGS),$(if $(filter 1,$(ZBB)),$(ZBB_GCC_FLAGS),$(NO_ZBB_GCC_FLAGS)))
+	VEC_GCC_FLAGS = $(if $(filter %-max-%,$(bmarks)),$(ZBB_VEC_GCC_FLAGS),$(if $(filter 1,$(ZBB)),$(ZBB_VEC_GCC_FLAGS),$(NO_ZBB_VEC_GCC_FLAGS)))
 	OBJDUMP = $(RISCV_PREFIX)objdump
         ifeq ($(PERF), __PERF)
                 GCC = gcc
