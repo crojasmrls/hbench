@@ -133,9 +133,6 @@ static long lat_macc_double(long iterations) {
 static long lat_add_single(long iterations) {
 #ifdef __X86
   register __m128 src = _mm_set_ss(65456.0f);
-#else
-  register float src = 65456;
-#endif
 
   for (long i = 0; i < iterations; ++i) {
     _add_fp_single_(src, src, src); _add_fp_single_(src, src, src);
@@ -156,12 +153,32 @@ static long lat_add_single(long iterations) {
     _add_fp_single_(src, src, src); _add_fp_single_(src, src, src);
     _add_fp_single_(src, src, src);
   }
-#ifdef __X86
-  volatile float sink = _mm_cvtss_f32(src);
+
 #else
-  volatile float sink = src;
+  register float src = 65456;
+
+  for (long i = 0; i < iterations; ++i) {
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src);
+
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src); _add_fp_single_("fa1", src, src);
+    _add_fp_single_("fa1", src, src);
+  }
+
 #endif
-  (void)sink;
+
   return 30;
 }
 
@@ -169,9 +186,6 @@ static long lat_add_single(long iterations) {
 static long lat_add_double(long iterations) {
 #ifdef __X86
   register __m128d src = _mm_set_sd(65456.0);
-#else
-  register double src = 65456;
-#endif
 
   for (long i = 0; i < iterations; ++i) {
     _add_fp_double_(src, src, src); _add_fp_double_(src, src, src);
@@ -192,12 +206,32 @@ static long lat_add_double(long iterations) {
     _add_fp_double_(src, src, src); _add_fp_double_(src, src, src);
     _add_fp_double_(src, src, src);
   }
-#ifdef __X86
-  volatile double sink = _mm_cvtsd_f64(src);
+
 #else
-  volatile double sink = src;
+  register double src = 65456;
+
+  for (long i = 0; i < iterations; ++i) {
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src);
+
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src); _add_fp_double_("fa1", src, src);
+    _add_fp_double_("fa1", src, src);
+  }
+
 #endif
-  (void)sink;
+
   return 30;
 }
 
