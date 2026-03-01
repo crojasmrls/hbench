@@ -378,10 +378,11 @@
 #define _macc_fp_single_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmadd.s %[dest], %[src1], %[src2], %[src2]\n\t"                       \
-        : [dest] "+fp"(destination)                                            \
+        "fmadd.s " destination ", %[src1], %[src2], %[src2]\n\t"               \
+        : /*[dest] "+fp"(destination)*/                                        \
         : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
-        :);                                                                    \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ********** MACC (vector implementation, fp32): dest += src1 * src2 **********
@@ -825,10 +826,11 @@
 #define _macc_fp_double_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmadd.d %[dest], %[src1], %[src2], %[src2]\n\t"                       \
-        : [dest] "+fp"(destination)                                            \
+        "fmadd.d " destination ", %[src1], %[src2], %[src2]\n\t"               \
+        : /*[dest] "+fp"(destination)*/                                        \
         : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
-        :);                                                                    \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ********** MACC (vector implementation, fp64): dest += src1 * src2 **********
