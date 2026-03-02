@@ -309,6 +309,7 @@ static long peak_add_double(long iterations) {
 
 // sub (FP32)
 static long peak_sub_single(long iterations) {
+
 #ifdef __X86
   register __m128 src = _mm_set_ss(65456.0f);
 
@@ -327,25 +328,6 @@ static long peak_sub_single(long iterations) {
   register __m128 dest13 = _mm_set_ss( 55651.0f);
   register __m128 dest14 = _mm_set_ss(784893.0f);
   register __m128 dest15 = _mm_set_ss(789365.0f);
-#else
-  register float src = 65456;
-
-  register float dest1  = 654;
-  register float dest2  = 456;
-  register float dest3  = 123;
-  register float dest4  = 852;
-  register float dest5  = 478;
-  register float dest6  = 196;
-  register float dest7  = 798;
-  register float dest8  = 4156;
-  register float dest9  = 1223;
-  register float dest10 = 789;
-  register float dest11 = 457;
-  register float dest12 = 7893;
-  register float dest13 = 55651;
-  register float dest14 = 784893;
-  register float dest15 = 789365;
-#endif
 
   for (long i = 0; i < iterations; ++i) {
     _sub_fp_single_(dest1,  dest1,  src);  _sub_fp_single_(dest2,  dest2,  src);
@@ -366,42 +348,32 @@ static long peak_sub_single(long iterations) {
     _sub_fp_single_(dest13, dest13, src);  _sub_fp_single_(dest14, dest14, src);
     _sub_fp_single_(dest15, dest15, src);
   }
-#ifdef __X86
-  volatile float sink = 0.0f;
-  sink += _mm_cvtss_f32(dest1);
-  sink += _mm_cvtss_f32(dest2);
-  sink += _mm_cvtss_f32(dest3);
-  sink += _mm_cvtss_f32(dest4);
-  sink += _mm_cvtss_f32(dest5);
-  sink += _mm_cvtss_f32(dest6);
-  sink += _mm_cvtss_f32(dest7);
-  sink += _mm_cvtss_f32(dest8);
-  sink += _mm_cvtss_f32(dest9);
-  sink += _mm_cvtss_f32(dest10);
-  sink += _mm_cvtss_f32(dest11);
-  sink += _mm_cvtss_f32(dest12);
-  sink += _mm_cvtss_f32(dest13);
-  sink += _mm_cvtss_f32(dest14);
-  sink += _mm_cvtss_f32(dest15);
+
 #else
-  volatile float sink = 0.0f;
-  sink += dest1;
-  sink += dest2;
-  sink += dest3;
-  sink += dest4;
-  sink += dest5;
-  sink += dest6;
-  sink += dest7;
-  sink += dest8;
-  sink += dest9;
-  sink += dest10;
-  sink += dest11;
-  sink += dest12;
-  sink += dest13;
-  sink += dest14;
-  sink += dest15;
+  register float src = 65456;
+
+  for (long i = 0; i < iterations; ++i) {
+    _sub_fp_single_("fa1", src, src);  _sub_fp_single_("fa2", src, src);
+    _sub_fp_single_("fa3", src, src);  _sub_fp_single_("fa4", src, src);
+    _sub_fp_single_("fa5", src, src);  _sub_fp_single_("fa6", src, src);
+    _sub_fp_single_("fa7", src, src);  _sub_fp_single_("ft0", src, src);
+    _sub_fp_single_("ft1", src, src);  _sub_fp_single_("ft2", src, src);
+    _sub_fp_single_("ft3", src, src);  _sub_fp_single_("ft4", src, src);
+    _sub_fp_single_("ft5", src, src);  _sub_fp_single_("ft6", src, src);
+    _sub_fp_single_("fa0", src, src);
+
+    _sub_fp_single_("fa1", src, src);  _sub_fp_single_("fa2", src, src);
+    _sub_fp_single_("fa3", src, src);  _sub_fp_single_("fa4", src, src);
+    _sub_fp_single_("fa5", src, src);  _sub_fp_single_("fa6", src, src);
+    _sub_fp_single_("fa7", src, src);  _sub_fp_single_("ft0", src, src);
+    _sub_fp_single_("ft1", src, src);  _sub_fp_single_("ft2", src, src);
+    _sub_fp_single_("ft3", src, src);  _sub_fp_single_("ft4", src, src);
+    _sub_fp_single_("ft5", src, src);  _sub_fp_single_("ft6", src, src);
+    _sub_fp_single_("fa0", src, src);
+  }
+
 #endif
-  (void)sink;
+
   return 30;
 }
 
@@ -425,25 +397,6 @@ static long peak_sub_double(long iterations) {
   register __m128d dest13 = _mm_set_sd( 55651.0);
   register __m128d dest14 = _mm_set_sd(784893.0);
   register __m128d dest15 = _mm_set_sd(789365.0);
-#else
-  register double src = 65456;
-
-  register double dest1  = 654;
-  register double dest2  = 456;
-  register double dest3  = 123;
-  register double dest4  = 852;
-  register double dest5  = 478;
-  register double dest6  = 196;
-  register double dest7  = 798;
-  register double dest8  = 4156;
-  register double dest9  = 1223;
-  register double dest10 = 789;
-  register double dest11 = 457;
-  register double dest12 = 7893;
-  register double dest13 = 55651;
-  register double dest14 = 784893;
-  register double dest15 = 789365;
-#endif
 
   for (long i = 0; i < iterations; ++i) {
     _sub_fp_double_(dest1,  dest1,  src);  _sub_fp_double_(dest2,  dest2,  src);
@@ -464,42 +417,32 @@ static long peak_sub_double(long iterations) {
     _sub_fp_double_(dest13, dest13, src);  _sub_fp_double_(dest14, dest14, src);
     _sub_fp_double_(dest15, dest15, src);
   }
-#ifdef __X86
-  volatile double sink = 0.0;
-  sink += _mm_cvtsd_f64(dest1);
-  sink += _mm_cvtsd_f64(dest2);
-  sink += _mm_cvtsd_f64(dest3);
-  sink += _mm_cvtsd_f64(dest4);
-  sink += _mm_cvtsd_f64(dest5);
-  sink += _mm_cvtsd_f64(dest6);
-  sink += _mm_cvtsd_f64(dest7);
-  sink += _mm_cvtsd_f64(dest8);
-  sink += _mm_cvtsd_f64(dest9);
-  sink += _mm_cvtsd_f64(dest10);
-  sink += _mm_cvtsd_f64(dest11);
-  sink += _mm_cvtsd_f64(dest12);
-  sink += _mm_cvtsd_f64(dest13);
-  sink += _mm_cvtsd_f64(dest14);
-  sink += _mm_cvtsd_f64(dest15);
+
 #else
-  volatile double sink = 0.0;
-  sink += dest1;
-  sink += dest2;
-  sink += dest3;
-  sink += dest4;
-  sink += dest5;
-  sink += dest6;
-  sink += dest7;
-  sink += dest8;
-  sink += dest9;
-  sink += dest10;
-  sink += dest11;
-  sink += dest12;
-  sink += dest13;
-  sink += dest14;
-  sink += dest15;
+  register double src = 65456;
+
+  for (long i = 0; i < iterations; ++i) {
+    _sub_fp_double_("fa1", src, src);  _sub_fp_double_("fa2", src, src);
+    _sub_fp_double_("fa3", src, src);  _sub_fp_double_("fa4", src, src);
+    _sub_fp_double_("fa5", src, src);  _sub_fp_double_("fa6", src, src);
+    _sub_fp_double_("fa7", src, src);  _sub_fp_double_("ft0", src, src);
+    _sub_fp_double_("ft1", src, src);  _sub_fp_double_("ft2", src, src);
+    _sub_fp_double_("ft3", src, src);  _sub_fp_double_("ft4", src, src);
+    _sub_fp_double_("ft5", src, src);  _sub_fp_double_("ft6", src, src);
+    _sub_fp_double_("fa0", src, src);
+
+    _sub_fp_double_("fa1", src, src);  _sub_fp_double_("fa2", src, src);
+    _sub_fp_double_("fa3", src, src);  _sub_fp_double_("fa4", src, src);
+    _sub_fp_double_("fa5", src, src);  _sub_fp_double_("fa6", src, src);
+    _sub_fp_double_("fa7", src, src);  _sub_fp_double_("ft0", src, src);
+    _sub_fp_double_("ft1", src, src);  _sub_fp_double_("ft2", src, src);
+    _sub_fp_double_("ft3", src, src);  _sub_fp_double_("ft4", src, src);
+    _sub_fp_double_("ft5", src, src);  _sub_fp_double_("ft6", src, src);
+    _sub_fp_double_("fa0", src, src);
+  }
+
 #endif
-  (void)sink;
+
   return 30;
 }
 
@@ -815,6 +758,8 @@ static long peak_div_double(long iterations) {
 
 // max (FP32)
 static long peak_max_single(long iterations) {
+
+#ifdef __X86
   register float src = 65456;
 
   register float dest1  = 654;
@@ -852,11 +797,38 @@ static long peak_max_single(long iterations) {
     _max_fp_single_(dest13, src); _max_fp_single_(dest14, src);
     _max_fp_single_(dest15, src);
   }
+
+#else
+  register float src = 65456;
+
+  for (long i = 0; i < iterations; ++i) {
+    _max_fp_single_("fa1", src); _max_fp_single_("fa2", src);
+    _max_fp_single_("fa3", src); _max_fp_single_("fa4", src);
+    _max_fp_single_("fa5", src); _max_fp_single_("fa6", src);
+    _max_fp_single_("fa7", src); _max_fp_single_("ft0", src);
+    _max_fp_single_("ft1", src); _max_fp_single_("ft2", src);
+    _max_fp_single_("ft3", src); _max_fp_single_("ft4", src);
+    _max_fp_single_("ft5", src); _max_fp_single_("ft6", src);
+    _max_fp_single_("fa0", src);
+
+    _max_fp_single_("fa1", src); _max_fp_single_("fa2", src);
+    _max_fp_single_("fa3", src); _max_fp_single_("fa4", src);
+    _max_fp_single_("fa5", src); _max_fp_single_("fa6", src);
+    _max_fp_single_("fa7", src); _max_fp_single_("ft0", src);
+    _max_fp_single_("ft1", src); _max_fp_single_("ft2", src);
+    _max_fp_single_("ft3", src); _max_fp_single_("ft4", src);
+    _max_fp_single_("ft5", src); _max_fp_single_("ft6", src);
+    _max_fp_single_("fa0", src);
+  }
+
+#endif
   return 30;
 }
 
 // max (FP64)
 static long peak_max_double(long iterations) {
+
+#ifdef __X86
   register double src = 65456;
 
   register double dest1  = 654;
@@ -894,6 +866,31 @@ static long peak_max_double(long iterations) {
     _max_fp_double_(dest13, src); _max_fp_double_(dest14, src);
     _max_fp_double_(dest15, src);
   }
+#else
+  register double src = 65456;
+
+  for (long i = 0; i < iterations; ++i) {
+    _max_fp_double_("fa1", src); _max_fp_double_("fa2", src);
+    _max_fp_double_("fa3", src); _max_fp_double_("fa4", src);
+    _max_fp_double_("fa5", src); _max_fp_double_("fa6", src);
+    _max_fp_double_("fa7", src); _max_fp_double_("ft0", src);
+    _max_fp_double_("ft1", src); _max_fp_double_("ft2", src);
+    _max_fp_double_("ft3", src); _max_fp_double_("ft4", src);
+    _max_fp_double_("ft5", src); _max_fp_double_("ft6", src);
+    _max_fp_double_("fa0", src);
+
+    _max_fp_double_("fa1", src); _max_fp_double_("fa2", src);
+    _max_fp_double_("fa3", src); _max_fp_double_("fa4", src);
+    _max_fp_double_("fa5", src); _max_fp_double_("fa6", src);
+    _max_fp_double_("fa7", src); _max_fp_double_("ft0", src);
+    _max_fp_double_("ft1", src); _max_fp_double_("ft2", src);
+    _max_fp_double_("ft3", src); _max_fp_double_("ft4", src);
+    _max_fp_double_("ft5", src); _max_fp_double_("ft6", src);
+    _max_fp_double_("fa0", src);
+  }
+
+#endif
+
   return 30;
 }
 
@@ -1073,39 +1070,7 @@ static long peak_flt_double(long iterations) {
 
 // vfcvt_f_x_v (FP32)
 static long peak_vfcvt_single(long iterations) {
-#ifdef __RISCV
-  register double dest1  = 654.0;
-  register double dest2  = 456.0;
-  register double dest3  = 123.0;
-  register double dest4  = 852.0;
-  register double dest5  = 478.0;
-  register double dest6  = 196.0;
-  register double dest7  = 798.0;
-  register double dest8  = 4156.0;
-  register double dest9  = 1223.0;
-  register double dest10 = 789.0;
-  register double dest11 = 457.0;
-  register double dest12 = 7893.0;
-  register double dest13 = 55651.0;
-  register double dest14 = 784893.0;
-  register double dest15 = 789365.0;
-
-  register float src1  = 101.0f;
-  register float src2  = 102.0f;
-  register float src3  = 103.0f;
-  register float src4  = 104.0f;
-  register float src5  = 105.0f;
-  register float src6  = 106.0f;
-  register float src7  = 107.0f;
-  register float src8  = 108.0f;
-  register float src9  = 109.0f;
-  register float src10 = 110.0f;
-  register float src11 = 111.0f;
-  register float src12 = 112.0f;
-  register float src13 = 113.0f;
-  register float src14 = 114.0f;
-  register float src15 = 115.0f;
-#else
+#ifdef __X86
   register float dest1  = 654;
   register float dest2  = 456;
   register float dest3  = 123;
@@ -1137,7 +1102,6 @@ static long peak_vfcvt_single(long iterations) {
   register int src13 = 113;
   register int src14 = 114;
   register int src15 = 115;
-#endif
 
   for (long i = 0; i < iterations; ++i) {
     _vfcvt_fp_single_(dest1,  src1);  _vfcvt_fp_single_(dest2,  src2);
@@ -1158,44 +1122,50 @@ static long peak_vfcvt_single(long iterations) {
     _vfcvt_fp_single_(dest13, src13); _vfcvt_fp_single_(dest14, src14);
     _vfcvt_fp_single_(dest15, src15);
   }
+#else
+  register float src1  = 101.0f;
+  register float src2  = 102.0f;
+  register float src3  = 103.0f;
+  register float src4  = 104.0f;
+  register float src5  = 105.0f;
+  register float src6  = 106.0f;
+  register float src7  = 107.0f;
+  register float src8  = 108.0f;
+  register float src9  = 109.0f;
+  register float src10 = 110.0f;
+  register float src11 = 111.0f;
+  register float src12 = 112.0f;
+  register float src13 = 113.0f;
+  register float src14 = 114.0f;
+  register float src15 = 115.0f;
+
+  for (long i = 0; i < iterations; ++i) {
+    _vfcvt_fp_single_("fa1", src1);  _vfcvt_fp_single_("fa2", src2);
+    _vfcvt_fp_single_("fa3", src3);  _vfcvt_fp_single_("fa4", src4);
+    _vfcvt_fp_single_("fa5", src5);  _vfcvt_fp_single_("fa6", src6);
+    _vfcvt_fp_single_("fa7", src7);  _vfcvt_fp_single_("ft0", src8);
+    _vfcvt_fp_single_("ft1", src9);  _vfcvt_fp_single_("ft2", src10);
+    _vfcvt_fp_single_("ft3", src11); _vfcvt_fp_single_("ft4", src12);
+    _vfcvt_fp_single_("ft5", src13); _vfcvt_fp_single_("ft6", src14);
+    _vfcvt_fp_single_("fa0", src15);
+
+    _vfcvt_fp_single_("fa1", src1);  _vfcvt_fp_single_("fa2", src2);
+    _vfcvt_fp_single_("fa3", src3);  _vfcvt_fp_single_("fa4", src4);
+    _vfcvt_fp_single_("fa5", src5);  _vfcvt_fp_single_("fa6", src6);
+    _vfcvt_fp_single_("fa7", src7);  _vfcvt_fp_single_("ft0", src8);
+    _vfcvt_fp_single_("ft1", src9);  _vfcvt_fp_single_("ft2", src10);
+    _vfcvt_fp_single_("ft3", src11); _vfcvt_fp_single_("ft4", src12);
+    _vfcvt_fp_single_("ft5", src13); _vfcvt_fp_single_("ft6", src14);
+    _vfcvt_fp_single_("fa0", src15);
+  }
+#endif
+
   return 30;
 }
 
 // vfcvt_f_x_v (FP64)
 static long peak_vfcvt_double(long iterations) {
-#ifdef __RISCV
-  register float dest1  = 654.0f;
-  register float dest2  = 456.0f;
-  register float dest3  = 123.0f;
-  register float dest4  = 852.0f;
-  register float dest5  = 478.0f;
-  register float dest6  = 196.0f;
-  register float dest7  = 798.0f;
-  register float dest8  = 4156.0f;
-  register float dest9  = 1223.0f;
-  register float dest10 = 789.0f;
-  register float dest11 = 457.0f;
-  register float dest12 = 7893.0f;
-  register float dest13 = 55651.0f;
-  register float dest14 = 784893.0f;
-  register float dest15 = 789365.0f;
-
-  register double src1  = 1011.0;
-  register double src2  = 1012.0;
-  register double src3  = 1013.0;
-  register double src4  = 1014.0;
-  register double src5  = 1015.0;
-  register double src6  = 1016.0;
-  register double src7  = 1017.0;
-  register double src8  = 1018.0;
-  register double src9  = 1019.0;
-  register double src10 = 1020.0;
-  register double src11 = 1021.0;
-  register double src12 = 1022.0;
-  register double src13 = 1023.0;
-  register double src14 = 1024.0;
-  register double src15 = 1025.0;
-#else
+#ifdef __X86
   register double dest1  = 654;
   register double dest2  = 456;
   register double dest3  = 123;
@@ -1227,7 +1197,6 @@ static long peak_vfcvt_double(long iterations) {
   register long long src13 = 1023LL;
   register long long src14 = 1024LL;
   register long long src15 = 1025LL;
-#endif
 
   for (long i = 0; i < iterations; ++i) {
     _vfcvt_fp_double_(dest1,  src1);  _vfcvt_fp_double_(dest2,  src2);
@@ -1248,6 +1217,45 @@ static long peak_vfcvt_double(long iterations) {
     _vfcvt_fp_double_(dest13, src13); _vfcvt_fp_double_(dest14, src14);
     _vfcvt_fp_double_(dest15, src15);
   }
+
+#else
+  register double src1  = 1011.0;
+  register double src2  = 1012.0;
+  register double src3  = 1013.0;
+  register double src4  = 1014.0;
+  register double src5  = 1015.0;
+  register double src6  = 1016.0;
+  register double src7  = 1017.0;
+  register double src8  = 1018.0;
+  register double src9  = 1019.0;
+  register double src10 = 1020.0;
+  register double src11 = 1021.0;
+  register double src12 = 1022.0;
+  register double src13 = 1023.0;
+  register double src14 = 1024.0;
+  register double src15 = 1025.0;
+
+  for (long i = 0; i < iterations; ++i) {
+    _vfcvt_fp_double_("fa1", src1);  _vfcvt_fp_double_("fa2",  src2);
+    _vfcvt_fp_double_("fa3", src3);  _vfcvt_fp_double_("fa4",  src4);
+    _vfcvt_fp_double_("fa5", src5);  _vfcvt_fp_double_("fa6",  src6);
+    _vfcvt_fp_double_("fa7", src7);  _vfcvt_fp_double_("ft0",  src8);
+    _vfcvt_fp_double_("ft1", src9);  _vfcvt_fp_double_("ft2", src10);
+    _vfcvt_fp_double_("ft3", src11); _vfcvt_fp_double_("ft4", src12);
+    _vfcvt_fp_double_("ft5", src13); _vfcvt_fp_double_("ft6", src14);
+    _vfcvt_fp_double_("fa0", src15);
+
+    _vfcvt_fp_double_("fa1", src1);  _vfcvt_fp_double_("fa2",  src2);
+    _vfcvt_fp_double_("fa3", src3);  _vfcvt_fp_double_("fa4",  src4);
+    _vfcvt_fp_double_("fa5", src5);  _vfcvt_fp_double_("fa6",  src6);
+    _vfcvt_fp_double_("fa7", src7);  _vfcvt_fp_double_("ft0",  src8);
+    _vfcvt_fp_double_("ft1", src9);  _vfcvt_fp_double_("ft2", src10);
+    _vfcvt_fp_double_("ft3", src11); _vfcvt_fp_double_("ft4", src12);
+    _vfcvt_fp_double_("ft5", src13); _vfcvt_fp_double_("ft6", src14);
+    _vfcvt_fp_double_("fa0", src15);
+  }
+#endif
+
   return 30;
 }
 
@@ -1255,40 +1263,24 @@ static long peak_vfcvt_double(long iterations) {
 static long peak_vfsgnjn_single(long iterations) {
   register float src = 65456.0f;
 
-  register float dest1  = 654.0f;
-  register float dest2  = 456.0f;
-  register float dest3  = 123.0f;
-  register float dest4  = 852.0f;
-  register float dest5  = 478.0f;
-  register float dest6  = 196.0f;
-  register float dest7  = 798.0f;
-  register float dest8  = 4156.0f;
-  register float dest9  = 1223.0f;
-  register float dest10 = 789.0f;
-  register float dest11 = 457.0f;
-  register float dest12 = 7893.0f;
-  register float dest13 = 55651.0f;
-  register float dest14 = 784893.0f;
-  register float dest15 = 789365.0f;
-
   for (long i = 0; i < iterations; ++i) {
-    _fsgnjn_fp_single_(dest1,  dest1,  src); _fsgnjn_fp_single_(dest2,  dest2,  src);
-    _fsgnjn_fp_single_(dest3,  dest3,  src); _fsgnjn_fp_single_(dest4,  dest4,  src);
-    _fsgnjn_fp_single_(dest5,  dest5,  src); _fsgnjn_fp_single_(dest6,  dest6,  src);
-    _fsgnjn_fp_single_(dest7,  dest7,  src); _fsgnjn_fp_single_(dest8,  dest8,  src);
-    _fsgnjn_fp_single_(dest9,  dest9,  src); _fsgnjn_fp_single_(dest10, dest10, src);
-    _fsgnjn_fp_single_(dest11, dest11, src); _fsgnjn_fp_single_(dest12, dest12, src);
-    _fsgnjn_fp_single_(dest13, dest13, src); _fsgnjn_fp_single_(dest14, dest14, src);
-    _fsgnjn_fp_single_(dest15, dest15, src);
+    _fsgnjn_fp_single_("fa1", src, src); _fsgnjn_fp_single_("fa2", src, src);
+    _fsgnjn_fp_single_("fa3", src, src); _fsgnjn_fp_single_("fa4", src, src);
+    _fsgnjn_fp_single_("fa5", src, src); _fsgnjn_fp_single_("fa6", src, src);
+    _fsgnjn_fp_single_("fa7", src, src); _fsgnjn_fp_single_("ft0", src, src);
+    _fsgnjn_fp_single_("ft1", src, src); _fsgnjn_fp_single_("ft2", src, src);
+    _fsgnjn_fp_single_("ft3", src, src); _fsgnjn_fp_single_("ft4", src, src);
+    _fsgnjn_fp_single_("ft5", src, src); _fsgnjn_fp_single_("ft6", src, src);
+    _fsgnjn_fp_single_("fa0", src, src);
 
-    _fsgnjn_fp_single_(dest1,  dest1,  src); _fsgnjn_fp_single_(dest2,  dest2,  src);
-    _fsgnjn_fp_single_(dest3,  dest3,  src); _fsgnjn_fp_single_(dest4,  dest4,  src);
-    _fsgnjn_fp_single_(dest5,  dest5,  src); _fsgnjn_fp_single_(dest6,  dest6,  src);
-    _fsgnjn_fp_single_(dest7,  dest7,  src); _fsgnjn_fp_single_(dest8,  dest8,  src);
-    _fsgnjn_fp_single_(dest9,  dest9,  src); _fsgnjn_fp_single_(dest10, dest10, src);
-    _fsgnjn_fp_single_(dest11, dest11, src); _fsgnjn_fp_single_(dest12, dest12, src);
-    _fsgnjn_fp_single_(dest13, dest13, src); _fsgnjn_fp_single_(dest14, dest14, src);
-    _fsgnjn_fp_single_(dest15, dest15, src);
+    _fsgnjn_fp_single_("fa1", src, src); _fsgnjn_fp_single_("fa2", src, src);
+    _fsgnjn_fp_single_("fa3", src, src); _fsgnjn_fp_single_("fa4", src, src);
+    _fsgnjn_fp_single_("fa5", src, src); _fsgnjn_fp_single_("fa6", src, src);
+    _fsgnjn_fp_single_("fa7", src, src); _fsgnjn_fp_single_("ft0", src, src);
+    _fsgnjn_fp_single_("ft1", src, src); _fsgnjn_fp_single_("ft2", src, src);
+    _fsgnjn_fp_single_("ft3", src, src); _fsgnjn_fp_single_("ft4", src, src);
+    _fsgnjn_fp_single_("ft5", src, src); _fsgnjn_fp_single_("ft6", src, src);
+    _fsgnjn_fp_single_("fa0", src, src);
   }
   return 30;
 }
@@ -1297,40 +1289,24 @@ static long peak_vfsgnjn_single(long iterations) {
 static long peak_vfsgnjn_double(long iterations) {
   register double src = 65456.0;
 
-  register double dest1  = 654.0;
-  register double dest2  = 456.0;
-  register double dest3  = 123.0;
-  register double dest4  = 852.0;
-  register double dest5  = 478.0;
-  register double dest6  = 196.0;
-  register double dest7  = 798.0;
-  register double dest8  = 4156.0;
-  register double dest9  = 1223.0;
-  register double dest10 = 789.0;
-  register double dest11 = 457.0;
-  register double dest12 = 7893.0;
-  register double dest13 = 55651.0;
-  register double dest14 = 784893.0;
-  register double dest15 = 789365.0;
-
   for (long i = 0; i < iterations; ++i) {
-    _fsgnjn_fp_double_(dest1,  dest1,  src); _fsgnjn_fp_double_(dest2,  dest2,  src);
-    _fsgnjn_fp_double_(dest3,  dest3,  src); _fsgnjn_fp_double_(dest4,  dest4,  src);
-    _fsgnjn_fp_double_(dest5,  dest5,  src); _fsgnjn_fp_double_(dest6,  dest6,  src);
-    _fsgnjn_fp_double_(dest7,  dest7,  src); _fsgnjn_fp_double_(dest8,  dest8,  src);
-    _fsgnjn_fp_double_(dest9,  dest9,  src); _fsgnjn_fp_double_(dest10, dest10, src);
-    _fsgnjn_fp_double_(dest11, dest11, src); _fsgnjn_fp_double_(dest12, dest12, src);
-    _fsgnjn_fp_double_(dest13, dest13, src); _fsgnjn_fp_double_(dest14, dest14, src);
-    _fsgnjn_fp_double_(dest15, dest15, src);
+    _fsgnjn_fp_double_("fa1", src, src); _fsgnjn_fp_double_("fa2", src, src);
+    _fsgnjn_fp_double_("fa3", src, src); _fsgnjn_fp_double_("fa4", src, src);
+    _fsgnjn_fp_double_("fa5", src, src); _fsgnjn_fp_double_("fa6", src, src);
+    _fsgnjn_fp_double_("fa7", src, src); _fsgnjn_fp_double_("ft0", src, src);
+    _fsgnjn_fp_double_("ft1", src, src); _fsgnjn_fp_double_("ft2", src, src);
+    _fsgnjn_fp_double_("ft3", src, src); _fsgnjn_fp_double_("ft4", src, src);
+    _fsgnjn_fp_double_("ft5", src, src); _fsgnjn_fp_double_("ft6", src, src);
+    _fsgnjn_fp_double_("fa0", src, src);
 
-    _fsgnjn_fp_double_(dest1,  dest1,  src); _fsgnjn_fp_double_(dest2,  dest2,  src);
-    _fsgnjn_fp_double_(dest3,  dest3,  src); _fsgnjn_fp_double_(dest4,  dest4,  src);
-    _fsgnjn_fp_double_(dest5,  dest5,  src); _fsgnjn_fp_double_(dest6,  dest6,  src);
-    _fsgnjn_fp_double_(dest7,  dest7,  src); _fsgnjn_fp_double_(dest8,  dest8,  src);
-    _fsgnjn_fp_double_(dest9,  dest9,  src); _fsgnjn_fp_double_(dest10, dest10, src);
-    _fsgnjn_fp_double_(dest11, dest11, src); _fsgnjn_fp_double_(dest12, dest12, src);
-    _fsgnjn_fp_double_(dest13, dest13, src); _fsgnjn_fp_double_(dest14, dest14, src);
-    _fsgnjn_fp_double_(dest15, dest15, src);
+    _fsgnjn_fp_double_("fa1", src, src); _fsgnjn_fp_double_("fa2", src, src);
+    _fsgnjn_fp_double_("fa3", src, src); _fsgnjn_fp_double_("fa4", src, src);
+    _fsgnjn_fp_double_("fa5", src, src); _fsgnjn_fp_double_("fa6", src, src);
+    _fsgnjn_fp_double_("fa7", src, src); _fsgnjn_fp_double_("ft0", src, src);
+    _fsgnjn_fp_double_("ft1", src, src); _fsgnjn_fp_double_("ft2", src, src);
+    _fsgnjn_fp_double_("ft3", src, src); _fsgnjn_fp_double_("ft4", src, src);
+    _fsgnjn_fp_double_("ft5", src, src); _fsgnjn_fp_double_("ft6", src, src);
+    _fsgnjn_fp_double_("fa0", src, src);
   }
   return 30;
 }

@@ -469,7 +469,7 @@ build_dir = $(src_dir)/build
 # ******************************* add *******************************
 # -------- Integer Addition (register–register) ---------------------
 # FLOATADDOP
-bmarks +=	\
+#bmarks +=	\
 	peak-add-scalar-fp32  \
 	lat-add-scalar-fp32   \
 	peak-add-scalar-fp64  \

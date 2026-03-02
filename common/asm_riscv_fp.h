@@ -43,9 +43,11 @@
 #define _sub_fp_single_(destination, source_1, source_2)                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fsub.s %[dest], %[src1], %[src2] \n\t"                                \
-        : [dest] "=f"(destination)                                             \
-        : [src1] "f"(source_1), [src2] "f"(source_2));                         \
+        "fsub.s " destination ", %[src1], %[src2] \n\t"                        \
+        : /*[dest] "=f"(destination)*/                                         \
+        : [src1] "f"(source_1), [src2] "f"(source_2)                           \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ********** Sub (vector implementation, fp32): dest = src1 - src2 ************
@@ -85,9 +87,11 @@
 #define _fsgnjn_fp_single_(destination, source_1, source_2)                    \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fsgnjn.s %[dest], %[src1], %[src2] \n\t"                              \
-        : [dest] "=fp"(destination)                                            \
-        : [src1] "fp"(source_1), [src2] "fp"(source_2));                       \
+        "fsgnjn.s " destination ", %[src1], %[src2] \n\t"                      \
+        : /*[dest] "=fp"(destination)*/                                        \
+        : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ********** FSGNJN (vector implementation, fp32): dest = vfsgnjn.vv **********
@@ -190,13 +194,14 @@
   })
 
 // **** Convert (scalar implementation, fp32): dest = double(source_float) *****
-#define _vfcvt_fp_single_(destination, source_1)                      \
+#define _vfcvt_fp_single_(destination, source_1)                               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fcvt.d.s %[dest], %[src] \n\t"                                        \
-        : [dest] "+fp"(destination)                                            \
+        "fcvt.d.s " destination ", %[src] \n\t"                                \
+        : /*[dest] "+fp"(destination)*/                                        \
         : [src] "fp"(source_1)                                                 \
-        :);                                                                    \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // *** Convert (vector implementation, fp32): dest = widen_fp64(source_fp32) ***
@@ -236,10 +241,11 @@
 #define _max_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmax.s %[dest], %[dest], %[src1] \n\t"                                \
-        : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
-        :);                                                  /* clobbered */   \
+        "fmax.s " destination ", " destination ", %[src1] \n\t"                \
+        : /*[dest] "+fp"(destination)*/                                        \
+        : [src1] "fp"(source_1)                                                 \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ********* Min (scalar implementation, fp32): dest = min(dest, src1) *********
@@ -471,9 +477,11 @@
 #define _sub_fp_double_(destination, source_1, source_2)                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fsub.d %[dest], %[src1], %[src2] \n\t"                                \
-        : [dest] "=f"(destination)                                             \
-        : [src1] "f"(source_1), [src2] "f"(source_2));                         \
+        "fsub.d " destination ", %[src1], %[src2] \n\t"                        \
+        : /*[dest] "=f"(destination)*/                                         \
+        : [src1] "f"(source_1), [src2] "f"(source_2)                           \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ********** Sub (vector implementation, fp64): dest = src1 - src2 ************
@@ -513,9 +521,11 @@
 #define _fsgnjn_fp_double_(destination, source_1, source_2)                    \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fsgnjn.d %[dest], %[src1], %[src2] \n\t"                              \
-        : [dest] "=fp"(destination)                                            \
-        : [src1] "fp"(source_1), [src2] "fp"(source_2));                       \
+        "fsgnjn.d " destination ", %[src1], %[src2] \n\t"                      \
+        : /*[dest] "=fp"(destination)*/                                        \
+        : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ********** FSGNJN (vector implementation, fp64): dest = vfsgnjn.vv **********
@@ -640,13 +650,14 @@
   })
 
 // **** Convert (scalar implementation, fp64): dest = float(source_double) ****
-#define _vfcvt_fp_double_(destination, source_1)                      \
+#define _vfcvt_fp_double_(destination, source_1)                               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fcvt.s.d %[dest], %[src] \n\t"                                        \
-        : [dest] "+fp"(destination)                                            \
+        "fcvt.s.d " destination ", %[src] \n\t"                                \
+        : /*[dest] "+fp"(destination)*/                                        \
         : [src] "fp"(source_1)                                                 \
-        :);                                                                    \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // *** Convert (vector implementation, fp64): dest = widen_fp64(source_fp32) ***
@@ -686,10 +697,11 @@
 #define _max_fp_double_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmax.d %[dest], %[dest], %[src1] \n\t"                                \
-        : [dest] "+fp"(destination)                          /* output    */   \
-        : [src1] "fp"(source_1)                              /* input     */   \
-        :);                                                  /* clobbered */   \
+        "fmax.d " destination ", " destination ", %[src1] \n\t"                \
+        : /*[dest] "+fp"(destination)*/                                        \
+        : [src1] "fp"(source_1)                                                 \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
   })
 
 // ********* Min (scalar implementation, fp64): dest = min(dest, src1) *********
