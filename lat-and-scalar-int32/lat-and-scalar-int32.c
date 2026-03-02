@@ -2,9 +2,9 @@
 // ************************** New Instruction ******************************
 // Maximum INT32 AND latency benchmark
 //--------------------------------------------------------------------------
-#include "latency_fus_fp.h"
-#include "latency_rvv_fus_fp.h"
-#include "latency_avx2_fus_fp.h"
+#include "latency_fus_int.h"
+#include "latency_rvv_fus_int.h"
+#include "latency_avx2_fus_int.h"
 #include <stdio.h>
 
 // PERF

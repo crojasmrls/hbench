@@ -20,6 +20,40 @@ build_dir = $(src_dir)/build
 	peak-cache-loads-int64 \
 	peak-cache-loads-fp64  \
 
+# ******************************* fsw *******************************
+# -------- Store Floating-Point Word (32 bits) ----------------------
+# STRIDEDSTOREOP
+#bmarks  +=      \
+	peak-fsw-scalar-fp32  \
+	lat-fsw-scalar-fp32   \
+	peak-fsw-scalar-fp64  \
+	lat-fsw-scalar-fp64   \
+# SIMDSTRIDEDSTOREOP
+#bmarks  +=      \
+	lat-fsw-vector-fp32   \
+	peak-fsw-vector-fp32  \
+	peak-fsw-vector-fp64  \
+	lat-fsw-vector-fp64   \
+
+# *******************************************************************
+# ********** forcing explicit vector destination registers **********
+# *******************************************************************
+
+# ******************************* and *******************************
+# -------- Logical AND (register–register) --------------------------
+# ALUOP
+bmarks +=	\
+	peak-and-scalar-int32  \
+	lat-and-scalar-int32   \
+	peak-and-scalar-int64  \
+	lat-and-scalar-int64   \
+# SIMDALUOP
+#bmarks +=	\
+	peak-and-vector-int32  \
+	lat-and-vector-int32   \
+	peak-and-vector-int64  \
+	lat-and-vector-int64   \
+
 # **************************** vsll.vv ******************************
 # -------- Vector Shift Left Logical (vector–vector) ----------------
 # --------------------------- sll.vv --------------------------------
@@ -48,42 +82,6 @@ build_dir = $(src_dir)/build
 	lat-vsll_vi-vector-int32   \
 	peak-vsll_vi-vector-int64  \
 	lat-vsll_vi-vector-int64   \
-
-# ******************************* and *******************************
-# -------- Logical AND (register–register) --------------------------
-# ALUOP
-#bmarks +=	\
-	peak-and-scalar-int32  \
-	lat-and-scalar-int32   \
-	peak-and-scalar-int64  \
-	lat-and-scalar-int64   \
-# SIMDALUOP
-#bmarks +=	\
-	peak-and-vector-int32  \
-	lat-and-vector-int32   \
-	peak-and-vector-int64  \
-	lat-and-vector-int64   \
-
-# ******************************* fsw *******************************
-# -------- Store Floating-Point Word (32 bits) ----------------------
-# STRIDEDSTOREOP
-#bmarks  +=      \
-	peak-fsw-scalar-fp32  \
-	lat-fsw-scalar-fp32   \
-	peak-fsw-scalar-fp64  \
-	lat-fsw-scalar-fp64   \
-# SIMDSTRIDEDSTOREOP
-#bmarks  +=      \
-	lat-fsw-vector-fp32   \
-	peak-fsw-vector-fp32  \
-	peak-fsw-vector-fp64  \
-	lat-fsw-vector-fp64   \
-
-# *******************************************************************
-# *******************************************************************
-# ********** forcing explicit vector destination registers **********
-# *******************************************************************
-# *******************************************************************
 
 # **************************** vmv **********************************
 # -------- Vector Move (vector–vector) ------------------------------
