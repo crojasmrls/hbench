@@ -4,18 +4,19 @@ HMAT Benchmark is a collection of micro-kernels that stress arithmetic, logical,
 
 ## Key Capabilities
 
-- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector implementations of ADD, MACC, AND, VFMUL, REDOSUM, DIV, VMAX, VSLL/VSLL.VI, and VSETVL loops.
-- Vector move and mask/misc kernels (VMV, VFMV.F.S, VFMV.V.F, VMV.S.X, VMV.V.I, VMV1R, VFIRST.M, VMOR.MM).
-- RVV conversion, compare, merge, slide, and sign-inject families (VFCVT.{F.X.V,X.F.V}, VFMV, VFMADD/VFMACC, VFMUL.VF, VFADD.VF, VFMIN.{VF,VV}, VFSQRT.V, VFSLIDE1UP/VFSLIDE1DOWN, VSLIDEUP/VSLIDEDOWN, VMERGE.{VVM,VFM}, VFSGNJN/VFSGNJX).
+- Latency (`LAT`) and throughput (`PEAK`) probes for scalar and vector arithmetic: ADD/SUB/MUL/DIV, MACC and MACC.VF, VFMADD.VV, VFMUL.VF, VFADD.VF, REDOSUM, MAX/MIN, and compare ops (FLT/VMFLT, VMSEQ.VI, VMSNE.VV), plus VSLL/VSLL.VI and VSETVL loops.
+- Memory microbenchmarks: scalar loads (FP32/FP64/INT32/INT64), vector loads (E32/E64/E8FF), FP stores (FSW scalar/vector), and cache probes (`lat-cache-regular`, `lat-cache-irregular`, `peak-cache-loads-*`).
+- Vector move and mask/misc kernels (VMV, VFMV.F.S, VFMV.V.F, VMV.S.X, VMV.V.I, VMV1R, VFIRST.M, VMOR.MM, VMERGE.VVM/VMERGE.VFM).
+- RVV conversion, slide, and sign-inject families (VFCVT.{F.X.V,X.F.V}, VFCVT.XFV/VFCVT.FXV, VFMIN.{VF,VV}, VFMAX.VF, VFSQRT.V, VFSLIDE1UP/VFSLIDE1DOWN, VSLIDEUP/VSLIDEDOWN, VFSGNJN/VFSGNJX).
 - Supports multiple ISA back ends (x86 scalar, AVX2, and RISC-V vector as the default targets).
 - Uses `perf` to capture architectural counters (instructions, cycles, IPC, LLC activity, runtime, avg frequency).
 - Ships an AWK post-processing script (`common/parse_outputs.awk`) that converts raw console logs into a CSV, making it easy to ingest results in spreadsheet or plotting tools.
 
 ## Requirements
 
-- GNU make, GCC/Clang, and an RVV toolchain when targeting RISC-V.
-- `perf` for cycle/instruction attribution.
-- For RISC-V integer max kernels, the Zbb extension is required; build with `make ARCH=__RISCV ZBB=1` (or add `-march=rv64gc_zbb -mabi=lp64d`) so `max`/`maxw` assemble correctly.
+- GNU make and GCC/Clang (or a RISC-V toolchain when targeting RISC-V).
+- `perf` for cycle/instruction attribution (default `PERF=__PERF` flow).
+- For RISC-V integer max kernels, the Zbb extension is required. Either set `ZBB=1` or rely on the Makefile auto-enabling Zbb when any `*-max-*` benchmark is selected.
 
 Install `perf` on Ubuntu/Debian:
 
@@ -29,6 +30,18 @@ On Banana Pi F3, add the tools to your PATH before running cache benchmarks (nee
 export PATH="/lib/linux-tools/6.6.63:$PATH"
 ```
 
+To discover where `perf` is installed on Banana Pi F3:
+
+```bash
+which perf
+```
+
+If `perf` resolves to a versioned tools directory (for example `/lib/linux-tools/6.6.63/perf`), export that directory into your `PATH`:
+
+```bash
+export PATH="/lib/linux-tools/6.6.63:$PATH"
+```
+
 Install `perf` on Fedora/CentOS/RHEL:
 
 ```bash
@@ -37,10 +50,26 @@ sudo dnf install perf
 
 ## Building and Running
 
+**RISC-V (default)**
+
 Compile every benchmark and run the harness:
 
 ```bash
 make -j"$(nproc)"
+```
+
+To compile and run with perf on RISC-V:
+
+```bash
+make run -j1
+```
+
+**x86**
+
+To compile and run on x86, override the default architecture:
+
+```bash
+make ARCH=__X86 run -j1
 ```
 
 Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder mirrors the kernel name and contains a `main` with the same basename. Benchmarks now print both the instruction label and the exact intrinsic invoked (e.g., `_mm256_fmadd_ps`). Invoking `make` builds all variants, emits an ELF plus an `.dump` disassembly (e.g., `build/lat-add-scalar-fp32` and `build/lat-add-scalar-fp32.dump`), and executes them, generating raw log files under `build/outputs/`.
@@ -51,7 +80,7 @@ The harness prints a table and writes a CSV via `common/parse_outputs.awk`. Outp
 
 ```
 Type, Instruction, Intrinsic, Implementation, Arch, Inst, Cycles, IPC,
-Time, Avg. Freq, Exec Ops, PeakCyc/Cycles, AvgPeakCyc/AvgCycles,
+Time, Avg. Freq, Exec Ops, RndPeakCyc/RndLat, AvgPeakCyc/AvgLat,
 Elem/op, GFLOPS/GOPS
 ```
 
@@ -79,6 +108,211 @@ To regenerate the CSV manually for additional logs:
 awk -f common/parse_outputs.awk build/outputs/*.log > build/outputs/hmat-results.csv
 ```
 
+To regenerate a CSV from all `.out` files (works for both RISC-V and x86 runs):
+
+```bash
+awk -f common/parse_outputs.awk build/outputs/*.out | tee build/outputs/results.csv
+```
+
+Example output:
+
+```
+Type, Instruction, Intrinsic, Implementation, Arch, Inst, Cycles, IPC, Time, Avg. Freq, Exec Ops, RndPeakCyc/RndLat, AvgPeakCyc/AvgLat, Elem/op, GFLOPS/GOPS
+SIMDALUOP, LAT AND INT32, and, Scalar, RV, 3202039349, 1704054169, 1.88, 1065.16 ms, 1.60 GHz, 3000000000, 1, 0.57, , 
+SIMDALUOP, LAT AND INT64, and, Scalar, RV, 3217841812, 1852965596, 1.74, 1158.11 ms, 1.60 GHz, 3000000000, 1, 0.62, , 
+SIMDALUOP, PEAK AND INT32, and, Scalar, RV, 32016238623, 17028039287, 1.88, 10642.75 ms, 1.60 GHz, 30000000000, 2, 1.76, 1, 3.20
+SIMDALUOP, PEAK AND INT64, and, Scalar, RV, 32021577347, 17041371868, 1.88, 10652.33 ms, 1.60 GHz, 30000000000, 2, 1.76, 1, 3.20
+```
+
+## GEM5 Groups and Results (Summary)
+
+Below is a summarized snapshot of GEM5 groupings and measured results (AvgLat_RV, IPC, and functional unit). These results were obtained from the Banana Pi F3 case study (SpacemiT K1, X60, RVV 1.0, 256-bit VLEN). Values are reported as provided; blank fields indicate missing values in the source summary.
+
+We classify instructions as `blocking` when `IPC < 1`. An IPC near `1` implies a single functional unit, and an IPC near `2` implies two functional units.
+
+**Memory Operations**
+
+| Type | Instruction | Data type | Arch | AvgLat_RV | IPC | Functional_Unit |
+| --- | --- | --- | --- | --- | --- | --- |
+| SIMDCONFIGOP | vsetvli | VSETVL E32 | Conf. | 3.07 | 0.44 | blocking |
+| SIMDCONFIGOP | vsetvli | VSETVL E64 | Conf. | 3.07 | 0.44 | blocking |
+| SIMDMISCOP | fmv.s | VMV FP32 | S. Move | 4.01 | 0.94 | 1 |
+| SIMDMISCOP | fmv.d | VMV FP64 | S. Move | 4.01 | 0.94 | 1 |
+| SIMDMISCOP | vmv.v.v | VMV SEW32 | Move | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vmv.v.v | VMV SEW64 | Move | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vfmv.f.s | VMV FP32 | Move | 4.01 | 0.76 | 1 |
+| SIMDMISCOP | vfmv.f.s | VMV FP64 | Move | 4.01 | 0.76 | 1 |
+| SIMDMISCOP | vfmv.v.f | VMV FP32 | Move | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vfmv.v.f | VMV FP64 | Move | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vmv.s.x | VMV SEW32 | Move | 4.02 | 1.07 | 1 |
+| SIMDMISCOP | vmv.s.x | VMV SEW64 | Move | 4.01 | 1.06 | 1 |
+| SIMDMISCOP | vmv1r.v | VMV VREG_WHOLE | Move | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vmv.v.i | VMV SEW32 | Move | 4.02 | 0.53 | blocking |
+| SIMDMISCOP | vmv.v.i | VMV SEW64 | Move | 4.01 | 0.53 | blocking |
+| FLOATMEMREAD | flw | LOAD FP32 | S | 1.25 | 0.85 | 1 |
+| FLOATMEMREAD | fld | LOAD FP64 | S | 1.25 | 0.85 | 1 |
+| MEMREAD | lw | LOAD INT32 | S | 1 | 1.6 | 2 |
+| MEMREAD | ld | LOAD INT64 | S | 1 | 1.6 | 2 |
+| SIMDUNITSTRIDELOADOP | vle32.v | LOAD E32 | V | 3.02 | 0.53 | blocking |
+| SIMDUNITSTRIDELOADOP | vle64.v | LOAD E64 | V | 3 | 0.53 | blocking |
+| SIMDMISCOP | vslideup.vx | VSLIDUP SEW32 | SLIDE | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vslideup.vx | VSLIDUP SEW64 | SLIDE | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vslideup.vi | VSLIDUP SEW32 | SLIDE | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vslideup.vi | VSLIDUP SEW64 | SLIDE | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vslidedown.vx | VSLIDOWN SEW32 | SLIDE | 4.01 | 0.36 | blocking |
+| SIMDMISCOP | vslidedown.vx | VSLIDOWN SEW64 | SLIDE | 4.01 | 0.36 | blocking |
+| SIMDMISCOP | vslidedown.vi | VSLIDOWN SEW32 | SLIDE | 4.01 | 0.36 | blocking |
+| SIMDMISCOP | vslidedown.vi | VSLIDOWN SEW64 | SLIDE | 4.01 | 0.36 | blocking |
+| SIMDUNITSTRIDEFAULTONLYFIRSTLOADOP | vle8ff.v | LOAD E8FF | V | 5.01 | 0.21 | blocking |
+| SIMDCMPOP | vmsne.vv | VMSNE SEW32 | Mask | 4.01 | 0.53 | blocking |
+| SIMDCMPOP | vmsne.vv | VMSNE SEW64 | Mask | 4.02 | 0.53 | blocking |
+| SIMDCMPOP | vmseq.vi | VMSEQ SEW32 | Mask | 4.01 | 0.53 | blocking |
+| SIMDCMPOP | vmseq.vi | VMSEQ SEW32 | Mask | 4.02 | 0.53 | blocking |
+| SIMDALUOP | vmor.mm | VMOR SEW32 | Mask | 4.01 | 1.07 | 1 |
+| SIMDALUOP | vmor.mm | VMOR SEW64 | Mask | 4.01 | 1.07 | 1 |
+
+**Floating-Point Instructions**
+
+| Type | Instruction | Data type | Arch | AvgLat_RV | IPC | Functional_Unit |
+| --- | --- | --- | --- | --- | --- | --- |
+| FLOATMULTACCOP | fmadd.s | MACC FP32 | S | 5.01 | 1.06 | 1 |
+| FLOATMULTACCOP | fmadd.d | MACC FP64 | S | 6.01 | 1.07 | 1 |
+| SIMDFLOATMULTACCOP | vfmacc.vv | MACC FP32 | V | 5.01 | 1.07 | 1 |
+| SIMDFLOATMULTACCOP | vfmacc.vv | MACC FP64 | V | 6.01 | 1.07 | 1 |
+| SIMDFLOATMULTACCOP | vfmacc.vf | MACC FP32 | V | 5.01 | 1.07 | 1 |
+| SIMDFLOATMULTACCOP | vfmacc.vf | MACC FP64 | V | 6.01 | 1.07 | 1 |
+| SIMDFLOATMULTACCOP | vfmadd.vv | MADD FP32 | V | 5.01 | 1.06 | 1 |
+| SIMDFLOATMULTACCOP | vfmadd.vv | MADD FP64 | V | 6.01 | 1.06 | 1 |
+| FLOATADDOP | fadd.s | ADD FP32 | S | 4.01 | 1.88 | 2 |
+| FLOATADDOP | fadd.d | ADD FP64 | S | 4.01 | 1.88 | 2 |
+| SIMDFLOATADDOP | vfadd.vv | ADD FP32 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATADDOP | vfadd.vv | ADD FP64 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATADDOP | vfadd.vf | ADD FP32 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATADDOP | vfadd.vf | ADD FP64 | V | 4.01 | 1.07 | 1 |
+| FLOATMULTOP | fmul.s | MUL FP32 | S | 4.01 | 1.88 | 2 |
+| FLOATMULTOP | fmul.d | MUL FP64 | S | 5.01 | 1.88 | 2 |
+| SIMDFLOATMULTOP | vfmul.vv | MUL FP32 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATMULTOP | vfmul.vv | MUL FP64 | V | 5.01 | 1.07 | 1 |
+| SIMDFLOATMULTOP | vfmul.vf | MUL FP32 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATMULTOP | vfmul.vf | MUL FP64 | V | 5.01 | 1.07 | 1 |
+| FLOATREDUCEADDOP | fadd.s | REDOSUM FP32 | S | 4.01 | 1.88 | 2 |
+| FLOATREDUCEADDOP | fadd.d | REDOSUM FP64 | S | 4.01 | 1.88 | 2 |
+| SIMDFLOATREDUCEADDOP | vfredosum.vs | REDOSUM FP32 | V | 24.03 | 0.1 | blocking |
+| SIMDFLOATREDUCEADDOP | vfredosum.vs | REDOSUM FP64 | V | 12.02 | 0.21 | blocking |
+| FLOATCMPOP | fmax.s | MAX FP32 | S | 4.01 | 1.88 | 2 |
+| FLOATCMPOP | fmax.d | MAX FP64 | S | 4.01 | 1.88 | 2 |
+| SIMDFLOATCMPOP | vfmax.vv | MAX FP32 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATCMPOP | vfmax.vv | MAX FP64 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATCMPOP | vfmax.vf | MAX FP32 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATCMPOP | vfmax.vf | MAX FP64 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATDIVOP | fdiv.s | DIV FP32 | S | 10.01 | 0.12 | blocking |
+| SIMDFLOATDIVOP | fdiv.d | DIV FP64 | S | 10.01 | 0.12 | blocking |
+| SIMDFLOATDIVOP | vfdiv.vv | DIV FP32 | V | 38.05 | 0.03 | blocking |
+| SIMDFLOATDIVOP | vfdiv.vv | DIV FP64 | V | 40.06 | 0.03 | blocking |
+| FLOATSQRTOP | fsqrt.s | VFSQRT_V FP32 | S | 10.02 | 0.12 | blocking |
+| FLOATSQRTOP | fsqrt.d | VFSQRT_V FP64 | S | 10.01 | 0.12 | blocking |
+| SIMDFLOATSQRTOP | vfsqrt.v | VFSQRT_V FP32 | V | 18.03 | 0.06 | blocking |
+| SIMDFLOATSQRTOP | vfsqrt.v | VFSQRT_V FP64 | V | 18.02 | 0.06 | blocking |
+| FLOATSUBOP | fsub.s | SUB FP32 | S | 4.01 | 1.88 | 2 |
+| FLOATSUBOP | fsub.d | SUB FP64 | S | 5.01 | 1.83 | 2 |
+| SIMDFLOATSUBOP | vfsub.vv | SUB FP32 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATSUBOP | vfsub.vv | SUB FP64 | V | 5.01 | 1.07 | 1 |
+| FLOATCVTOP | fcvt.d.s | FCVT FP32 | S | 4.01 | 1.07 | 1 |
+| FLOATCVTOP | fcvt.d.s | FCVT FP64 | S | 4.01 | 1.07 | 1 |
+| SIMDFLOATCVTOP | vfwcvt.f.f.v | VFCVT FP32 | V | 4.01 | 0.52 | blocking |
+| SIMDFLOATCVTOP | vfwcvt.f.f.v | VFCVT FP64 | V | 4.02 | 0.52 | blocking |
+| SIMDFLOATCVTOP | vfcvt.x.f.v | FCVT FP32 | V | 4.01 | 0.53 | blocking |
+| SIMDFLOATCVTOP | vfcvt.x.f.v | FCVT FP64 | V | 4.01 | 0.53 | blocking |
+| SIMDFLOATCVTOP | vfcvt.f.x.v | FCVT FP32 | V | 4.02 | 0.53 | blocking |
+| SIMDFLOATCVTOP | vfcvt.f.x.v | FCVT FP64 | V | 4.01 | 0.53 | blocking |
+| FLOATMISCOP | fsgnjn.s | VFSGNJN FP32 | S | 4.01 | 1.07 | 1 |
+| FLOATMISCOP | fsgnjn.d | VFSGNJN FP64 | S | 4.01 | 1.07 | 1 |
+| SIMDFLOATCVTOP | vfsgnjn.v.v | VFSGNJN FP32 | V | 4.01 | 0.53 | blocking |
+| SIMDFLOATCVTOP | vfsgnjn.v.v | VFSGNJN FP44 | V | 4.01 | 0.53 | blocking |
+| SIMDFLOATCVTOP | vfsgnjx.vv | VFSGNJN FP32 | V | 4.01 | 0.53 | blocking |
+| SIMDFLOATCVTOP | vfsgnjx.vv | VFSGNJN FP44 | V | 4.01 | 0.53 | blocking |
+| FLOATCMPOP | fmin.s | FMIN FP32 | S | 4.01 | 1.88 | 2 |
+| FLOATCMPOP | fmin.d | FMIN FP64 | S | 4.01 | 1.88 | 2 |
+| SIMDFLOATCMPOP | vfmin.vf | VFMIN SEW32 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATCMPOP | vfmin.vf | VFMIN SEW64 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATCMPOP | vfmin.vv | VFMIN FP32 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATCMPOP | vfmin.vv | VFMIN FP64 | V | 4.01 | 1.07 | 1 |
+| SIMDMISCOP | vmerge.vvm | VMERGE FP32 | V | 4.01 | 0.54 | blocking |
+| SIMDMISCOP | vmerge.vvm | VMERGE FP64 | V | 4.01 | 0.54 | blocking |
+| SIMDMISCOP | vfmerge.vfm | VMERGE FP32 | V | 4.01 | 0.54 | blocking |
+| SIMDMISCOP | vfmerge.vfm | VMERGE FP64 | V | 4.01 | 0.54 | blocking |
+| FLOATCMPOP | flt.s | VMFLT FP32 | S | 6.01 | 0.53 | blocking |
+| FLOATCMPOP | flt.d | VMFLT FP64 | S | 6.01 | 0.53 | blocking |
+| SIMDFLOATCMPOP | vmflt.vv | VMFLT FP32 | V | 4.02 | 0.53 | blocking |
+| SIMDFLOATCMPOP | vmflt.vv | VMFLT FP64 | V | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vfslide1up.vf | VFSLIDE1UP FP32 | V | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vfslide1up.vf | VFSLIDE1UP FP64 | V | 4.01 | 0.53 | blocking |
+| SIMDMISCOP | vfslide1down.vf | VFSLIDE1DOWN FP32 | V | 5.01 | 0.36 | blocking |
+| SIMDMISCOP | vfslide1down.vf | VFSLIDE1DOWN FP64 | V | 5.01 | 0.36 | blocking |
+
+**Integer Instructions**
+
+| Type | Instruction | Data type | Arch | AvgLat_RV | IPC | Functional_Unit |
+| --- | --- | --- | --- | --- | --- | --- |
+| MULTACCOP | mulw + addw | MACC INT32 | S | 2.5 | 0.72 | 1 |
+| MULTACCOP | mul + add | MACC INT64 | S | 3.04 | 0.59 | 1 |
+| SIMDMULTACCOP | vmacc.vv | MACC INT32 | V | 5.01 | 1.07 | 1 |
+| SIMDMULTACCOP | vmacc.vv | MACC INT64 | V | 7.01 | 0.27 | blocking |
+| ADDOP | addw | ADD INT32 | S | 1 | 1.88 | 2 |
+| ADDOP | add | ADD INT64 | S | 1 | 1.88 | 2 |
+| SIMDADDOP | vadd.vv | ADD INT32 | V | 4.01 | 1.07 | 1 |
+| SIMDADDOP | vadd.vv | ADD INT64 | V | 4.01 | 1.07 | 1 |
+| SIMDADDOP | vadd.vx | ADD INT32 | V | 4.01 | 1.07 | 1 |
+| SIMDADDOP | vadd.vx | ADD INT64 | V | 4.01 | 1.07 | 1 |
+| MULTOP | mulw | MUL INT32 | S | 1 | 1.07 | 1 |
+| MULTOP | mul | MUL INT64 | S | 3.01 | 0.36 | blocking |
+| SIMDMULTOP | vmul.vv | MUL INT32 | V | 5.01 | 1.07 | 1 |
+| SIMDMULTOP | vmul.vv | MUL INT64 | V | 7.01 | 0.27 | blocking |
+| REDUCEADDOP | addw | REDOSUM INT32 | S | 1.01 | 1.88 | 2 |
+| REDUCEADDOP | add | REDOSUM INT64 | S | 1.01 | 2 | 2 |
+| SIMDREDUCEADDOP | vfredosum.vs | REDOSUM INT32 | V | 7.01 | 0.53 | blocking |
+| SIMDREDUCEADDOP | vfredosum.vs | REDOSUM INT64 | V | 7.01 | 0.53 | blocking |
+| CMPOP | maxw | MAX INT32 | S | 5.01 | 1.41 | 1 |
+| CMPOP | max | MAX INT64 | S | 4.01 | 1.63 | 2 |
+| SIMDCMPOP | vmax.vv | MAX INT32 | V | 4.01 | 1.07 | 1 |
+| SIMDCMPOP | vmax.vv | MAX INT64 | V | 4.01 | 1.07 | 1 |
+| DIVOP | divw | DIV INT32 | S | 4.01 | 0.36 | blocking |
+| DIVOP | divw | DIV INT64 | S | 4.01 | 0.36 | blocking |
+| SIMDDIVOP | vdiv.vx | DIV INT32 | V | 22.04 | 0.05 | blocking |
+| SIMDDIVOP | vdiv.vx | DIV INT64 | V | 22.05 | 0.05 | blocking |
+| SIMDSHIFTOP | sllw | VSLL INT32 | S | 1 | 1.9 | 2 |
+| SIMDSHIFTOP | sll | VSLL INT64 | S | 1 | 1.9 | 2 |
+| SIMDSHIFTOP | vsll.vv | VSLL INT32 | V | 4.01 | 0.53 | blocking |
+| SIMDSHIFTOP | vsll.vv | VSLL INT64 | V | 4.03 | 0.53 | blocking |
+| SIMDSHIFTOP | slli | VSLL_VI INT32 | S | 1 | 2 | 2 |
+| SIMDSHIFTOP | slli | VSLL_VI INT64 | S | 1.01 | 2 | 2 |
+| SIMDSHIFTOP | vsll.vi | VSLL_VI INT32 | V | 4.03 | 0.53 | blocking |
+| SIMDSHIFTOP | vsll.vi | VSLL_VI INT64 | V | 4.01 | 0.53 | blocking |
+| SIMDALUOP | and | AND INT32 | S | 0.57 | 1.88 | 2 |
+| SIMDALUOP | and | AND INT64 | S | 0.62 | 1.88 | 2 |
+| SIMDALUOP | vand.vv | AND INT32 | V | 4.01 | 0.53 | blocking |
+| SIMDALUOP | vand.vv | AND INT64 | V | 4.01 | 0.53 | blocking |
+| SIMDUNITSTRIDELOADOP | VLE | INT32 | S |  |  |  |
+| SIMDUNITSTRIDELOADOP | VLE | INT64 | S |  |  |  |
+| SIMDUNITSTRIDELOADOP | VLE | INT32 | V |  |  |  |
+| SIMDUNITSTRIDELOADOP | VLE | INT64 | V |  |  |  |
+| SIMDFLOATCVTOP | VFCVT | INT32 | S |  |  |  |
+| SIMDFLOATCVTOP | VFCVT | INT64 | S |  |  |  |
+| SIMDFLOATCVTOP | VFCVT | INT32 | V |  |  |  |
+| SIMDFLOATCVTOP | VFCVT | INT64 | V |  |  |  |
+| SIMDFLOATSQRTOP | VFSQRT_V | INT32 | S |  |  |  |
+| SIMDFLOATSQRTOP | VFSQRT_V | INT64 | S |  |  |  |
+| SIMDFLOATSQRTOP | VFSQRT_V | INT32 | V |  |  |  |
+| SIMDFLOATSQRTOP | VFSQRT_V | INT64 | V |  |  |  |
+| FLOATSUBOP | subw | SUB INT32 | S | 1.05 | 1.88 | 2 |
+| FLOATSUBOP | add | SUB INT64 | S | 1 | 1.88 | 2 |
+| SIMDFLOATSUBOP | vsub.vv | SUB INT32 | V | 4.01 | 1.07 | 1 |
+| SIMDFLOATSUBOP | vsub.vv | SUB INT64 | V | 4.01 | 1.07 | 1 |
+| SIMDMISCOP | vmerge.vvm | VMERGE INT32 | V | 4.01 | 0.54 | blocking |
+| SIMDMISCOP | vmerge.vvm | VMERGE INT64 | V | 4.01 | 0.54 | blocking |
+| SIMDMISCOP | vfirst.m | VFIRST INT32 | Mask | 6.01 | 0.57 | blocking |
+| SIMDMISCOP | vfirst.m | VFIRST INT64 | Mask | 6.01 | 0.57 | blocking |
+
 ## Extending the Suite
 
 1. Create a new directory named after the benchmark (e.g., `lat-dot-vector-fp32/`) and place the sources inside. Ensure the main translation unit shares the directory name.
@@ -89,26 +323,16 @@ Follow the existing kernels as templates: keep the loop structure explicit, expo
 
 ## Implemented Instructions
 
-The suite currently exercises the following instruction families (each available in LAT/PEAK × scalar/vector × FP32/FP64 form unless noted):
+The repository includes `lat-*` and `peak-*` directories for the following benchmark families (see directory names for exact variants):
 
-- `SIMDFLOATADDOP`: ADD (scalar + AVX2 + RVV).
-- `SIMDFLOATMULTACCOP`: MACC (multiply-accumulate kernels).
-- `SIMDALUOP`: AND logical ops.
-- `SIMDFLOATMULTOP`: VFMUL (vector floating multiply).
-- `SIMDFLOATREDUCEADDOP`: REDOSUM (vector reduction sum).
-- `SIMDFLOATDIVOP`: DIV (floating divide).
-- `SIMDFLOATCMPOP`: VMAX/VFMAX and VFMIN/VMFLT comparisons (vector-scalar + vector-vector).
-- `SIMDCONFIGOP`: VSETVL (vector-length configuration helper).
-- `SIMDMISCOP`: VMV.V.V register moves, VMV1R, VFMV.F.S (vector→scalar), VFMV.V.F (scalar→vector), VMV.S.X, VMV.V.I, VFIRST.M, VMOR.MM, VMERGE.VVM, and VMERGE.VFM.
-- `SIMDSHIFTOP`: VSLL and VSLL.VI integer shift-left logical loops (INT32/INT64).
-- `SIMDUNITSTRIDELOADOP`: VLE stride-1 loads.
-- `SIMDFLOATCVTOP`: VFCVT.F.X.V and VFCVT.X.F.V conversions (plus optional VFWCVT.F.F.V where supported).
-- `SIMDFLOATSQRTOP`: VFSQRT.V square roots.
-- `SIMDFLOATSUBOP`: floating-point SUB (scalar + vector).
-- `SIMDMULTOP`/`SIMDADDOP`/`SIMDDIVOP`: integer vector add/mul/div variants.
-- `SIMDUNITSTRIDEFAULTONLYFIRSTLOADOP`: VLE8FF fault-only-first loads.
-- `FLOATMISCOP`: scalar VFSGNJN (sign inject negated).
-- `SIMDFLOATCVTOP`: VFSGNJN/VFSGNJX (vector sign-inject variants).
+- Arithmetic: `add`, `sub`, `mul`, `div`, `macc`, `macc_vf`, `vfmadd_vv`, `vadd_vx`, `vfadd_vf`, `vfmul_vf`, `redosum`.
+- Logical/shift: `and`, `vsll`, `vsll_vi`.
+- Comparisons/min/max: `flt`, `vmflt`, `fmin`, `vfmin` (VF/VV), `max`, `vfmax_vf`, `vmseq_vi`, `vmsne_vv`.
+- Conversions and sign-inject: `vfcvt`, `vfcvt_xfv`, `vfcvt_fxv`, `vfsgnjn`, `vfsgnjx_vv`.
+- Vector config/misc/move: `vsetvl`, `move` (scalar FP), `vmv` (SEW32/SEW64), `vfmv_fs`, `vfmv_vf`, `vmv_sx`, `vmv_vi`, `vmv1r_v`, `vfirst_m`, `vmor_mm`, `vmerge`, `vmerge_vfm`.
+- Slide/permute: `vslideup_vi`, `vslideup_vx`, `vslidedown_vi`, `vslidedown_vx`, `vfslide1up_vf`, `vfslide1down_vf`.
+- Loads/stores: `load` (scalar FP/INT), `load` vector `e32/e64/e8ff`, `fsw` (scalar/vector FP32/FP64).
+- Cache microbenchmarks: `lat-cache-regular`, `lat-cache-irregular`, `peak-cache-loads-{fp64,int64,mixed}`.
 
 Each workload prints `Type = …` and `Instruction = …` so you can filter CSV output by family when comparing architectures.
 
