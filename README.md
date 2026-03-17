@@ -114,6 +114,16 @@ To regenerate a CSV from all `.out` files (works for both RISC-V and x86 runs):
 awk -f common/parse_outputs.awk build/outputs/*.out | tee build/outputs/results.csv
 ```
 
+To update latency values in `build/outputs/config.json` using FP64 `LAT` data from `build/outputs/results.csv`:
+
+```bash
+python3 common/extract_fp64_latencies.py
+```
+
+This script reads `build/outputs/results.csv`, extracts the `AvgPeakCyc/AvgLat` values for rows whose `Instruction` starts with `LAT` and contains `FP64`, groups them by `Type`, and writes the resulting latency values into the matching groups in `build/outputs/config.json`.
+
+The file `build/outputs/config.json` stores representative latency values per GEM5 instruction group. These latencies can be used by GEM5 or by any other simulator that wants to replicate the performance model of the processor characterized with HMAT-BENCHMARK.
+
 Example output:
 
 ```
