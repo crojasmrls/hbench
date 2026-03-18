@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import csv
 import json
-from collections import defaultdict
 from pathlib import Path
 
 
@@ -11,8 +10,8 @@ CSV_FILE = BASE_DIR / "build" / "outputs" / "results.csv"
 CONFIG_FILE = BASE_DIR / "build" / "outputs" / "config.json"
 
 
-def load_fp64_latencies(csv_path: Path) -> dict[str, float]:
-    grouped_latencies: dict[str, list[float]] = defaultdict(list)
+def load_fp64_latencies(csv_path: Path) -> dict[str, int]:
+    grouped_latencies: dict[str, int] = {}
 
     with csv_path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle, skipinitialspace=True)
@@ -27,15 +26,16 @@ def load_fp64_latencies(csv_path: Path) -> dict[str, float]:
             if not group_name or not latency_value:
                 continue
 
-            grouped_latencies[group_name].append(float(latency_value))
+            rounded_latency = int(round(float(latency_value)))
+            current_latency = grouped_latencies.get(group_name)
 
-    return {
-        group_name: sum(values) / len(values)
-        for group_name, values in grouped_latencies.items()
-    }
+            if current_latency is None or rounded_latency > current_latency:
+                grouped_latencies[group_name] = rounded_latency
+
+    return grouped_latencies
 
 
-def update_config(config_path: Path, latencies: dict[str, float]) -> tuple[list[str], list[str]]:
+def update_config(config_path: Path, latencies: dict[str, int]) -> tuple[list[str], list[str]]:
     with config_path.open(encoding="utf-8") as handle:
         config = json.load(handle)
 
@@ -71,12 +71,12 @@ def main() -> None:
 
     print(f"Updated groups: {len(updated_groups)}")
     for group_name in updated_groups:
-        print(f"  - {group_name}: {latencies[group_name]:.4f}")
+        print(f"  - {group_name}: {latencies[group_name]}")
 
     if missing_groups:
         print("Groups found in results.csv but missing from config.json:")
         for group_name in missing_groups:
-            print(f"  - {group_name}: {latencies[group_name]:.4f}")
+            print(f"  - {group_name}: {latencies[group_name]}")
 
 
 if __name__ == "__main__":
