@@ -72,11 +72,13 @@ To compile and run on x86, override the default architecture:
 make ARCH=__X86 run -j1
 ```
 
-Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder mirrors the kernel name and contains a `main` with the same basename. Benchmarks now print both the instruction label and the exact intrinsic invoked (e.g., `_mm256_fmadd_ps`). Invoking `make` builds all variants, emits an ELF plus an `.dump` disassembly (e.g., `build/lat-add-scalar-fp32` and `build/lat-add-scalar-fp32.dump`), and executes them, generating raw log files under `build/outputs/`.
+Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder mirrors the kernel name and contains a `main` with the same basename. Benchmarks now print both the instruction label and the exact intrinsic invoked (e.g., `_mm256_fmadd_ps`). Invoking `make` builds all variants, emits an ELF plus an `.dump` disassembly (e.g., `build/lat-add-scalar-fp32` and `build/lat-add-scalar-fp32.dump`), and executes them, generating raw log files under the root `output/` directory.
 
 ## Output and Analysis Workflow
 
-The harness prints a table and writes a CSV via `common/parse_outputs.awk`. Output columns are:
+The harness prints a table and writes a CSV via `common/parse_outputs.awk` (x86/perf runs) or `common/parse_blabber_output.py` (BLABBER/Gem5 runs). Running `make run -j1` automatically invokes the parser when Blabber mode is active and writes normalized logs plus `output/blabber_parsed.csv`.
+
+Output columns are:
 
 ```
 Type, Instruction, Intrinsic, Implementation, Arch, Inst, Cycles, IPC,
@@ -102,13 +104,39 @@ Elem/op, GFLOPS/GOPS
 
 Because the AWK script sorts rows by `Type`, the CSV groups similar workloads, enabling quick comparison between scalar and SIMD realizations. You can further post-process `build/outputs/*.csv` in Python, R, or spreadsheet tools to plot roofline-style graphs or track regressions.
 
-To regenerate the CSV manually for additional logs:
+To regenerate the CSV manually for additional logs, or to parse new `output/blabber_*.txt` files directly:
 
 ```bash
 awk -f common/parse_outputs.awk build/outputs/*.log > build/outputs/hmat-results.csv
 ```
 
-To regenerate a CSV from all `.out` files (works for both RISC-V and x86 runs):
+You can parse every BLABBER log in `output/` with:
+
+```
+python3 common/parse_blabber_output.py
+```
+
+Sample output from that parser:
+
+```
+Type,Instruction,Intrinsic,Implementation,cycles,n_insn,IPC,Lat,AvgLat
+SIMDCONFIGOP,AND SCALAR INT32,AND,Config,320029,320005,1.000,1.000,
+SIMDCONFIGOP,AND SCALAR INT64,AND,Config,320031,320007,1.000,1.000,
+SIMDCONFIGOP,AND VECTOR INT32,AND,Config,161543532423,320007,0.000,504812.496,538474.852
+SIMDCONFIGOP,AND VECTOR INT64,AND,Config,161543532425,320009,0.000,504809.341,538474.852
+SIMDCONFIGOP,FSW SCALAR FP32,FSW,Config,430151,370050,0.860,1.162,
+SIMDCONFIGOP,FSW SCALAR FP64,FSW,Config,430153,370050,0.860,1.162,
+SIMDCONFIGOP,FSW VECTOR FP32,FSW,Config,320062,320011,1.000,1.000,1.067
+SIMDCONFIGOP,FSW VECTOR FP64,FSW,Config,320062,320011,1.000,1.000,1.067
+SIMDCONFIGOP,VSETVL E32,vsetvli,Config,920030,320004,0.348,2.875,3.067
+SIMDCONFIGOP,VSETVL E64,vsetvli,Config,920030,320004,0.348,2.875,3.067
+SIMDCONFIGOP,VSLL SCALAR INT32,VSLL,Config,320038,320008,1.000,1.000,
+SIMDCONFIGOP,VSLL SCALAR INT64,VSLL,Config,320038,320008,1.000,1.000,
+SIMDCONFIGOP,VSLL VECTOR INT32,VSLL,Config,161543532441,320009,0.000,504809.341,538467.672
+SIMDCONFIGOP,VSLL VECTOR INT64,VSLL,Config,161543532442,320010,0.000,504807.764,538467.672
+SIMDCONFIGOP,AND SCALAR INT32,AND,Config,320035,320005,1.000,1.000,
+SIMDCONFIGOP,AND SCALAR INT64,AND,Config,320037,320007,1.000,1.000,
+```
 
 ```bash
 awk -f common/parse_outputs.awk build/outputs/*.out | tee build/outputs/results.csv
