@@ -4,6 +4,7 @@
 #include "peak_fus_int.h"
 #include "peak_rvv_fus_int.h"
 #include "peak_avx2_fus_int.h"
+#include "magics.h"
 #include <stdio.h>
 
 // PERF
@@ -63,7 +64,7 @@ int main() {
                         false,
                         vector_elements);
   perf_close(&h);
-#elif defined __GEM5
+#elif defined(__GEM5)
   m5_dump_stats(0, 0);
 #elif defined(__RISCV)
   _sim_magic_2_();
