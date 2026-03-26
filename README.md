@@ -72,6 +72,90 @@ To compile and run on x86, override the default architecture:
 make ARCH=__X86 run -j1
 ```
 
+## Running HMAT in BLABBER
+
+Use this flow when you want to execute HMAT kernels under QEMU user-mode with the Blabber/Fisgon plugin enabled. Repeat the following exports once per shell session:
+
+```bash
+# RISC-V toolchain and sysroot
+export RISCV="/path/to/riscv/toolchain"
+export CC=$RISCV/bin/riscv64-unknown-linux-gnu-gcc
+export CXX=$RISCV/bin/riscv64-unknown-linux-gnu-g++
+export PATH="$RISCV/bin:$PATH"
+
+# QEMU user-mode binary with plugin support
+export QEMU="/path/to/fisgon-blabber/blabber-bin/bin/qemu-riscv64"
+```
+
+Ensure the simulator stays in the single-issue configuration, sets `VESTVLI = 10`, and emulates a 7-stage pipeline. Two `LIBFISGON` presets cover both MESS-disabled and MESS-enabled scenarios:
+
+```bash
+# Single-issue, MESS disabled (L1lat=2, L2lat=3, memlat=4)
+export LIBFISGON="/path/to/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=3,memlat=4,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,lat_config=/path/to/fisgon-blabber/config_example,mess_config=/path/to/fisgon-blabber/mess/mess_config_disabled.json"
+
+# Single-issue, MESS enabled (L1lat=2, L2lat=40, memlat=416)
+export LIBFISGON="/path/to/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=40,memlat=416,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,config=/path/to/fisgon-blabber/config.json,mess_config=/path/to/fisgon-blabber/mess/mess_config.json"
+```
+
+Build the `_BLABBER` profile so the harness switches to the Blabber runner. `make run -j1` automatically executes `common/parse_blabber_output.py` and writes `output/blabber_parsed.csv`:
+
+```bash
+make clean
+export _BLABBER=1
+make ARCH=__RISCV PERF=_BLABBER
+
+make run -j1
+```
+
+Alternatively, run both steps together:
+
+```bash
+make ARCH=__RISCV PERF=_BLABBER run -j1
+```
+
+Regenerate the parsed CSV after adding new `output/blabber_*.txt` artifacts:
+
+```bash
+python3 common/parse_blabber_output.py
+```
+
+## Running HMAT on BananaPi F3 (BPiF3)
+
+Estas instrucciones sirven para ejecutar los benchmarks directamente en BPiF3 cuando no puedes invocar el plugin Blabber desde tu máquina local.
+
+If you need to run HMAT directly on BPiF3, copy the repository over, then SSH into the cluster. You can use the following shortcuts from your QEMU host:
+
+```bash
+cd risc-v-examples
+scp -r hmat-benchmark/ <bpif3-user>@ssh.hca.bsc.es:/home/<bpif3-user>/hmat-benchmark
+ssh <bpif3-user>@ssh.hca.bsc.es
+salloc -p bananaf3 -N1 -t 00:15:00
+ssh bananaf3-5
+```
+
+Set the compiler wrappers that point to the BPiF3 toolchain before building:
+
+```bash
+export RISCV_PREFIX=riscv64-linux-gnu-
+export PATH="/apps/riscv/ubuntu/perf/bananaf3/bin/:$PATH"
+export CC=gcc
+export CXX=g++
+```
+
+Build and run there just like on QEMU, but use the `_PERF` flow that relies on local `perf`.
+
+```bash
+make ARCH=__RISCV PERF=__PERF
+make run -j1
+```
+
+Copy results back from BPiF3 when you need to analyze them on your desktop:
+
+```bash
+cd /home/<bpif3-user>
+scp -r build/outputs/ $(whoami)@your-qemu-host:/path/to/hmat-benchmark/build/outputs/
+```
+
 Per-benchmark binaries live in folders such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder mirrors the kernel name and contains a `main` with the same basename. Benchmarks now print both the instruction label and the exact intrinsic invoked (e.g., `_mm256_fmadd_ps`). Invoking `make` builds all variants, emits an ELF plus an `.dump` disassembly (e.g., `build/lat-add-scalar-fp32` and `build/lat-add-scalar-fp32.dump`), and executes them, generating raw log files under the root `output/` directory.
 
 ## Output and Analysis Workflow
@@ -114,6 +198,28 @@ You can parse every BLABBER log in `output/` with:
 
 ```
 python3 common/parse_blabber_output.py
+```
+
+Sample output (columns: `Type`, `Instruction`, `Intrinsic`, `Implementation`, `cycles`, `n_insn`, `IPC = n_insn/cycles`, `Lat = cycles/n_insn`, `AvgLat = cycles/n_vector`):
+
+```
+Type,Instruction,Intrinsic,Implementation,cycles,n_insn,IPC,Lat,AvgLat
+SIMDCONFIGOP,AND SCALAR INT32,AND,Config,320029,320005,1.000,1.000,
+SIMDCONFIGOP,AND SCALAR INT64,AND,Config,320031,320007,1.000,1.000,
+SIMDCONFIGOP,AND VECTOR INT32,AND,Config,161543532423,320007,0.000,504812.496,538474.852
+SIMDCONFIGOP,AND VECTOR INT64,AND,Config,161543532425,320009,0.000,504809.341,538474.852
+SIMDCONFIGOP,FSW SCALAR FP32,FSW,Config,430151,370050,0.860,1.162,
+SIMDCONFIGOP,FSW SCALAR FP64,FSW,Config,430153,370050,0.860,1.162,
+SIMDCONFIGOP,FSW VECTOR FP32,FSW,Config,320062,320011,1.000,1.000,1.067
+SIMDCONFIGOP,FSW VECTOR FP64,FSW,Config,320062,320011,1.000,1.000,1.067
+SIMDCONFIGOP,VSETVL E32,vsetvli,Config,920030,320004,0.348,2.875,3.067
+SIMDCONFIGOP,VSETVL E64,vsetvli,Config,920030,320004,0.348,2.875,3.067
+SIMDCONFIGOP,VSLL SCALAR INT32,VSLL,Config,320038,320008,1.000,1.000,
+SIMDCONFIGOP,VSLL SCALAR INT64,VSLL,Config,320038,320008,1.000,1.000,
+SIMDCONFIGOP,VSLL VECTOR INT32,VSLL,Config,161543532441,320009,0.000,504809.341,538467.672
+SIMDCONFIGOP,VSLL VECTOR INT64,VSLL,Config,161543532442,320010,0.000,504807.764,538467.672
+SIMDCONFIGOP,AND SCALAR INT32,AND,Config,320035,320005,1.000,1.000,
+SIMDCONFIGOP,AND SCALAR INT64,AND,Config,320037,320007,1.000,1.000,
 ```
 
 Sample output from that parser:
