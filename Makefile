@@ -23,13 +23,13 @@ build_dir = $(src_dir)/build
 # ******************************* fsw *******************************
 # -------- Store Floating-Point Word (32 bits) ----------------------
 # STRIDEDSTOREOP
-#bmarks  +=      \
+bmarks  +=      \
 	peak-fsw-scalar-fp32  \
 	lat-fsw-scalar-fp32   \
 	peak-fsw-scalar-fp64  \
 	lat-fsw-scalar-fp64   \
 # SIMDSTRIDEDSTOREOP
-#bmarks  +=      \
+bmarks  +=      \
 	lat-fsw-vector-fp32   \
 	peak-fsw-vector-fp32  \
 	peak-fsw-vector-fp64  \
@@ -48,7 +48,7 @@ bmarks +=	\
 	peak-and-scalar-int64  \
 	lat-and-scalar-int64   \
 # SIMDALUOP
-#bmarks +=	\
+bmarks +=	\
 	peak-and-vector-int32  \
 	lat-and-vector-int32   \
 	peak-and-vector-int64  \
@@ -58,13 +58,13 @@ bmarks +=	\
 # -------- Vector Shift Left Logical (vector–vector) ----------------
 # --------------------------- sll.vv --------------------------------
 # SHIFTOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vsll-scalar-int32  \
 	lat-vsll-scalar-int32   \
 	peak-vsll-scalar-int64  \
 	lat-vsll-scalar-int64   \
 # SIMDSHIFTOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vsll-vector-int32  \
 	lat-vsll-vector-int32   \
 	peak-vsll-vector-int64  \
@@ -365,7 +365,7 @@ bmarks +=	\
 # ***************************** vsetvl *******************************
 # -------- Vector Set Vector Length ---------------------------------
 # SIMDCONFIGOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vsetvl-e32  \
 	lat-vsetvl-e32   \
 	peak-vsetvl-e64  \
@@ -622,13 +622,26 @@ bmarks +=	\
 #All custom defines start with double underscore
 #Select architecture, __X86 or __ARM or __RISC-V
 ARCH ?= __RISCV
-#Select the method to count metrics, __PERF or __GEM5 or __SPIKE
 PERF ?= __PERF
-ifeq ($(strip $(PERF)),)
-PERF := __PERF
+# canonical PERF target used by most of the Makefile
+PERF_TARGET ?= $(PERF)
+ifneq ($(filter _BLABBER,$(PERF)),)
+_BLABBER := 1
+PERF_TARGET := __BLABBER
+endif
+	ifneq ($(filter __GEM5 __BLABBER,$(PERF_TARGET)),)
+PERF_TARGET := $(PERF)
+endif
+ifeq ($(strip $(PERF_TARGET)),)
+PERF_TARGET := __PERF
+endif
+ifneq ($(filter __BLABBER,$(PERF_TARGET)),)
+_BLABBER := 1
 endif
 
-DEFINES ?= $(ARCH) $(PERF)\
+export PERF := $(PERF_TARGET)
+
+DEFINES := $(ARCH) $(PERF_TARGET)\
  PREALLOCATE \
  #	VERIFY \
 
@@ -667,7 +680,7 @@ else ifeq ($(ARCH), __RISCV)
 	GCC_FLAGS = $(if $(filter %-max-%,$(bmarks)),$(ZBB_GCC_FLAGS),$(if $(filter 1,$(ZBB)),$(ZBB_GCC_FLAGS),$(NO_ZBB_GCC_FLAGS)))
 	VEC_GCC_FLAGS = $(if $(filter %-max-%,$(bmarks)),$(ZBB_VEC_GCC_FLAGS),$(if $(filter 1,$(ZBB)),$(ZBB_VEC_GCC_FLAGS),$(NO_ZBB_VEC_GCC_FLAGS)))
 	OBJDUMP = $(RISCV_PREFIX)objdump
-        ifeq ($(PERF), __PERF)
+        ifeq ($(PERF_TARGET), __PERF)
                 GCC = gcc
                 RUN =
                 PERF_STAT_CMD := perf stat -e l1d_load_miss,l1d_load_access,l2_miss,l2_access
@@ -675,12 +688,14 @@ else ifeq ($(ARCH), __RISCV)
                 RISCV_PREFIX ?= riscv$(XLEN)-unknown-linux-gnu-
                 GCC = $(RISCV_PREFIX)gcc
         endif
-	ifeq ($(PERF), __SPIKE)
+	ifeq ($(PERF_TARGET), __SPIKE)
 		RUN = spike -l --log=$(SPIKE_LOGFILE) pk
 		LINK =
 		LINK_OPTS =
-	else ifeq ($(PERF), __GEM5)
-		RUN =
+	else ifneq ($(filter $(PERF_TARGET),__GEM5 __BLABBER),)
+		# __BLABBER reuses the GEM5 integration path.
+		RUN := $(if $(strip $(QEMU)),$(QEMU) -L $(RISCV)/sysroot -plugin $(LIBFISGON) -d plugin,)
+		BLABBER_RUN := $(strip $(RUN))
 		LINK =
 		LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5
 		incs += -I$(src_dir)/common/gem5/riscv/include
@@ -762,25 +777,48 @@ $(bmarks_dump): %.dump: %
 
 %.out: SPIKE_LOGFILE = ./$(dir $*)outputs/$(notdir $*).ref.sig
 $(build_dir)/lat-cache-%: RUN += $(PERF_STAT_CMD)
+BLABBER_MODE := $(if $(strip $(_BLABBER)),__BLABBER,$(filter __GEM5,$(PERF_TARGET)))
+
+define BLABBER_RUN_CMD
+$(if $(BLABBER_MODE),$(if $(strip $(QEMU)),$(QEMU) -L $(RISCV)/sysroot -plugin $(LIBFISGON) -d plugin -D $(abspath $(src_dir)/output)/blabber_$(subst -,_,$(notdir $1))_.txt,$(RUN)),$(RUN))
+endef
 
 $(bmarks_out): %.out: %
-	mkdir -p $(dir $@)outputs
-ifneq ($(strip $(PERF_STAT_CMD)),)
-	tmp=$@.tmp perf=$@.perf; \
-	$(RUN) ./$< > $$tmp 2> $$perf; \
-	cat $$tmp $$perf > $@; \
-	rm -f $$tmp $$perf
-else
-	$(RUN) ./$< > $@
-endif
-	mv $@ $(dir $@)outputs
+	mkdir -p output $(src_dir)/output
+	@LOG_FILE=$(abspath $(src_dir)/output)/blabber_$(subst -,_,$(notdir $<))_.txt; \
+	mkdir -p "$$(dirname "$$LOG_FILE")"; \
+	bash -c 'set -euo pipefail; \
+bin="$$1"; \
+out="$$2"; \
+log="$$3"; \
+run_cmd="$$4"; \
+perf_flag="$$5"; \
+if [ -n "$$run_cmd" ]; then \
+  cmd="$$run_cmd \"$$bin\""; \
+else \
+  cmd="\"$$bin\""; \
+fi; \
+if [ -n "$$perf_flag" ]; then \
+  tmp="$$out.tmp"; \
+  perf_file="$$out.perf"; \
+  eval "$$cmd" > "$$tmp" 2> "$$perf_file"; \
+  cat "$$tmp" "$$perf_file" > "$$out"; \
+  rm -f "$$tmp" "$$perf_file"; \
+else \
+  eval "$$cmd" > "$$out"; \
+fi' _ "./$<" "$@" "$$LOG_FILE" "$(strip $(call BLABBER_RUN_CMD,$<))" "$(strip $(PERF_STAT_CMD))"
+	mv $@ output
 	@(echo "$(notdir ) finished")
 .PHONY: $(bmarks_out)
 
 exe: $(bmarks_dump)
 asm: $(bmarks_asm)
 .PHONY: run
-run: clean exe $(bmarks_out)
+run: exe $(bmarks_out)
+	@$(MAKE) results
+
+.PHONY: run-clean
+run-clean: clean exe $(bmarks_out)
 	@$(MAKE) results
 
 junk += $(bmarks_exe) $(bmarks_asm) $(bmarks_dump)
@@ -804,5 +842,5 @@ clean-all:
 .PHONY: results
 
 results:
-	@echo "== Resultados en build/outputs/ =="
-	@awk -f common/parse_outputs.awk build/outputs/*.out | tee build/outputs/results.csv
+	@echo "== Resultados en output/ =="
+	@$(if $(BLABBER_MODE),python3 common/parse_blabber_output.py | tee output/blabber_parsed.csv,awk -f common/parse_outputs.awk output/*.out | tee output/results.csv)
