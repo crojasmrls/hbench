@@ -122,6 +122,7 @@ def load_kernel_info(output_dir: Path) -> dict[str, dict[str, str]]:
 
 
 def main() -> None:
+    generate_kernel_info(OUTPUT_DIR)
     rows: list[dict[str, str]] = []
     kernel_info = load_kernel_info(OUTPUT_DIR)
     for path in sorted(OUTPUT_DIR.glob('blabber_*.txt')):
@@ -139,7 +140,6 @@ def main() -> None:
         writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
         writer.writeheader()
         writer.writerows(rows)
-    generate_kernel_info(OUTPUT_DIR)
 
 
 if __name__ == '__main__':
