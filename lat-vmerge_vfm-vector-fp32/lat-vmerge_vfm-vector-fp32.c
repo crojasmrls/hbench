@@ -45,7 +45,7 @@ int main() {
   n_asms = lat_avx2_vmerge_vfm_fp_single(ITERATIONS); // X86
 #elif defined(__RISCV)
   vector_elements = 8;
-  n_asms = lat_rvv_vmerge_vfm_fp_single(ITERATIONS); // RISCV
+  n_asms = lat_rvv_vfmerge_vfm_fp_single(ITERATIONS); // RISCV
 #else
   n_asms = 0;
 #endif

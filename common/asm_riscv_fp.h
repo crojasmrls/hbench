@@ -371,10 +371,10 @@
   })
 
 // ******** Merge (vector implementation, fp32): dest = merge(src1, fsrc) *****
-#define _RVV_vmerge_vfm_fp_single_(destination, source_1, source_2, mask, vl)   \
+#define _RVV_vfmerge_vfm_fp_single_(destination, source_1, source_2, mask, vl)   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"             \
+        "vfmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"             \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "f"(source_2), [mask] "vm"(mask),       \
           "r"(vl)                                                              \
@@ -827,10 +827,10 @@
   })
 
 // ******** Merge (vector implementation, fp64): dest = merge(src1, fsrc) *****
-#define _RVV_vmerge_vfm_fp_double_(destination, source_1, source_2, mask, vl)   \
+#define _RVV_vfmerge_vfm_fp_double_(destination, source_1, source_2, mask, vl)   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"             \
+        "vfmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"             \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "f"(source_2), [mask] "vm"(mask),       \
           "r"(vl)                                                              \

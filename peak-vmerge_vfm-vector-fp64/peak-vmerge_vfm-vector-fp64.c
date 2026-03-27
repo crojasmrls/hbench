@@ -45,7 +45,7 @@ int main() {
   n_asms = peak_avx2_vmerge_vfm_fp_double(ITERATIONS); // X86
 #elif defined(__RISCV)
   vector_elements = 8;
-  n_asms = peak_rvv_vmerge_vfm_fp_double(ITERATIONS); // RISCV
+  n_asms = peak_rvv_vfmerge_vfm_fp_double(ITERATIONS); // RISCV
 #else
   n_asms = 0;
 #endif
