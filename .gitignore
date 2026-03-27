@@ -1,2 +1,5 @@
 build/**
 output/**
+# parser artifacts
+common/__init__.py
+common/__pycache__/
