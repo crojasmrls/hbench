@@ -692,13 +692,17 @@ else ifeq ($(ARCH), __RISCV)
 		RUN = spike -l --log=$(SPIKE_LOGFILE) pk
 		LINK =
 		LINK_OPTS =
-	else ifneq ($(filter $(PERF_TARGET),__GEM5 __BLABBER),)
-		# __BLABBER reuses the GEM5 integration path.
+	else ifeq ($(PERF_TARGET), __GEM5)
 		RUN := $(if $(strip $(QEMU)),$(QEMU) -L $(RISCV)/sysroot -plugin $(LIBFISGON) -d plugin,)
-		BLABBER_RUN := $(strip $(RUN))
 		LINK =
 		LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5
 		incs += -I$(src_dir)/common/gem5/riscv/include
+	else ifeq ($(PERF_TARGET), __BLABBER)
+		# BLABBER path: run the benchmark through QEMU + Fisgon plugin only
+		RUN = $(QEMU) -L $(RISCV)/sysroot -plugin $(LIBFISGON) -d plugin
+		LINK =
+		LINK_OPTS =
+		incs +=
 	else
 		RUN =
 		LINK =
@@ -784,30 +788,17 @@ $(if $(BLABBER_MODE),$(if $(strip $(QEMU)),$(QEMU) -L $(RISCV)/sysroot -plugin $
 endef
 
 $(bmarks_out): %.out: %
-	mkdir -p output $(src_dir)/output
-	@LOG_FILE=$(abspath $(src_dir)/output)/blabber_$(subst -,_,$(notdir $<))_.txt; \
-	mkdir -p "$$(dirname "$$LOG_FILE")"; \
-	bash -c 'set -euo pipefail; \
-bin="$$1"; \
-out="$$2"; \
-log="$$3"; \
-run_cmd="$$4"; \
-perf_flag="$$5"; \
-if [ -n "$$run_cmd" ]; then \
-  cmd="$$run_cmd \"$$bin\""; \
-else \
-  cmd="\"$$bin\""; \
-fi; \
-if [ -n "$$perf_flag" ]; then \
-  tmp="$$out.tmp"; \
-  perf_file="$$out.perf"; \
-  eval "$$cmd" > "$$tmp" 2> "$$perf_file"; \
-  cat "$$tmp" "$$perf_file" > "$$out"; \
-  rm -f "$$tmp" "$$perf_file"; \
-else \
-  eval "$$cmd" > "$$out"; \
-fi' _ "./$<" "$@" "$$LOG_FILE" "$(strip $(call BLABBER_RUN_CMD,$<))" "$(strip $(PERF_STAT_CMD))"
-	mv $@ output
+	mkdir -p $(dir $@)outputs
+	# BLABBER runs rely on QEMU + plugin, so LOG_FILE already points into the shared output tree
+ifeq ($(strip $(PERF_STAT_CMD)),)
+	$(RUN) ./$< > $@
+else
+	tmp=$@.tmp perf=$@.perf; \
+	$(RUN) ./$< > $$tmp 2> $$perf; \
+	cat $$tmp $$perf > $@; \
+	rm -f $$tmp $$perf
+endif
+	mv $@ $(dir $@)outputs
 	@(echo "$(notdir ) finished")
 .PHONY: $(bmarks_out)
 
