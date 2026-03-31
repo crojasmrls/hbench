@@ -58,13 +58,13 @@ bmarks +=	\
 # -------- Vector Shift Left Logical (vector–vector) ----------------
 # --------------------------- sll.vv --------------------------------
 # SHIFTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vsll-scalar-int32  \
 	lat-vsll-scalar-int32   \
 	peak-vsll-scalar-int64  \
 	lat-vsll-scalar-int64   \
 # SIMDSHIFTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vsll-vector-int32  \
 	lat-vsll-vector-int32   \
 	peak-vsll-vector-int64  \
@@ -365,7 +365,7 @@ bmarks +=	\
 # ***************************** vsetvl *******************************
 # -------- Vector Set Vector Length ---------------------------------
 # SIMDCONFIGOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vsetvl-e32  \
 	lat-vsetvl-e32   \
 	peak-vsetvl-e64  \
@@ -622,24 +622,12 @@ bmarks +=	\
 #All custom defines start with double underscore
 #Select architecture, __X86 or __ARM or __RISC-V
 ARCH ?= __RISCV
-PERF ?= __PERF
 # canonical PERF target used by most of the Makefile
-PERF_TARGET ?= $(PERF)
-ifneq ($(filter _BLABBER,$(PERF)),)
-_BLABBER := 1
-PERF_TARGET := __BLABBER
+#Select the method to count metrics, __PERF or __GEM5 or __SPIKE
+PERF_TARGET ?= __PERF
+ifeq ($(strip $(PERF)),)
+PERF := __PERF
 endif
-	ifneq ($(filter __GEM5 __BLABBER,$(PERF_TARGET)),)
-PERF_TARGET := $(PERF)
-endif
-ifeq ($(strip $(PERF_TARGET)),)
-PERF_TARGET := __PERF
-endif
-ifneq ($(filter __BLABBER,$(PERF_TARGET)),)
-_BLABBER := 1
-endif
-
-export PERF := $(PERF_TARGET)
 
 DEFINES := $(ARCH) $(PERF_TARGET)\
  PREALLOCATE \
@@ -693,16 +681,17 @@ else ifeq ($(ARCH), __RISCV)
 		LINK =
 		LINK_OPTS =
 	else ifeq ($(PERF_TARGET), __GEM5)
-		RUN := $(if $(strip $(QEMU)),$(QEMU) -L $(RISCV)/sysroot -plugin $(LIBFISGON) -d plugin,)
+		RUN =
 		LINK =
 		LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5
 		incs += -I$(src_dir)/common/gem5/riscv/include
 	else ifeq ($(PERF_TARGET), __BLABBER)
 		# BLABBER path: run the benchmark through QEMU + Fisgon plugin only
-		RUN = $(QEMU) -L $(RISCV)/sysroot -plugin $(LIBFISGON) -d plugin
+		RUN = $(QEMU) -L $(RISCV)/sysroot -plugin $(LIBFISGON) -D $(BLABBER_OUT_FILE) -d plugin
 		LINK =
 		LINK_OPTS =
 		incs +=
+		BLABBER_MODE = 1
 	else
 		RUN =
 		LINK =
@@ -717,7 +706,6 @@ else
 	LINK =
 	LINK_OPTS =
 endif
-
 
 define compile_template
 $(build_dir)/$(1): $(wildcard $(src_dir)/$(1)/*) $(wildcard $(src_dir)/common/*)
@@ -779,17 +767,13 @@ bmarks_out  = $(addprefix $(build_dir)/, $(addsuffix .out,  $(bmarks)))
 $(bmarks_dump): %.dump: %
 	$(OBJDUMP) $(OBJDUMP_OPTS) $< > $@
 
-%.out: SPIKE_LOGFILE = ./$(dir $*)outputs/$(notdir $*).ref.sig
+%.out: SPIKE_LOGFILE = ./$(dir $*)/outputs/$(notdir $*).ref.sig
+%.out: BLABBER_OUT_FILE = ./$(dir $*)/../output/blabber_$(notdir $*)_metrics.txt
 $(build_dir)/lat-cache-%: RUN += $(PERF_STAT_CMD)
-BLABBER_MODE := $(if $(strip $(_BLABBER)),__BLABBER,$(filter __GEM5,$(PERF_TARGET)))
 
-define BLABBER_RUN_CMD
-$(if $(BLABBER_MODE),$(if $(strip $(QEMU)),$(QEMU) -L $(RISCV)/sysroot -plugin $(LIBFISGON) -d plugin -D $(abspath $(src_dir)/output)/blabber_$(subst -,_,$(notdir $1))_.txt,$(RUN)),$(RUN))
-endef
-
+# BLABBER runs rely on QEMU + plugin, so LOG_FILE already points into the shared output tree
 $(bmarks_out): %.out: %
 	mkdir -p $(dir $@)outputs
-	# BLABBER runs rely on QEMU + plugin, so LOG_FILE already points into the shared output tree
 ifeq ($(strip $(PERF_STAT_CMD)),)
 	$(RUN) ./$< > $@
 else
@@ -806,11 +790,6 @@ exe: $(bmarks_dump)
 asm: $(bmarks_asm)
 .PHONY: run
 run: exe $(bmarks_out)
-	@$(MAKE) results
-
-.PHONY: run-clean
-run-clean: clean exe $(bmarks_out)
-	@$(MAKE) results
 
 junk += $(bmarks_exe) $(bmarks_asm) $(bmarks_dump)
 
@@ -832,6 +811,6 @@ clean-all:
 #------------------------------------------------------------
 .PHONY: results
 
-results:
+results: run 
 	@echo "== Resultados en output/ =="
 	@$(if $(BLABBER_MODE),python3 common/parse_blabber_output.py | tee output/blabber_parsed.csv,awk -f common/parse_outputs.awk output/*.out | tee output/results.csv)
