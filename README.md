@@ -77,24 +77,29 @@ make ARCH=__X86 run -j1
 Use this flow when you want to exercise the benchmarks inside QEMU user mode while instrumenting the execution with the Blabber/Fisgon plugin. Repeat the following exports once per shell session (adjust the paths for your own tree):
 
 ```bash
+## Run HBENCH in BLABBER (local QEMU)
+
+Use this flow when you want to exercise every benchmark inside QEMU user mode while Blabber/Fisgon instruments the execution. Repeat these exports once per shell session (adjust the paths for your own tree):
+
+```bash
 # RISC-V toolchain and sysroot
-export RISCV="/home/vasanza/riscv/toolchain"
+export RISCV="/your_path/riscv/toolchain"
 export CC=$RISCV/bin/riscv64-unknown-linux-gnu-gcc
 export CXX=$RISCV/bin/riscv64-unknown-linux-gnu-g++
 export PATH="$RISCV/bin:$PATH"
 
 # QEMU user-mode binary with plugin support
-export QEMU="/home/vasanza/Documentos/fisgon-blabber/blabber-bin/bin/qemu-riscv64"
+export QEMU="/your_path/bin/qemu-riscv64"
 ```
 
-The harness assumes a single-issue pipeline with `VESTVLI = 10` and seven stages. Two `LIBFISGON` presets let you toggle the MESS subsystem while keeping other latencies and sizes fixed:
+The harness assumes a single-issue pipeline with `VESTVLI = 10` and seven stages. Two `LIBFISGON` presets let you toggle the MESS subsystem while keeping latencies and cache sizes fixed:
 
 ```bash
 # Single-issue, MESS disabled (L1lat=2, L2lat=3, memlat=4)
-export LIBFISGON="/home/vasanza/Documentos/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=3,memlat=4,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,lat_config=/home/vasanza/Documentos/fisgon-blabber/config_example,mess_config=/home/vasanza/Documentos/fisgon-blabber/mess/mess_config_disabled.json"
+export LIBFISGON="/your_path/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=3,memlat=4,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,lat_config=/your_path/fisgon-blabber/config_example,mess_config=/your_path/fisgon-blabber/mess/mess_config_disabled.json"
 
 # Single-issue, MESS enabled (L1lat=2, L2lat=40, memlat=416)
-export LIBFISGON="/home/vasanza/Documentos/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=40,memlat=416,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,config=/home/vasanza/Documentos/fisgon-blabber/config.json,mess_config=/home/vasanza/Documentos/fisgon-blabber/mess/mess_config.json"
+export LIBFISGON="/your_path/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=40,memlat=416,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,config=/your_path/fisgon-blabber/config.json,mess_config=/your_path/fisgon-blabber/mess/mess_config.json"
 ```
 
 ### Compile in QEMU and run in BLABBER
@@ -106,56 +111,22 @@ make run -j$(nproc)
 make results -j$(nproc)
 ```
 
-`make run -j$(nproc)` rebuilds every benchmark (via the `exe` target, which depends on the generated disassemblies) and then executes each kernel in parallel so every `build/.../outputs/*.out` file is created. `make results -j$(nproc)` re-runs `run` (ensuring the outputs are fresh), prints `== Resultados en output/ ==`, and pipes the logged files through the Blabber parser or AWK depending on the mode, producing the normalized CSVs (`output/blabber_parsed.csv` or `output/results.csv`).
+`make run -j$(nproc)` rebuilds every benchmark (via the `exe` target, which depends on the generated disassemblies) and then executes each kernel in parallel so every `build/.../outputs/*.out` file is created. `make results -j$(nproc)` reruns `run`, prints `== Results in output/ ==`, and pipes the logged files through the Blabber parser or AWK depending on the mode to produce the normalized CSVs (`output/blabber_parsed.csv` or `output/results.csv`).
 
-```
-Type,Instruction,Data type,Arch,test,cycles,n_insn,IPC,Lat,AvgLat
-SIMDCONFIGOP,LOAD VECTOR E8FF,E8FF,,lat,330057,320018,0.970,1.031,1.100
-SIMDCONFIGOP,VFIRST M VECTOR INT32,INT32,,lat,360046,320007,0.889,1.125,90011.500
-SIMDCONFIGOP,VFIRST M VECTOR INT64,INT64,,lat,360046,320007,0.889,1.125,90011.500
-SIMDCONFIGOP,VFSLIDE1DOWN VF VECTOR FP32,FP32,,lat,1519915,320007,0.211,4.750,5.066
-SIMDCONFIGOP,VFSLIDE1DOWN VF VECTOR FP64,FP64,,lat,1519915,320007,0.211,4.750,5.066
-SIMDCONFIGOP,VFSLIDE1UP VF VECTOR FP32,FP32,,lat,1519915,320007,0.211,4.750,5.066
-SIMDCONFIGOP,VFSLIDE1UP VF VECTOR FP64,FP64,,lat,1519915,320007,0.211,4.750,5.066
-SIMDCONFIGOP,VMOR MM MASK SEW32,,,lat,1219951,320007,0.262,3.812,4.066
-SIMDCONFIGOP,VMOR MM MASK SEW64,,,lat,1219951,320007,0.262,3.812,4.066
-SIMDCONFIGOP,VMSEQ VI VECTOR INT32,INT32,,lat,1219939,320005,0.262,3.812,4.066
-SIMDCONFIGOP,VMSEQ VI VECTOR INT64,INT64,,lat,1219939,320005,0.262,3.812,4.066
-SIMDCONFIGOP,VMSNE VV VECTOR INT32,INT32,,lat,1219946,320008,0.262,3.812,4.066
-SIMDCONFIGOP,VMSNE VV VECTOR INT64,INT64,,lat,1219950,320012,0.262,3.812,4.066
-SIMDCONFIGOP,LOAD VECTOR E8FF,E8FF,,peak,330057,320018,0.970,1.031,1.100
-SIMDCONFIGOP,VFIRST M VECTOR INT32,INT32,,peak,360046,320007,0.889,1.125,90011.500
-SIMDCONFIGOP,VFIRST M VECTOR INT64,INT64,,peak,360046,320007,0.889,1.125,90011.500
-SIMDCONFIGOP,VFSLIDE1DOWN VF VECTOR FP32,FP32,,peak,1519921,320009,0.211,4.750,5.066
-SIMDCONFIGOP,VFSLIDE1DOWN VF VECTOR FP64,FP64,,peak,1519922,320008,0.211,4.750,5.066
-SIMDCONFIGOP,VFSLIDE1UP VF VECTOR FP32,FP32,,peak,1519921,320009,0.211,4.750,5.066
-SIMDCONFIGOP,VFSLIDE1UP VF VECTOR FP64,FP64,,peak,1519922,320008,0.211,4.750,5.066
-SIMDCONFIGOP,VMOR MM MASK SEW32,,,peak,1219951,320007,0.262,3.812,4.066
-SIMDCONFIGOP,VMOR MM MASK SEW64,,,peak,1219951,320007,0.262,3.812,4.066
-SIMDCONFIGOP,VMSEQ VI VECTOR INT32,INT32,,peak,1219939,320005,0.262,3.812,4.066
-SIMDCONFIGOP,VMSEQ VI VECTOR INT64,INT64,,peak,1219939,320005,0.262,3.812,4.066
-SIMDCONFIGOP,VMSNE VV VECTOR INT32,INT32,,peak,1219948,320010,0.262,3.812,4.066
-SIMDCONFIGOP,VMSNE VV VECTOR INT64,INT64,,peak,1219954,320016,0.262,3.812,4.066
-```
+## Compile HBENCH in BananaPi F3 and Run BLABBER
 
-## Running HMAT on BananaPi F3 (BPiF3)
-
-Para ejecutar el conjunto en el cluster BPiF3 (ya sea con Blabber o con la ruta `_PERF`), primero copia el árbol completo desde tu host QEMU:
+Copy the repository from your QEMU host and log into the cluster:
 
 ```bash
 cd risc-v-examples
-scp -r hmat-benchmark/ vasanza@ssh.hca.bsc.es:/home/vasanza/hmat-benchmark
-```
+scp -r hmat-benchmark/ user@ssh.hca.bsc.es:/home/user/hmat-benchmark
 
-Luego conéctate y reserva una sesión interactiva:
-
-```bash
-ssh vasanza@ssh.hca.bsc.es
+ssh user@ssh.hca.bsc.es
 salloc -p bananaf3 -N1 -t 00:15:00
 ssh bananaf3-5
 ```
 
-Haz estas exportaciones una sola vez en cada sesión para que `make` apunte a las herramientas del cluster:
+Run these exports once per session so `make` points to the cluster tools:
 
 ```bash
 export RISCV_PREFIX=riscv64-linux-gnu-
@@ -164,27 +135,50 @@ export CC=gcc
 export CXX=g++
 ```
 
-### Compilar y ejecutar en BLABBER (BPiF3)
-
 ```bash
+# builds the project with specific architecture and performance variables
 make clean
 export ARCH=__RISCV PERF_TARGET=__BLABBER
-make run -j$(nproc)
+make -j$(nproc)
 ```
 
-Cuando el build termina, copia los resultados de `build/outputs/` hacia tu host QEMU y, si ya tienes los logs aquí, ejecuta de nuevo la fase de parseo para generar el CSV:
+`make -j$(nproc)` builds every benchmark via `exe` and `$(bmarks_dump)` before executing via the `$(bmarks_out)` dependency, so the run target still produces all `build/.../outputs/*.out` logs.
+
+After the build finishes, copy the `build/` tree back to your QEMU host and rerun parsing if needed:
 
 ```bash
-cd /home/vasanza
-scp -r build/outputs/ $(whoami)@your-qemu-host:/path/to/hmat-benchmark/build/outputs/
-cd /path/to/hmat-benchmark
+scp -r user@ssh.hca.bsc.es:/your_path/hmat-benchmark/build/ ./build/
+```
+### Run in BLABBER:
+
+```bash
+# runs the run target
 make results -j$(nproc)
 ```
+## Run HBENCH on BananaPi F3 (`_PERF`)
 
-### Compilar y ejecutar en `_PERF` nativo (BPiF3)
+- To copy repository to BPiF3 (from qemu)
+```bash
+cd risc-v-examples
+scp -r hmat-benchmark/[_kernel] user@ssh.hca.bsc.es:/home/to/hmat-benchmark
+```
 
-Si necesitas medir con `perf` directamente en BPiF3, ajusta el objetivo de métricas y vuelve a ejecutar:
+- Access to bpif3:
+```bash
+ssh user@ssh.hca.bsc.es
+salloc -p bananaf3 -N1 -t 00:15:00
+ssh bananaf3-5
+```
 
+- do once:
+```bash
+export RISCV_PREFIX=riscv64-linux-gnu-
+PATH="/apps/riscv/ubuntu/perf/bananaf3/bin/:$PATH"
+export CC=gcc
+export CXX=g++
+```
+
+- Builds and run:
 ```bash
 make clean
 export ARCH=__RISCV PERF_TARGET=__PERF
@@ -192,7 +186,7 @@ make run -j$(nproc)
 make results -j$(nproc)
 ```
 
-Per-benchmark binaries live en carpetas como `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etcétera. Cada carpeta contiene el `main` homónimo, el ELF compilado y su `.dump`, y las corridas generan los logs en `build/.../outputs/*.out`.
+Per-benchmark binaries live in directories such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder contains the corresponding `main`, the compiled ELF, and its `.dump`, and the runs produce logs in `build/.../outputs/*.out`.
 
 ## Output and Analysis Workflow
 
