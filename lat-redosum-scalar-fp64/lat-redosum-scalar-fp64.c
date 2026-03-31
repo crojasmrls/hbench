@@ -45,9 +45,9 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "Scalar (X86) REDOSUM";
+    char op_name[] = "Scalar (X86) FP64-REDOSUM";
   #elif defined(__RISCV)
-    char op_name[] = "Scalar (RV) REDOSUM";
+    char op_name[] = "Scalar (RV) FP64-REDOSUM";
   #else
     char op_name[] = "FP64-REDOSUM";
   #endif

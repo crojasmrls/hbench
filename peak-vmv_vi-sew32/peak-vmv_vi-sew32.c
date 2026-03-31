@@ -46,7 +46,7 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  char op_name[] = "RVV VMV.V.I SEW32";
+  char op_name[] = "RVV SEW32-VMV.V.I";
 
   print_counters(&r);
   print_peak_operations(&r,

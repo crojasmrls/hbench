@@ -46,7 +46,7 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  char op_name[] = "RVV VFMV.V.F SEW64";
+  char op_name[] = "RVV SEW64-VFMV.V.F";
 
   print_counters(&r);
   print_latency_operation(&r,

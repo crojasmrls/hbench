@@ -53,11 +53,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "AVX2 VMV";
+    char op_name[] = "AVX2 SEW64-VMV";
   #elif defined(__RISCV)
-    char op_name[] = "RVV VMV";
+    char op_name[] = "RVV SEW64-VMV";
   #else
-    char op_name[] = "VMV";
+    char op_name[] = "SEW64-VMV";
   #endif
 
   print_counters(&r);

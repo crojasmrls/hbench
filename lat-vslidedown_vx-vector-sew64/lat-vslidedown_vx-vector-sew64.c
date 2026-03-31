@@ -48,9 +48,9 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __RISCV
-    char op_name[] = "RVV VSLIDEDOWN.VX SEW64";
+    char op_name[] = "RVV SEW64-VSLIDEDOWN.VX";
   #else
-    char op_name[] = "VSLIDEDOWN.VX SEW64";
+    char op_name[] = "SEW64-VSLIDEDOWN.VX";
   #endif
 
   print_counters(&r);

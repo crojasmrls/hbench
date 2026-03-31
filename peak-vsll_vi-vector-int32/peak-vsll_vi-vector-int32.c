@@ -53,11 +53,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "AVX2 VSLL.VI";
+    char op_name[] = "AVX2 INT32-VSLL.VI";
   #elif defined(__RISCV)
-    char op_name[] = "RVV VSLL.VI";
+    char op_name[] = "RVV INT32-VSLL.VI";
   #else
-    char op_name[] = "VSLL.VI";
+    char op_name[] = "INT32-VSLL.VI";
   #endif
 
   print_counters(&r);

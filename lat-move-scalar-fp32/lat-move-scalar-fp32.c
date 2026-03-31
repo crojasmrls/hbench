@@ -50,7 +50,7 @@ int main() {
   #elif defined(__RISCV)
     char op_name[] = "Scalar (RV) FP32-MOVE";
   #else
-    char op_name[] = "MOVE";
+    char op_name[] = "FP32-MOVE";
   #endif
 
   print_counters(&r);

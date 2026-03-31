@@ -56,11 +56,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "Vector (X86) LOAD-E8FF";
+    char op_name[] = "Vector (X86) E8FF-LOAD";
   #elif defined(__RISCV)
-    char op_name[] = "Vector (RV) LOAD-E8FF";
+    char op_name[] = "Vector (RV) E8FF-LOAD";
   #else
-    char op_name[] = "LOAD-E8FF";
+    char op_name[] = "E8FF-LOAD";
   #endif
 
   print_counters(&r);

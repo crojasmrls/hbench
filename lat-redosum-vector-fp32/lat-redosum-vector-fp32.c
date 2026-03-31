@@ -51,9 +51,9 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "AVX2 REDOSUM";
+    char op_name[] = "AVX2 FP32-REDOSUM";
   #elif defined(__RISCV)
-    char op_name[] = "RVV REDOSUM";
+    char op_name[] = "RVV FP32-REDOSUM";
   #else
     char op_name[] = "FP32-REDOSUM";
   #endif

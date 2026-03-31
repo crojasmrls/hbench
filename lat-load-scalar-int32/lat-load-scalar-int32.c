@@ -44,11 +44,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "Scalar (X86) LOAD-INT32";
+    char op_name[] = "Scalar (X86) INT32-LOAD";
   #elif defined(__RISCV)
-    char op_name[] = "Scalar (RV) LOAD-INT32";
+    char op_name[] = "Scalar (RV) INT32-LOAD";
   #else
-    char op_name[] = "LOAD-INT32";
+    char op_name[] = "INT32-LOAD";
   #endif
 
   print_counters(&r);

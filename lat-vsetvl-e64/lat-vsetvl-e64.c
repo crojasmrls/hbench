@@ -47,11 +47,11 @@ int main() {
 #ifdef __PERF
   r = perf_stop(&h);
   #ifdef __X86
-    char op_name[] = "Config (X86) VSETVL";
+    char op_name[] = "Config (X86) E64-VSETVL";
   #elif defined(__RISCV)
-    char op_name[] = "Config (RV) VSETVL";
+    char op_name[] = "Config (RV) E64-VSETVL";
   #else
-    char op_name[] = "VSETVL";
+    char op_name[] = "E64-VSETVL";
   #endif
 
   print_counters(&r);
