@@ -10,8 +10,8 @@
 
 // vslideup.vx (SEW32)
 static long lat_rvv_vslideup_vx_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
   uint32_t offset1  = 1;
   uint32_t offset2  = 2;
@@ -53,8 +53,8 @@ static long lat_rvv_vslideup_vx_sew32(long iterations) {
 
 // vslideup.vx (SEW64)
 static long lat_rvv_vslideup_vx_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
   uint64_t offset1  = 1;
   uint64_t offset2  = 2;
@@ -96,8 +96,8 @@ static long lat_rvv_vslideup_vx_sew64(long iterations) {
 
 // vslideup.vi (SEW32)
 static long lat_rvv_vslideup_vi_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -124,8 +124,8 @@ static long lat_rvv_vslideup_vi_sew32(long iterations) {
 
 // vslideup.vi (SEW64)
 static long lat_rvv_vslideup_vi_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -152,8 +152,8 @@ static long lat_rvv_vslideup_vi_sew64(long iterations) {
 
 // vslidedown.vx (SEW32)
 static long lat_rvv_vslidedown_vx_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
   uint32_t offset1  = 1;
   uint32_t offset2  = 2;
@@ -195,8 +195,8 @@ static long lat_rvv_vslidedown_vx_sew32(long iterations) {
 
 // vslidedown.vx (SEW64)
 static long lat_rvv_vslidedown_vx_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
   uint64_t offset1  = 1;
   uint64_t offset2  = 2;
@@ -238,8 +238,8 @@ static long lat_rvv_vslidedown_vx_sew64(long iterations) {
 
 // vslidedown.vi (SEW32)
 static long lat_rvv_vslidedown_vi_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vuint32m1_t src   = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -266,8 +266,8 @@ static long lat_rvv_vslidedown_vi_sew32(long iterations) {
 
 // vslidedown.vi (SEW64)
 static long lat_rvv_vslidedown_vi_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vuint64m1_t src   = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
 
   for (long i = 0; i < iterations; ++i) {
