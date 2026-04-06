@@ -741,22 +741,23 @@ static long peak_rvv_flw_double(long iterations) {
 // vfcvt_f_x_v (FP32)
 static long peak_rvv_vfcvt_single(long iterations) {
   size_t vl;
-  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
-  vfloat32m1_t src1  = __riscv_vfmv_v_f_f32m1(101.0f, vl);
-  vfloat32m1_t src2  = __riscv_vfmv_v_f_f32m1(102.0f, vl);
-  vfloat32m1_t src3  = __riscv_vfmv_v_f_f32m1(103.0f, vl);
-  vfloat32m1_t src4  = __riscv_vfmv_v_f_f32m1(104.0f, vl);
-  vfloat32m1_t src5  = __riscv_vfmv_v_f_f32m1(105.0f, vl);
-  vfloat32m1_t src6  = __riscv_vfmv_v_f_f32m1(106.0f, vl);
-  vfloat32m1_t src7  = __riscv_vfmv_v_f_f32m1(107.0f, vl);
-  vfloat32m1_t src8  = __riscv_vfmv_v_f_f32m1(108.0f, vl);
-  vfloat32m1_t src9  = __riscv_vfmv_v_f_f32m1(109.0f, vl);
-  vfloat32m1_t src10 = __riscv_vfmv_v_f_f32m1(110.0f, vl);
-  vfloat32m1_t src11 = __riscv_vfmv_v_f_f32m1(111.0f, vl);
-  vfloat32m1_t src12 = __riscv_vfmv_v_f_f32m1(112.0f, vl);
-  vfloat32m1_t src13 = __riscv_vfmv_v_f_f32m1(113.0f, vl);
-  vfloat32m1_t src14 = __riscv_vfmv_v_f_f32m1(114.0f, vl);
-  vfloat32m1_t src15 = __riscv_vfmv_v_f_f32m1(115.0f, vl);
+  // Use mf2 so widening dest EMUL=m1 (any register valid; e32/m1 would need even-reg EMUL=m2)
+  __asm__ volatile("vsetvli %0, zero, e32, mf2, ta, ma" : "=r"(vl));
+  vfloat32mf2_t src1  = __riscv_vfmv_v_f_f32mf2(101.0f, vl);
+  vfloat32mf2_t src2  = __riscv_vfmv_v_f_f32mf2(102.0f, vl);
+  vfloat32mf2_t src3  = __riscv_vfmv_v_f_f32mf2(103.0f, vl);
+  vfloat32mf2_t src4  = __riscv_vfmv_v_f_f32mf2(104.0f, vl);
+  vfloat32mf2_t src5  = __riscv_vfmv_v_f_f32mf2(105.0f, vl);
+  vfloat32mf2_t src6  = __riscv_vfmv_v_f_f32mf2(106.0f, vl);
+  vfloat32mf2_t src7  = __riscv_vfmv_v_f_f32mf2(107.0f, vl);
+  vfloat32mf2_t src8  = __riscv_vfmv_v_f_f32mf2(108.0f, vl);
+  vfloat32mf2_t src9  = __riscv_vfmv_v_f_f32mf2(109.0f, vl);
+  vfloat32mf2_t src10 = __riscv_vfmv_v_f_f32mf2(110.0f, vl);
+  vfloat32mf2_t src11 = __riscv_vfmv_v_f_f32mf2(111.0f, vl);
+  vfloat32mf2_t src12 = __riscv_vfmv_v_f_f32mf2(112.0f, vl);
+  vfloat32mf2_t src13 = __riscv_vfmv_v_f_f32mf2(113.0f, vl);
+  vfloat32mf2_t src14 = __riscv_vfmv_v_f_f32mf2(114.0f, vl);
+  vfloat32mf2_t src15 = __riscv_vfmv_v_f_f32mf2(115.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
     _RVV_vfcvt_fp_single_("v1",  src1,  vl);  _RVV_vfcvt_fp_single_("v2",  src2,  vl);
@@ -783,41 +784,43 @@ static long peak_rvv_vfcvt_single(long iterations) {
 // vfcvt_f_x_v (FP64)
 static long peak_rvv_vfcvt_double(long iterations) {
   size_t vl;
-  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
-  vfloat64m1_t src1  = __riscv_vfmv_v_f_f64m1(1001.0f, vl);
-  vfloat64m1_t src2  = __riscv_vfmv_v_f_f64m1(1002.0f, vl);
-  vfloat64m1_t src3  = __riscv_vfmv_v_f_f64m1(1003.0f, vl);
-  vfloat64m1_t src4  = __riscv_vfmv_v_f_f64m1(1004.0f, vl);
-  vfloat64m1_t src5  = __riscv_vfmv_v_f_f64m1(1005.0f, vl);
-  vfloat64m1_t src6  = __riscv_vfmv_v_f_f64m1(1006.0f, vl);
-  vfloat64m1_t src7  = __riscv_vfmv_v_f_f64m1(1007.0f, vl);
-  vfloat64m1_t src8  = __riscv_vfmv_v_f_f64m1(1008.0f, vl);
-  vfloat64m1_t src9  = __riscv_vfmv_v_f_f64m1(1009.0f, vl);
-  vfloat64m1_t src10 = __riscv_vfmv_v_f_f64m1(1010.0f, vl);
-  vfloat64m1_t src11 = __riscv_vfmv_v_f_f64m1(1011.0f, vl);
-  vfloat64m1_t src12 = __riscv_vfmv_v_f_f64m1(1012.0f, vl);
-  vfloat64m1_t src13 = __riscv_vfmv_v_f_f64m1(1013.0f, vl);
-  vfloat64m1_t src14 = __riscv_vfmv_v_f_f64m1(1014.0f, vl);
-  vfloat64m1_t src15 = __riscv_vfmv_v_f_f64m1(1015.0f, vl);
+  // vfwcvt.f.f.v FP64->FP128 is illegal (no FP128 in RVV); use e32/mf2 (FP32->FP64)
+  // with mf2, widening dest EMUL=m1 so any destination register (v1-v15) is valid
+  __asm__ volatile("vsetvli %0, zero, e32, mf2, ta, ma" : "=r"(vl));
+  vfloat32mf2_t src1  = __riscv_vfmv_v_f_f32mf2(1001.0f, vl);
+  vfloat32mf2_t src2  = __riscv_vfmv_v_f_f32mf2(1002.0f, vl);
+  vfloat32mf2_t src3  = __riscv_vfmv_v_f_f32mf2(1003.0f, vl);
+  vfloat32mf2_t src4  = __riscv_vfmv_v_f_f32mf2(1004.0f, vl);
+  vfloat32mf2_t src5  = __riscv_vfmv_v_f_f32mf2(1005.0f, vl);
+  vfloat32mf2_t src6  = __riscv_vfmv_v_f_f32mf2(1006.0f, vl);
+  vfloat32mf2_t src7  = __riscv_vfmv_v_f_f32mf2(1007.0f, vl);
+  vfloat32mf2_t src8  = __riscv_vfmv_v_f_f32mf2(1008.0f, vl);
+  vfloat32mf2_t src9  = __riscv_vfmv_v_f_f32mf2(1009.0f, vl);
+  vfloat32mf2_t src10 = __riscv_vfmv_v_f_f32mf2(1010.0f, vl);
+  vfloat32mf2_t src11 = __riscv_vfmv_v_f_f32mf2(1011.0f, vl);
+  vfloat32mf2_t src12 = __riscv_vfmv_v_f_f32mf2(1012.0f, vl);
+  vfloat32mf2_t src13 = __riscv_vfmv_v_f_f32mf2(1013.0f, vl);
+  vfloat32mf2_t src14 = __riscv_vfmv_v_f_f32mf2(1014.0f, vl);
+  vfloat32mf2_t src15 = __riscv_vfmv_v_f_f32mf2(1015.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_vfcvt_fp_double_("v1",  src1,  vl);  _RVV_vfcvt_fp_double_("v2",  src2,  vl);
-    _RVV_vfcvt_fp_double_("v3",  src3,  vl);  _RVV_vfcvt_fp_double_("v4",  src4,  vl);
-    _RVV_vfcvt_fp_double_("v5",  src5,  vl);  _RVV_vfcvt_fp_double_("v6",  src6,  vl);
-    _RVV_vfcvt_fp_double_("v7",  src7,  vl);  _RVV_vfcvt_fp_double_("v8",  src8,  vl);
-    _RVV_vfcvt_fp_double_("v9",  src9,  vl);  _RVV_vfcvt_fp_double_("v10", src10, vl);
-    _RVV_vfcvt_fp_double_("v11", src11, vl);  _RVV_vfcvt_fp_double_("v12", src12, vl);
-    _RVV_vfcvt_fp_double_("v13", src13, vl);  _RVV_vfcvt_fp_double_("v14", src14, vl);
-    _RVV_vfcvt_fp_double_("v15", src15, vl);
+    _RVV_vfcvt_fp_single_("v1",  src1,  vl);  _RVV_vfcvt_fp_single_("v2",  src2,  vl);
+    _RVV_vfcvt_fp_single_("v3",  src3,  vl);  _RVV_vfcvt_fp_single_("v4",  src4,  vl);
+    _RVV_vfcvt_fp_single_("v5",  src5,  vl);  _RVV_vfcvt_fp_single_("v6",  src6,  vl);
+    _RVV_vfcvt_fp_single_("v7",  src7,  vl);  _RVV_vfcvt_fp_single_("v8",  src8,  vl);
+    _RVV_vfcvt_fp_single_("v9",  src9,  vl);  _RVV_vfcvt_fp_single_("v10", src10, vl);
+    _RVV_vfcvt_fp_single_("v11", src11, vl);  _RVV_vfcvt_fp_single_("v12", src12, vl);
+    _RVV_vfcvt_fp_single_("v13", src13, vl);  _RVV_vfcvt_fp_single_("v14", src14, vl);
+    _RVV_vfcvt_fp_single_("v15", src15, vl);
 
-    _RVV_vfcvt_fp_double_("v1",  src1,  vl);  _RVV_vfcvt_fp_double_("v2",  src2,  vl);
-    _RVV_vfcvt_fp_double_("v3",  src3,  vl);  _RVV_vfcvt_fp_double_("v4",  src4,  vl);
-    _RVV_vfcvt_fp_double_("v5",  src5,  vl);  _RVV_vfcvt_fp_double_("v6",  src6,  vl);
-    _RVV_vfcvt_fp_double_("v7",  src7,  vl);  _RVV_vfcvt_fp_double_("v8",  src8,  vl);
-    _RVV_vfcvt_fp_double_("v9",  src9,  vl);  _RVV_vfcvt_fp_double_("v10", src10, vl);
-    _RVV_vfcvt_fp_double_("v11", src11, vl);  _RVV_vfcvt_fp_double_("v12", src12, vl);
-    _RVV_vfcvt_fp_double_("v13", src13, vl);  _RVV_vfcvt_fp_double_("v14", src14, vl);
-    _RVV_vfcvt_fp_double_("v15", src15, vl);
+    _RVV_vfcvt_fp_single_("v1",  src1,  vl);  _RVV_vfcvt_fp_single_("v2",  src2,  vl);
+    _RVV_vfcvt_fp_single_("v3",  src3,  vl);  _RVV_vfcvt_fp_single_("v4",  src4,  vl);
+    _RVV_vfcvt_fp_single_("v5",  src5,  vl);  _RVV_vfcvt_fp_single_("v6",  src6,  vl);
+    _RVV_vfcvt_fp_single_("v7",  src7,  vl);  _RVV_vfcvt_fp_single_("v8",  src8,  vl);
+    _RVV_vfcvt_fp_single_("v9",  src9,  vl);  _RVV_vfcvt_fp_single_("v10", src10, vl);
+    _RVV_vfcvt_fp_single_("v11", src11, vl);  _RVV_vfcvt_fp_single_("v12", src12, vl);
+    _RVV_vfcvt_fp_single_("v13", src13, vl);  _RVV_vfcvt_fp_single_("v14", src14, vl);
+    _RVV_vfcvt_fp_single_("v15", src15, vl);
   }
   return 30;
 }
