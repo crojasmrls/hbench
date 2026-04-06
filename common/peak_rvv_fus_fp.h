@@ -22,8 +22,8 @@
 
 // macc (FP32)
 static long peak_rvv_macc_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -50,8 +50,8 @@ static long peak_rvv_macc_single(long iterations) {
 
 // macc (FP64)
 static long peak_rvv_macc_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -78,8 +78,8 @@ static long peak_rvv_macc_double(long iterations) {
 
 // vfmadd_vv (FP32)
 static long peak_rvv_vfmadd_vv_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -106,8 +106,8 @@ static long peak_rvv_vfmadd_vv_single(long iterations) {
 
 // vfmadd_vv (FP64)
 static long peak_rvv_vfmadd_vv_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -134,8 +134,8 @@ static long peak_rvv_vfmadd_vv_double(long iterations) {
 
 // macc vf (FP32)
 static long peak_rvv_macc_vf_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(123.0f, vl);
   float scalar = 65456.0f;
 
@@ -163,8 +163,8 @@ static long peak_rvv_macc_vf_single(long iterations) {
 
 // macc vf (FP64)
 static long peak_rvv_macc_vf_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(123.0, vl);
   double scalar = 65456.0;
 
@@ -192,8 +192,8 @@ static long peak_rvv_macc_vf_double(long iterations) {
 
 // add (FP32)
 static long peak_rvv_add_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -220,8 +220,8 @@ static long peak_rvv_add_single(long iterations) {
 
 // add (FP64)
 static long peak_rvv_add_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -248,7 +248,8 @@ static long peak_rvv_add_double(long iterations) {
 
 // vfadd_vf (FP32)
 static long peak_rvv_vfadd_vf_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   float src = 65456.0f;
 
   for (long i = 0; i < iterations; ++i) {
@@ -275,7 +276,8 @@ static long peak_rvv_vfadd_vf_single(long iterations) {
 
 // vfadd_vf (FP64)
 static long peak_rvv_vfadd_vf_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   double src = 65456.0;
 
   for (long i = 0; i < iterations; ++i) {
@@ -302,8 +304,8 @@ static long peak_rvv_vfadd_vf_double(long iterations) {
 
 // sub (FP32)
 static long peak_rvv_sub_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -330,8 +332,8 @@ static long peak_rvv_sub_single(long iterations) {
 
 // sub (FP64)
 static long peak_rvv_sub_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -358,8 +360,8 @@ static long peak_rvv_sub_double(long iterations) {
 
 // mul (FP32)
 static long peak_rvv_mul_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -386,8 +388,8 @@ static long peak_rvv_mul_single(long iterations) {
 
 // mul (FP64)
 static long peak_rvv_mul_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -414,8 +416,8 @@ static long peak_rvv_mul_double(long iterations) {
 
 // vfmul_vf (FP32)
 static long peak_rvv_vfmul_vf_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   float src = 65456.0f;
 
   for (long i = 0; i < iterations; ++i) {
@@ -442,8 +444,8 @@ static long peak_rvv_vfmul_vf_single(long iterations) {
 
 // vfmul_vf (FP64)
 static long peak_rvv_vfmul_vf_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   double src = 65456.0;
 
   for (long i = 0; i < iterations; ++i) {
@@ -470,8 +472,8 @@ static long peak_rvv_vfmul_vf_double(long iterations) {
 
 // redosum (FP32)
 static long peak_rvv_redosum_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -498,8 +500,8 @@ static long peak_rvv_redosum_single(long iterations) {
 
 // redosum (FP64)
 static long peak_rvv_redosum_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -526,8 +528,8 @@ static long peak_rvv_redosum_double(long iterations) {
 
 // div (FP32)
 static long peak_rvv_div_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -554,8 +556,8 @@ static long peak_rvv_div_single(long iterations) {
 
 // div (FP64)
 static long peak_rvv_div_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -582,8 +584,8 @@ static long peak_rvv_div_double(long iterations) {
 
 // max (FP32)
 static long peak_rvv_max_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -610,8 +612,8 @@ static long peak_rvv_max_single(long iterations) {
 
 // max (FP64)
 static long peak_rvv_max_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -638,8 +640,8 @@ static long peak_rvv_max_double(long iterations) {
 
 // flw (FP32)
 static long peak_rvv_flw_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   static const float data[64] = {
       0.0f,  1.0f,  2.0f,  3.0f,  4.0f,  5.0f,  6.0f,  7.0f,
       8.0f,  9.0f,  10.0f, 11.0f, 12.0f, 13.0f, 14.0f, 15.0f,
@@ -688,8 +690,8 @@ static long peak_rvv_flw_single(long iterations) {
 
 // flw (FP64)
 static long peak_rvv_flw_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   static const double data[64] = {
       0.0,  1.0,  2.0,  3.0,  4.0,  5.0,  6.0,  7.0,
       8.0,  9.0,  10.0, 11.0, 12.0, 13.0, 14.0, 15.0,
@@ -738,8 +740,8 @@ static long peak_rvv_flw_double(long iterations) {
 
 // vfcvt_f_x_v (FP32)
 static long peak_rvv_vfcvt_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src1  = __riscv_vfmv_v_f_f32m1(101.0f, vl);
   vfloat32m1_t src2  = __riscv_vfmv_v_f_f32m1(102.0f, vl);
   vfloat32m1_t src3  = __riscv_vfmv_v_f_f32m1(103.0f, vl);
@@ -780,8 +782,8 @@ static long peak_rvv_vfcvt_single(long iterations) {
 
 // vfcvt_f_x_v (FP64)
 static long peak_rvv_vfcvt_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src1  = __riscv_vfmv_v_f_f64m1(1001.0f, vl);
   vfloat64m1_t src2  = __riscv_vfmv_v_f_f64m1(1002.0f, vl);
   vfloat64m1_t src3  = __riscv_vfmv_v_f_f64m1(1003.0f, vl);
@@ -822,8 +824,8 @@ static long peak_rvv_vfcvt_double(long iterations) {
 
 // vfcvt_x_f_v (FP32)
 static long peak_rvv_vfcvt_xfv_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src1  = __riscv_vfmv_v_f_f32m1(101.0f, vl);
   vfloat32m1_t src2  = __riscv_vfmv_v_f_f32m1(102.0f, vl);
   vfloat32m1_t src3  = __riscv_vfmv_v_f_f32m1(103.0f, vl);
@@ -864,8 +866,8 @@ static long peak_rvv_vfcvt_xfv_single(long iterations) {
 
 // vfcvt_x_f_v (FP64)
 static long peak_rvv_vfcvt_xfv_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src1  = __riscv_vfmv_v_f_f64m1(1001.0f, vl);
   vfloat64m1_t src2  = __riscv_vfmv_v_f_f64m1(1002.0f, vl);
   vfloat64m1_t src3  = __riscv_vfmv_v_f_f64m1(1003.0f, vl);
@@ -906,8 +908,8 @@ static long peak_rvv_vfcvt_xfv_double(long iterations) {
 
 // vfcvt_f_x_v (FP32)
 static long peak_rvv_vfcvt_fxv_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vint32m1_t src1  = __riscv_vmv_v_x_i32m1(101, vl);
   vint32m1_t src2  = __riscv_vmv_v_x_i32m1(102, vl);
   vint32m1_t src3  = __riscv_vmv_v_x_i32m1(103, vl);
@@ -948,8 +950,8 @@ static long peak_rvv_vfcvt_fxv_single(long iterations) {
 
 // vfcvt_f_x_v (FP64)
 static long peak_rvv_vfcvt_fxv_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vint64m1_t src1  = __riscv_vmv_v_x_i64m1(1001, vl);
   vint64m1_t src2  = __riscv_vmv_v_x_i64m1(1002, vl);
   vint64m1_t src3  = __riscv_vmv_v_x_i64m1(1003, vl);
@@ -990,8 +992,8 @@ static long peak_rvv_vfcvt_fxv_double(long iterations) {
 
 // vfsgnjn_vv (FP32)
 static long peak_rvv_vfsgnjn_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -1018,8 +1020,8 @@ static long peak_rvv_vfsgnjn_single(long iterations) {
 
 // vfsgnjn_vv (FP64)
 static long peak_rvv_vfsgnjn_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -1046,8 +1048,8 @@ static long peak_rvv_vfsgnjn_double(long iterations) {
 
 // vfsgnjx_vv (FP32)
 static long peak_rvv_vfsgnjx_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(65456.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -1074,8 +1076,8 @@ static long peak_rvv_vfsgnjx_single(long iterations) {
 
 // vfsgnjx_vv (FP64)
 static long peak_rvv_vfsgnjx_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(65456.0, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -1102,8 +1104,8 @@ static long peak_rvv_vfsgnjx_double(long iterations) {
 
 // vfmin_vf (FP32)
 static long peak_rvv_vfmin_vf_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   float src = 65456.0f;
 
   for (long i = 0; i < iterations; ++i) {
@@ -1130,8 +1132,8 @@ static long peak_rvv_vfmin_vf_single(long iterations) {
 
 // vfmin_vf (FP64)
 static long peak_rvv_vfmin_vf_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   double src = 65456.0;
 
   for (long i = 0; i < iterations; ++i) {
@@ -1158,7 +1160,8 @@ static long peak_rvv_vfmin_vf_double(long iterations) {
 
 // vfmax_vf (FP32)
 static long peak_rvv_vfmax_vf_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   float src = 65456.0f;
 
   for (long i = 0; i < iterations; ++i) {
@@ -1185,7 +1188,8 @@ static long peak_rvv_vfmax_vf_single(long iterations) {
 
 // vfmax_vf (FP64)
 static long peak_rvv_vfmax_vf_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   double src = 65456.0;
 
   for (long i = 0; i < iterations; ++i) {
@@ -1212,8 +1216,8 @@ static long peak_rvv_vfmax_vf_double(long iterations) {
 
 // vfmin_vv (FP32)
 static long peak_rvv_vfmin_vv_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src1  = __riscv_vfmv_v_f_f32m1(   654.0f, vl);
   vfloat32m1_t src2  = __riscv_vfmv_v_f_f32m1(   456.0f, vl);
   vfloat32m1_t src3  = __riscv_vfmv_v_f_f32m1(   123.0f, vl);
@@ -1255,8 +1259,8 @@ static long peak_rvv_vfmin_vv_single(long iterations) {
 
 // vfmin_vv (FP64)
 static long peak_rvv_vfmin_vv_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src1  = __riscv_vfmv_v_f_f64m1(   654.0, vl);
   vfloat64m1_t src2  = __riscv_vfmv_v_f_f64m1(   456.0, vl);
   vfloat64m1_t src3  = __riscv_vfmv_v_f_f64m1(   123.0, vl);
@@ -1297,8 +1301,8 @@ static long peak_rvv_vfmin_vv_double(long iterations) {
 
 // vmflt_vv (FP32)
 static long peak_rvv_vmflt_vv_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src1 = __riscv_vfmv_v_f_f32m1(654.0f, vl);
   vfloat32m1_t src2 = __riscv_vfmv_v_f_f32m1(456.0f, vl);
 
@@ -1326,8 +1330,8 @@ static long peak_rvv_vmflt_vv_single(long iterations) {
 
 // vmflt_vv (FP64)
 static long peak_rvv_vmflt_vv_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src1 = __riscv_vfmv_v_f_f64m1(654.0, vl);
   vfloat64m1_t src2 = __riscv_vfmv_v_f_f64m1(456.0, vl);
 
@@ -1355,8 +1359,8 @@ static long peak_rvv_vmflt_vv_double(long iterations) {
 
 // vfslide1up.vf (FP32)
 static long peak_rvv_vfslide1up_vf_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src1 = __riscv_vfmv_v_f_f32m1(654.0f, vl);
   float src2 = 456.0f;
 
@@ -1384,8 +1388,8 @@ static long peak_rvv_vfslide1up_vf_single(long iterations) {
 
 // vfslide1up.vf (FP64)
 static long peak_rvv_vfslide1up_vf_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src1 = __riscv_vfmv_v_f_f64m1(654.0, vl);
   double src2 = 456.0;
 
@@ -1413,8 +1417,8 @@ static long peak_rvv_vfslide1up_vf_double(long iterations) {
 
 // vfslide1down.vf (FP32)
 static long peak_rvv_vfslide1down_vf_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src1 = __riscv_vfmv_v_f_f32m1(654.0f, vl);
   float src2 = 456.0f;
 
@@ -1442,8 +1446,8 @@ static long peak_rvv_vfslide1down_vf_single(long iterations) {
 
 // vfslide1down.vf (FP64)
 static long peak_rvv_vfslide1down_vf_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src1 = __riscv_vfmv_v_f_f64m1(654.0, vl);
   double src2 = 456.0;
 
@@ -1471,8 +1475,8 @@ static long peak_rvv_vfslide1down_vf_double(long iterations) {
 
 // vmerge.vvm (FP32)
 static long peak_rvv_vmerge_fp_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src1 = __riscv_vfmv_v_f_f32m1(654.0f, vl);
   vfloat32m1_t src2 = __riscv_vfmv_v_f_f32m1(456.0f, vl);
   vbool32_t mask = __riscv_vmfne_vv_f32m1_b32(src1, src2, vl);
@@ -1501,8 +1505,8 @@ static long peak_rvv_vmerge_fp_single(long iterations) {
 
 // vmerge.vvm (FP64)
 static long peak_rvv_vmerge_fp_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src1 = __riscv_vfmv_v_f_f64m1(654.0, vl);
   vfloat64m1_t src2 = __riscv_vfmv_v_f_f64m1(456.0, vl);
   vbool64_t mask = __riscv_vmfne_vv_f64m1_b64(src1, src2, vl);
@@ -1531,8 +1535,8 @@ static long peak_rvv_vmerge_fp_double(long iterations) {
 
 // vfmerge.vfm (FP32)
 static long peak_rvv_vfmerge_vfm_fp_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src1 = __riscv_vfmv_v_f_f32m1(654.0f, vl);
   vfloat32m1_t srcm = __riscv_vfmv_v_f_f32m1(456.0f, vl);
   float src2 = 123.0f;
@@ -1562,8 +1566,8 @@ static long peak_rvv_vfmerge_vfm_fp_single(long iterations) {
 
 // vfmerge.vfm (FP64)
 static long peak_rvv_vfmerge_vfm_fp_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src1 = __riscv_vfmv_v_f_f64m1(654.0, vl);
   vfloat64m1_t srcm = __riscv_vfmv_v_f_f64m1(456.0, vl);
   double src2 = 123.0;
@@ -1593,8 +1597,8 @@ static long peak_rvv_vfmerge_vfm_fp_double(long iterations) {
 
 // vfsqrt_v (FP32)
 static long peak_rvv_vfsqrt_single(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
 
   for (long i = 0; i < iterations; ++i) {
     _RVV_sqrt_fp_single_("v1",  vl); _RVV_sqrt_fp_single_("v2",  vl);
@@ -1620,8 +1624,8 @@ static long peak_rvv_vfsqrt_single(long iterations) {
 
 // vfsqrt_v (FP64)
 static long peak_rvv_vfsqrt_double(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
 
   for (long i = 0; i < iterations; ++i) {
     _RVV_sqrt_fp_double_("v1",  vl); _RVV_sqrt_fp_double_("v2",  vl);
