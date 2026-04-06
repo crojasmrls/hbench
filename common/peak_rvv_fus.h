@@ -14,8 +14,8 @@
 
 // vslideup.vx (SEW32)
 static long peak_rvv_vslideup_vx_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vuint32m1_t src1  = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
   vuint32m1_t src2  = __riscv_vmv_v_x_u32m1(0x11121314u, vl);
   vuint32m1_t src3  = __riscv_vmv_v_x_u32m1(0x21222324u, vl);
@@ -72,8 +72,8 @@ static long peak_rvv_vslideup_vx_sew32(long iterations) {
 
 // vslideup.vx (SEW64)
 static long peak_rvv_vslideup_vx_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vuint64m1_t src1  = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
   vuint64m1_t src2  = __riscv_vmv_v_x_u64m1(0x1112131415161718ULL, vl);
   vuint64m1_t src3  = __riscv_vmv_v_x_u64m1(0x2122232425262728ULL, vl);
@@ -130,8 +130,8 @@ static long peak_rvv_vslideup_vx_sew64(long iterations) {
 
 // vslideup.vi (SEW32)
 static long peak_rvv_vslideup_vi_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vuint32m1_t src1  = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
   vuint32m1_t src2  = __riscv_vmv_v_x_u32m1(0x11121314u, vl);
   vuint32m1_t src3  = __riscv_vmv_v_x_u32m1(0x21222324u, vl);
@@ -172,8 +172,8 @@ static long peak_rvv_vslideup_vi_sew32(long iterations) {
 
 // vslideup.vi (SEW64)
 static long peak_rvv_vslideup_vi_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vuint64m1_t src1  = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
   vuint64m1_t src2  = __riscv_vmv_v_x_u64m1(0x1112131415161718ULL, vl);
   vuint64m1_t src3  = __riscv_vmv_v_x_u64m1(0x2122232425262728ULL, vl);
@@ -214,8 +214,8 @@ static long peak_rvv_vslideup_vi_sew64(long iterations) {
 
 // vslidedown.vx (SEW32)
 static long peak_rvv_vslidedown_vx_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vuint32m1_t src1  = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
   vuint32m1_t src2  = __riscv_vmv_v_x_u32m1(0x11121314u, vl);
   vuint32m1_t src3  = __riscv_vmv_v_x_u32m1(0x21222324u, vl);
@@ -272,8 +272,8 @@ static long peak_rvv_vslidedown_vx_sew32(long iterations) {
 
 // vslidedown.vx (SEW64)
 static long peak_rvv_vslidedown_vx_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vuint64m1_t src1  = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
   vuint64m1_t src2  = __riscv_vmv_v_x_u64m1(0x1112131415161718ULL, vl);
   vuint64m1_t src3  = __riscv_vmv_v_x_u64m1(0x2122232425262728ULL, vl);
@@ -330,8 +330,8 @@ static long peak_rvv_vslidedown_vx_sew64(long iterations) {
 
 // vslidedown.vi (SEW32)
 static long peak_rvv_vslidedown_vi_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vuint32m1_t src1  = __riscv_vmv_v_x_u32m1(0x01020304u, vl);
   vuint32m1_t src2  = __riscv_vmv_v_x_u32m1(0x11121314u, vl);
   vuint32m1_t src3  = __riscv_vmv_v_x_u32m1(0x21222324u, vl);
@@ -372,8 +372,8 @@ static long peak_rvv_vslidedown_vi_sew32(long iterations) {
 
 // vslidedown.vi (SEW64)
 static long peak_rvv_vslidedown_vi_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vuint64m1_t src1  = __riscv_vmv_v_x_u64m1(0x0102030405060708ULL, vl);
   vuint64m1_t src2  = __riscv_vmv_v_x_u64m1(0x1112131415161718ULL, vl);
   vuint64m1_t src3  = __riscv_vmv_v_x_u64m1(0x2122232425262728ULL, vl);
