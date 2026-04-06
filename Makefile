@@ -23,13 +23,13 @@ build_dir = $(src_dir)/build
 # ******************************* fsw *******************************
 # -------- Store Floating-Point Word (32 bits) ----------------------
 # STRIDEDSTOREOP
-bmarks  +=      \
+#bmarks  +=      \
 	peak-fsw-scalar-fp32  \
 	lat-fsw-scalar-fp32   \
 	peak-fsw-scalar-fp64  \
 	lat-fsw-scalar-fp64   \
 # SIMDSTRIDEDSTOREOP
-bmarks  +=      \
+#bmarks  +=      \
 	lat-fsw-vector-fp32   \
 	peak-fsw-vector-fp32  \
 	peak-fsw-vector-fp64  \
@@ -42,13 +42,13 @@ bmarks  +=      \
 # ******************************* and *******************************
 # -------- Logical AND (register–register) --------------------------
 # ALUOP
-bmarks +=	\
+#bmarks +=	\
 	peak-and-scalar-int32  \
 	lat-and-scalar-int32   \
 	peak-and-scalar-int64  \
 	lat-and-scalar-int64   \
 # SIMDALUOP
-bmarks +=	\
+#bmarks +=	\
 	peak-and-vector-int32  \
 	lat-and-vector-int32   \
 	peak-and-vector-int64  \
@@ -58,26 +58,26 @@ bmarks +=	\
 # -------- Vector Shift Left Logical (vector–vector) ----------------
 # --------------------------- sll.vv --------------------------------
 # SHIFTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vsll-scalar-int32  \
 	lat-vsll-scalar-int32   \
 	peak-vsll-scalar-int64  \
 	lat-vsll-scalar-int64   \
 # SIMDSHIFTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vsll-vector-int32  \
 	lat-vsll-vector-int32   \
 	peak-vsll-vector-int64  \
 	lat-vsll-vector-int64   \
 # ------------------------- vsll.vi----------------------------------
 # SHIFTOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vsll_vi-scalar-int32  \
 	lat-vsll_vi-scalar-int32   \
 	peak-vsll_vi-scalar-int64  \
 	lat-vsll_vi-scalar-int64   \
 # SIMDSHIFTOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vsll_vi-vector-int32  \
 	lat-vsll_vi-vector-int32   \
 	peak-vsll_vi-vector-int64  \
@@ -86,48 +86,48 @@ bmarks +=       \
 # **************************** vmv **********************************
 # -------- Vector Move (vector–vector) ------------------------------
 # MISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-move-scalar-fp32  \
 	lat-move-scalar-fp32   \
 	peak-move-scalar-fp64  \
 	lat-move-scalar-fp64   \
 # ------------- MOVE_VV ---- SEW (Standard Element Width) -----------
 # SIMDMISCOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vmv-sew32  \
 	lat-vmv-sew32   \
 	peak-vmv-sew64  \
 	lat-vmv-sew64   \
 # -------------------- MOVE_V0_TO_F ---------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vfmv_fs-fp32  \
 	lat-vfmv_fs-fp32   \
 	peak-vfmv_fs-fp64  \
 	lat-vfmv_fs-fp64   \
 # -------------------- MOVE_X_TO_V0 ---------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vmv_sx-sew32  \
 	lat-vmv_sx-sew32   \
 	peak-vmv_sx-sew64  \
 	lat-vmv_sx-sew64   \
 # ------------------ MOVE_VREG_TO_VREG_WHOLE ------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	lat-vmv1r_v   \
 	peak-vmv1r_v  \
 
 # ---------------------- MOVE_I_TO_V --------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vmv_vi-sew32  \
 	lat-vmv_vi-sew32   \
 	peak-vmv_vi-sew64  \
 	lat-vmv_vi-sew64   \
 # ---------------------- MOVE_F_TO_V --------------------------------
 # SIMDMISCOP
-bmarks +=       \
+#bmarks +=       \
 	peak-vfmv_vf-fp32  \
 	lat-vfmv_vf-fp32   \
 	peak-vfmv_vf-fp64  \
@@ -136,20 +136,20 @@ bmarks +=       \
 # ************************ load-scalar ******************************
 # --------- Scalar Load from Memory (flw, fld, lw, ld) --------------
 #FLOATMEMREAD
-bmarks +=	\
+#bmarks +=	\
 	peak-load-scalar-fp32  \
 	lat-load-scalar-fp32   \
 	peak-load-scalar-fp64  \
 	lat-load-scalar-fp64   \
 #MEMREAD
-bmarks +=	\
+#bmarks +=	\
 	peak-load-scalar-int32  \
 	lat-load-scalar-int32   \
 	peak-load-scalar-int64  \
 	lat-load-scalar-int64   \
 # ------------ Vector Load from Memory (vle32, vle64) ---------------
 #SIMDUNITSTRIDELOADOP
-bmarks +=	\
+#bmarks +=	\
 	peak-load-vector-e32  \
 	lat-load-vector-e32   \
 	peak-load-vector-e64  \
@@ -158,7 +158,7 @@ bmarks +=	\
 # *************************** vfirst.m ******************************
 # ----------------------- Vector First Set Bit ----------------------
 #SIMDMISCOP
-bmarks += \
+#bmarks += \
 	peak-vfirst_m-vector-int32 \
 	lat-vfirst_m-vector-int32  \
 	peak-vfirst_m-vector-int64 \
@@ -167,7 +167,7 @@ bmarks += \
 # *************************** vmor.mm *******************************
 # -------------------- Vector Mask OR (mask–mask) -------------------
 #SIMDALUOP
-bmarks += \
+#bmarks += \
 	peak-vmor_mm-mask-sew32 \
 	lat-vmor_mm-mask-sew32  \
 	peak-vmor_mm-mask-sew64 \
@@ -176,7 +176,7 @@ bmarks += \
 # **************************** vmseq.vi *****************************
 # ---------- Vector Mask Set Equal (vector–immediate) ---------------
 #SIMDCMPOP
-bmarks  +=      \
+#bmarks  +=      \
 	peak-vmseq_vi-vector-int32   \
 	lat-vmseq_vi-vector-int32   \
 	peak-vmseq_vi-vector-int64   \
@@ -185,7 +185,7 @@ bmarks  +=      \
 # **************************** vmsne.vv *****************************
 # ---------- Vector Mask Set Not Equal (vector–vector) --------------
 #SIMDCMPOP
-bmarks  +=      \
+#bmarks  +=      \
 	peak-vmsne_vv-vector-int32   \
 	lat-vmsne_vv-vector-int32   \
 	peak-vmsne_vv-vector-int64   \
@@ -194,7 +194,7 @@ bmarks  +=      \
 # **************************** vle8ff.v *****************************
 # ----------- Vector Load, Element = 8 bits, Fault-Only-First -------
 #SIMDUNITSTRIDEFAULTONLYFIRSTLOADOP
-bmarks  +=      \
+#bmarks  +=      \
 	lat-load-vector-e8ff	\
 	peak-load-vector-e8ff	\
 
@@ -202,14 +202,14 @@ bmarks  +=      \
 # -------- Vector Mask Set Less Than (float–float) ------------------
 # -------------------------- flt.s / flt.d---------------------------
 # FLOATCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-flt-scalar-fp32  \
 	lat-flt-scalar-fp32   \
 	peak-flt-scalar-fp64  \
 	lat-flt-scalar-fp64   \
 # -------------------------- vmflt.vv -------------------------------
 # SIMDFLOATCMPOP
-bmarks +=	\
+#bmarks +=	\
 	peak-vmflt-vector-fp32  \
 	lat-vmflt-vector-fp32   \
 	peak-vmflt-vector-fp64  \
@@ -270,7 +270,7 @@ bmarks +=	\
 # ************************* vfslide1up.vf ***************************
 # ------------ Vector Floating-Point Slide Up by 1 ------------------
 #SIMDMISCOP
-#bmarks += \
+bmarks += \
 	peak-vfslide1up_vf-vector-fp32 \
 	lat-vfslide1up_vf-vector-fp32  \
 	peak-vfslide1up_vf-vector-fp64 \
@@ -479,7 +479,7 @@ bmarks +=	\
 	peak-add-vector-fp64  \
 	lat-add-vector-fp64   \
 # SIMDFLOATADDOP
-#bmarks +=	\
+bmarks +=	\
 	peak-vfadd_vf-vector-fp32  \
 	lat-vfadd_vf-vector-fp32   \
 	peak-vfadd_vf-vector-fp64  \
@@ -512,7 +512,7 @@ bmarks +=	\
 	peak-macc-scalar-fp64  \
 	lat-macc-scalar-fp64   \
 # SIMDFLOATMULTACCOP
-#bmarks +=       \
+bmarks +=       \
 	peak-macc-vector-fp32  \
 	lat-macc-vector-fp32   \
 	peak-macc-vector-fp64  \
@@ -687,7 +687,7 @@ else ifeq ($(ARCH), __RISCV)
 		incs += -I$(src_dir)/common/gem5/riscv/include
 	else ifeq ($(PERF_TARGET), __BLABBER)
 		# BLABBER path: run the benchmark through QEMU + Fisgon plugin only
-		RUN = $(QEMU) -L $(RISCV)/sysroot -cpu rv64,v=true,vlen=256 -plugin $(LIBFISGON) -D $(BLABBER_OUT_FILE) -d plugin
+		RUN = $(QEMU) -L $(RISCV)/sysroot -cpu rv64,v=true,vlen=256,f=true,d=true -plugin $(LIBFISGON) -D $(BLABBER_OUT_FILE) -d plugin
 		LINK =
 		LINK_OPTS =
 		incs +=
