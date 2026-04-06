@@ -265,8 +265,8 @@ static long lat_load_vector_e32(long iterations, data_t *C) {
   (void)sink;
   return 30;
 #elif defined(__RISCV) && defined(USE_RVV)
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
 
   for (long iter = 0; iter < iterations; ++iter) {
     _RVV_vle_e32_("v1", (float *)address1,  vl);
@@ -432,8 +432,8 @@ static long lat_load_vector_e64(long iterations, data_t *C) {
   (void)sink;
   return 30;
 #elif defined(__RISCV) && defined(USE_RVV)
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
 
   for (long iter = 0; iter < iterations; ++iter) {
     _RVV_vle_e64_("v1", (const double *)address1,  vl);
@@ -672,8 +672,8 @@ static long lat_x86_vmv_double(long iterations) {
 
 // vmv1r.v
 static long lat_rv_vmv1r(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(3.14f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -754,8 +754,8 @@ static long lat_rv_vfmv_fs_double(long iterations) {
 
 // vfmv.v.f (SEW32)
 static long lat_rv_vfmv_vf_fp32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   float src = 2.5f;
 
   for (long i = 0; i < iterations; ++i) {
@@ -782,8 +782,8 @@ static long lat_rv_vfmv_vf_fp32(long iterations) {
 
 // vfmv.v.f (SEW64)
 static long lat_rv_vfmv_vf_fp64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   double src = 3.5;
 
   for (long i = 0; i < iterations; ++i) {
@@ -810,8 +810,8 @@ static long lat_rv_vfmv_vf_fp64(long iterations) {
 
 // vmv (SEW32)
 static long lat_rv_vmv_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   vfloat32m1_t src = __riscv_vfmv_v_f_f32m1(120.0f, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -838,8 +838,8 @@ static long lat_rv_vmv_sew32(long iterations) {
 
 // vmv (SEW64)
 static long lat_rv_vmv_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   vfloat64m1_t src = __riscv_vfmv_v_f_f64m1(120.0, vl);
 
   for (long i = 0; i < iterations; ++i) {
@@ -866,8 +866,8 @@ static long lat_rv_vmv_sew64(long iterations) {
 
 // vmv.s.x (SEW32)
 static long lat_rv_vmv_sx_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
   float src = 120.0f;
 
   for (long i = 0; i < iterations; ++i) {
@@ -894,8 +894,8 @@ static long lat_rv_vmv_sx_sew32(long iterations) {
 
 // vmv.s.x (SEW64)
 static long lat_rv_vmv_sx_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   double src = 240.0;
 
   for (long i = 0; i < iterations; ++i) {
@@ -922,8 +922,8 @@ static long lat_rv_vmv_sx_sew64(long iterations) {
 
 // vmv.v.i (SEW32)
 static long lat_rv_vmv_vi_sew32(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e32m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
 
   for (long i = 0; i < iterations; ++i) {
     _RV_vmv_vi_sew32_("v1", 1,  vl);  _RV_vmv_vi_sew32_("v1", 2,  vl);
@@ -949,8 +949,8 @@ static long lat_rv_vmv_vi_sew32(long iterations) {
 
 // vmv.v.i (SEW64)
 static long lat_rv_vmv_vi_sew64(long iterations) {
-  size_t vl = __riscv_vsetvlmax_e64m1();
-  (void)vl;
+  size_t vl;
+  __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
   volatile vfloat64m1_t dest = __riscv_vfmv_v_f_f64m1(0.0, vl);
 
   for (long i = 0; i < iterations; ++i) {
