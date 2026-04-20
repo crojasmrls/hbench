@@ -76,6 +76,8 @@ def derive_slug(path: Path) -> str:
     stem = path.stem
     if stem.startswith('blabber_'):
         stem = stem[len('blabber_'):]
+    if stem.endswith('_metrics'):
+        stem = stem[:-len('_metrics')]
     return stem.rstrip('_').replace('_', '-')
 
 
