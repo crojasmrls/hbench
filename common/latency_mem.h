@@ -476,6 +476,81 @@ static long lat_load_vector_e64(long iterations, data_t *C) {
 #endif
 }
 
+// strided load (vector, VLSE64)
+static long lat_vlse64_vector_e64(long iterations, data_t *C) {
+#if defined(__RISCV) && defined(USE_RVV)
+  (void)C;
+  static double data[256];
+  static int initialized = 0;
+  if (!initialized) {
+    for (size_t i = 0; i < 256; ++i) {
+      data[i] = (double)i;
+    }
+    initialized = 1;
+  }
+
+  const double *address1  = &data[0];
+  const double *address2  = &data[8];
+  const double *address3  = &data[16];
+  const double *address4  = &data[24];
+  const double *address5  = &data[32];
+  const double *address6  = &data[40];
+  const double *address7  = &data[48];
+  const double *address8  = &data[56];
+  const double *address9  = &data[64];
+  const double *address10 = &data[72];
+  const double *address11 = &data[80];
+  const double *address12 = &data[88];
+  const double *address13 = &data[96];
+  const double *address14 = &data[104];
+  const double *address15 = &data[112];
+
+  const size_t avl = 4;      // Keep a fixed lane count for E64 kernels.
+  const size_t stride = 16;  // Bytes between loaded elements.
+  size_t vl;
+  __asm__ volatile("vsetvli %0, %1, e64, m1, ta, ma" : "=r"(vl) : "r"(avl));
+
+  for (long iter = 0; iter < iterations; ++iter) {
+    _RVV_vlse_e64_("v1", address1,  stride, vl);
+    _RVV_vlse_e64_("v1", address2,  stride, vl);
+    _RVV_vlse_e64_("v1", address3,  stride, vl);
+    _RVV_vlse_e64_("v1", address4,  stride, vl);
+    _RVV_vlse_e64_("v1", address5,  stride, vl);
+    _RVV_vlse_e64_("v1", address6,  stride, vl);
+    _RVV_vlse_e64_("v1", address7,  stride, vl);
+    _RVV_vlse_e64_("v1", address8,  stride, vl);
+    _RVV_vlse_e64_("v1", address9,  stride, vl);
+    _RVV_vlse_e64_("v1", address10, stride, vl);
+    _RVV_vlse_e64_("v1", address11, stride, vl);
+    _RVV_vlse_e64_("v1", address12, stride, vl);
+    _RVV_vlse_e64_("v1", address13, stride, vl);
+    _RVV_vlse_e64_("v1", address14, stride, vl);
+    _RVV_vlse_e64_("v1", address15, stride, vl);
+
+    _RVV_vlse_e64_("v1", address1,  stride, vl);
+    _RVV_vlse_e64_("v1", address2,  stride, vl);
+    _RVV_vlse_e64_("v1", address3,  stride, vl);
+    _RVV_vlse_e64_("v1", address4,  stride, vl);
+    _RVV_vlse_e64_("v1", address5,  stride, vl);
+    _RVV_vlse_e64_("v1", address6,  stride, vl);
+    _RVV_vlse_e64_("v1", address7,  stride, vl);
+    _RVV_vlse_e64_("v1", address8,  stride, vl);
+    _RVV_vlse_e64_("v1", address9,  stride, vl);
+    _RVV_vlse_e64_("v1", address10, stride, vl);
+    _RVV_vlse_e64_("v1", address11, stride, vl);
+    _RVV_vlse_e64_("v1", address12, stride, vl);
+    _RVV_vlse_e64_("v1", address13, stride, vl);
+    _RVV_vlse_e64_("v1", address14, stride, vl);
+    _RVV_vlse_e64_("v1", address15, stride, vl);
+  }
+  return 30;
+#else
+  (void)iterations;
+  (void)C;
+  return 0;
+#endif
+}
+
 #endif // __X86 || __RISCV
 
 #ifdef __X86
