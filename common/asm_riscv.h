@@ -292,6 +292,16 @@
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
+// ********** Store unit-stride (vector implementation, e64): *dest = src ******
+#define _RVV_vse_e64_(source_1, destination, vl)                               \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vse64.v " source_1 ", (%[dest]) \n\t"                                 \
+        :                                                                      \
+        : [dest] "r"(destination), "r"(vl)                                     \
+        : "memory");                                                           \
+  })
+
 // ***** Strided load (vector implementation, e64): dest = *(src + i*stride) ***
 #define _RVV_vlse_e64_(destination, source_1, stride, vl)                      \
   ({                                                                           \

@@ -551,6 +551,73 @@ static long lat_vlse64_vector_e64(long iterations, data_t *C) {
 #endif
 }
 
+// store (vector, VSE64)
+static long lat_vse64_vector_e64(long iterations, data_t *C) {
+#if defined(__RISCV) && defined(USE_RVV)
+  (void)C;
+  static uint64_t data[256];
+  uint64_t *address1  = &data[0];
+  uint64_t *address2  = &data[8];
+  uint64_t *address3  = &data[16];
+  uint64_t *address4  = &data[24];
+  uint64_t *address5  = &data[32];
+  uint64_t *address6  = &data[40];
+  uint64_t *address7  = &data[48];
+  uint64_t *address8  = &data[56];
+  uint64_t *address9  = &data[64];
+  uint64_t *address10 = &data[72];
+  uint64_t *address11 = &data[80];
+  uint64_t *address12 = &data[88];
+  uint64_t *address13 = &data[96];
+  uint64_t *address14 = &data[104];
+  uint64_t *address15 = &data[112];
+
+  const size_t avl = 4; // Keep a fixed lane count for E64 kernels.
+  size_t vl;
+  __asm__ volatile("vsetvli %0, %1, e64, m1, ta, ma" : "=r"(vl) : "r"(avl));
+  _RV_vmv_vi_sew64_("v1", 1, vl);
+
+  for (long iter = 0; iter < iterations; ++iter) {
+    _RVV_vse_e64_("v1", address1,  vl);
+    _RVV_vse_e64_("v1", address2,  vl);
+    _RVV_vse_e64_("v1", address3,  vl);
+    _RVV_vse_e64_("v1", address4,  vl);
+    _RVV_vse_e64_("v1", address5,  vl);
+    _RVV_vse_e64_("v1", address6,  vl);
+    _RVV_vse_e64_("v1", address7,  vl);
+    _RVV_vse_e64_("v1", address8,  vl);
+    _RVV_vse_e64_("v1", address9,  vl);
+    _RVV_vse_e64_("v1", address10, vl);
+    _RVV_vse_e64_("v1", address11, vl);
+    _RVV_vse_e64_("v1", address12, vl);
+    _RVV_vse_e64_("v1", address13, vl);
+    _RVV_vse_e64_("v1", address14, vl);
+    _RVV_vse_e64_("v1", address15, vl);
+
+    _RVV_vse_e64_("v1", address1,  vl);
+    _RVV_vse_e64_("v1", address2,  vl);
+    _RVV_vse_e64_("v1", address3,  vl);
+    _RVV_vse_e64_("v1", address4,  vl);
+    _RVV_vse_e64_("v1", address5,  vl);
+    _RVV_vse_e64_("v1", address6,  vl);
+    _RVV_vse_e64_("v1", address7,  vl);
+    _RVV_vse_e64_("v1", address8,  vl);
+    _RVV_vse_e64_("v1", address9,  vl);
+    _RVV_vse_e64_("v1", address10, vl);
+    _RVV_vse_e64_("v1", address11, vl);
+    _RVV_vse_e64_("v1", address12, vl);
+    _RVV_vse_e64_("v1", address13, vl);
+    _RVV_vse_e64_("v1", address14, vl);
+    _RVV_vse_e64_("v1", address15, vl);
+  }
+  return 30;
+#else
+  (void)iterations;
+  (void)C;
+  return 0;
+#endif
+}
+
 #endif // __X86 || __RISCV
 
 #ifdef __X86
