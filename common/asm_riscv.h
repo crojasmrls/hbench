@@ -268,6 +268,18 @@
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
   })
 
+// ***** Strided load (vector implementation, e32): dest = *(src + i*stride) ***
+#define _RVV_vlse_e32_(destination, source_1, stride, vl)                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vlse32.v " destination ", (%[src]), %[stride] \n\t"                   \
+        : /*[dest] "=vr"(destination)*/                                        \
+        : [src] "r"(source_1), [stride] "r"(stride), "r"(vl)                   \
+        : "memory",                                                            \
+          "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+  })
+
 // ****** Fault-only-first load (vector implementation, e8): dest = *src ******
 #define _RVV_vle_e8ff_(destination, source_1, vl)                              \
   ({                                                                           \

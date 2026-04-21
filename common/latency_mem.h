@@ -476,6 +476,81 @@ static long lat_load_vector_e64(long iterations, data_t *C) {
 #endif
 }
 
+// strided load (vector, VLSE32)
+static long lat_vlse32_vector_e32(long iterations, data_t *C) {
+#if defined(__RISCV) && defined(USE_RVV)
+  (void)C;
+  static float data[256];
+  static int initialized = 0;
+  if (!initialized) {
+    for (size_t i = 0; i < 256; ++i) {
+      data[i] = (float)i;
+    }
+    initialized = 1;
+  }
+
+  const float *address1  = &data[0];
+  const float *address2  = &data[16];
+  const float *address3  = &data[32];
+  const float *address4  = &data[48];
+  const float *address5  = &data[64];
+  const float *address6  = &data[80];
+  const float *address7  = &data[96];
+  const float *address8  = &data[112];
+  const float *address9  = &data[128];
+  const float *address10 = &data[144];
+  const float *address11 = &data[160];
+  const float *address12 = &data[176];
+  const float *address13 = &data[192];
+  const float *address14 = &data[208];
+  const float *address15 = &data[224];
+
+  const size_t avl = 8;      // Keep a fixed lane count for E32 kernels.
+  const size_t stride = 8;   // Bytes between loaded elements.
+  size_t vl;
+  __asm__ volatile("vsetvli %0, %1, e32, m1, ta, ma" : "=r"(vl) : "r"(avl));
+
+  for (long iter = 0; iter < iterations; ++iter) {
+    _RVV_vlse_e32_("v1", address1,  stride, vl);
+    _RVV_vlse_e32_("v1", address2,  stride, vl);
+    _RVV_vlse_e32_("v1", address3,  stride, vl);
+    _RVV_vlse_e32_("v1", address4,  stride, vl);
+    _RVV_vlse_e32_("v1", address5,  stride, vl);
+    _RVV_vlse_e32_("v1", address6,  stride, vl);
+    _RVV_vlse_e32_("v1", address7,  stride, vl);
+    _RVV_vlse_e32_("v1", address8,  stride, vl);
+    _RVV_vlse_e32_("v1", address9,  stride, vl);
+    _RVV_vlse_e32_("v1", address10, stride, vl);
+    _RVV_vlse_e32_("v1", address11, stride, vl);
+    _RVV_vlse_e32_("v1", address12, stride, vl);
+    _RVV_vlse_e32_("v1", address13, stride, vl);
+    _RVV_vlse_e32_("v1", address14, stride, vl);
+    _RVV_vlse_e32_("v1", address15, stride, vl);
+
+    _RVV_vlse_e32_("v1", address1,  stride, vl);
+    _RVV_vlse_e32_("v1", address2,  stride, vl);
+    _RVV_vlse_e32_("v1", address3,  stride, vl);
+    _RVV_vlse_e32_("v1", address4,  stride, vl);
+    _RVV_vlse_e32_("v1", address5,  stride, vl);
+    _RVV_vlse_e32_("v1", address6,  stride, vl);
+    _RVV_vlse_e32_("v1", address7,  stride, vl);
+    _RVV_vlse_e32_("v1", address8,  stride, vl);
+    _RVV_vlse_e32_("v1", address9,  stride, vl);
+    _RVV_vlse_e32_("v1", address10, stride, vl);
+    _RVV_vlse_e32_("v1", address11, stride, vl);
+    _RVV_vlse_e32_("v1", address12, stride, vl);
+    _RVV_vlse_e32_("v1", address13, stride, vl);
+    _RVV_vlse_e32_("v1", address14, stride, vl);
+    _RVV_vlse_e32_("v1", address15, stride, vl);
+  }
+  return 30;
+#else
+  (void)iterations;
+  (void)C;
+  return 0;
+#endif
+}
+
 // strided load (vector, VLSE64)
 static long lat_vlse64_vector_e64(long iterations, data_t *C) {
 #if defined(__RISCV) && defined(USE_RVV)
