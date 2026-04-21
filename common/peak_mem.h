@@ -731,6 +731,87 @@ static long peak_vse64_vector_e64(long iterations, data_t *C) {
   return 0;
 #endif
 }
+
+// store (vector, VSE32)
+static long peak_vse32_vector_e32(long iterations, data_t *C) {
+#if defined(__RISCV) && defined(USE_RVV)
+  (void)C;
+  static uint32_t data[256];
+  uint32_t *address1  = &data[0];
+  uint32_t *address2  = &data[16];
+  uint32_t *address3  = &data[32];
+  uint32_t *address4  = &data[48];
+  uint32_t *address5  = &data[64];
+  uint32_t *address6  = &data[80];
+  uint32_t *address7  = &data[96];
+  uint32_t *address8  = &data[112];
+  uint32_t *address9  = &data[128];
+  uint32_t *address10 = &data[144];
+  uint32_t *address11 = &data[160];
+  uint32_t *address12 = &data[176];
+  uint32_t *address13 = &data[192];
+  uint32_t *address14 = &data[208];
+  uint32_t *address15 = &data[224];
+
+  const size_t avl = 8; // Keep a fixed lane count for E32 kernels.
+  size_t vl;
+  __asm__ volatile("vsetvli %0, %1, e32, m1, ta, ma" : "=r"(vl) : "r"(avl));
+  _RV_vmv_vi_sew32_("v1", 1, vl);
+  _RV_vmv_vi_sew32_("v2", 2, vl);
+  _RV_vmv_vi_sew32_("v3", 3, vl);
+  _RV_vmv_vi_sew32_("v4", 4, vl);
+  _RV_vmv_vi_sew32_("v5", 5, vl);
+  _RV_vmv_vi_sew32_("v6", 6, vl);
+  _RV_vmv_vi_sew32_("v7", 7, vl);
+  _RV_vmv_vi_sew32_("v8", 8, vl);
+  _RV_vmv_vi_sew32_("v9", 9, vl);
+  _RV_vmv_vi_sew32_("v10", 10, vl);
+  _RV_vmv_vi_sew32_("v11", 11, vl);
+  _RV_vmv_vi_sew32_("v12", 12, vl);
+  _RV_vmv_vi_sew32_("v13", 13, vl);
+  _RV_vmv_vi_sew32_("v14", 14, vl);
+  _RV_vmv_vi_sew32_("v15", 15, vl);
+
+  for (long iter = 0; iter < iterations; ++iter) {
+    _RVV_vse_e32_("v1",  address1,  vl);
+    _RVV_vse_e32_("v2",  address2,  vl);
+    _RVV_vse_e32_("v3",  address3,  vl);
+    _RVV_vse_e32_("v4",  address4,  vl);
+    _RVV_vse_e32_("v5",  address5,  vl);
+    _RVV_vse_e32_("v6",  address6,  vl);
+    _RVV_vse_e32_("v7",  address7,  vl);
+    _RVV_vse_e32_("v8",  address8,  vl);
+    _RVV_vse_e32_("v9",  address9,  vl);
+    _RVV_vse_e32_("v10", address10, vl);
+    _RVV_vse_e32_("v11", address11, vl);
+    _RVV_vse_e32_("v12", address12, vl);
+    _RVV_vse_e32_("v13", address13, vl);
+    _RVV_vse_e32_("v14", address14, vl);
+    _RVV_vse_e32_("v15", address15, vl);
+
+    _RVV_vse_e32_("v1",  address1,  vl);
+    _RVV_vse_e32_("v2",  address2,  vl);
+    _RVV_vse_e32_("v3",  address3,  vl);
+    _RVV_vse_e32_("v4",  address4,  vl);
+    _RVV_vse_e32_("v5",  address5,  vl);
+    _RVV_vse_e32_("v6",  address6,  vl);
+    _RVV_vse_e32_("v7",  address7,  vl);
+    _RVV_vse_e32_("v8",  address8,  vl);
+    _RVV_vse_e32_("v9",  address9,  vl);
+    _RVV_vse_e32_("v10", address10, vl);
+    _RVV_vse_e32_("v11", address11, vl);
+    _RVV_vse_e32_("v12", address12, vl);
+    _RVV_vse_e32_("v13", address13, vl);
+    _RVV_vse_e32_("v14", address14, vl);
+    _RVV_vse_e32_("v15", address15, vl);
+  }
+  return 30;
+#else
+  (void)iterations;
+  (void)C;
+  return 0;
+#endif
+}
 #endif // __X86 || __RISCV
 
 #ifdef __X86
