@@ -25,7 +25,7 @@ int main() {
 #else
   printf("intrinsic = n/a\n");
 #endif
-  printf("type = SIMDSTRIDEDSTOREOP\n");
+  printf("type = SIMDUNITSTRIDESTOREOP\n");
   printf("implementation = Vector\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
   long n_asms;

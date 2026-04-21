@@ -152,31 +152,32 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # 	lat-load-scalar-int64   \
 # ------------ Vector Load from Memory (vle32, vle64) ---------------
 #SIMDUNITSTRIDELOADOP
-# bmarks +=	\
-# 	peak-load-vector-e32  \
-# 	lat-load-vector-e32   \
-# 	peak-load-vector-e64  \
-# 	lat-load-vector-e64   \
-# --------- Vector Strided Load from Memory (vlse64) -----------------
+ bmarks +=	\
+ 	peak-load-vector-e32  \
+ 	lat-load-vector-e32   \
+ 	peak-load-vector-e64  \
+ 	lat-load-vector-e64   \
+# --------- Vector Strided Load from Memory (vlse32, vlse64) -----------------
 #SIMDSTRIDEDLOADOP
 bmarks +=	\
 	peak-vlse64_v-vector-e64  \
 	lat-vlse64_v-vector-e64   \
-# --------- Vector Strided Load from Memory (vlse32) -----------------
-#SIMDSTRIDEDLOADOP
-bmarks +=	\
 	peak-vlse32_v-vector-e32  \
 	lat-vlse32_v-vector-e32   \
-# --------- Vector Unit-Stride Store to Memory (vse64) ---------------
-#SIMDSTRIDEDSTOREOP
+# --------- Vector Unit-Stride Store to Memory (vse32, vse64) ---------------
+#SIMDUNITSTRIDESTOREOP
 bmarks +=	\
 	peak-vse64_v-vector-e64  \
 	lat-vse64_v-vector-e64   \
-# --------- Vector Unit-Stride Store to Memory (vse32) ---------------
-#SIMDSTRIDEDSTOREOP
-bmarks +=	\
 	peak-vse32_v-vector-e32  \
 	lat-vse32_v-vector-e32   \
+# --------- Vector Strided Store to Memory (vsse32, vsse64) -----------------
+#SIMDSTRIDEDSTOREOP
+bmarks +=	\
+	peak-vsse64_v-vector-e64  \
+	lat-vsse64_v-vector-e64   \
+	peak-vsse32_v-vector-e32  \
+	lat-vsse32_v-vector-e32   \
 
 # *************************** vfirst.m ******************************
 # ----------------------- Vector First Set Bit ----------------------
@@ -772,7 +773,9 @@ rvv_bmarks := $(filter %-vector-fp32,$(bmarks)) $(filter %-vector-fp64,$(bmarks)
 	peak-vlse32_v-vector-e32 lat-vlse32_v-vector-e32 \
 	peak-vlse64_v-vector-e64 lat-vlse64_v-vector-e64 \
 	peak-vse64_v-vector-e64 lat-vse64_v-vector-e64 \
-	peak-vse32_v-vector-e32 lat-vse32_v-vector-e32
+	peak-vse32_v-vector-e32 lat-vse32_v-vector-e32 \
+	peak-vsse64_v-vector-e64 lat-vsse64_v-vector-e64 \
+	peak-vsse32_v-vector-e32 lat-vsse32_v-vector-e32
 
 # add the USE_RVV flag to GCC_OPTS to enable RISC-V vector extensions
 $(addprefix $(build_dir)/,$(rvv_bmarks)): GCC_FLAGS = $(VEC_GCC_FLAGS)

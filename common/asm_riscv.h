@@ -290,6 +290,16 @@
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
+// **** Strided store (vector implementation, e32): *(dest + i*stride) = src ***
+#define _RVV_vsse_e32_(source_1, destination, stride, vl)                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vsse32.v " source_1 ", (%[dest]), %[stride] \n\t"                     \
+        :                                                                      \
+        : [dest] "r"(destination), [stride] "r"(stride), "r"(vl)               \
+        : "memory");                                                           \
+  })
+
 // ****** Fault-only-first load (vector implementation, e8): dest = *src ******
 #define _RVV_vle_e8ff_(destination, source_1, vl)                              \
   ({                                                                           \
@@ -334,6 +344,16 @@
         : "memory",                                                            \
           "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+  })
+
+// **** Strided store (vector implementation, e64): *(dest + i*stride) = src ***
+#define _RVV_vsse_e64_(source_1, destination, stride, vl)                      \
+  ({                                                                           \
+    __asm__ __volatile__(                                                      \
+        "vsse64.v " source_1 ", (%[dest]), %[stride] \n\t"                     \
+        :                                                                      \
+        : [dest] "r"(destination), [stride] "r"(stride), "r"(vl)               \
+        : "memory");                                                           \
   })
 
 #endif // __ASM_RISCV_H
