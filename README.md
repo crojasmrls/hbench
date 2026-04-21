@@ -10,7 +10,7 @@ HMAT Benchmark is a collection of micro-kernels that stress arithmetic, logical,
 - RVV conversion, slide, and sign-inject families (VFCVT.{F.X.V,X.F.V}, VFCVT.XFV/VFCVT.FXV, VFMIN.{VF,VV}, VFMAX.VF, VFSQRT.V, VFSLIDE1UP/VFSLIDE1DOWN, VSLIDEUP/VSLIDEDOWN, VFSGNJN/VFSGNJX).
 - Supports multiple ISA back ends (x86 scalar, AVX2, and RISC-V vector as the default targets).
 - Uses `perf` to capture architectural counters (instructions, cycles, IPC, LLC activity, runtime, avg frequency).
-- Ships an AWK post-processing script (`common/parse_outputs.awk`) that converts raw console logs into a CSV, making it easy to ingest results in spreadsheet or plotting tools.
+- Ships a Python post-processing script (`common/parse_perf_output.py`) that converts raw console logs into a CSV, making it easy to ingest results in spreadsheet or plotting tools.
 
 ## Requirements
 
@@ -111,7 +111,7 @@ make run -j$(nproc)
 make results -j$(nproc)
 ```
 
-`make run -j$(nproc)` rebuilds every benchmark (via the `exe` target, which depends on the generated disassemblies) and then executes each kernel in parallel so every `build/.../outputs/*.out` file is created. `make results -j$(nproc)` reruns `run`, prints `== Results in output/ ==`, and pipes the logged files through the Blabber parser or AWK depending on the mode to produce the normalized CSVs (`output/blabber_parsed.csv` or `output/results.csv`).
+`make run -j$(nproc)` rebuilds every benchmark (via the `exe` target, which depends on the generated disassemblies) and then executes each kernel in parallel. For `PERF_TARGET=__BLABBER`, logs are written to `output_blabber/`; for `PERF_TARGET=__PERF`, logs are written to `output_perf/`. `make results -j$(nproc)` reruns `run`, prints the selected output folder, and parses logs in that folder.
 
 ## Compile HBENCH in BananaPi F3 and Run BLABBER
 
@@ -142,7 +142,7 @@ export ARCH=__RISCV PERF_TARGET=__BLABBER
 make -j$(nproc)
 ```
 
-`make -j$(nproc)` builds every benchmark via `exe` and `$(bmarks_dump)` before executing via the `$(bmarks_out)` dependency, so the run target still produces all `build/.../outputs/*.out` logs.
+`make -j$(nproc)` builds every benchmark via `exe` and `$(bmarks_dump)` before executing via the `$(bmarks_out)` dependency, so the run target produces all `.out` logs in the selected output folder (`output_blabber/` or `output_perf/`).
 
 After the build finishes, copy the `build/` tree back to your QEMU host and rerun parsing if needed:
 
@@ -186,11 +186,15 @@ make run -j$(nproc)
 make results -j$(nproc)
 ```
 
-Per-benchmark binaries live in directories such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder contains the corresponding `main`, the compiled ELF, and its `.dump`, and the runs produce logs in `build/.../outputs/*.out`.
+Per-benchmark binaries live in directories such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder contains the corresponding `main`, the compiled ELF, and its `.dump`.
 
 ## Output and Analysis Workflow
 
-The harness prints a table and writes a CSV via `common/parse_outputs.awk` (x86/perf runs) or `common/parse_blabber_output.py` (BLABBER/Gem5 runs). Running `make run -j1` automatically invokes the parser when Blabber mode is active and writes normalized logs plus `output/blabber_parsed.csv`.
+The harness prints a table and writes a CSV via `common/parse_perf_output.py` (x86/perf runs) or `common/parse_blabber_output.py` (BLABBER/Gem5 runs). `make results` writes parsed CSV files into the active output directory:
+- `output_perf/perf_parsed.csv` for `PERF_TARGET=__PERF`
+- `output_blabber/blabber_parsed.csv` for `PERF_TARGET=__BLABBER`
+
+`build/outputs` is deprecated and no longer used by the current Makefile flow.
 
 Output columns are:
 
@@ -216,18 +220,18 @@ Elem/op, GFLOPS/GOPS
 - **Elem/op** states how many data elements feed each math instruction (1 for scalar, >1 for SIMD lanes).
 - **GFLOPS/GOPS** captures the sustained throughput converted into billions of operations per second—GFLOPS for floating-point kernels and GOPS for logical/integer kernels (e.g., AND).
 
-Because the AWK script sorts rows by `Type`, the CSV groups similar workloads, enabling quick comparison between scalar and SIMD realizations. You can further post-process `build/outputs/*.csv` in Python, R, or spreadsheet tools to plot roofline-style graphs or track regressions.
+Because the Python script sorts rows by `Type`, the CSV groups similar workloads, enabling quick comparison between scalar and SIMD realizations. You can further post-process `output_perf/*.csv` or `output_blabber/*.csv` in Python, R, or spreadsheet tools to plot roofline-style graphs or track regressions.
 
-To regenerate the CSV manually for additional logs, or to parse new `output/blabber_*.txt` files directly:
+To regenerate CSVs manually:
 
 ```bash
-awk -f common/parse_outputs.awk build/outputs/*.log > build/outputs/hmat-results.csv
+PERF_OUTPUT_DIR=output_perf python3 common/parse_perf_output.py
 ```
 
-You can parse every BLABBER log in `output/` with:
+You can parse every BLABBER log in `output_blabber/` with:
 
 ```
-python3 common/parse_blabber_output.py
+BLABBER_OUTPUT_DIR=output_blabber python3 common/parse_blabber_output.py
 ```
 
 Sample output (columns: `Type`, `Instruction`, `Intrinsic`, `Implementation`, `cycles`, `n_insn`, `IPC = n_insn/cycles`, `Lat = cycles/n_insn`, `AvgLat = cycles/n_vector`):
@@ -275,18 +279,18 @@ SIMDCONFIGOP,AND SCALAR INT64,AND,Config,320037,320007,1.000,1.000,
 ```
 
 ```bash
-awk -f common/parse_outputs.awk build/outputs/*.out | tee build/outputs/results.csv
+PERF_OUTPUT_DIR=output_perf python3 common/parse_perf_output.py
 ```
 
-To update latency values in `build/outputs/config.json` using FP64 `LAT` data from `build/outputs/results.csv`:
+To update latency values in `output_perf/config.json` using FP64 `LAT` data from `output_perf/perf_parsed.csv`:
 
 ```bash
 python3 common/extract_fp64_latencies.py
 ```
 
-This script reads `build/outputs/results.csv`, extracts the `AvgPeakCyc/AvgLat` values for rows whose `Instruction` starts with `LAT` and contains `FP64`, groups them by `Type`, and writes the resulting latency values into the matching groups in `build/outputs/config.json`.
+This script reads `output_perf/perf_parsed.csv`, extracts the `AvgPeakCyc/AvgLat` values for rows whose `Instruction` starts with `LAT` and contains `FP64`, groups them by `Type`, and writes the resulting latency values into the matching groups in `output_perf/config.json`.
 
-The file `build/outputs/config.json` stores representative latency values per GEM5 instruction group. These latencies can be used by GEM5 or by any other simulator that wants to replicate the performance model of the processor characterized with HMAT-BENCHMARK.
+The file `output_perf/config.json` stores representative latency values per GEM5 instruction group. These latencies can be used by GEM5 or by any other simulator that wants to replicate the performance model of the processor characterized with HMAT-BENCHMARK.
 
 Example output:
 
@@ -537,8 +541,10 @@ hmat-benchmark/
 │  └─ latency_rvv_fus_int.h# RVV integer helper loops for LAT tests
 ├─ peak-*/                 # Each PEAK benchmark (one directory per instruction/flavor)
 ├─ lat-*/                  # Each LAT benchmark (mirrors PEAK layout)
-├─ build/                  # Generated binaries, dumps, outputs, CSVs
-└─ common/parse_outputs.awk# AWK script that converts logs → CSV
+├─ build/                  # Generated binaries and dumps
+├─ output_perf/           # Runtime logs + CSVs for PERF/Banana Pi runs
+├─ output_blabber/         # Runtime logs + CSVs for BLABBER runs
+└─ common/parse_perf_output.py # Python script that converts PERF logs → CSV
 ```
 
 Use the `peak-*` and `lat-*` directories as templates when adding new instructions: they show how to include the appropriate `peak-*.h`/`latency_*_fus_*.h` helpers, emit banner strings, and hook into `perf`.

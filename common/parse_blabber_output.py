@@ -2,6 +2,7 @@
 """Genera un CSV normalizado a partir de los ficheros de salida de Blabber."""
 from __future__ import annotations
 import csv
+import os
 import sys
 from pathlib import Path
 import re
@@ -13,7 +14,7 @@ if str(ROOT_DIR) not in sys.path:
 
 from common.parse_kernel_riscv_info import generate_kernel_info
 
-OUTPUT_DIR = Path('output')
+OUTPUT_DIR = Path(os.environ.get('BLABBER_OUTPUT_DIR', 'output_blabber'))
 FIELDNAMES = (
     'Type', 'Instruction', 'Data type', 'Arch', 'test',
     'cycles', 'n_insn', 'IPC', 'Lat', 'AvgLat',

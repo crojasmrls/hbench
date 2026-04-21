@@ -1,5 +1,7 @@
 build/**
 output/**
+output_perf/**
+output_blabber/**
 # parser artifacts
 common/__init__.py
 common/__pycache__/

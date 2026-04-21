@@ -6,8 +6,8 @@ from pathlib import Path
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-CSV_FILE = BASE_DIR / "build" / "outputs" / "results.csv"
-CONFIG_FILE = BASE_DIR / "build" / "outputs" / "config.json"
+CSV_FILE = BASE_DIR / "output_perf" / "perf_parsed.csv"
+CONFIG_FILE = BASE_DIR / "output_perf" / "config.json"
 
 
 def load_fp64_latencies(csv_path: Path) -> dict[str, int]:
@@ -74,7 +74,7 @@ def main() -> None:
         print(f"  - {group_name}: {latencies[group_name]}")
 
     if missing_groups:
-        print("Groups found in results.csv but missing from config.json:")
+        print("Groups found in perf_parsed.csv but missing from config.json:")
         for group_name in missing_groups:
             print(f"  - {group_name}: {latencies[group_name]}")
 
