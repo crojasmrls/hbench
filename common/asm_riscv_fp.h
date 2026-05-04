@@ -10,11 +10,11 @@
 #define _add_fp_single_(destination, source_1, source_2)                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fadd.s " destination ", %[src1], %[src2] \n\t"                        \
+        "fadd.s " destination ", "source_1", %[src2] \n\t"                     \
         : /*[dest] "=fp"(destination)*/                                        \
-        : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
-        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+        : [src2] "fp"(source_2)                                                \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********** Add (vector implementation, fp32): dest = src1 + src2 ************
@@ -121,7 +121,7 @@
   ({                                                                           \
     (void)(source_1);                                                          \
     __asm__ __volatile__(                                                      \
-        "fdiv.s " destination ", " destination ", %[src2] \n\t"                \
+        "fdiv.s " destination ", " source_1 ", %[src2] \n\t"                \
         : /*[dest] "+fp"(destination)*/                                        \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
@@ -241,11 +241,11 @@
 #define _max_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmax.s " destination ", " destination ", %[src1] \n\t"                \
+        "fmax.s " destination ", " destination ", "source_1" \n\t"             \
         : /*[dest] "+fp"(destination)*/                                        \
-        : [src1] "fp"(source_1)                                                 \
-        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+        : /*[src1] "fp"(source_1)*/                                            \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********* Min (scalar implementation, fp32): dest = min(dest, src1) *********
@@ -386,11 +386,11 @@
 #define _macc_fp_single_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmadd.s " destination ", %[src1], %[src2], %[src2]\n\t"               \
+        "fmadd.s " destination ", "source_1", %[src2], %[src2]\n\t"            \
         : /*[dest] "+fp"(destination)*/                                        \
-        : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
-        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+        : [src2] "fp"(source_2)                                                \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********** MACC (vector implementation, fp32): dest += src1 * src2 **********
@@ -419,11 +419,11 @@
 #define _mul_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmul.s " destination ", " destination ", %[src1] \n\t"                \
+        "fmul.s " destination ", " destination ", "source_1" \n\t"             \
         : /*[dest] "+fp"(destination)*/                                        \
-        : [src1] "fp"(source_1)                                                \
-        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+        : /*[src1] "fp"(source_1)*/                                            \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********** Mul (vector implementation, fp32): dest = dest * src1 ************
@@ -444,11 +444,11 @@
 #define _add_fp_double_(destination, source_1, source_2)                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fadd.d " destination ", %[src1], %[src2] \n\t"                        \
+        "fadd.d " destination ", "source_1", %[src2] \n\t"                     \
         : /*[dest] "=fp"(destination)*/                                        \
-        : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
-        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+        : [src2] "fp"(source_2)                                                \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********** Add (vector implementation, fp64): dest = src1 + src2 ************
@@ -577,11 +577,11 @@
   ({                                                                           \
     (void)(source_1);                                                          \
     __asm__ __volatile__(                                                      \
-        "fdiv.d " destination ", " destination ", %[src2] \n\t"                \
+        "fdiv.d " destination ", " source_1 ", %[src2] \n\t"             \
         : /*[dest] "+fp"(destination)*/                                        \
-        : [src2] "fp"(source_2)                                                \
-        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+        : [src2] "fp"(source_2)                                            \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********** Div (vector implementation, fp64): dest = src1 / src2 ************
@@ -697,11 +697,11 @@
 #define _max_fp_double_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmax.d " destination ", " destination ", %[src1] \n\t"                \
+        "fmax.d " destination ", " destination ", "source_1" \n\t"             \
         : /*[dest] "+fp"(destination)*/                                        \
-        : [src1] "fp"(source_1)                                                 \
-        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+        : /*[src1] "fp"(source_1)*/                                            \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********* Min (scalar implementation, fp64): dest = min(dest, src1) *********
@@ -842,11 +842,11 @@
 #define _macc_fp_double_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmadd.d " destination ", %[src1], %[src2], %[src2]\n\t"               \
+        "fmadd.d " destination ", "source_1", %[src2], %[src2]\n\t"            \
         : /*[dest] "+fp"(destination)*/                                        \
-        : [src1] "fp"(source_1), [src2] "fp"(source_2)                         \
-        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+        : [src2] "fp"(source_2)                                                \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********** MACC (vector implementation, fp64): dest += src1 * src2 **********
@@ -885,11 +885,11 @@
 #define _mul_fp_double_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmul.d " destination ", " destination ", %[src1] \n\t"                \
+        "fmul.d " destination ", " destination ", "source_1" \n\t"                \
         : /*[dest] "+fp"(destination)*/                                        \
-        : [src1] "fp"(source_1)                                                \
-        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+        : /*[src1] "fp"(source_1)*/                                            \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********** Mul (vector implementation, fp64): dest = dest * src1 ************
