@@ -140,10 +140,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # --------- Scalar Load from Memory (flw, fld, lw, ld) --------------
 #FLOATMEMREAD
 # bmarks +=	\
-# 	peak-load-scalar-fp32  \
-# 	lat-load-scalar-fp32   \
-# 	peak-load-scalar-fp64  \
-# 	lat-load-scalar-fp64   \
+ 	peak-load-scalar-fp32  \
+ 	lat-load-scalar-fp32   \
+ 	peak-load-scalar-fp64  \
+ 	lat-load-scalar-fp64   \
 #MEMREAD
 # bmarks +=	\
 # 	peak-load-scalar-int32  \
@@ -227,10 +227,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # -------------------------- flt.s / flt.d---------------------------
 # FLOATCMPOP
 # bmarks +=	\
-# 	peak-flt-scalar-fp32  \
-# 	lat-flt-scalar-fp32   \
-# 	peak-flt-scalar-fp64  \
-# 	lat-flt-scalar-fp64   \
+ 	peak-flt-scalar-fp32  \
+ 	lat-flt-scalar-fp32   \
+ 	peak-flt-scalar-fp64  \
+ 	lat-flt-scalar-fp64   \
 # -------------------------- vmflt.vv -------------------------------
 # SIMDFLOATCMPOP
 # bmarks +=	\
@@ -243,10 +243,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # ------ Vector Floating-Point Convert (type conversion) ------------
 # FLOATCVTOP
 # bmarks +=	\
-# 	peak-vfcvt-scalar-fp32  \
-# 	lat-vfcvt-scalar-fp32   \
-# 	peak-vfcvt-scalar-fp64  \
-# 	lat-vfcvt-scalar-fp64   \
+ 	peak-vfcvt-scalar-fp32  \
+ 	lat-vfcvt-scalar-fp32   \
+ 	peak-vfcvt-scalar-fp64  \
+ 	lat-vfcvt-scalar-fp64   \
 # SIMDFLOATCVTOP
 # -- The BananaPi F3 does NOT support the vfwcvt.f.f.v instruction --
 # bmarks +=	\
@@ -272,10 +272,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # --------------------- fmin.s / fmin.d -----------------------------
 # FLOATCMPOP
 # bmarks +=	\
-# 	peak-fmin-scalar-fp32  \
-# 	lat-fmin-scalar-fp32   \
-# 	peak-fmin-scalar-fp64  \
-# 	lat-fmin-scalar-fp64   \
+ 	peak-fmin-scalar-fp32  \
+ 	lat-fmin-scalar-fp32   \
+ 	peak-fmin-scalar-fp64  \
+ 	lat-fmin-scalar-fp64   \
 # ------------------------- vfmin.vf -------------------------------
 # SIMDFLOATCMPOP
 # bmarks +=	\
@@ -347,10 +347,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # -------- Vector Floating-Point Square Root ------------------------
 # FLOATSQRTOP
 # bmarks +=	\
-# 	peak-vfsqrt-scalar-fp32  \
-# 	lat-vfsqrt-scalar-fp32   \
-# 	peak-vfsqrt-scalar-fp64  \
-# 	lat-vfsqrt-scalar-fp64   \
+ 	peak-vfsqrt-scalar-fp32  \
+ 	lat-vfsqrt-scalar-fp32   \
+ 	peak-vfsqrt-scalar-fp64  \
+ 	lat-vfsqrt-scalar-fp64   \
 
 # SIMDFLOATSQRTOP
 # bmarks +=	\
@@ -362,7 +362,7 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # ******************************* div *******************************
 # -------- Integer Divide (register–register) -----------------------
 # FLOATDIVOP
- bmarks +=	\
+# bmarks +=	\
  	peak-div-scalar-fp32  \
  	lat-div-scalar-fp32   \
  	peak-div-scalar-fp64  \
@@ -399,10 +399,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # -------- Vector Ordered Reduction Sum -----------------------------
 # FLOATREDUCEADDOP
 # bmarks +=	\
-# 	peak-redosum-scalar-fp32  \
-# 	lat-redosum-scalar-fp32   \
-# 	peak-redosum-scalar-fp64  \
-# 	lat-redosum-scalar-fp64   \
+ 	peak-redosum-scalar-fp32  \
+ 	lat-redosum-scalar-fp32   \
+ 	peak-redosum-scalar-fp64  \
+ 	lat-redosum-scalar-fp64   \
 # SIMDFLOATREDUCEADDOP
 # bmarks +=	\
 # 	peak-redosum-vector-fp32  \
@@ -425,7 +425,7 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # ******************************* max *******************************
 # -------- Integer Maximum (register–register) ----------------------
 # FLOATCMPOP
- bmarks +=	\
+# bmarks +=	\
  	peak-max-scalar-fp32  \
  	lat-max-scalar-fp32   \
  	peak-max-scalar-fp64  \
@@ -458,7 +458,7 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # ******************************* mul *******************************
 # -------- Integer Multiply (register–register) ---------------------
 # FLOATMULTOP
- bmarks +=	\
+# bmarks +=	\
  	peak-mul-scalar-fp32  \
  	lat-mul-scalar-fp32   \
  	peak-mul-scalar-fp64  \
@@ -491,7 +491,7 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # ******************************* add *******************************
 # -------- Integer Addition (register–register) ---------------------
 # FLOATADDOP
- bmarks +=	\
+# bmarks +=	\
  	peak-add-scalar-fp32  \
  	lat-add-scalar-fp32   \
  	peak-add-scalar-fp64  \
@@ -508,12 +508,12 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # 	lat-vfadd_vf-vector-fp32   \
 # 	peak-vfadd_vf-vector-fp64  \
 # 	lat-vfadd_vf-vector-fp64   \
-#ADDOP
-# bmarks +=	\
-# 	peak-add-scalar-int32  \
-# 	lat-add-scalar-int32   \
-# 	peak-add-scalar-int64  \
-# 	lat-add-scalar-int64   \
+# ADDOP
+ bmarks +=	\
+ 	peak-add-scalar-int32  \
+ 	lat-add-scalar-int32   \
+ 	peak-add-scalar-int64  \
+ 	lat-add-scalar-int64   \
 #SIMDADDOP
 # bmarks +=	\
 # 	peak-add-vector-int32  \
@@ -530,7 +530,7 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # ******************************* macc ******************************
 # -------- Multiply-Accumulate -------------------------------------
 # FLOATMULTACCOP
- bmarks +=       \
+# bmarks +=       \
  	peak-macc-scalar-fp32  \
  	lat-macc-scalar-fp32   \
  	peak-macc-scalar-fp64  \
@@ -573,10 +573,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # ---------------------- fsgnjn.s / fsgnjn.d ------------------------
 # FLOATMISCOP
 # bmarks +=	\
-# 	peak-vfsgnjn-scalar-fp32  \
-# 	lat-vfsgnjn-scalar-fp32   \
-# 	peak-vfsgnjn-scalar-fp64  \
-# 	lat-vfsgnjn-scalar-fp64   \
+ 	peak-vfsgnjn-scalar-fp32  \
+ 	lat-vfsgnjn-scalar-fp32   \
+ 	peak-vfsgnjn-scalar-fp64  \
+ 	lat-vfsgnjn-scalar-fp64   \
 # ---------------------- vfsgnjn.v.v --------------------------------
 # SIMDFLOATCVTOP
 # bmarks +=	\
@@ -617,10 +617,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # -------- Vector Floating-Point Subtract (vector–vector) -----------
 # FLOATSUBOP
 # bmarks +=	\
-# 	peak-sub-scalar-fp32  \
-# 	lat-sub-scalar-fp32   \
-# 	peak-sub-scalar-fp64  \
-# 	lat-sub-scalar-fp64   \
+ 	peak-sub-scalar-fp32  \
+ 	lat-sub-scalar-fp32   \
+ 	peak-sub-scalar-fp64  \
+ 	lat-sub-scalar-fp64   \
 # SIMDFLOATSUBOP
 # bmarks +=	\
 # 	peak-sub-vector-fp32  \

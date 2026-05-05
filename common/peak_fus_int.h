@@ -236,23 +236,23 @@ static long peak_add_int32(long iterations) {
   register uint32_t src = 0x11111111u;
 
   for (long i = 0; i < iterations; ++i) {
-    _add_int32_("a1", src, src); _add_int32_("a2", src, src);
-    _add_int32_("a3", src, src); _add_int32_("a4", src, src);
-    _add_int32_("a5", src, src); _add_int32_("a6", src, src);
-    _add_int32_("a7", src, src); _add_int32_("t0", src, src);
-    _add_int32_("t1", src, src); _add_int32_("t2", src, src);
-    _add_int32_("t3", src, src); _add_int32_("t4", src, src);
-    _add_int32_("t5", src, src); _add_int32_("t6", src, src);
-    _add_int32_("a0", src, src);
+    _add_int32_("a1", "a0", src); _add_int32_("a2", "a0", src);
+    _add_int32_("a3", "a0", src); _add_int32_("a4", "a0", src);
+    _add_int32_("a5", "a0", src); _add_int32_("a6", "a0", src);
+    _add_int32_("a7", "a0", src); _add_int32_("t0", "a0", src);
+    _add_int32_("t1", "a0", src); _add_int32_("t2", "a0", src);
+    _add_int32_("t3", "a0", src); _add_int32_("t4", "a0", src);
+    _add_int32_("t5", "a0", src); _add_int32_("t6", "a0", src);
+    _add_int32_("t0", "a0", src);
 
-    _add_int32_("a1", src, src); _add_int32_("a2", src, src);
-    _add_int32_("a3", src, src); _add_int32_("a4", src, src);
-    _add_int32_("a5", src, src); _add_int32_("a6", src, src);
-    _add_int32_("a7", src, src); _add_int32_("t0", src, src);
-    _add_int32_("t1", src, src); _add_int32_("t2", src, src);
-    _add_int32_("t3", src, src); _add_int32_("t4", src, src);
-    _add_int32_("t5", src, src); _add_int32_("t6", src, src);
-    _add_int32_("a0", src, src);
+    _add_int32_("a1", "a0", src); _add_int32_("a2", "a0", src);
+    _add_int32_("a3", "a0", src); _add_int32_("a4", "a0", src);
+    _add_int32_("a5", "a0", src); _add_int32_("a6", "a0", src);
+    _add_int32_("a7", "a0", src); _add_int32_("t0", "a0", src);
+    _add_int32_("t1", "a0", src); _add_int32_("t2", "a0", src);
+    _add_int32_("t3", "a0", src); _add_int32_("t4", "a0", src);
+    _add_int32_("t5", "a0", src); _add_int32_("t6", "a0", src);
+    _add_int32_("t0", "a0", src);
   }
   return 30;
 }
@@ -290,23 +290,23 @@ static long peak_add_int64(long iterations) {
   register uint64_t src = 0x1111111111111111ULL;
 
   for (long i = 0; i < iterations; ++i) {
-    _add_int64_("a1", src, src); _add_int64_("a2", src, src);
-    _add_int64_("a3", src, src); _add_int64_("a4", src, src);
-    _add_int64_("a5", src, src); _add_int64_("a6", src, src);
-    _add_int64_("a7", src, src); _add_int64_("t0", src, src);
-    _add_int64_("t1", src, src); _add_int64_("t2", src, src);
-    _add_int64_("t3", src, src); _add_int64_("t4", src, src);
-    _add_int64_("t5", src, src); _add_int64_("t6", src, src);
-    _add_int64_("a0", src, src);
+    _add_int64_("a1", "a0", src); _add_int64_("a2", "a0", src);
+    _add_int64_("a3", "a0", src); _add_int64_("a4", "a0", src);
+    _add_int64_("a5", "a0", src); _add_int64_("a6", "a0", src);
+    _add_int64_("a7", "a0", src); _add_int64_("t0", "a0", src);
+    _add_int64_("t1", "a0", src); _add_int64_("t2", "a0", src);
+    _add_int64_("t3", "a0", src); _add_int64_("t4", "a0", src);
+    _add_int64_("t5", "a0", src); _add_int64_("t6", "a0", src);
+    _add_int64_("t0", "a0", src);
 
-    _add_int64_("a1", src, src); _add_int64_("a2", src, src);
-    _add_int64_("a3", src, src); _add_int64_("a4", src, src);
-    _add_int64_("a5", src, src); _add_int64_("a6", src, src);
-    _add_int64_("a7", src, src); _add_int64_("t0", src, src);
-    _add_int64_("t1", src, src); _add_int64_("t2", src, src);
-    _add_int64_("t3", src, src); _add_int64_("t4", src, src);
-    _add_int64_("t5", src, src); _add_int64_("t6", src, src);
-    _add_int64_("a0", src, src);
+    _add_int64_("a1", "a0", src); _add_int64_("a2", "a0", src);
+    _add_int64_("a3", "a0", src); _add_int64_("a4", "a0", src);
+    _add_int64_("a5", "a0", src); _add_int64_("a6", "a0", src);
+    _add_int64_("a7", "a0", src); _add_int64_("t0", "a0", src);
+    _add_int64_("t1", "a0", src); _add_int64_("t2", "a0", src);
+    _add_int64_("t3", "a0", src); _add_int64_("t4", "a0", src);
+    _add_int64_("t5", "a0", src); _add_int64_("t6", "a0", src);
+    _add_int64_("t0", "a0", src);
   }
   return 30;
 }
