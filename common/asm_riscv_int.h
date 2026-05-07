@@ -97,11 +97,11 @@
 #define _RVV_redosum_int32_(destination, source_1, vl)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vredsum.vs " destination ", %[src1], " destination " \n\t"            \
+        "vredsum.vs " destination ", "source_1", " destination " \n\t"         \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********** Mul (vector implementation, int32): dest = src1 * src2 ***********
@@ -387,11 +387,11 @@
 #define _RVV_redosum_int64_(destination, source_1, vl)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vredsum.vs " destination ", %[src1], " destination " \n\t"            \
+        "vredsum.vs " destination ", "source_1", " destination " \n\t"         \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********** Mul (vector implementation, int64): dest = src1 * src2 ***********

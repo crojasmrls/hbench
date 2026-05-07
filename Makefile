@@ -74,7 +74,7 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # 	lat-vsll-vector-int64   \
 # ------------------------- vsll.vi----------------------------------
 # SHIFTOP
- bmarks +=	\
+# bmarks +=	\
  	peak-vsll_vi-scalar-int32  \
  	lat-vsll_vi-scalar-int32   \
  	peak-vsll_vi-scalar-int64  \
@@ -380,11 +380,11 @@ OUT_DIR ?= $(OUT_DIR_PERF)
  	peak-div-scalar-int64  \
  	lat-div-scalar-int64   \
 # SIMDDIVOP
-# bmarks +=	\
-# 	peak-div-vector-int32  \
-# 	lat-div-vector-int32   \
-# 	peak-div-vector-int64  \
-# 	lat-div-vector-int64   \
+ bmarks +=	\
+ 	peak-div-vector-int32  \
+ 	lat-div-vector-int32   \
+ 	peak-div-vector-int64  \
+ 	lat-div-vector-int64   \
 
 # ***************************** vsetvl *******************************
 # -------- Vector Set Vector Length ---------------------------------
@@ -417,10 +417,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
  	lat-redosum-scalar-int64   \
 # SIMDREDUCEADDOP
 # bmarks +=	\
-# 	peak-redosum-vector-int32  \
-# 	lat-redosum-vector-int32   \
-# 	peak-redosum-vector-int64  \
-# 	lat-redosum-vector-int64   \
+	peak-redosum-vector-int32  \
+ 	lat-redosum-vector-int32   \
+ 	peak-redosum-vector-int64  \
+ 	lat-redosum-vector-int64   \
 
 # ******************************* max *******************************
 # -------- Integer Maximum (register–register) ----------------------
@@ -483,10 +483,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
  	lat-mul-scalar-int64   \
 # SIMDMULTOP
 # bmarks +=	\
-# 	peak-mul-vector-int32  \
-# 	lat-mul-vector-int32   \
-# 	peak-mul-vector-int64  \
-# 	lat-mul-vector-int64   \
+ 	peak-mul-vector-int32  \
+ 	lat-mul-vector-int32   \
+ 	peak-mul-vector-int64  \
+ 	lat-mul-vector-int64   \
 
 # ******************************* add *******************************
 # -------- Integer Addition (register–register) ---------------------
