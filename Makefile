@@ -46,10 +46,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # -------- Logical AND (register–register) --------------------------
 # ALUOP
 # bmarks +=	\
-# 	peak-and-scalar-int32  \
-# 	lat-and-scalar-int32   \
-# 	peak-and-scalar-int64  \
-# 	lat-and-scalar-int64   \
+ 	peak-and-scalar-int32  \
+ 	lat-and-scalar-int32   \
+ 	peak-and-scalar-int64  \
+ 	lat-and-scalar-int64   \
 # SIMDALUOP
 # bmarks +=	\
 # 	peak-and-vector-int32  \
@@ -62,10 +62,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # --------------------------- sll.vv --------------------------------
 # SHIFTOP
 # bmarks +=	\
-# 	peak-vsll-scalar-int32  \
-# 	lat-vsll-scalar-int32   \
-# 	peak-vsll-scalar-int64  \
-# 	lat-vsll-scalar-int64   \
+ 	peak-vsll-scalar-int32  \
+ 	lat-vsll-scalar-int32   \
+ 	peak-vsll-scalar-int64  \
+ 	lat-vsll-scalar-int64   \
 # SIMDSHIFTOP
 # bmarks +=	\
 # 	peak-vsll-vector-int32  \
@@ -74,11 +74,11 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # 	lat-vsll-vector-int64   \
 # ------------------------- vsll.vi----------------------------------
 # SHIFTOP
-# bmarks +=	\
-# 	peak-vsll_vi-scalar-int32  \
-# 	lat-vsll_vi-scalar-int32   \
-# 	peak-vsll_vi-scalar-int64  \
-# 	lat-vsll_vi-scalar-int64   \
+ bmarks +=	\
+ 	peak-vsll_vi-scalar-int32  \
+ 	lat-vsll_vi-scalar-int32   \
+ 	peak-vsll_vi-scalar-int64  \
+ 	lat-vsll_vi-scalar-int64   \
 # SIMDSHIFTOP
 # bmarks +=       \
 # 	peak-vsll_vi-vector-int32  \
@@ -140,10 +140,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # --------- Scalar Load from Memory (flw, fld, lw, ld) --------------
 #FLOATMEMREAD
 # bmarks +=	\
- 	peak-load-scalar-fp32  \
- 	lat-load-scalar-fp32   \
- 	peak-load-scalar-fp64  \
- 	lat-load-scalar-fp64   \
+# 	peak-load-scalar-fp32  \
+# 	lat-load-scalar-fp32   \
+# 	peak-load-scalar-fp64  \
+# 	lat-load-scalar-fp64   \
 #MEMREAD
 # bmarks +=	\
 # 	peak-load-scalar-int32  \
@@ -375,10 +375,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # 	lat-div-vector-fp64   \
 # DIVOP
 # bmarks +=	\
-# 	peak-div-scalar-int32  \
-# 	lat-div-scalar-int32   \
-# 	peak-div-scalar-int64  \
-# 	lat-div-scalar-int64   \
+ 	peak-div-scalar-int32  \
+ 	lat-div-scalar-int32   \
+ 	peak-div-scalar-int64  \
+ 	lat-div-scalar-int64   \
 # SIMDDIVOP
 # bmarks +=	\
 # 	peak-div-vector-int32  \
@@ -411,10 +411,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # 	lat-redosum-vector-fp64   \
 # REDUCEADDOP
 # bmarks +=	\
-# 	peak-redosum-scalar-int32  \
-# 	lat-redosum-scalar-int32   \
-# 	peak-redosum-scalar-int64  \
-# 	lat-redosum-scalar-int64   \
+ 	peak-redosum-scalar-int32  \
+ 	lat-redosum-scalar-int32   \
+ 	peak-redosum-scalar-int64  \
+ 	lat-redosum-scalar-int64   \
 # SIMDREDUCEADDOP
 # bmarks +=	\
 # 	peak-redosum-vector-int32  \
@@ -444,10 +444,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # 	lat-vfmax_vf-vector-fp64   \
 # CMPOP
 # bmarks +=	\
-# 	peak-max-scalar-int32  \
-# 	lat-max-scalar-int32   \
-# 	peak-max-scalar-int64  \
-# 	lat-max-scalar-int64   \
+ 	peak-max-scalar-int32  \
+ 	lat-max-scalar-int32   \
+ 	peak-max-scalar-int64  \
+ 	lat-max-scalar-int64   \
 # SIMDCMPOP
 # bmarks +=	\
 # 	peak-max-vector-int32  \
@@ -465,10 +465,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
  	lat-mul-scalar-fp64   \
 # SIMDFLOATMULTOP
 # bmarks +=	\
- 	peak-mul-vector-fp32  \
- 	lat-mul-vector-fp32   \
- 	peak-mul-vector-fp64  \
- 	lat-mul-vector-fp64   \
+# 	peak-mul-vector-fp32  \
+# 	lat-mul-vector-fp32   \
+# 	peak-mul-vector-fp64  \
+# 	lat-mul-vector-fp64   \
 # SIMDFLOATMULTOP
 # bmarks +=	\
 # 	peak-vfmul_vf-vector-fp32  \
@@ -477,10 +477,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # 	lat-vfmul_vf-vector-fp64   \
 # MULTOP
 # bmarks +=	\
-# 	peak-mul-scalar-int32  \
-# 	lat-mul-scalar-int32   \
-# 	peak-mul-scalar-int64  \
-# 	lat-mul-scalar-int64   \
+ 	peak-mul-scalar-int32  \
+ 	lat-mul-scalar-int32   \
+ 	peak-mul-scalar-int64  \
+ 	lat-mul-scalar-int64   \
 # SIMDMULTOP
 # bmarks +=	\
 # 	peak-mul-vector-int32  \
@@ -498,10 +498,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
  	lat-add-scalar-fp64   \
 # SIMDFLOATADDOP
 # bmarks +=	\
- 	peak-add-vector-fp32  \
- 	lat-add-vector-fp32   \
- 	peak-add-vector-fp64  \
- 	lat-add-vector-fp64   \
+# 	peak-add-vector-fp32  \
+# 	lat-add-vector-fp32   \
+# 	peak-add-vector-fp64  \
+# 	lat-add-vector-fp64   \
 # SIMDFLOATADDOP
 # bmarks +=	\
 # 	peak-vfadd_vf-vector-fp32  \
@@ -509,7 +509,7 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # 	peak-vfadd_vf-vector-fp64  \
 # 	lat-vfadd_vf-vector-fp64   \
 # ADDOP
- bmarks +=	\
+# bmarks +=	\
  	peak-add-scalar-int32  \
  	lat-add-scalar-int32   \
  	peak-add-scalar-int64  \
@@ -537,16 +537,16 @@ OUT_DIR ?= $(OUT_DIR_PERF)
  	lat-macc-scalar-fp64   \
  #SIMDFLOATMULTACCOP
 # bmarks +=       \
- 	peak-macc-vector-fp32  \
- 	lat-macc-vector-fp32   \
- 	peak-macc-vector-fp64  \
- 	lat-macc-vector-fp64   \
+# 	peak-macc-vector-fp32  \
+# 	lat-macc-vector-fp32   \
+# 	peak-macc-vector-fp64  \
+# 	lat-macc-vector-fp64   \
 # MULTACCOP
 # bmarks +=	\
-# 	peak-macc-scalar-int32  \
-# 	lat-macc-scalar-int32   \
-# 	peak-macc-scalar-int64  \
-# 	lat-macc-scalar-int64   \
+ 	peak-macc-scalar-int32  \
+ 	lat-macc-scalar-int32   \
+ 	peak-macc-scalar-int64  \
+ 	lat-macc-scalar-int64   \
 # SIMDMULTACCOP
 # bmarks +=	\
 # 	peak-macc-vector-int32  \
@@ -629,10 +629,10 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # 	lat-sub-vector-fp64   \
 #SUBOP
 # bmarks +=	\
-# 	peak-sub-scalar-int32  \
-# 	lat-sub-scalar-int32   \
-# 	peak-sub-scalar-int64  \
-# 	lat-sub-scalar-int64   \
+ 	peak-sub-scalar-int32  \
+ 	lat-sub-scalar-int32   \
+ 	peak-sub-scalar-int64  \
+ 	lat-sub-scalar-int64   \
 #SIMDSUBOP
 # bmarks +=	\
 # 	peak-sub-vector-int32  \

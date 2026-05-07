@@ -25,75 +25,73 @@ static long peak_macc_int32(long iterations) {
   register uint32_t src = 0x12345678u;
 
   for (long i = 0; i < iterations; ++i) {
-    _macc_int32_("a1", src, src);  _macc_int32_("a2", src, src);
-    _macc_int32_("a3", src, src);  _macc_int32_("a4", src, src);
-    _macc_int32_("a5", src, src);  _macc_int32_("a6", src, src);
-    _macc_int32_("a7", src, src);  _macc_int32_("t0", src, src);
-    _macc_int32_("t1", src, src);  _macc_int32_("t2", src, src);
-    _macc_int32_("t3", src, src);  _macc_int32_("t4", src, src);
-    _macc_int32_("t5", src, src);  _macc_int32_("t6", src, src);
-    _macc_int32_("a0", src, src);
+    _macc_int32_("a1", "a0", src); _macc_int32_("a2", "a0", src);
+    _macc_int32_("a3", "a0", src); _macc_int32_("a4", "a0", src);
+    _macc_int32_("a5", "a0", src); _macc_int32_("a6", "a0", src);
+    _macc_int32_("a7", "a0", src); _macc_int32_("t0", "a0", src);
+    _macc_int32_("t1", "a0", src); _macc_int32_("t2", "a0", src);
+    _macc_int32_("t3", "a0", src); _macc_int32_("t4", "a0", src);
+    _macc_int32_("t5", "a0", src); _macc_int32_("t6", "a0", src);
+    _macc_int32_("t0", "a0", src);
 
-    _macc_int32_("a1", src, src);  _macc_int32_("a2", src, src);
-    _macc_int32_("a3", src, src);  _macc_int32_("a4", src, src);
-    _macc_int32_("a5", src, src);  _macc_int32_("a6", src, src);
-    _macc_int32_("a7", src, src);  _macc_int32_("t0", src, src);
-    _macc_int32_("t1", src, src);  _macc_int32_("t2", src, src);
-    _macc_int32_("t3", src, src);  _macc_int32_("t4", src, src);
-    _macc_int32_("t5", src, src);  _macc_int32_("t6", src, src);
-    _macc_int32_("a0", src, src);
+    _macc_int32_("a1", "a0", src); _macc_int32_("a2", "a0", src);
+    _macc_int32_("a3", "a0", src); _macc_int32_("a4", "a0", src);
+    _macc_int32_("a5", "a0", src); _macc_int32_("a6", "a0", src);
+    _macc_int32_("a7", "a0", src); _macc_int32_("t0", "a0", src);
+    _macc_int32_("t1", "a0", src); _macc_int32_("t2", "a0", src);
+    _macc_int32_("t3", "a0", src); _macc_int32_("t4", "a0", src);
+    _macc_int32_("t5", "a0", src); _macc_int32_("t6", "a0", src);
+    _macc_int32_("t0", "a0", src);
   }
   return 30;
 }
 
 // max (INT32)
 static long peak_max_int32(long iterations) {
-  register uint32_t src = 0x09ABCDEFu;
 
   for (long i = 0; i < iterations; ++i) {
-    _max_int32_("a1", src); _max_int32_("a2", src);
-    _max_int32_("a3", src); _max_int32_("a4", src);
-    _max_int32_("a5", src); _max_int32_("a6", src);
-    _max_int32_("a7", src); _max_int32_("t0", src);
-    _max_int32_("t1", src); _max_int32_("t2", src);
-    _max_int32_("t3", src); _max_int32_("t4", src);
-    _max_int32_("t5", src); _max_int32_("t6", src);
-    _max_int32_("a0", src);
+    _max_int32_("a1", "a0"); _max_int32_("a2", "a0");
+    _max_int32_("a3", "a0"); _max_int32_("a4", "a0");
+    _max_int32_("a5", "a0"); _max_int32_("a6", "a0");
+    _max_int32_("a7", "a0"); _max_int32_("t0", "a0");
+    _max_int32_("t1", "a0"); _max_int32_("t2", "a0");
+    _max_int32_("t3", "a0"); _max_int32_("t4", "a0");
+    _max_int32_("t5", "a0"); _max_int32_("t6", "a0");
+    _max_int32_("t0", "a0");
 
-    _max_int32_("a1", src); _max_int32_("a2", src);
-    _max_int32_("a3", src); _max_int32_("a4", src);
-    _max_int32_("a5", src); _max_int32_("a6", src);
-    _max_int32_("a7", src); _max_int32_("t0", src);
-    _max_int32_("t1", src); _max_int32_("t2", src);
-    _max_int32_("t3", src); _max_int32_("t4", src);
-    _max_int32_("t5", src); _max_int32_("t6", src);
-    _max_int32_("a0", src);
+    _max_int32_("a1", "a0"); _max_int32_("a2", "a0");
+    _max_int32_("a3", "a0"); _max_int32_("a4", "a0");
+    _max_int32_("a5", "a0"); _max_int32_("a6", "a0");
+    _max_int32_("a7", "a0"); _max_int32_("t0", "a0");
+    _max_int32_("t1", "a0"); _max_int32_("t2", "a0");
+    _max_int32_("t3", "a0"); _max_int32_("t4", "a0");
+    _max_int32_("t5", "a0"); _max_int32_("t6", "a0");
+    _max_int32_("t0", "a0");
   }
   return 30;
 }
 
 // max (INT64)
 static long peak_max_int64(long iterations) {
-  register uint64_t src = 0x89ABCDEF01234567ULL;
 
   for (long i = 0; i < iterations; ++i) {
-    _max_int64_("a1", src); _max_int64_("a2", src);
-    _max_int64_("a3", src); _max_int64_("a4", src);
-    _max_int64_("a5", src); _max_int64_("a6", src);
-    _max_int64_("a7", src); _max_int64_("t0", src);
-    _max_int64_("t1", src); _max_int64_("t2", src);
-    _max_int64_("t3", src); _max_int64_("t4", src);
-    _max_int64_("t5", src); _max_int64_("t6", src);
-    _max_int64_("a0", src);
+    _max_int64_("a1", "a0"); _max_int64_("a2", "a0");
+    _max_int64_("a3", "a0"); _max_int64_("a4", "a0");
+    _max_int64_("a5", "a0"); _max_int64_("a6", "a0");
+    _max_int64_("a7", "a0"); _max_int64_("t0", "a0");
+    _max_int64_("t1", "a0"); _max_int64_("t2", "a0");
+    _max_int64_("t3", "a0"); _max_int64_("t4", "a0");
+    _max_int64_("t5", "a0"); _max_int64_("t6", "a0");
+    _max_int64_("t0", "a0");
 
-    _max_int64_("a1", src); _max_int64_("a2", src);
-    _max_int64_("a3", src); _max_int64_("a4", src);
-    _max_int64_("a5", src); _max_int64_("a6", src);
-    _max_int64_("a7", src); _max_int64_("t0", src);
-    _max_int64_("t1", src); _max_int64_("t2", src);
-    _max_int64_("t3", src); _max_int64_("t4", src);
-    _max_int64_("t5", src); _max_int64_("t6", src);
-    _max_int64_("a0", src);
+    _max_int64_("a1", "a0"); _max_int64_("a2", "a0");
+    _max_int64_("a3", "a0"); _max_int64_("a4", "a0");
+    _max_int64_("a5", "a0"); _max_int64_("a6", "a0");
+    _max_int64_("a7", "a0"); _max_int64_("t0", "a0");
+    _max_int64_("t1", "a0"); _max_int64_("t2", "a0");
+    _max_int64_("t3", "a0"); _max_int64_("t4", "a0");
+    _max_int64_("t5", "a0"); _max_int64_("t6", "a0");
+    _max_int64_("t0", "a0");
   }
   return 28;
 }
@@ -103,23 +101,23 @@ static long peak_macc_int64(long iterations) {
   register uint64_t src = 0x123456789ABCDEF0ULL;
 
   for (long i = 0; i < iterations; ++i) {
-    _macc_int64_("a1", src, src); _macc_int64_("a2", src, src);
-    _macc_int64_("a3", src, src); _macc_int64_("a4", src, src);
-    _macc_int64_("a5", src, src); _macc_int64_("a6", src, src);
-    _macc_int64_("a7", src, src); _macc_int64_("t0", src, src);
-    _macc_int64_("t1", src, src); _macc_int64_("t2", src, src);
-    _macc_int64_("t3", src, src); _macc_int64_("t4", src, src);
-    _macc_int64_("t5", src, src); _macc_int64_("t6", src, src);
-    _macc_int64_("a0", src, src);
+    _macc_int64_("a1", "a0", src); _macc_int64_("a2", "a0", src);
+    _macc_int64_("a3", "a0", src); _macc_int64_("a4", "a0", src);
+    _macc_int64_("a5", "a0", src); _macc_int64_("a6", "a0", src);
+    _macc_int64_("a7", "a0", src); _macc_int64_("t0", "a0", src);
+    _macc_int64_("t1", "a0", src); _macc_int64_("t2", "a0", src);
+    _macc_int64_("t3", "a0", src); _macc_int64_("t4", "a0", src);
+    _macc_int64_("t5", "a0", src); _macc_int64_("t6", "a0", src);
+    _macc_int64_("t0", "a0", src);
 
-    _macc_int64_("a1", src, src); _macc_int64_("a2", src, src);
-    _macc_int64_("a3", src, src); _macc_int64_("a4", src, src);
-    _macc_int64_("a5", src, src); _macc_int64_("a6", src, src);
-    _macc_int64_("a7", src, src); _macc_int64_("t0", src, src);
-    _macc_int64_("t1", src, src); _macc_int64_("t2", src, src);
-    _macc_int64_("t3", src, src); _macc_int64_("t4", src, src);
-    _macc_int64_("t5", src, src); _macc_int64_("t6", src, src);
-    _macc_int64_("a0", src, src);
+    _macc_int64_("a1", "a0", src); _macc_int64_("a2", "a0", src);
+    _macc_int64_("a3", "a0", src); _macc_int64_("a4", "a0", src);
+    _macc_int64_("a5", "a0", src); _macc_int64_("a6", "a0", src);
+    _macc_int64_("a7", "a0", src); _macc_int64_("t0", "a0", src);
+    _macc_int64_("t1", "a0", src); _macc_int64_("t2", "a0", src);
+    _macc_int64_("t3", "a0", src); _macc_int64_("t4", "a0", src);
+    _macc_int64_("t5", "a0", src); _macc_int64_("t6", "a0", src);
+    _macc_int64_("t0", "a0", src);
   }
   return 30;
 }
@@ -130,23 +128,23 @@ static long peak_mul_int32(long iterations) {
   register uint32_t src = 0x11111111u;
 
   for (long i = 0; i < iterations; ++i) {
-    _mul_int32_("a1", src, src); _mul_int32_("a2", src, src);
-    _mul_int32_("a3", src, src); _mul_int32_("a4", src, src);
-    _mul_int32_("a5", src, src); _mul_int32_("a6", src, src);
-    _mul_int32_("a7", src, src); _mul_int32_("t0", src, src);
-    _mul_int32_("t1", src, src); _mul_int32_("t2", src, src);
-    _mul_int32_("t3", src, src); _mul_int32_("t4", src, src);
-    _mul_int32_("t5", src, src); _mul_int32_("t6", src, src);
-    _mul_int32_("a0", src, src);
+    _mul_int32_("a1", "a0", src); _mul_int32_("a2", "a0", src);
+    _mul_int32_("a3", "a0", src); _mul_int32_("a4", "a0", src);
+    _mul_int32_("a5", "a0", src); _mul_int32_("a6", "a0", src);
+    _mul_int32_("a7", "a0", src); _mul_int32_("t0", "a0", src);
+    _mul_int32_("t1", "a0", src); _mul_int32_("t2", "a0", src);
+    _mul_int32_("t3", "a0", src); _mul_int32_("t4", "a0", src);
+    _mul_int32_("t5", "a0", src); _mul_int32_("t6", "a0", src);
+    _mul_int32_("t0", "a0", src);
 
-    _mul_int32_("a1", src, src); _mul_int32_("a2", src, src);
-    _mul_int32_("a3", src, src); _mul_int32_("a4", src, src);
-    _mul_int32_("a5", src, src); _mul_int32_("a6", src, src);
-    _mul_int32_("a7", src, src); _mul_int32_("t0", src, src);
-    _mul_int32_("t1", src, src); _mul_int32_("t2", src, src);
-    _mul_int32_("t3", src, src); _mul_int32_("t4", src, src);
-    _mul_int32_("t5", src, src); _mul_int32_("t6", src, src);
-    _mul_int32_("a0", src, src);
+    _mul_int32_("a1", "a0", src); _mul_int32_("a2", "a0", src);
+    _mul_int32_("a3", "a0", src); _mul_int32_("a4", "a0", src);
+    _mul_int32_("a5", "a0", src); _mul_int32_("a6", "a0", src);
+    _mul_int32_("a7", "a0", src); _mul_int32_("t0", "a0", src);
+    _mul_int32_("t1", "a0", src); _mul_int32_("t2", "a0", src);
+    _mul_int32_("t3", "a0", src); _mul_int32_("t4", "a0", src);
+    _mul_int32_("t5", "a0", src); _mul_int32_("t6", "a0", src);
+    _mul_int32_("t0", "a0", src);
   }
   return 30;
 }
@@ -157,75 +155,73 @@ static long peak_mul_int64(long iterations) {
   register uint64_t src = 0x1111111111111111ULL;
 
   for (long i = 0; i < iterations; ++i) {
-    _mul_int64_("a1", src, src); _mul_int64_("a2", src, src);
-    _mul_int64_("a3", src, src); _mul_int64_("a4", src, src);
-    _mul_int64_("a5", src, src); _mul_int64_("a6", src, src);
-    _mul_int64_("a7", src, src); _mul_int64_("t0", src, src);
-    _mul_int64_("t1", src, src); _mul_int64_("t2", src, src);
-    _mul_int64_("t3", src, src); _mul_int64_("t4", src, src);
-    _mul_int64_("t5", src, src); _mul_int64_("t6", src, src);
-    _mul_int64_("a0", src, src);
+    _mul_int64_("a1", "a0", src); _mul_int64_("a2", "a0", src);
+    _mul_int64_("a3", "a0", src); _mul_int64_("a4", "a0", src);
+    _mul_int64_("a5", "a0", src); _mul_int64_("a6", "a0", src);
+    _mul_int64_("a7", "a0", src); _mul_int64_("t0", "a0", src);
+    _mul_int64_("t1", "a0", src); _mul_int64_("t2", "a0", src);
+    _mul_int64_("t3", "a0", src); _mul_int64_("t4", "a0", src);
+    _mul_int64_("t5", "a0", src); _mul_int64_("t6", "a0", src);
+    _mul_int64_("t0", "a0", src);
 
-    _mul_int64_("a1", src, src); _mul_int64_("a2", src, src);
-    _mul_int64_("a3", src, src); _mul_int64_("a4", src, src);
-    _mul_int64_("a5", src, src); _mul_int64_("a6", src, src);
-    _mul_int64_("a7", src, src); _mul_int64_("t0", src, src);
-    _mul_int64_("t1", src, src); _mul_int64_("t2", src, src);
-    _mul_int64_("t3", src, src); _mul_int64_("t4", src, src);
-    _mul_int64_("t5", src, src); _mul_int64_("t6", src, src);
-    _mul_int64_("a0", src, src);
+    _mul_int64_("a1", "a0", src); _mul_int64_("a2", "a0", src);
+    _mul_int64_("a3", "a0", src); _mul_int64_("a4", "a0", src);
+    _mul_int64_("a5", "a0", src); _mul_int64_("a6", "a0", src);
+    _mul_int64_("a7", "a0", src); _mul_int64_("t0", "a0", src);
+    _mul_int64_("t1", "a0", src); _mul_int64_("t2", "a0", src);
+    _mul_int64_("t3", "a0", src); _mul_int64_("t4", "a0", src);
+    _mul_int64_("t5", "a0", src); _mul_int64_("t6", "a0", src);
+    _mul_int64_("t0", "a0", src);
   }
   return 30;
 }
 
 // redosum (INT32)
 static long peak_redosum_int32(long iterations) {
-  register uint32_t src = 0x11111111u;
 
   for (long i = 0; i < iterations; ++i) {
-    _redosum_int32_("a1", src); _redosum_int32_("a2", src);
-    _redosum_int32_("a3", src); _redosum_int32_("a4", src);
-    _redosum_int32_("a5", src); _redosum_int32_("a6", src);
-    _redosum_int32_("a7", src); _redosum_int32_("t0", src);
-    _redosum_int32_("t1", src); _redosum_int32_("t2", src);
-    _redosum_int32_("t3", src); _redosum_int32_("t4", src);
-    _redosum_int32_("t5", src); _redosum_int32_("t6", src);
-    _redosum_int32_("a0", src);
+    _redosum_int32_("a1", "a0"); _redosum_int32_("a2", "a0");
+    _redosum_int32_("a3", "a0"); _redosum_int32_("a4", "a0");
+    _redosum_int32_("a5", "a0"); _redosum_int32_("a6", "a0");
+    _redosum_int32_("a7", "a0"); _redosum_int32_("t0", "a0");
+    _redosum_int32_("t1", "a0"); _redosum_int32_("t2", "a0");
+    _redosum_int32_("t3", "a0"); _redosum_int32_("t4", "a0");
+    _redosum_int32_("t5", "a0"); _redosum_int32_("t6", "a0");
+    _redosum_int32_("t0", "a0");
 
-    _redosum_int32_("a1", src); _redosum_int32_("a2", src);
-    _redosum_int32_("a3", src); _redosum_int32_("a4", src);
-    _redosum_int32_("a5", src); _redosum_int32_("a6", src);
-    _redosum_int32_("a7", src); _redosum_int32_("t0", src);
-    _redosum_int32_("t1", src); _redosum_int32_("t2", src);
-    _redosum_int32_("t3", src); _redosum_int32_("t4", src);
-    _redosum_int32_("t5", src); _redosum_int32_("t6", src);
-    _redosum_int32_("a0", src);
+    _redosum_int32_("a1", "a0"); _redosum_int32_("a2", "a0");
+    _redosum_int32_("a3", "a0"); _redosum_int32_("a4", "a0");
+    _redosum_int32_("a5", "a0"); _redosum_int32_("a6", "a0");
+    _redosum_int32_("a7", "a0"); _redosum_int32_("t0", "a0");
+    _redosum_int32_("t1", "a0"); _redosum_int32_("t2", "a0");
+    _redosum_int32_("t3", "a0"); _redosum_int32_("t4", "a0");
+    _redosum_int32_("t5", "a0"); _redosum_int32_("t6", "a0");
+    _redosum_int32_("t0", "a0");
   }
   return 30;
 }
 
 // redosum (INT64)
 static long peak_redosum_int64(long iterations) {
-  register uint64_t src = 0x1111111111111111ULL;
 
   for (long i = 0; i < iterations; ++i) {
-    _redosum_int64_("a1", src); _redosum_int64_("a2", src);
-    _redosum_int64_("a3", src); _redosum_int64_("a4", src);
-    _redosum_int64_("a5", src); _redosum_int64_("a6", src);
-    _redosum_int64_("a7", src); _redosum_int64_("t0", src);
-    _redosum_int64_("t1", src); _redosum_int64_("t2", src);
-    _redosum_int64_("t3", src); _redosum_int64_("t4", src);
-    _redosum_int64_("t5", src); _redosum_int64_("t6", src);
-    _redosum_int64_("a0", src);
+    _redosum_int64_("a1", "a0"); _redosum_int64_("a2", "a0");
+    _redosum_int64_("a3", "a0"); _redosum_int64_("a4", "a0");
+    _redosum_int64_("a5", "a0"); _redosum_int64_("a6", "a0");
+    _redosum_int64_("a7", "a0"); _redosum_int64_("t0", "a0");
+    _redosum_int64_("t1", "a0"); _redosum_int64_("t2", "a0");
+    _redosum_int64_("t3", "a0"); _redosum_int64_("t4", "a0");
+    _redosum_int64_("t5", "a0"); _redosum_int64_("t6", "a0");
+    _redosum_int64_("t0", "a0");
 
-    _redosum_int64_("a1", src); _redosum_int64_("a2", src);
-    _redosum_int64_("a3", src); _redosum_int64_("a4", src);
-    _redosum_int64_("a5", src); _redosum_int64_("a6", src);
-    _redosum_int64_("a7", src); _redosum_int64_("t0", src);
-    _redosum_int64_("t1", src); _redosum_int64_("t2", src);
-    _redosum_int64_("t3", src); _redosum_int64_("t4", src);
-    _redosum_int64_("t5", src); _redosum_int64_("t6", src);
-    _redosum_int64_("a0", src);
+    _redosum_int64_("a1", "a0"); _redosum_int64_("a2", "a0");
+    _redosum_int64_("a3", "a0"); _redosum_int64_("a4", "a0");
+    _redosum_int64_("a5", "a0"); _redosum_int64_("a6", "a0");
+    _redosum_int64_("a7", "a0"); _redosum_int64_("t0", "a0");
+    _redosum_int64_("t1", "a0"); _redosum_int64_("t2", "a0");
+    _redosum_int64_("t3", "a0"); _redosum_int64_("t4", "a0");
+    _redosum_int64_("t5", "a0"); _redosum_int64_("t6", "a0");
+    _redosum_int64_("t0", "a0");
   }
   return 30;
 }
@@ -263,23 +259,23 @@ static long peak_sub_int32(long iterations) {
   register uint32_t src = 0x11111111u;
 
   for (long i = 0; i < iterations; ++i) {
-    _sub_int32_("a1", src, src); _sub_int32_("a2", src, src);
-    _sub_int32_("a3", src, src); _sub_int32_("a4", src, src);
-    _sub_int32_("a5", src, src); _sub_int32_("a6", src, src);
-    _sub_int32_("a7", src, src); _sub_int32_("t0", src, src);
-    _sub_int32_("t1", src, src); _sub_int32_("t2", src, src);
-    _sub_int32_("t3", src, src); _sub_int32_("t4", src, src);
-    _sub_int32_("t5", src, src); _sub_int32_("t6", src, src);
-    _sub_int32_("a0", src, src);
+    _sub_int32_("a1", "a0", src); _sub_int32_("a2", "a0", src);
+    _sub_int32_("a3", "a0", src); _sub_int32_("a4", "a0", src);
+    _sub_int32_("a5", "a0", src); _sub_int32_("a6", "a0", src);
+    _sub_int32_("a7", "a0", src); _sub_int32_("t0", "a0", src);
+    _sub_int32_("t1", "a0", src); _sub_int32_("t2", "a0", src);
+    _sub_int32_("t3", "a0", src); _sub_int32_("t4", "a0", src);
+    _sub_int32_("t5", "a0", src); _sub_int32_("t6", "a0", src);
+    _sub_int32_("t0", "a0", src);
 
-    _sub_int32_("a1", src, src); _sub_int32_("a2", src, src);
-    _sub_int32_("a3", src, src); _sub_int32_("a4", src, src);
-    _sub_int32_("a5", src, src); _sub_int32_("a6", src, src);
-    _sub_int32_("a7", src, src); _sub_int32_("t0", src, src);
-    _sub_int32_("t1", src, src); _sub_int32_("t2", src, src);
-    _sub_int32_("t3", src, src); _sub_int32_("t4", src, src);
-    _sub_int32_("t5", src, src); _sub_int32_("t6", src, src);
-    _sub_int32_("a0", src, src);
+    _sub_int32_("a1", "a0", src); _sub_int32_("a2", "a0", src);
+    _sub_int32_("a3", "a0", src); _sub_int32_("a4", "a0", src);
+    _sub_int32_("a5", "a0", src); _sub_int32_("a6", "a0", src);
+    _sub_int32_("a7", "a0", src); _sub_int32_("t0", "a0", src);
+    _sub_int32_("t1", "a0", src); _sub_int32_("t2", "a0", src);
+    _sub_int32_("t3", "a0", src); _sub_int32_("t4", "a0", src);
+    _sub_int32_("t5", "a0", src); _sub_int32_("t6", "a0", src);
+    _sub_int32_("t0", "a0", src);
   }
   return 30;
 }
@@ -317,76 +313,73 @@ static long peak_sub_int64(long iterations) {
   register uint64_t src = 0x1111111111111111ULL;
 
   for (long i = 0; i < iterations; ++i) {
-    _sub_int64_("a1", src, src); _sub_int64_("a2", src, src);
-    _sub_int64_("a3", src, src); _sub_int64_("a4", src, src);
-    _sub_int64_("a5", src, src); _sub_int64_("a6", src, src);
-    _sub_int64_("a7", src, src); _sub_int64_("t0", src, src);
-    _sub_int64_("t1", src, src); _sub_int64_("t2", src, src);
-    _sub_int64_("t3", src, src); _sub_int64_("t4", src, src);
-    _sub_int64_("t5", src, src); _sub_int64_("t6", src, src);
-    _sub_int64_("a0", src, src);
+    _sub_int64_("a1", "a0", src); _sub_int64_("a2", "a0", src);
+    _sub_int64_("a3", "a0", src); _sub_int64_("a4", "a0", src);
+    _sub_int64_("a5", "a0", src); _sub_int64_("a6", "a0", src);
+    _sub_int64_("a7", "a0", src); _sub_int64_("t0", "a0", src);
+    _sub_int64_("t1", "a0", src); _sub_int64_("t2", "a0", src);
+    _sub_int64_("t3", "a0", src); _sub_int64_("t4", "a0", src);
+    _sub_int64_("t5", "a0", src); _sub_int64_("t6", "a0", src);
+    _sub_int64_("t0", "a0", src);
 
-    _sub_int64_("a1", src, src); _sub_int64_("a2", src, src);
-    _sub_int64_("a3", src, src); _sub_int64_("a4", src, src);
-    _sub_int64_("a5", src, src); _sub_int64_("a6", src, src);
-    _sub_int64_("a7", src, src); _sub_int64_("t0", src, src);
-    _sub_int64_("t1", src, src); _sub_int64_("t2", src, src);
-    _sub_int64_("t3", src, src); _sub_int64_("t4", src, src);
-    _sub_int64_("t5", src, src); _sub_int64_("t6", src, src);
-    _sub_int64_("a0", src, src);
-
+    _sub_int64_("a1", "a0", src); _sub_int64_("a2", "a0", src);
+    _sub_int64_("a3", "a0", src); _sub_int64_("a4", "a0", src);
+    _sub_int64_("a5", "a0", src); _sub_int64_("a6", "a0", src);
+    _sub_int64_("a7", "a0", src); _sub_int64_("t0", "a0", src);
+    _sub_int64_("t1", "a0", src); _sub_int64_("t2", "a0", src);
+    _sub_int64_("t3", "a0", src); _sub_int64_("t4", "a0", src);
+    _sub_int64_("t5", "a0", src); _sub_int64_("t6", "a0", src);
+    _sub_int64_("t0", "a0", src);
   }
   return 30;
 }
 
 // and (INT32)
 static long peak_and_int32(long iterations) {
-  register uint32_t src = 0x0F0F0F0Fu;
 
   for (long i = 0; i < iterations; ++i) {
-    _and_int32_("a1", src);  _and_int32_("a2", src);
-    _and_int32_("a3", src);  _and_int32_("a4", src);
-    _and_int32_("a5", src);  _and_int32_("a6", src);
-    _and_int32_("a7", src);  _and_int32_("t0", src);
-    _and_int32_("t1", src);  _and_int32_("t2", src);
-    _and_int32_("t3", src);  _and_int32_("t4", src);
-    _and_int32_("t5", src);  _and_int32_("t6", src);
-    _and_int32_("a0", src);
+    _and_int32_("a1", "a0");  _and_int32_("a2", "a0");
+    _and_int32_("a3", "a0");  _and_int32_("a4", "a0");
+    _and_int32_("a5", "a0");  _and_int32_("a6", "a0");
+    _and_int32_("a7", "a0");  _and_int32_("t0", "a0");
+    _and_int32_("t1", "a0");  _and_int32_("t2", "a0");
+    _and_int32_("t3", "a0");  _and_int32_("t4", "a0");
+    _and_int32_("t5", "a0");  _and_int32_("t6", "a0");
+    _and_int32_("t0", "a0");
 
-    _and_int32_("a1", src);  _and_int32_("a2", src);
-    _and_int32_("a3", src);  _and_int32_("a4", src);
-    _and_int32_("a5", src);  _and_int32_("a6", src);
-    _and_int32_("a7", src);  _and_int32_("t0", src);
-    _and_int32_("t1", src);  _and_int32_("t2", src);
-    _and_int32_("t3", src);  _and_int32_("t4", src);
-    _and_int32_("t5", src);  _and_int32_("t6", src);
-    _and_int32_("a0", src);
+    _and_int32_("a1", "a0");  _and_int32_("a2", "a0");
+    _and_int32_("a3", "a0");  _and_int32_("a4", "a0");
+    _and_int32_("a5", "a0");  _and_int32_("a6", "a0");
+    _and_int32_("a7", "a0");  _and_int32_("t0", "a0");
+    _and_int32_("t1", "a0");  _and_int32_("t2", "a0");
+    _and_int32_("t3", "a0");  _and_int32_("t4", "a0");
+    _and_int32_("t5", "a0");  _and_int32_("t6", "a0");
+    _and_int32_("t0", "a0");
   }
   return 30;
 }
 
 // and (INT64)
 static long peak_and_int64(long iterations) {
-  register uint64_t src = 0x0F0F0F0F0F0F0F0FULL;
 
   for (long i = 0; i < iterations; ++i) {
-    _and_int64_("a1", src);  _and_int64_("a2", src);
-    _and_int64_("a3", src);  _and_int64_("a4", src);
-    _and_int64_("a5", src);  _and_int64_("a6", src);
-    _and_int64_("a7", src);  _and_int64_("t0", src);
-    _and_int64_("t1", src);  _and_int64_("t2", src);
-    _and_int64_("t3", src);  _and_int64_("t4", src);
-    _and_int64_("t5", src);  _and_int64_("t6", src);
-    _and_int64_("a0", src);
+    _and_int64_("a1", "a0");  _and_int64_("a2", "a0");
+    _and_int64_("a3", "a0");  _and_int64_("a4", "a0");
+    _and_int64_("a5", "a0");  _and_int64_("a6", "a0");
+    _and_int64_("a7", "a0");  _and_int64_("t0", "a0");
+    _and_int64_("t1", "a0");  _and_int64_("t2", "a0");
+    _and_int64_("t3", "a0");  _and_int64_("t4", "a0");
+    _and_int64_("t5", "a0");  _and_int64_("t6", "a0");
+    _and_int64_("t0", "a0");
  
-    _and_int64_("a1", src);  _and_int64_("a2", src);
-    _and_int64_("a3", src);  _and_int64_("a4", src);
-    _and_int64_("a5", src);  _and_int64_("a6", src);
-    _and_int64_("a7", src);  _and_int64_("t0", src);
-    _and_int64_("t1", src);  _and_int64_("t2", src);
-    _and_int64_("t3", src);  _and_int64_("t4", src);
-    _and_int64_("t5", src);  _and_int64_("t6", src);
-    _and_int64_("a0", src);
+    _and_int64_("a1", "a0");  _and_int64_("a2", "a0");
+    _and_int64_("a3", "a0");  _and_int64_("a4", "a0");
+    _and_int64_("a5", "a0");  _and_int64_("a6", "a0");
+    _and_int64_("a7", "a0");  _and_int64_("t0", "a0");
+    _and_int64_("t1", "a0");  _and_int64_("t2", "a0");
+    _and_int64_("t3", "a0");  _and_int64_("t4", "a0");
+    _and_int64_("t5", "a0");  _and_int64_("t6", "a0");
+    _and_int64_("t0", "a0");
   }
   return 30;
 }
@@ -394,23 +387,23 @@ static long peak_and_int64(long iterations) {
 // slli (INT32)
 static long peak_slli_int32(long iterations) {
   for (long i = 0; i < iterations; ++i) {
-    _slli_int32_("a1",  1);  _slli_int32_("a2",  2);
-    _slli_int32_("a3",  3);  _slli_int32_("a4",  4);
-    _slli_int32_("a5",  5);  _slli_int32_("a6",  6);
-    _slli_int32_("a7",  7);  _slli_int32_("t0",  8);
-    _slli_int32_("t1",  9);  _slli_int32_("t2", 10);
-    _slli_int32_("t3", 11);  _slli_int32_("t4", 12);
-    _slli_int32_("t5", 13);  _slli_int32_("t6", 14);
-    _slli_int32_("a0", 15);
+    _slli_int32_("a1", "a0", 1);  _slli_int32_("a2", "a0", 3);
+    _slli_int32_("a3", "a0", 5);  _slli_int32_("a4", "a0", 7);
+    _slli_int32_("a5", "a0", 9);  _slli_int32_("a6", "a0", 2);
+    _slli_int32_("a7", "a0", 3);  _slli_int32_("t0", "a0", 4);
+    _slli_int32_("t1", "a0", 5);  _slli_int32_("t2", "a0", 6);
+    _slli_int32_("t3", "a0", 7);  _slli_int32_("t4", "a0", 8);
+    _slli_int32_("t5", "a0", 9);  _slli_int32_("t6", "a0", 10);
+    _slli_int32_("t0", "a0", 11);
     
-    _slli_int32_("a1",  1);  _slli_int32_("a2",  2);
-    _slli_int32_("a3",  3);  _slli_int32_("a4",  4);
-    _slli_int32_("a5",  5);  _slli_int32_("a6",  6);
-    _slli_int32_("a7",  7);  _slli_int32_("t0",  8);
-    _slli_int32_("t1",  9);  _slli_int32_("t2", 10);
-    _slli_int32_("t3", 11);  _slli_int32_("t4", 12);
-    _slli_int32_("t5", 13);  _slli_int32_("t6", 14);
-    _slli_int32_("a0", 15);
+    _slli_int32_("a1", "a0", 1);  _slli_int32_("a2", "a0", 3);
+    _slli_int32_("a3", "a0", 5);  _slli_int32_("a4", "a0", 7);
+    _slli_int32_("a5", "a0", 9);  _slli_int32_("a6", "a0", 2);
+    _slli_int32_("a7", "a0", 3);  _slli_int32_("t0", "a0", 4);
+    _slli_int32_("t1", "a0", 5);  _slli_int32_("t2", "a0", 6);
+    _slli_int32_("t3", "a0", 7);  _slli_int32_("t4", "a0", 8);
+    _slli_int32_("t5", "a0", 9);  _slli_int32_("t6", "a0", 10);
+    _slli_int32_("t0", "a0", 11);
   }
   return 30;
 }
@@ -418,23 +411,23 @@ static long peak_slli_int32(long iterations) {
 // slli (INT64)
 static long peak_slli_int64(long iterations) {
   for (long i = 0; i < iterations; ++i) {
-    _slli_int64_("a1",  1);  _slli_int64_("a2",  2);
-    _slli_int64_("a3",  3);  _slli_int64_("a4",  4);
-    _slli_int64_("a5",  5);  _slli_int64_("a6",  6);
-    _slli_int64_("a7",  7);  _slli_int64_("t0",  8);
-    _slli_int64_("t1",  9);  _slli_int64_("t2", 10);
-    _slli_int64_("t3", 11);  _slli_int64_("t4", 12);
-    _slli_int64_("t5", 13);  _slli_int64_("t6", 14);
-    _slli_int64_("a0", 15);
+    _slli_int64_("a1", "a0", 1);  _slli_int64_("a2", "a0", 3);
+    _slli_int64_("a3", "a0", 5);  _slli_int64_("a4", "a0", 7);
+    _slli_int64_("a5", "a0", 9);  _slli_int64_("a6", "a0", 2);
+    _slli_int64_("a7", "a0", 3);  _slli_int64_("t0", "a0", 4);
+    _slli_int64_("t1", "a0", 5);  _slli_int64_("t2", "a0", 6);
+    _slli_int64_("t3", "a0", 7);  _slli_int64_("t4", "a0", 8);
+    _slli_int64_("t5", "a0", 9);  _slli_int64_("t6", "a0", 10);
+    _slli_int64_("t0", "a0", 11);
 
-    _slli_int64_("a1",  1);  _slli_int64_("a2",  2);
-    _slli_int64_("a3",  3);  _slli_int64_("a4",  4);
-    _slli_int64_("a5",  5);  _slli_int64_("a6",  6);
-    _slli_int64_("a7",  7);  _slli_int64_("t0",  8);
-    _slli_int64_("t1",  9);  _slli_int64_("t2", 10);
-    _slli_int64_("t3", 11);  _slli_int64_("t4", 12);
-    _slli_int64_("t5", 13);  _slli_int64_("t6", 14);
-    _slli_int64_("a0", 15);
+    _slli_int64_("a1", "a0", 1);  _slli_int64_("a2", "a0", 3);
+    _slli_int64_("a3", "a0", 5);  _slli_int64_("a4", "a0", 7);
+    _slli_int64_("a5", "a0", 9);  _slli_int64_("a6", "a0", 2);
+    _slli_int64_("a7", "a0", 3);  _slli_int64_("t0", "a0", 4);
+    _slli_int64_("t1", "a0", 5);  _slli_int64_("t2", "a0", 6);
+    _slli_int64_("t3", "a0", 7);  _slli_int64_("t4", "a0", 8);
+    _slli_int64_("t5", "a0", 9);  _slli_int64_("t6", "a0", 10);
+    _slli_int64_("t0", "a0", 11);
   }
   return 30;
 }
@@ -443,23 +436,23 @@ static long peak_slli_int64(long iterations) {
 static long peak_vsll_int32(long iterations) {
 
   for (long i = 0; i < iterations; ++i) {
-    _vsll_int32_("a1",  1);  _vsll_int32_("a2",  2);
-    _vsll_int32_("a3",  3);  _vsll_int32_("a4",  4);
-    _vsll_int32_("a5",  5);  _vsll_int32_("a6",  6);
-    _vsll_int32_("a7",  7);  _vsll_int32_("t0",  8);
-    _vsll_int32_("t1",  9);  _vsll_int32_("t2", 10);
-    _vsll_int32_("t3", 11);  _vsll_int32_("t4", 12);
-    _vsll_int32_("t5", 13);  _vsll_int32_("t6", 14);
-    _vsll_int32_("a0", 15);
+    _vsll_int32_("a1", "a0");  _vsll_int32_("a2", "a0");
+    _vsll_int32_("a3", "a0");  _vsll_int32_("a4", "a0");
+    _vsll_int32_("a5", "a0");  _vsll_int32_("a6", "a0");
+    _vsll_int32_("a7", "a0");  _vsll_int32_("t0", "a0");
+    _vsll_int32_("t1", "a0");  _vsll_int32_("t2", "a0");
+    _vsll_int32_("t3", "a0");  _vsll_int32_("t4", "a0");
+    _vsll_int32_("t5", "a0");  _vsll_int32_("t6", "a0");
+    _vsll_int32_("t0", "a0");
 
-    _vsll_int32_("a1",  1);  _vsll_int32_("a2",  2);
-    _vsll_int32_("a3",  3);  _vsll_int32_("a4",  4);
-    _vsll_int32_("a5",  5);  _vsll_int32_("a6",  6);
-    _vsll_int32_("a7",  7);  _vsll_int32_("t0",  8);
-    _vsll_int32_("t1",  9);  _vsll_int32_("t2", 10);
-    _vsll_int32_("t3", 11);  _vsll_int32_("t4", 12);
-    _vsll_int32_("t5", 13);  _vsll_int32_("t6", 14);
-    _vsll_int32_("a0", 15);
+    _vsll_int32_("a1", "a0");  _vsll_int32_("a2", "a0");
+    _vsll_int32_("a3", "a0");  _vsll_int32_("a4", "a0");
+    _vsll_int32_("a5", "a0");  _vsll_int32_("a6", "a0");
+    _vsll_int32_("a7", "a0");  _vsll_int32_("t0", "a0");
+    _vsll_int32_("t1", "a0");  _vsll_int32_("t2", "a0");
+    _vsll_int32_("t3", "a0");  _vsll_int32_("t4", "a0");
+    _vsll_int32_("t5", "a0");  _vsll_int32_("t6", "a0");
+    _vsll_int32_("t0", "a0");
   }
   return 30;
 }
@@ -468,23 +461,23 @@ static long peak_vsll_int32(long iterations) {
 static long peak_vsll_int64(long iterations) {
 
   for (long i = 0; i < iterations; ++i) {
-    _vsll_int64_("a1",  1);  _vsll_int64_("a2",  2);
-    _vsll_int64_("a3",  3);  _vsll_int64_("a4",  4);
-    _vsll_int64_("a5",  5);  _vsll_int64_("a6",  6);
-    _vsll_int64_("a7",  7);  _vsll_int64_("t0",  8);
-    _vsll_int64_("t1",  9);  _vsll_int64_("t2", 10);
-    _vsll_int64_("t3", 11);  _vsll_int64_("t4", 12);
-    _vsll_int64_("t5", 13);  _vsll_int64_("t6", 14);
-    _vsll_int64_("a0", 15);
+    _vsll_int64_("a1", "a0");  _vsll_int64_("a2", "a0");
+    _vsll_int64_("a3", "a0");  _vsll_int64_("a4", "a0");
+    _vsll_int64_("a5", "a0");  _vsll_int64_("a6", "a0");
+    _vsll_int64_("a7", "a0");  _vsll_int64_("t0", "a0");
+    _vsll_int64_("t1", "a0");  _vsll_int64_("t2", "a0");
+    _vsll_int64_("t3", "a0");  _vsll_int64_("t4", "a0");
+    _vsll_int64_("t5", "a0");  _vsll_int64_("t6", "a0");
+    _vsll_int64_("t0", "a0");
 
-    _vsll_int64_("a1",  1);  _vsll_int64_("a2",  2);
-    _vsll_int64_("a3",  3);  _vsll_int64_("a4",  4);
-    _vsll_int64_("a5",  5);  _vsll_int64_("a6",  6);
-    _vsll_int64_("a7",  7);  _vsll_int64_("t0",  8);
-    _vsll_int64_("t1",  9);  _vsll_int64_("t2", 10);
-    _vsll_int64_("t3", 11);  _vsll_int64_("t4", 12);
-    _vsll_int64_("t5", 13);  _vsll_int64_("t6", 14);
-    _vsll_int64_("a0", 15);
+    _vsll_int64_("a1", "a0");  _vsll_int64_("a2", "a0");
+    _vsll_int64_("a3", "a0");  _vsll_int64_("a4", "a0");
+    _vsll_int64_("a5", "a0");  _vsll_int64_("a6", "a0");
+    _vsll_int64_("a7", "a0");  _vsll_int64_("t0", "a0");
+    _vsll_int64_("t1", "a0");  _vsll_int64_("t2", "a0");
+    _vsll_int64_("t3", "a0");  _vsll_int64_("t4", "a0");
+    _vsll_int64_("t5", "a0");  _vsll_int64_("t6", "a0");
+    _vsll_int64_("t0", "a0");
   }
   return 30;
 }
@@ -494,23 +487,23 @@ static long peak_div_int32(long iterations) {
   register int32_t src = 3;
 
   for (long i = 0; i < iterations; ++i) {
-    _div_int32_("a1", src, src); _div_int32_("a2", src, src);
-    _div_int32_("a3", src, src); _div_int32_("a4", src, src);
-    _div_int32_("a5", src, src); _div_int32_("a6", src, src);
-    _div_int32_("a7", src, src); _div_int32_("t0", src, src);
-    _div_int32_("t1", src, src); _div_int32_("t2", src, src);
-    _div_int32_("t3", src, src); _div_int32_("t4", src, src);
-    _div_int32_("t5", src, src); _div_int32_("t6", src, src);
-    _div_int32_("a0", src, src);
+    _div_int32_("a1", "a0", src); _div_int32_("a2", "a0", src);
+    _div_int32_("a3", "a0", src); _div_int32_("a4", "a0", src);
+    _div_int32_("a5", "a0", src); _div_int32_("a6", "a0", src);
+    _div_int32_("a7", "a0", src); _div_int32_("t0", "a0", src);
+    _div_int32_("t1", "a0", src); _div_int32_("t2", "a0", src);
+    _div_int32_("t3", "a0", src); _div_int32_("t4", "a0", src);
+    _div_int32_("t5", "a0", src); _div_int32_("t6", "a0", src);
+    _div_int32_("t0", "a0", src);
 
-    _div_int32_("a1", src, src); _div_int32_("a2", src, src);
-    _div_int32_("a3", src, src); _div_int32_("a4", src, src);
-    _div_int32_("a5", src, src); _div_int32_("a6", src, src);
-    _div_int32_("a7", src, src); _div_int32_("t0", src, src);
-    _div_int32_("t1", src, src); _div_int32_("t2", src, src);
-    _div_int32_("t3", src, src); _div_int32_("t4", src, src);
-    _div_int32_("t5", src, src); _div_int32_("t6", src, src);
-    _div_int32_("a0", src, src);
+    _div_int32_("a1", "a0", src); _div_int32_("a2", "a0", src);
+    _div_int32_("a3", "a0", src); _div_int32_("a4", "a0", src);
+    _div_int32_("a5", "a0", src); _div_int32_("a6", "a0", src);
+    _div_int32_("a7", "a0", src); _div_int32_("t0", "a0", src);
+    _div_int32_("t1", "a0", src); _div_int32_("t2", "a0", src);
+    _div_int32_("t3", "a0", src); _div_int32_("t4", "a0", src);
+    _div_int32_("t5", "a0", src); _div_int32_("t6", "a0", src);
+    _div_int32_("t0", "a0", src);
   }
   return 30;
 }
@@ -520,23 +513,23 @@ static long peak_div_int64(long iterations) {
   register int64_t src = 5;
 
   for (long i = 0; i < iterations; ++i) {
-    _div_int64_("a1", src, src); _div_int64_("a2", src, src);
-    _div_int64_("a3", src, src); _div_int64_("a4", src, src);
-    _div_int64_("a5", src, src); _div_int64_("a6", src, src);
-    _div_int64_("a7", src, src); _div_int64_("t0", src, src);
-    _div_int64_("t1", src, src); _div_int64_("t2", src, src);
-    _div_int64_("t3", src, src); _div_int64_("t4", src, src);
-    _div_int64_("t5", src, src); _div_int64_("t6", src, src);
-    _div_int64_("a0", src, src);
+    _div_int64_("a1", "a0", src); _div_int64_("a2", "a0", src);
+    _div_int64_("a3", "a0", src); _div_int64_("a4", "a0", src);
+    _div_int64_("a5", "a0", src); _div_int64_("a6", "a0", src);
+    _div_int64_("a7", "a0", src); _div_int64_("t0", "a0", src);
+    _div_int64_("t1", "a0", src); _div_int64_("t2", "a0", src);
+    _div_int64_("t3", "a0", src); _div_int64_("t4", "a0", src);
+    _div_int64_("t5", "a0", src); _div_int64_("t6", "a0", src);
+    _div_int64_("t0", "a0", src);
 
-    _div_int64_("a1", src, src); _div_int64_("a2", src, src);
-    _div_int64_("a3", src, src); _div_int64_("a4", src, src);
-    _div_int64_("a5", src, src); _div_int64_("a6", src, src);
-    _div_int64_("a7", src, src); _div_int64_("t0", src, src);
-    _div_int64_("t1", src, src); _div_int64_("t2", src, src);
-    _div_int64_("t3", src, src); _div_int64_("t4", src, src);
-    _div_int64_("t5", src, src); _div_int64_("t6", src, src);
-    _div_int64_("a0", src, src);
+    _div_int64_("a1", "a0", src); _div_int64_("a2", "a0", src);
+    _div_int64_("a3", "a0", src); _div_int64_("a4", "a0", src);
+    _div_int64_("a5", "a0", src); _div_int64_("a6", "a0", src);
+    _div_int64_("a7", "a0", src); _div_int64_("t0", "a0", src);
+    _div_int64_("t1", "a0", src); _div_int64_("t2", "a0", src);
+    _div_int64_("t3", "a0", src); _div_int64_("t4", "a0", src);
+    _div_int64_("t5", "a0", src); _div_int64_("t6", "a0", src);
+    _div_int64_("t0", "a0", src);
   }
   return 30;
 }
