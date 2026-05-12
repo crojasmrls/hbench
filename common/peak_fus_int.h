@@ -93,7 +93,7 @@ static long peak_max_int64(long iterations) {
     _max_int64_("t5", "a0"); _max_int64_("t6", "a0");
     _max_int64_("t0", "a0");
   }
-  return 28;
+  return 30;
 }
 
 // macc (INT64)
