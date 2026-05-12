@@ -271,11 +271,11 @@
 #define _RVV_max_int32_(destination, source_1, vl)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmax.vv " destination ", " destination ", %[src1] \n\t"               \
+        "vmax.vv " destination ", " destination ", "source_1" \n\t"            \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** Merge (vector implementation, int32): dest = merge(src1, src2) *
@@ -562,8 +562,8 @@
         "vmor.mm " destination ", %[src1], %[src2] \n\t"                       \
         : /*[dest] "=vm"(destination)*/                                        \
         : [src1] "vm"(source_1), [src2] "vm"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ************* VFIRST (mask implementation, fixed dest reg + clobbers) ******
@@ -583,23 +583,23 @@
 #define _RVV_max_int64_(destination, source_1, vl)                             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmax.vv " destination ", " destination ", %[src1] \n\t"               \
+        "vmax.vv " destination ", " destination ", "source_1" \n\t"            \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** Merge (vector implementation, int64): dest = merge(src1, src2) *
-#define _RVV_vmerge_vvm_int64_(destination, source_1, source_2, mask, vl)       \
+#define _RVV_vmerge_vvm_int64_(destination, source_1, source_2, mask, vl)      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),      \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),     \
           "r"(vl)                                                              \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 
