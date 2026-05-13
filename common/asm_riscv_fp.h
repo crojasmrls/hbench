@@ -24,19 +24,19 @@
         "vfadd.vv " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********** Add (vector-scalar implementation, fp32): dest = dest + src1 *****
-#define _RVV_add_vf_fp_single_(destination, source_1, vl)                      \
+#define _RVV_add_vf_fp_single_(destination, source_1, source_2, vl)            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfadd.vf " destination ", " destination ", %[src1] \n\t"              \
+        "vfadd.vf " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "f"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "fp"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** Sub (scalar implementation, fp32): dest = src1 - src2 ***********
@@ -57,8 +57,8 @@
         "vfsub.vv " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ************* Reduce (scalar implementation, fp32): dest += src1 ************
@@ -76,11 +76,11 @@
 #define _RVV_redosum_fp_single_(destination, source_1, vl)                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfredosum.vs " destination ", %[src1], " destination " \n\t"          \
+        "vfredosum.vs " destination ", "source_1", " destination " \n\t"       \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********** FSGNJN (scalar implementation, fp32): dest = fsgnjn.s ************
@@ -101,8 +101,8 @@
         "vfsgnjn.vv " destination ", " source_1 ", %[src2] \n\t"               \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********** FSGNJX (vector implementation, fp32): dest = vfsgnjx.vv **********
@@ -112,8 +112,8 @@
         "vfsgnjx.vv " destination ", " source_1 ", %[src2] \n\t"               \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** Div (scalar implementation, fp32): dest = dest / src2 ***********
@@ -121,22 +121,22 @@
   ({                                                                           \
     (void)(source_1);                                                          \
     __asm__ __volatile__(                                                      \
-        "fdiv.s " destination ", " source_1 ", %[src2] \n\t"                \
+        "fdiv.s " destination ", " source_1 ", %[src2] \n\t"                   \
         : /*[dest] "+fp"(destination)*/                                        \
         : [src2] "fp"(source_2)                                                \
-        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+        : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********** Div (vector implementation, fp32): dest = src1 / src2 ************
 #define _RVV_div_fp_single_(destination, source_1, source_2, vl)               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfdiv.vv " destination ", %[src1], %[src2] \n\t"                      \
+        "vfdiv.vv " destination ", "source_1 ", %[src2] \n\t"                 \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** Sqrt (scalar implementation, fp32): dest = sqrt(dest) ***********
@@ -157,8 +157,8 @@
         "vfsqrt.v " destination ", " destination " \n\t"                       \
         : /*[dest] "+vr"(destination)*/                                        \
         : "r"(vl)                                                              \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ************ Load stride (scalar implementation, fp32): dest = *src *********
@@ -169,8 +169,8 @@
         : /*[dest] "=f"(destination)*/                                         \
         : [src] "r"(source_1)                                                  \
         : "memory",                                                            \
-          "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+          "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ************ Store stride (scalar implementation, fp32): *dest = src ********
@@ -205,36 +205,36 @@
   })
 
 // *** Convert (vector implementation, fp32): dest = widen_fp64(source_fp32) ***
-#define _RVV_vfcvt_fp_single_(destination, source_1, vl)              \
+#define _RVV_vfcvt_fp_single_(destination, source_1, vl)                       \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfwcvt.f.f.v "destination", %[src] \n\t"                              \
         : /*[dest] "=f"(destination)*/                                         \
         : [src] "vr"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *** Convert (vector implementation, fp32): dest = int32(source_fp32) *******
-#define _RVV_vfcvt_xfv_fp_single_(destination, source_1, vl)          \
+#define _RVV_vfcvt_xfv_fp_single_(destination, source_1, vl)                   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfcvt.x.f.v "destination", %[src] \n\t"                               \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src] "vr"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *** Convert (vector implementation, fp32): dest = fp32(source_int32) *******
-#define _RVV_vfcvt_fxv_fp_single_(destination, source_1, vl)          \
+#define _RVV_vfcvt_fxv_fp_single_(destination, source_1, vl)                   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfcvt.f.x.v "destination", %[src] \n\t"                               \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src] "vr"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********* Max (scalar implementation, fp32): dest = max(dest, src1) *********
@@ -252,11 +252,11 @@
 #define _min_fp_single_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmin.s " destination ", " destination ", "source_1" \n\t"                \
+        "fmin.s " destination ", " destination ", "source_1" \n\t"             \
         : /*[dest] "+fp"(destination)*/                                        \
         : /*[src1] "fp"(source_1)*/                                            \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ********* Flt (scalar implementation, fp32): dest = (src1 < src2) ***********
@@ -276,11 +276,11 @@
 #define _RVV_max_fp_single_(destination, source_1, vl)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmax.vv " destination ", " destination ", %[src1] \n\t"              \
+        "vfmax.vv " destination ", " destination ", "source_1" \n\t"           \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Min (vector-scalar implementation, fp32): dest = min(dest, src1) ***
@@ -290,30 +290,30 @@
         "vfmin.vf " destination ", " destination ", %[src1] \n\t"              \
         : /*[dest] "+vr"(destination)*/                                        \
         : [src1] "f"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Mul (vector-scalar implementation, fp32): dest = dest * src1 *******
-#define _RVV_mul_vf_fp_single_(destination, source_1, vl)                      \
+#define _RVV_mul_vf_fp_single_(destination, source_1, source_2, vl)            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmul.vf " destination ", " destination ", %[src1] \n\t"              \
+        "vfmul.vf " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "f"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "f"(source_2), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Max (vector-scalar implementation, fp32): dest = max(dest, src1) ***
-#define _RVV_max_vf_fp_single_(destination, source_1, vl)                      \
+#define _RVV_max_vf_fp_single_(destination, source_1, source_2, vl)            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmax.vf " destination ", " destination ", %[src1] \n\t"              \
+        "vfmax.vf " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "f"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "f"(source_2), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Min (vector-vector implementation, fp32): dest = min(src1, src2) ***
@@ -323,8 +323,8 @@
         "vfmin.vv "destination", %[src1], %[src2] \n\t"                        \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********* Flt (vector implementation, fp32): dest = (src1 < src2) ***********
@@ -334,8 +334,8 @@
         "vmflt.vv "destination", %[src1], %[src2] \n\t"                        \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VFSLIDE1UP.VF (vector implementation, fp32) ************************
@@ -345,8 +345,8 @@
         "vfslide1up.vf "destination", %[src1], %[src2] \n\t"                   \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "f"(source_2), "r"(vl)                 \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VFSLIDE1DOWN.VF (vector implementation, fp32) **********************
@@ -356,39 +356,39 @@
         "vfslide1down.vf "destination", %[src1], %[src2] \n\t"                 \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "f"(source_2), "r"(vl)                 \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Merge (vector implementation, fp32): dest = merge(src1, src2) *****
-#define _RVV_vmerge_vvm_fp_single_(destination, source_1, source_2, mask, vl)   \
+#define _RVV_vmerge_vvm_fp_single_(destination, source_1, source_2, mask, vl)  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),      \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),     \
           "r"(vl)                                                              \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Merge (vector implementation, fp32): dest = merge(src1, fsrc) *****
-#define _RVV_vfmerge_vfm_fp_single_(destination, source_1, source_2, mask, vl)   \
+#define _RVV_vfmerge_vfm_fp_single_(destination, source_1, source_2, mask, vl) \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"             \
+        "vfmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"            \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "f"(source_2), [mask] "vm"(mask),       \
+        : [src1] "vr"(source_1), [src2] "f"(source_2), [mask] "vm"(mask),      \
           "r"(vl)                                                              \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** MACC (scalar implementation, fp32): dest = src1 * src2 + src2 ******
 #define _macc_fp_single_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmadd.s " destination ", "source_1", %[src2], %[src2]\n\t"            \
+        "fmadd.s " destination ", "source_1", %[src2], %[src2]  \n\t"          \
         : /*[dest] "+fp"(destination)*/                                        \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
@@ -399,22 +399,22 @@
 #define _RVV_macc_fp_single_(destination, source_1, source_2, vl)              \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmacc.vv " destination ", %[src1], %[src2] \n\t"                     \
+        "vfmacc.vv " destination ", "source_1", %[src2] \n\t"                  \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********* FMADD (vector implementation, fp32): dest = dest + src1*src2 ******
 #define _RVV_fmadd_fp_single_(destination, source_1, source_2, vl)             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmadd.vv " destination ", %[src1], %[src2] \n\t"                     \
+        "vfmadd.vv " destination ", "source_1", %[src2] \n\t"                  \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** Mul (scalar implementation, fp32): dest = dest * src1 ***********
@@ -432,11 +432,11 @@
 #define _RVV_mul_fp_single_(destination, source_1, vl)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmul.vv " destination ", " destination ", %[src1] \n\t"              \
+        "vfmul.vv " destination ", " destination ", " source_1 " \n\t"         \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *****************************************************************************
@@ -460,19 +460,19 @@
         "vfadd.vv " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********** Add (vector-scalar implementation, fp64): dest = dest + src1 *****
-#define _RVV_add_vf_fp_double_(destination, source_1, vl)                      \
+#define _RVV_add_vf_fp_double_(destination, source_1, source_2, vl)            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfadd.vf " destination ", " destination ", %[src1] \n\t"              \
+        "vfadd.vf " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "f"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "fp"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** Sub (scalar implementation, fp64): dest = src1 - src2 ***********
@@ -493,8 +493,8 @@
         "vfsub.vv " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ************* Reduce (scalar implementation, fp64): dest += src1 ************
@@ -512,11 +512,11 @@
 #define _RVV_redosum_fp_double_(destination, source_1, vl)                     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfredosum.vs " destination ", %[src1], " destination " \n\t"          \
+        "vfredosum.vs " destination ", "source_1", " destination " \n\t"       \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********** FSGNJN (scalar implementation, fp64): dest = fsgnjn.d ************
@@ -537,8 +537,8 @@
         "vfsgnjn.vv " destination ", " source_1 ", %[src2] \n\t"               \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********** FSGNJX (vector implementation, fp64): dest = vfsgnjx.vv **********
@@ -548,30 +548,30 @@
         "vfsgnjx.vv " destination ", " source_1 ", %[src2] \n\t"               \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** macc vf (vector implementation, fp32): dest += scalar * src ****
 #define _RVV_macc_vf_fp_single_(destination, source_1, source_2, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmacc.vf " destination ", %[s1], %[src2] \n\t"                       \
+        "vfmacc.vf " destination ", %[src2],  "source_1" \n\t"                 \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [s1] "f"(source_1), [src2] "vr"(source_2), "r"(vl)                   \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "f"(source_2), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** macc vf (vector implementation, fp64): dest += scalar * src ****
 #define _RVV_macc_vf_fp_double_(destination, source_1, source_2, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmacc.vf " destination ", %[s1], %[src2] \n\t"                       \
+        "vfmacc.vf " destination ", %[src2],  "source_1" \n\t"                 \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [s1] "f"(source_1), [src2] "vr"(source_2), "r"(vl)                   \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "f"(source_2), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** Div (scalar implementation, fp64): dest = dest / src2 ***********
@@ -579,9 +579,9 @@
   ({                                                                           \
     (void)(source_1);                                                          \
     __asm__ __volatile__(                                                      \
-        "fdiv.d " destination ", " source_1 ", %[src2] \n\t"             \
+        "fdiv.d " destination ", " source_1 ", %[src2] \n\t"                   \
         : /*[dest] "+fp"(destination)*/                                        \
-        : [src2] "fp"(source_2)                                            \
+        : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -590,11 +590,11 @@
 #define _RVV_div_fp_double_(destination, source_1, source_2, vl)               \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfdiv.vv " destination ", %[src1], %[src2] \n\t"                      \
+        "vfdiv.vv " destination ", "source_1 ", %[src2] \n\t"                  \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** Sqrt (scalar implementation, fp64): dest = sqrt(dest) ***********
@@ -615,8 +615,8 @@
         "vfsqrt.v " destination ", " destination " \n\t"                       \
         : /*[dest] "+vr"(destination)*/                                        \
         : "r"(vl)                                                              \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *********** Load stride (scalar implementation, fp64): dest = *src **********
@@ -627,8 +627,8 @@
         : /*[dest] "=f"(destination)*/                                         \
         : [src] "r"(source_1)                                                  \
         : "memory",                                                            \
-          "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",               \
-          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                     \
+          "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // *********** Store stride (scalar implementation, fp64): *dest = src *********
@@ -669,8 +669,8 @@
         "vfwcvt.f.f.v "destination", %[src] \n\t"                              \
         : /*[dest] "=f"(destination)*/                                         \
         : [src] "vr"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *** Convert (vector implementation, fp64): dest = int64(source_fp64) *******
@@ -680,8 +680,8 @@
         "vfcvt.x.f.v "destination", %[src] \n\t"                               \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src] "vr"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // *** Convert (vector implementation, fp64): dest = fp64(source_int64) *******
@@ -691,8 +691,8 @@
         "vfcvt.f.x.v "destination", %[src] \n\t"                               \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src] "vr"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********* Max (scalar implementation, fp64): dest = max(dest, src1) *********
@@ -734,11 +734,11 @@
 #define _RVV_max_fp_double_(destination, source_1, vl)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmax.vv " destination ", " destination ", %[src1] \n\t"              \
+        "vfmax.vv " destination ", " destination ", "source_1" \n\t"           \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Min (vector-scalar implementation, fp64): dest = min(dest, src1) ***
@@ -748,30 +748,30 @@
         "vfmin.vf " destination ", " destination ", %[src1] \n\t"              \
         : /*[dest] "+vr"(destination)*/                                        \
         : [src1] "f"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Mul (vector-scalar implementation, fp64): dest = dest * src1 *******
-#define _RVV_mul_vf_fp_double_(destination, source_1, vl)                      \
+#define _RVV_mul_vf_fp_double_(destination, source_1, source_2, vl)            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmul.vf " destination ", " destination ", %[src1] \n\t"              \
+        "vfmul.vf " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "f"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "f"(source_2), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Max (vector-scalar implementation, fp64): dest = max(dest, src1) ***
-#define _RVV_max_vf_fp_double_(destination, source_1, vl)                      \
+#define _RVV_max_vf_fp_double_(destination, source_1, source_2, vl)            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmax.vf " destination ", " destination ", %[src1] \n\t"              \
+        "vfmax.vf " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "f"(source_1), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "f"(source_2), "r"(vl)                                        \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Min (vector-vector implementation, fp64): dest = min(src1, src2) ***
@@ -781,8 +781,8 @@
         "vfmin.vv "destination", %[src1], %[src2] \n\t"                        \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********* Flt (vector implementation, fp64): dest = (src1 < src2) ***********
@@ -792,8 +792,8 @@
         "vmflt.vv "destination", %[src1], %[src2] \n\t"                        \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VFSLIDE1UP.VF (vector implementation, fp64) ************************
@@ -803,8 +803,8 @@
         "vfslide1up.vf "destination", %[src1], %[src2] \n\t"                   \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "f"(source_2), "r"(vl)                 \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VFSLIDE1DOWN.VF (vector implementation, fp64) **********************
@@ -814,39 +814,39 @@
         "vfslide1down.vf "destination", %[src1], %[src2] \n\t"                 \
         : /*[dest] "=f"(destination)*/                                         \
         : [src1] "vr"(source_1), [src2] "f"(source_2), "r"(vl)                 \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Merge (vector implementation, fp64): dest = merge(src1, src2) *****
-#define _RVV_vmerge_vvm_fp_double_(destination, source_1, source_2, mask, vl)   \
+#define _RVV_vmerge_vvm_fp_double_(destination, source_1, source_2, mask, vl)  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),      \
+        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),     \
           "r"(vl)                                                              \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** Merge (vector implementation, fp64): dest = merge(src1, fsrc) *****
-#define _RVV_vfmerge_vfm_fp_double_(destination, source_1, source_2, mask, vl)   \
+#define _RVV_vfmerge_vfm_fp_double_(destination, source_1, source_2, mask, vl) \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"             \
+        "vfmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"            \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "f"(source_2), [mask] "vm"(mask),       \
+        : [src1] "vr"(source_1), [src2] "f"(source_2), [mask] "vm"(mask),      \
           "r"(vl)                                                              \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ****** MACC (scalar implementation, fp64): dest += src1 * src2 + src2 ********
 #define _macc_fp_double_(destination, source_1, source_2)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmadd.d " destination ", "source_1", %[src2], %[src2]\n\t"            \
+        "fmadd.d " destination ", "source_1", %[src2], %[src2]  \n\t"          \
         : /*[dest] "+fp"(destination)*/                                        \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
@@ -857,22 +857,22 @@
 #define _RVV_macc_fp_double_(destination, source_1, source_2, vl)              \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmacc.vv " destination ", %[src1], %[src2]\n\t"                      \
+        "vfmacc.vv " destination ", "source_1", %[src2] \n\t"                  \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ********* FMADD (vector implementation, fp64): dest = dest + src1*src2 ******
 #define _RVV_fmadd_fp_double_(destination, source_1, source_2, vl)             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmadd.vv " destination ", %[src1], %[src2] \n\t"                     \
+        "vfmadd.vv " destination ", "source_1", %[src2] \n\t"                  \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ************* Load (scalar implementation, fp64): dest = *src ***************
@@ -889,7 +889,7 @@
 #define _mul_fp_double_(destination, source_1)                                 \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "fmul.d " destination ", " destination ", "source_1" \n\t"                \
+        "fmul.d " destination ", " destination ", "source_1" \n\t"             \
         : /*[dest] "+fp"(destination)*/                                        \
         : /*[src1] "fp"(source_1)*/                                            \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
@@ -900,11 +900,11 @@
 #define _RVV_mul_fp_double_(destination, source_1, vl)                         \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmul.vv " destination ", " destination ", %[src1] \n\t"              \
+        "vfmul.vv " destination ", " destination ", " source_1 " \n\t"         \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "r"(vl)                                                              \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 #endif // __ASM_RISCV_FP_H
