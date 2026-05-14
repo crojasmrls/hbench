@@ -67,8 +67,8 @@
         "vadd.vv " destination ", " source_1 ", %[src2] \n\t"                  \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ********** Add (vector-scalar implementation, int32): dest = src1 + src2 ****
@@ -78,8 +78,8 @@
         "vadd.vx " destination ", " source_1 ", %[src2] \n\t"                  \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "r"(source_2), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ********** Sub (vector implementation, int32): dest = src1 - src2 ***********
@@ -89,8 +89,8 @@
         "vsub.vv " destination ", " source_1 ", %[src2] \n\t"                  \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ********** Reduce add (vector implementation, int32): dest += sum(src) *****
@@ -101,7 +101,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ********** Mul (vector implementation, int32): dest = src1 * src2 ***********
@@ -111,8 +111,8 @@
         "vmul.vv " destination ", " source_1 ", %[src2] \n\t"                  \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ******** macc (vector implementation, int32): dest += src1 * src2 ***********
@@ -123,7 +123,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ********** Div (vector implementation, int32): dest = src1 / src2 **********
@@ -134,7 +134,7 @@
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "r"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // *********** Div (scalar implementation, int32): dest = src1 / src2 *********
@@ -149,12 +149,12 @@
   })
 
 // *********** SLLI (scalar implementation, int32): dest <<= imm ***********
-#define _slli_int32_(destination, source_1, source_2)                                    \
+#define _slli_int32_(destination, source_1, source_2)                          \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "slli " destination ", " source_1 ", %[src2] \n\t"                  \
+        "slli " destination ", " source_1 ", %[src2] \n\t"                     \
         : /*[dest] "+r"(destination)*/                                         \
-        : [src2] "i"(source_2)                           \
+        : [src2] "i"(source_2)                                                 \
         : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
           "t0", "t1", "t2", "t3", "t4", "t5", "t6");                           \
   })
@@ -167,7 +167,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : [src1] "i"(source_1), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // *********** VSLL (scalar implementation, int32): dest <<= src ***********
@@ -189,7 +189,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 
@@ -242,7 +242,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ************* MSNE (vector implementation, int32): dest reg name ***********
@@ -253,7 +253,7 @@
         : /*[dest] "=f"(destination)*/                                         \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ************* MSEQ (vector implementation, int32): dest reg name ***********
@@ -264,7 +264,7 @@
         : /*[dest] "=vm"(destination)*/                                        \
         : [imm] "i"(imm_val), "r"(vl)                                          \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ************* Max (vector implementation, int32): dest = max(dest, src) *****
@@ -275,7 +275,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // *********** Merge (vector implementation, int32): dest = merge(src1, src2) *
@@ -287,7 +287,7 @@
         : [src2] "vr"(source_2), [mask] "vm"(mask),                            \
           "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 
@@ -357,8 +357,8 @@
         "vadd.vv " destination ", " source_1 ", %[src2] \n\t"                  \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ********** Add (vector-scalar implementation, int64): dest = src1 + src2 ****
@@ -368,8 +368,8 @@
         "vadd.vx " destination ", " source_1 ", %[src2] \n\t"                  \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "r"(source_2), "r"(vl)                                        \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ********** Sub (vector implementation, int64): dest = src1 - src2 ***********
@@ -379,8 +379,8 @@
         "vsub.vv " destination ", " source_1 ", %[src2] \n\t"                  \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ********** Reduce add (vector implementation, int64): dest += sum(src) *****
@@ -391,7 +391,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ********** Mul (vector implementation, int64): dest = src1 * src2 ***********
@@ -401,8 +401,8 @@
         "vmul.vv " destination ", " source_1 ", %[src2] \n\t"                  \
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ******** macc (vector implementation, int64): dest += src1 * src2 ***********
@@ -413,7 +413,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ********** Div (vector implementation, int64): dest = src1 / src2 **********
@@ -424,7 +424,7 @@
         : /*[dest] "=vr"(destination)*/                                        \
         : [src2] "r"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // *********** Div (scalar implementation, int64): dest = src1 / src2 *********
@@ -439,10 +439,10 @@
   })
 
 // *********** SLLI (scalar implementation, int64): dest <<= imm ***********
-#define _slli_int64_(destination, source_1, source_2)                                    \
+#define _slli_int64_(destination, source_1, source_2)                          \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "slli " destination ", " source_1 ", %[src2] \n\t"                  \
+        "slli " destination ", " source_1 ", %[src2] \n\t"                     \
         : /*[dest] "+r"(destination)*/                                         \
         : [src2] "i"(source_2)                                                 \
         : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
@@ -457,7 +457,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : [src1] "i"(source_1), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // *********** VSLL (scalar implementation, int64): dest <<= src ***********
@@ -479,7 +479,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 
@@ -530,7 +530,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ************* MSNE (vector implementation, int64): dest reg name ***********
@@ -541,7 +541,7 @@
         : /*[dest] "=f"(destination)*/                                         \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ************* MSEQ (vector implementation, int64): dest reg name ***********
@@ -552,7 +552,7 @@
         : /*[dest] "=vm"(destination)*/                                        \
         : [imm] "i"(imm_val), "r"(vl)                                          \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ************* MOR (mask implementation): dest = src1 OR src2 ***************
@@ -563,7 +563,7 @@
         : /*[dest] "=vm"(destination)*/                                        \
         : [src2] "vm"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ************* VFIRST (mask implementation, fixed dest reg + clobbers) ******
@@ -578,7 +578,7 @@
         : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
           "t0", "t1", "t2", "t3", "t4", "t5", "t6",                            \
           "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // ************* Max (vector implementation, int64): dest = max(dest, src) *****
@@ -589,7 +589,7 @@
         : /*[dest] "+vr"(destination)*/                                        \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 // *********** Merge (vector implementation, int64): dest = merge(src1, src2) *
@@ -601,7 +601,7 @@
         : [src2] "vr"(source_2), [mask] "vm"(mask),                            \
           "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
 
 
@@ -611,9 +611,9 @@
     __asm__ __volatile__(                                                      \
         "ld " destination ", 0(%[src1]) \n\t"                                  \
         : /*[dest] "+r"(destination)*/                                         \
-        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
+        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/                    \
         : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
-          "t0", "t1", "t2", "t3", "t4", "t5", "t6");        /* clobbered  */   \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                           \
   })
 
 // ************* Load (scalar implementation, int64): dest = *src **************
@@ -621,9 +621,9 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "ld %[dest], 0(%[src1]) \n\t"                                          \
-        : [dest] "+r"(destination)                          /* output     */   \
-        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
-        :);                            \
+        : [dest] "+r"(destination)                                             \
+        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/                    \
+        :);                                                                    \
   })
 
 // ************* Load (scalar implementation, int32): dest = *src **************
@@ -632,9 +632,9 @@
     __asm__ __volatile__(                                                      \
         "lw " destination ", 0(%[src1]) \n\t"                                  \
         : /*[dest] "+r"(destination)*/                                         \
-        : [src1] "r"(source_1)                                /* input     */  \
+        : [src1] "r"(source_1)                                                 \
         : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
-          "t0", "t1", "t2", "t3", "t4", "t5", "t6");        /* clobbered  */   \
+          "t0", "t1", "t2", "t3", "t4", "t5", "t6");                           \
   })
 
 // *****************************************************************************
