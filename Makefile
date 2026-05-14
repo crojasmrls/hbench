@@ -277,7 +277,7 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # -------- Vector Floating-Point Minimum (vector–vector) ------------
 # --------------------- fmin.s / fmin.d -----------------------------
 # FLOATCMPOP
-# bmarks +=	\
+ bmarks +=	\
  	peak-fmin-scalar-fp32  \
  	lat-fmin-scalar-fp32   \
  	peak-fmin-scalar-fp64  \
@@ -578,7 +578,7 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # ---- Vector Floating-Point Sign Inject Negated (vector–vector) ----
 # ---------------------- fsgnjn.s / fsgnjn.d ------------------------
 # FLOATMISCOP
- bmarks +=	\
+# bmarks +=	\
  	peak-vfsgnjn-scalar-fp32  \
  	lat-vfsgnjn-scalar-fp32   \
  	peak-vfsgnjn-scalar-fp64  \
@@ -586,17 +586,17 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # ---------------------- vfsgnjn.v.v --------------------------------
 # SIMDFLOATCVTOP
 # bmarks +=	\
-# 	peak-vfsgnjn-vector-fp32  \
-# 	peak-vfsgnjn-vector-fp64  \
-# 	lat-vfsgnjn-vector-fp32   \
-# 	lat-vfsgnjn-vector-fp64   \
+ 	peak-vfsgnjn-vector-fp32  \
+	lat-vfsgnjn-vector-fp32   \
+ 	peak-vfsgnjn-vector-fp64  \
+ 	lat-vfsgnjn-vector-fp64   \
 # ---------------------- vfsgnjx.vv ---------------------------------
 # SIMDFLOATCVTOP
 # bmarks +=	\
-# 	peak-vfsgnjx_vv-vector-fp32  \
-# 	peak-vfsgnjx_vv-vector-fp64  \
-# 	lat-vfsgnjx_vv-vector-fp32   \
-# 	lat-vfsgnjx_vv-vector-fp64   \
+ 	peak-vfsgnjx_vv-vector-fp32  \
+ 	lat-vfsgnjx_vv-vector-fp32   \
+ 	peak-vfsgnjx_vv-vector-fp64  \
+ 	lat-vfsgnjx_vv-vector-fp64   \
 
 # **************************** vmerge.vvm ***************************
 # -------- Vector Merge (mask, vector–vector) -----------------------

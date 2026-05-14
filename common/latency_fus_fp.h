@@ -642,23 +642,23 @@ static long lat_flt_single(long iterations) {
   register float src = 65456.0f;
 
   for (long i = 0; i < iterations; ++i) {
-    _flt_fp_single_("a1", "fa0", src); _flt_fp_single_("a2", "fa1", src);
-    _flt_fp_single_("a3", "fa2", src); _flt_fp_single_("a4", "fa3", src);
-    _flt_fp_single_("a5", "fa4", src); _flt_fp_single_("a6", "fa5", src);
-    _flt_fp_single_("a7", "fa6", src); _flt_fp_single_("t0", "fa7", src);
-    _flt_fp_single_("t1", "ft0", src); _flt_fp_single_("t2", "ft1", src);
-    _flt_fp_single_("t3", "ft2", src); _flt_fp_single_("t4", "ft3", src);
-    _flt_fp_single_("t5", "ft4", src); _flt_fp_single_("t6", "ft5", src);
-    _flt_fp_single_("a0", "ft6", src);
+    _flt_fp_single_("a1", "fa0", src); _flt_fp_single_("a1", "fa1", src);
+    _flt_fp_single_("a1", "fa2", src); _flt_fp_single_("a1", "fa3", src);
+    _flt_fp_single_("a1", "fa4", src); _flt_fp_single_("a1", "fa5", src);
+    _flt_fp_single_("a1", "fa6", src); _flt_fp_single_("a1", "fa7", src);
+    _flt_fp_single_("a1", "ft0", src); _flt_fp_single_("a1", "ft1", src);
+    _flt_fp_single_("a1", "ft2", src); _flt_fp_single_("a1", "ft3", src);
+    _flt_fp_single_("a1", "ft4", src); _flt_fp_single_("a1", "ft5", src);
+    _flt_fp_single_("a1", "ft6", src);
 
-    _flt_fp_single_("a1", "fa0", src); _flt_fp_single_("a2", "fa1", src);
-    _flt_fp_single_("a3", "fa2", src); _flt_fp_single_("a4", "fa3", src);
-    _flt_fp_single_("a5", "fa4", src); _flt_fp_single_("a6", "fa5", src);
-    _flt_fp_single_("a7", "fa6", src); _flt_fp_single_("t0", "fa7", src);
-    _flt_fp_single_("t1", "ft0", src); _flt_fp_single_("t2", "ft1", src);
-    _flt_fp_single_("t3", "ft2", src); _flt_fp_single_("t4", "ft3", src);
-    _flt_fp_single_("t5", "ft4", src); _flt_fp_single_("t6", "ft5", src);
-    _flt_fp_single_("a0", "ft6", src);
+    _flt_fp_single_("a1", "fa0", src); _flt_fp_single_("a1", "fa1", src);
+    _flt_fp_single_("a1", "fa2", src); _flt_fp_single_("a1", "fa3", src);
+    _flt_fp_single_("a1", "fa4", src); _flt_fp_single_("a1", "fa5", src);
+    _flt_fp_single_("a1", "fa6", src); _flt_fp_single_("a1", "fa7", src);
+    _flt_fp_single_("a1", "ft0", src); _flt_fp_single_("a1", "ft1", src);
+    _flt_fp_single_("a1", "ft2", src); _flt_fp_single_("a1", "ft3", src);
+    _flt_fp_single_("a1", "ft4", src); _flt_fp_single_("a1", "ft5", src);
+    _flt_fp_single_("a1", "ft6", src);
   }
   return 30;
 }
@@ -668,23 +668,23 @@ static long lat_flt_double(long iterations) {
   register double src = 65456.0;
 
   for (long i = 0; i < iterations; ++i) {
-    _flt_fp_double_("a1", "fa0", src); _flt_fp_double_("a2", "fa1", src);
-    _flt_fp_double_("a3", "fa2", src); _flt_fp_double_("a4", "fa3", src);
-    _flt_fp_double_("a5", "fa4", src); _flt_fp_double_("a6", "fa5", src);
-    _flt_fp_double_("a7", "fa6", src); _flt_fp_double_("t0", "fa7", src);
-    _flt_fp_double_("t1", "ft0", src); _flt_fp_double_("t2", "ft1", src);
-    _flt_fp_double_("t3", "ft2", src); _flt_fp_double_("t4", "ft3", src);
-    _flt_fp_double_("t5", "ft4", src); _flt_fp_double_("t6", "ft5", src);
-    _flt_fp_double_("a0", "ft6", src);
+    _flt_fp_double_("a1", "fa0", src); _flt_fp_double_("a1", "fa1", src);
+    _flt_fp_double_("a1", "fa2", src); _flt_fp_double_("a1", "fa3", src);
+    _flt_fp_double_("a1", "fa4", src); _flt_fp_double_("a1", "fa5", src);
+    _flt_fp_double_("a1", "fa6", src); _flt_fp_double_("a1", "fa7", src);
+    _flt_fp_double_("a1", "ft0", src); _flt_fp_double_("a1", "ft1", src);
+    _flt_fp_double_("a1", "ft2", src); _flt_fp_double_("a1", "ft3", src);
+    _flt_fp_double_("a1", "ft4", src); _flt_fp_double_("a1", "ft5", src);
+    _flt_fp_double_("a1", "ft6", src);
 
-    _flt_fp_double_("a1", "fa0", src); _flt_fp_double_("a2", "fa1", src);
-    _flt_fp_double_("a3", "fa2", src); _flt_fp_double_("a4", "fa3", src);
-    _flt_fp_double_("a5", "fa4", src); _flt_fp_double_("a6", "fa5", src);
-    _flt_fp_double_("a7", "fa6", src); _flt_fp_double_("t0", "fa7", src);
-    _flt_fp_double_("t1", "ft0", src); _flt_fp_double_("t2", "ft1", src);
-    _flt_fp_double_("t3", "ft2", src); _flt_fp_double_("t4", "ft3", src);
-    _flt_fp_double_("t5", "ft4", src); _flt_fp_double_("t6", "ft5", src);
-    _flt_fp_double_("a0", "ft6", src);
+    _flt_fp_double_("a1", "fa0", src); _flt_fp_double_("a1", "fa1", src);
+    _flt_fp_double_("a1", "fa2", src); _flt_fp_double_("a1", "fa3", src);
+    _flt_fp_double_("a1", "fa4", src); _flt_fp_double_("a1", "fa5", src);
+    _flt_fp_double_("a1", "fa6", src); _flt_fp_double_("a1", "fa7", src);
+    _flt_fp_double_("a1", "ft0", src); _flt_fp_double_("a1", "ft1", src);
+    _flt_fp_double_("a1", "ft2", src); _flt_fp_double_("a1", "ft3", src);
+    _flt_fp_double_("a1", "ft4", src); _flt_fp_double_("a1", "ft5", src);
+    _flt_fp_double_("a1", "ft6", src);
   }
   return 30;
 }
