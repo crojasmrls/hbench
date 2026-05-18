@@ -172,88 +172,88 @@
 #define _RVV_vslideup_vx_sew32_(destination, source_1, offset, vl)             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vslideup.vx " destination ", %[src1], %[off] \n\t"                    \
+        "vslideup.vx " destination ", "source_1", %[off] \n\t"                 \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [off] "r"(offset), "r"(vl)                    \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [off] "r"(offset), "r"(vl)                                           \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VSLIDEUP.VI (vector implementation, SEW32) **********************
 #define _RVV_vslideup_vi_sew32_(destination, source_1, offset, vl)             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vslideup.vi " destination ", %[src1], %[off] \n\t"                    \
+        "vslideup.vi " destination ", "source_1", %[off] \n\t"                 \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [off] "i"(offset), "r"(vl)                    \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [off] "i"(offset), "r"(vl)                                           \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VSLIDEUP.VX (vector implementation, SEW64) **********************
 #define _RVV_vslideup_vx_sew64_(destination, source_1, offset, vl)             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vslideup.vx " destination ", %[src1], %[off] \n\t"                    \
+        "vslideup.vx " destination ", "source_1", %[off] \n\t"                 \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [off] "r"(offset), "r"(vl)                    \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [off] "r"(offset), "r"(vl)                                           \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VSLIDEUP.VI (vector implementation, SEW64) **********************
 #define _RVV_vslideup_vi_sew64_(destination, source_1, offset, vl)             \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vslideup.vi " destination ", %[src1], %[off] \n\t"                    \
+        "vslideup.vi " destination ", "source_1", %[off] \n\t"                 \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [off] "i"(offset), "r"(vl)                    \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [off] "i"(offset), "r"(vl)                                           \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VSLIDEDOWN.VX (vector implementation, SEW32) ********************
 #define _RVV_vslidedown_vx_sew32_(destination, source_1, offset, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vslidedown.vx " destination ", %[src1], %[off] \n\t"                  \
+        "vslidedown.vx " destination ", "source_1", %[off] \n\t"               \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [off] "r"(offset), "r"(vl)                    \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [off] "r"(offset), "r"(vl)                                           \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VSLIDEDOWN.VI (vector implementation, SEW32) ********************
 #define _RVV_vslidedown_vi_sew32_(destination, source_1, offset, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vslidedown.vi " destination ", %[src1], %[off] \n\t"                  \
+        "vslidedown.vi " destination ", "source_1", %[off] \n\t"               \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [off] "i"(offset), "r"(vl)                    \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [off] "i"(offset), "r"(vl)                                           \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VSLIDEDOWN.VX (vector implementation, SEW64) ********************
 #define _RVV_vslidedown_vx_sew64_(destination, source_1, offset, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vslidedown.vx " destination ", %[src1], %[off] \n\t"                  \
+        "vslidedown.vx " destination ", "source_1", %[off] \n\t"               \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [off] "r"(offset), "r"(vl)                    \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [off] "r"(offset), "r"(vl)                                           \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ******** VSLIDEDOWN.VI (vector implementation, SEW64) ********************
 #define _RVV_vslidedown_vi_sew64_(destination, source_1, offset, vl)           \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vslidedown.vi " destination ", %[src1], %[off] \n\t"                  \
+        "vslidedown.vi " destination ", "source_1", %[off] \n\t"               \
         : /*[dest] "=vr"(destination)*/                                        \
-        : [src1] "vr"(source_1), [off] "i"(offset), "r"(vl)                    \
-        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                       \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                      \
+        : [off] "i"(offset), "r"(vl)                                           \
+        : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15");                     \
   })
 
 // ************ Load stride (vector implementation, fp32): dest = *src *********

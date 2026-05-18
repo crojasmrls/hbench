@@ -293,9 +293,9 @@
 #define _RVV_min_vf_fp_single_(destination, source_1, vl)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmin.vf " destination ", " destination ", %[src1] \n\t"              \
+        "vfmin.vf " destination ", " destination ", "source_1" \n\t"           \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "f"(source_1), "r"(vl)                                        \
+        : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -326,9 +326,9 @@
 #define _RVV_min_vv_fp_single_(destination, source_1, source_2, vl)            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmin.vv "destination", %[src1], %[src2] \n\t"                        \
+        "vfmin.vv "destination", "source_1", %[src2] \n\t"                     \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -337,9 +337,9 @@
 #define _RVV_vmflt_vv_fp_single_(destination, source_1, source_2, vl)          \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmflt.vv "destination", %[src1], %[src2] \n\t"                        \
+        "vmflt.vv "destination", "source_1", %[src2] \n\t"                     \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -348,9 +348,9 @@
 #define _RVV_vfslide1up_vf_fp_single_(destination, source_1, source_2, vl)     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfslide1up.vf "destination", %[src1], %[src2] \n\t"                   \
+        "vfslide1up.vf "destination", "source_1", %[src2] \n\t"                \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "f"(source_2), "r"(vl)                 \
+        : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -359,9 +359,9 @@
 #define _RVV_vfslide1down_vf_fp_single_(destination, source_1, source_2, vl)   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfslide1down.vf "destination", %[src1], %[src2] \n\t"                 \
+        "vfslide1down.vf "destination", "source_1", %[src2] \n\t"              \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "f"(source_2), "r"(vl)                 \
+        : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -370,9 +370,9 @@
 #define _RVV_vmerge_vvm_fp_single_(destination, source_1, source_2, mask, vl)  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
+        "vmerge.vvm "destination", "source_1", %[src2], %[mask] \n\t"          \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),     \
+        : [src2] "vr"(source_2), [mask] "vm"(mask),                            \
           "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -382,9 +382,9 @@
 #define _RVV_vfmerge_vfm_fp_single_(destination, source_1, source_2, mask, vl) \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"            \
+        "vfmerge.vfm "destination", "source_1", %[src2], %[mask] \n\t"         \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "f"(source_2), [mask] "vm"(mask),      \
+        : [src2] "f"(source_2), [mask] "vm"(mask),                             \
           "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -757,9 +757,9 @@
 #define _RVV_min_vf_fp_double_(destination, source_1, vl)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmin.vf " destination ", " destination ", %[src1] \n\t"              \
+        "vfmin.vf " destination ", " destination ", "source_1" \n\t"           \
         : /*[dest] "+vr"(destination)*/                                        \
-        : [src1] "f"(source_1), "r"(vl)                                        \
+        : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -790,9 +790,9 @@
 #define _RVV_min_vv_fp_double_(destination, source_1, source_2, vl)            \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmin.vv "destination", %[src1], %[src2] \n\t"                        \
+        "vfmin.vv "destination", "source_1", %[src2] \n\t"                     \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -801,9 +801,9 @@
 #define _RVV_vmflt_vv_fp_double_(destination, source_1, source_2, vl)          \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmflt.vv "destination", %[src1], %[src2] \n\t"                        \
+        "vmflt.vv "destination", "source_1", %[src2] \n\t"                     \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), "r"(vl)                \
+        : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -812,9 +812,9 @@
 #define _RVV_vfslide1up_vf_fp_double_(destination, source_1, source_2, vl)     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfslide1up.vf "destination", %[src1], %[src2] \n\t"                   \
+        "vfslide1up.vf "destination", "source_1", %[src2] \n\t"                \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "f"(source_2), "r"(vl)                 \
+        : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -823,9 +823,9 @@
 #define _RVV_vfslide1down_vf_fp_double_(destination, source_1, source_2, vl)   \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfslide1down.vf "destination", %[src1], %[src2] \n\t"                 \
+        "vfslide1down.vf "destination", "source_1", %[src2] \n\t"              \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "f"(source_2), "r"(vl)                 \
+        : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -834,9 +834,9 @@
 #define _RVV_vmerge_vvm_fp_double_(destination, source_1, source_2, mask, vl)  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vmerge.vvm "destination", %[src1], %[src2], %[mask] \n\t"             \
+        "vmerge.vvm "destination", "source_1", %[src2], %[mask] \n\t"          \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "vr"(source_2), [mask] "vm"(mask),     \
+        : [src2] "vr"(source_2), [mask] "vm"(mask),                            \
           "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -846,9 +846,9 @@
 #define _RVV_vfmerge_vfm_fp_double_(destination, source_1, source_2, mask, vl) \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmerge.vfm "destination", %[src1], %[src2], %[mask] \n\t"            \
+        "vfmerge.vfm "destination", "source_1", %[src2], %[mask] \n\t"         \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src1] "vr"(source_1), [src2] "f"(source_2), [mask] "vm"(mask),      \
+        : [src2] "f"(source_2), [mask] "vm"(mask),                             \
           "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \

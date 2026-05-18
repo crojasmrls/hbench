@@ -95,6 +95,9 @@ export QEMU="/your_path/bin/qemu-riscv64"
 The harness assumes a single-issue pipeline with `VESTVLI = 10` and seven stages. Two `LIBFISGON` presets let you toggle the MESS subsystem while keeping latencies and cache sizes fixed:
 
 ```bash
+# Supescalar with 2 arith, 1 mem, 1 vec, MESS disabled (L1lat=2, L2lat=3, memlat=4)
+export LIBFISGON="/your_path/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=3,memlat=4,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,superscalar=true,fu_arith=2,fu_mem=1,fu_vec=1,lat_config=/your_path/fisgon-blabber/config_example/bpif3_config"
+
 # Single-issue, MESS disabled (L1lat=2, L2lat=3, memlat=4)
 export LIBFISGON="/your_path/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=3,memlat=4,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,lat_config=/your_path/fisgon-blabber/config_example,mess_config=/your_path/fisgon-blabber/mess/mess_config_disabled.json"
 
@@ -304,192 +307,450 @@ SIMDALUOP, PEAK AND INT64, and, Scalar, RV, 32021577347, 17041371868, 1.88, 1065
 
 ## GEM5 Groups and Results (Summary)
 
-Below is a summarized snapshot of GEM5 groupings and measured results (AvgLat_RV, IPC, and functional unit). These results were obtained from the Banana Pi F3 case study (SpacemiT K1, X60, RVV 1.0, 256-bit VLEN). Values are reported as provided; blank fields indicate missing values in the source summary.
+Updated summary with measured results on Banana Pi F3 (`bpif3`).
 
-We classify instructions as `blocking` when `IPC < 1`. An IPC near `1` implies a single functional unit, and an IPC near `2` implies two functional units.
+Columns:
+- `AvgLat`: average latency (cycles)
+- `IPC`: measured IPC
+- `IPC peak`: peak IPC
+- `Func Unit`: functional unit behavior (`blocking` when serialized)
+- `Pipeline cycles`: modeled pipeline cycles
 
-**Memory Operations**
+### Floating-Point operations
 
-| Type | Instruction | Data type | Arch | AvgLat_RV | IPC | Functional_Unit |
-| --- | --- | --- | --- | --- | --- | --- |
-| SIMDCONFIGOP | vsetvli | VSETVL E32 | Conf. | 3.07 | 0.44 | blocking |
-| SIMDCONFIGOP | vsetvli | VSETVL E64 | Conf. | 3.07 | 0.44 | blocking |
-| SIMDMISCOP | fmv.s | VMV FP32 | S. Move | 4.01 | 0.94 | 1 |
-| SIMDMISCOP | fmv.d | VMV FP64 | S. Move | 4.01 | 0.94 | 1 |
-| SIMDMISCOP | vmv.v.v | VMV SEW32 | Move | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vmv.v.v | VMV SEW64 | Move | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vfmv.f.s | VMV FP32 | Move | 4.01 | 0.76 | 1 |
-| SIMDMISCOP | vfmv.f.s | VMV FP64 | Move | 4.01 | 0.76 | 1 |
-| SIMDMISCOP | vfmv.v.f | VMV FP32 | Move | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vfmv.v.f | VMV FP64 | Move | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vmv.s.x | VMV SEW32 | Move | 4.02 | 1.07 | 1 |
-| SIMDMISCOP | vmv.s.x | VMV SEW64 | Move | 4.01 | 1.06 | 1 |
-| SIMDMISCOP | vmv1r.v | VMV VREG_WHOLE | Move | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vmv.v.i | VMV SEW32 | Move | 4.02 | 0.53 | blocking |
-| SIMDMISCOP | vmv.v.i | VMV SEW64 | Move | 4.01 | 0.53 | blocking |
-| FLOATMEMREAD | flw | LOAD FP32 | S | 1.25 | 0.85 | 1 |
-| FLOATMEMREAD | fld | LOAD FP64 | S | 1.25 | 0.85 | 1 |
-| MEMREAD | lw | LOAD INT32 | S | 1 | 1.6 | 2 |
-| MEMREAD | ld | LOAD INT64 | S | 1 | 1.6 | 2 |
-| SIMDUNITSTRIDELOADOP | vle32.v | LOAD E32 | V | 3.02 | 0.53 | blocking |
-| SIMDUNITSTRIDELOADOP | vle64.v | LOAD E64 | V | 3 | 0.53 | blocking |
-| SIMDMISCOP | vslideup.vx | VSLIDUP SEW32 | SLIDE | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vslideup.vx | VSLIDUP SEW64 | SLIDE | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vslideup.vi | VSLIDUP SEW32 | SLIDE | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vslideup.vi | VSLIDUP SEW64 | SLIDE | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vslidedown.vx | VSLIDOWN SEW32 | SLIDE | 4.01 | 0.36 | blocking |
-| SIMDMISCOP | vslidedown.vx | VSLIDOWN SEW64 | SLIDE | 4.01 | 0.36 | blocking |
-| SIMDMISCOP | vslidedown.vi | VSLIDOWN SEW32 | SLIDE | 4.01 | 0.36 | blocking |
-| SIMDMISCOP | vslidedown.vi | VSLIDOWN SEW64 | SLIDE | 4.01 | 0.36 | blocking |
-| SIMDUNITSTRIDEFAULTONLYFIRSTLOADOP | vle8ff.v | LOAD E8FF | V | 5.01 | 0.21 | blocking |
-| SIMDCMPOP | vmsne.vv | VMSNE SEW32 | Mask | 4.01 | 0.53 | blocking |
-| SIMDCMPOP | vmsne.vv | VMSNE SEW64 | Mask | 4.02 | 0.53 | blocking |
-| SIMDCMPOP | vmseq.vi | VMSEQ SEW32 | Mask | 4.01 | 0.53 | blocking |
-| SIMDCMPOP | vmseq.vi | VMSEQ SEW32 | Mask | 4.02 | 0.53 | blocking |
-| SIMDALUOP | vmor.mm | VMOR SEW32 | Mask | 4.01 | 1.07 | 1 |
-| SIMDALUOP | vmor.mm | VMOR SEW64 | Mask | 4.01 | 1.07 | 1 |
 
-**Floating-Point Instructions**
+<details>
+<summary>Show full table (grouped by Type)</summary>
 
-| Type | Instruction | Data type | Arch | AvgLat_RV | IPC | Functional_Unit |
-| --- | --- | --- | --- | --- | --- | --- |
-| FLOATMULTACCOP | fmadd.s | MACC FP32 | S | 5.01 | 1.06 | 1 |
-| FLOATMULTACCOP | fmadd.d | MACC FP64 | S | 6.01 | 1.07 | 1 |
-| SIMDFLOATMULTACCOP | vfmacc.vv | MACC FP32 | V | 5.01 | 1.07 | 1 |
-| SIMDFLOATMULTACCOP | vfmacc.vv | MACC FP64 | V | 6.01 | 1.07 | 1 |
-| SIMDFLOATMULTACCOP | vfmacc.vf | MACC FP32 | V | 5.01 | 1.07 | 1 |
-| SIMDFLOATMULTACCOP | vfmacc.vf | MACC FP64 | V | 6.01 | 1.07 | 1 |
-| SIMDFLOATMULTACCOP | vfmadd.vv | MADD FP32 | V | 5.01 | 1.06 | 1 |
-| SIMDFLOATMULTACCOP | vfmadd.vv | MADD FP64 | V | 6.01 | 1.06 | 1 |
-| FLOATADDOP | fadd.s | ADD FP32 | S | 4.01 | 1.88 | 2 |
-| FLOATADDOP | fadd.d | ADD FP64 | S | 4.01 | 1.88 | 2 |
-| SIMDFLOATADDOP | vfadd.vv | ADD FP32 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATADDOP | vfadd.vv | ADD FP64 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATADDOP | vfadd.vf | ADD FP32 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATADDOP | vfadd.vf | ADD FP64 | V | 4.01 | 1.07 | 1 |
-| FLOATMULTOP | fmul.s | MUL FP32 | S | 4.01 | 1.88 | 2 |
-| FLOATMULTOP | fmul.d | MUL FP64 | S | 5.01 | 1.88 | 2 |
-| SIMDFLOATMULTOP | vfmul.vv | MUL FP32 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATMULTOP | vfmul.vv | MUL FP64 | V | 5.01 | 1.07 | 1 |
-| SIMDFLOATMULTOP | vfmul.vf | MUL FP32 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATMULTOP | vfmul.vf | MUL FP64 | V | 5.01 | 1.07 | 1 |
-| FLOATREDUCEADDOP | fadd.s | REDOSUM FP32 | S | 4.01 | 1.88 | 2 |
-| FLOATREDUCEADDOP | fadd.d | REDOSUM FP64 | S | 4.01 | 1.88 | 2 |
-| SIMDFLOATREDUCEADDOP | vfredosum.vs | REDOSUM FP32 | V | 24.03 | 0.1 | blocking |
-| SIMDFLOATREDUCEADDOP | vfredosum.vs | REDOSUM FP64 | V | 12.02 | 0.21 | blocking |
-| FLOATCMPOP | fmax.s | MAX FP32 | S | 4.01 | 1.88 | 2 |
-| FLOATCMPOP | fmax.d | MAX FP64 | S | 4.01 | 1.88 | 2 |
-| SIMDFLOATCMPOP | vfmax.vv | MAX FP32 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATCMPOP | vfmax.vv | MAX FP64 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATCMPOP | vfmax.vf | MAX FP32 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATCMPOP | vfmax.vf | MAX FP64 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATDIVOP | fdiv.s | DIV FP32 | S | 10.01 | 0.12 | blocking |
-| SIMDFLOATDIVOP | fdiv.d | DIV FP64 | S | 10.01 | 0.12 | blocking |
-| SIMDFLOATDIVOP | vfdiv.vv | DIV FP32 | V | 38.05 | 0.03 | blocking |
-| SIMDFLOATDIVOP | vfdiv.vv | DIV FP64 | V | 40.06 | 0.03 | blocking |
-| FLOATSQRTOP | fsqrt.s | VFSQRT_V FP32 | S | 10.02 | 0.12 | blocking |
-| FLOATSQRTOP | fsqrt.d | VFSQRT_V FP64 | S | 10.01 | 0.12 | blocking |
-| SIMDFLOATSQRTOP | vfsqrt.v | VFSQRT_V FP32 | V | 18.03 | 0.06 | blocking |
-| SIMDFLOATSQRTOP | vfsqrt.v | VFSQRT_V FP64 | V | 18.02 | 0.06 | blocking |
-| FLOATSUBOP | fsub.s | SUB FP32 | S | 4.01 | 1.88 | 2 |
-| FLOATSUBOP | fsub.d | SUB FP64 | S | 5.01 | 1.83 | 2 |
-| SIMDFLOATSUBOP | vfsub.vv | SUB FP32 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATSUBOP | vfsub.vv | SUB FP64 | V | 5.01 | 1.07 | 1 |
-| FLOATCVTOP | fcvt.d.s | FCVT FP32 | S | 4.01 | 1.07 | 1 |
-| FLOATCVTOP | fcvt.d.s | FCVT FP64 | S | 4.01 | 1.07 | 1 |
-| SIMDFLOATCVTOP | vfwcvt.f.f.v | VFCVT FP32 | V | 4.01 | 0.52 | blocking |
-| SIMDFLOATCVTOP | vfwcvt.f.f.v | VFCVT FP64 | V | 4.02 | 0.52 | blocking |
-| SIMDFLOATCVTOP | vfcvt.x.f.v | FCVT FP32 | V | 4.01 | 0.53 | blocking |
-| SIMDFLOATCVTOP | vfcvt.x.f.v | FCVT FP64 | V | 4.01 | 0.53 | blocking |
-| SIMDFLOATCVTOP | vfcvt.f.x.v | FCVT FP32 | V | 4.02 | 0.53 | blocking |
-| SIMDFLOATCVTOP | vfcvt.f.x.v | FCVT FP64 | V | 4.01 | 0.53 | blocking |
-| FLOATMISCOP | fsgnjn.s | VFSGNJN FP32 | S | 4.01 | 1.07 | 1 |
-| FLOATMISCOP | fsgnjn.d | VFSGNJN FP64 | S | 4.01 | 1.07 | 1 |
-| SIMDFLOATCVTOP | vfsgnjn.v.v | VFSGNJN FP32 | V | 4.01 | 0.53 | blocking |
-| SIMDFLOATCVTOP | vfsgnjn.v.v | VFSGNJN FP44 | V | 4.01 | 0.53 | blocking |
-| SIMDFLOATCVTOP | vfsgnjx.vv | VFSGNJN FP32 | V | 4.01 | 0.53 | blocking |
-| SIMDFLOATCVTOP | vfsgnjx.vv | VFSGNJN FP44 | V | 4.01 | 0.53 | blocking |
-| FLOATCMPOP | fmin.s | FMIN FP32 | S | 4.01 | 1.88 | 2 |
-| FLOATCMPOP | fmin.d | FMIN FP64 | S | 4.01 | 1.88 | 2 |
-| SIMDFLOATCMPOP | vfmin.vf | VFMIN SEW32 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATCMPOP | vfmin.vf | VFMIN SEW64 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATCMPOP | vfmin.vv | VFMIN FP32 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATCMPOP | vfmin.vv | VFMIN FP64 | V | 4.01 | 1.07 | 1 |
-| SIMDMISCOP | vmerge.vvm | VMERGE FP32 | V | 4.01 | 0.54 | blocking |
-| SIMDMISCOP | vmerge.vvm | VMERGE FP64 | V | 4.01 | 0.54 | blocking |
-| SIMDMISCOP | vfmerge.vfm | VMERGE FP32 | V | 4.01 | 0.54 | blocking |
-| SIMDMISCOP | vfmerge.vfm | VMERGE FP64 | V | 4.01 | 0.54 | blocking |
-| FLOATCMPOP | flt.s | VMFLT FP32 | S | 6.01 | 0.53 | blocking |
-| FLOATCMPOP | flt.d | VMFLT FP64 | S | 6.01 | 0.53 | blocking |
-| SIMDFLOATCMPOP | vmflt.vv | VMFLT FP32 | V | 4.02 | 0.53 | blocking |
-| SIMDFLOATCMPOP | vmflt.vv | VMFLT FP64 | V | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vfslide1up.vf | VFSLIDE1UP FP32 | V | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vfslide1up.vf | VFSLIDE1UP FP64 | V | 4.01 | 0.53 | blocking |
-| SIMDMISCOP | vfslide1down.vf | VFSLIDE1DOWN FP32 | V | 5.01 | 0.36 | blocking |
-| SIMDMISCOP | vfslide1down.vf | VFSLIDE1DOWN FP64 | V | 5.01 | 0.36 | blocking |
+#### `FLOATMULTACCOP`
 
-**Integer Instructions**
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fmadd.s | MACC FP32 | S | 4.01 | 0.27 | 1.06 | 1 |  |
+| fmadd.d | MACC FP64 | S | 5.01 | 0.21 | 1.07 | 1 |  |
 
-| Type | Instruction | Data type | Arch | AvgLat_RV | IPC | Functional_Unit |
-| --- | --- | --- | --- | --- | --- | --- |
-| MULTACCOP | mulw + addw | MACC INT32 | S | 2.5 | 0.72 | 1 |
-| MULTACCOP | mul + add | MACC INT64 | S | 3.04 | 0.59 | 1 |
-| SIMDMULTACCOP | vmacc.vv | MACC INT32 | V | 5.01 | 1.07 | 1 |
-| SIMDMULTACCOP | vmacc.vv | MACC INT64 | V | 7.01 | 0.27 | blocking |
-| ADDOP | addw | ADD INT32 | S | 1 | 1.88 | 2 |
-| ADDOP | add | ADD INT64 | S | 1 | 1.88 | 2 |
-| SIMDADDOP | vadd.vv | ADD INT32 | V | 4.01 | 1.07 | 1 |
-| SIMDADDOP | vadd.vv | ADD INT64 | V | 4.01 | 1.07 | 1 |
-| SIMDADDOP | vadd.vx | ADD INT32 | V | 4.01 | 1.07 | 1 |
-| SIMDADDOP | vadd.vx | ADD INT64 | V | 4.01 | 1.07 | 1 |
-| MULTOP | mulw | MUL INT32 | S | 1 | 1.07 | 1 |
-| MULTOP | mul | MUL INT64 | S | 3.01 | 0.36 | blocking |
-| SIMDMULTOP | vmul.vv | MUL INT32 | V | 5.01 | 1.07 | 1 |
-| SIMDMULTOP | vmul.vv | MUL INT64 | V | 7.01 | 0.27 | blocking |
-| REDUCEADDOP | addw | REDOSUM INT32 | S | 1.01 | 1.88 | 2 |
-| REDUCEADDOP | add | REDOSUM INT64 | S | 1.01 | 2 | 2 |
-| SIMDREDUCEADDOP | vfredosum.vs | REDOSUM INT32 | V | 7.01 | 0.53 | blocking |
-| SIMDREDUCEADDOP | vfredosum.vs | REDOSUM INT64 | V | 7.01 | 0.53 | blocking |
-| CMPOP | maxw | MAX INT32 | S | 5.01 | 1.41 | 1 |
-| CMPOP | max | MAX INT64 | S | 4.01 | 1.63 | 2 |
-| SIMDCMPOP | vmax.vv | MAX INT32 | V | 4.01 | 1.07 | 1 |
-| SIMDCMPOP | vmax.vv | MAX INT64 | V | 4.01 | 1.07 | 1 |
-| DIVOP | divw | DIV INT32 | S | 4.01 | 0.36 | blocking |
-| DIVOP | divw | DIV INT64 | S | 4.01 | 0.36 | blocking |
-| SIMDDIVOP | vdiv.vx | DIV INT32 | V | 22.04 | 0.05 | blocking |
-| SIMDDIVOP | vdiv.vx | DIV INT64 | V | 22.05 | 0.05 | blocking |
-| SIMDSHIFTOP | sllw | VSLL INT32 | S | 1 | 1.9 | 2 |
-| SIMDSHIFTOP | sll | VSLL INT64 | S | 1 | 1.9 | 2 |
-| SIMDSHIFTOP | vsll.vv | VSLL INT32 | V | 4.01 | 0.53 | blocking |
-| SIMDSHIFTOP | vsll.vv | VSLL INT64 | V | 4.03 | 0.53 | blocking |
-| SIMDSHIFTOP | slli | VSLL_VI INT32 | S | 1 | 2 | 2 |
-| SIMDSHIFTOP | slli | VSLL_VI INT64 | S | 1.01 | 2 | 2 |
-| SIMDSHIFTOP | vsll.vi | VSLL_VI INT32 | V | 4.03 | 0.53 | blocking |
-| SIMDSHIFTOP | vsll.vi | VSLL_VI INT64 | V | 4.01 | 0.53 | blocking |
-| SIMDALUOP | and | AND INT32 | S | 0.57 | 1.88 | 2 |
-| SIMDALUOP | and | AND INT64 | S | 0.62 | 1.88 | 2 |
-| SIMDALUOP | vand.vv | AND INT32 | V | 4.01 | 0.53 | blocking |
-| SIMDALUOP | vand.vv | AND INT64 | V | 4.01 | 0.53 | blocking |
-| SIMDUNITSTRIDELOADOP | VLE | INT32 | S |  |  |  |
-| SIMDUNITSTRIDELOADOP | VLE | INT64 | S |  |  |  |
-| SIMDUNITSTRIDELOADOP | VLE | INT32 | V |  |  |  |
-| SIMDUNITSTRIDELOADOP | VLE | INT64 | V |  |  |  |
-| SIMDFLOATCVTOP | VFCVT | INT32 | S |  |  |  |
-| SIMDFLOATCVTOP | VFCVT | INT64 | S |  |  |  |
-| SIMDFLOATCVTOP | VFCVT | INT32 | V |  |  |  |
-| SIMDFLOATCVTOP | VFCVT | INT64 | V |  |  |  |
-| SIMDFLOATSQRTOP | VFSQRT_V | INT32 | S |  |  |  |
-| SIMDFLOATSQRTOP | VFSQRT_V | INT64 | S |  |  |  |
-| SIMDFLOATSQRTOP | VFSQRT_V | INT32 | V |  |  |  |
-| SIMDFLOATSQRTOP | VFSQRT_V | INT64 | V |  |  |  |
-| FLOATSUBOP | subw | SUB INT32 | S | 1.05 | 1.88 | 2 |
-| FLOATSUBOP | add | SUB INT64 | S | 1 | 1.88 | 2 |
-| SIMDFLOATSUBOP | vsub.vv | SUB INT32 | V | 4.01 | 1.07 | 1 |
-| SIMDFLOATSUBOP | vsub.vv | SUB INT64 | V | 4.01 | 1.07 | 1 |
-| SIMDMISCOP | vmerge.vvm | VMERGE INT32 | V | 4.01 | 0.54 | blocking |
-| SIMDMISCOP | vmerge.vvm | VMERGE INT64 | V | 4.01 | 0.54 | blocking |
-| SIMDMISCOP | vfirst.m | VFIRST INT32 | Mask | 6.01 | 0.57 | blocking |
-| SIMDMISCOP | vfirst.m | VFIRST INT64 | Mask | 6.01 | 0.57 | blocking |
+#### `SIMDFLOATMULTACCOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vfmacc.vv | MACC FP32 | V | 3.8 | 0.28 | 1.07 | 1 |  |
+| vfmacc.vv | MACC FP64 | V | 4.74 | 0.23 | 1.07 | 1 |  |
+| vfmacc.vf | MACC FP32 | V | 3.8 | 0.28 | 1.07 | 1 |  |
+| vfmacc.vf | MACC FP64 | V | 4.74 | 0.23 | 1.07 | 1 |  |
+| vfmadd.vv | MADD FP32 | V | 3.8 | 0.28 | 1.07 | 1 |  |
+| vfmadd.vv | MADD FP64 | V | 4.74 | 0.23 | 1.07 | 1 |  |
+
+#### `FLOATADDOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fadd.s | ADD FP32 | S | 3 | 0.36 | 1.88 | 2 |  |
+| fadd.d | ADD FP64 | S | 3 | 0.36 | 1.88 | 2 |  |
+
+#### `SIMDFLOATADDOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vfadd.vv | ADD FP32 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vfadd.vv | ADD FP64 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vfadd.vf | ADD FP32 | V | 3.04 | 0.36 | 0.94 | 1 |  |
+| vfadd.vf | ADD FP64 | V | 3.04 | 0.36 | 0.94 | 1 |  |
+
+#### `FLOATMULTOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fmul.s | MUL FP32 | S | 3 | 0.36 | 1.88 | 2 |  |
+| fmul.d | MUL FP64 | S | 4 | 0.27 | 1.6 | 2 |  |
+
+#### `SIMDFLOATMULTOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vfmul.vv | MUL FP32 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vfmul.vv | MUL FP64 | V | 3.81 | 0.28 | 1.07 | 1 |  |
+| vfmul.vf | MUL FP32 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vfmul.vf | MUL FP64 | V | 3.8 | 0.28 | 1.07 | 1 |  |
+
+#### `FLOATREDUCEADDOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fadd.s | REDOSUM FP32 | S | 3 | 0.36 | 1.88 | 2 |  |
+| fadd.d | REDOSUM FP64 | S | 4 | 0.27 | 1.6 | 2 |  |
+
+#### `SIMDFLOATREDUCEADDOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vfredosum.vs | REDOSUM FP32 | V | 22.96 | 0.05 | 0.1 | blocking | 13 |
+| vfredosum.vs | REDOSUM FP64 | V | 12.28 | 0.09 | 0.21 | blocking | 8 |
+
+#### `FLOATCMPOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fmax.s | MAX FP32 | S | 3 | 0.36 | 1.88 | 2 |  |
+| fmax.d | MAX FP64 | S | 3 | 0.36 | 1.88 | 2 |  |
+| fmin.s | FMIN FP32 | S | 3 | 0.36 | 1.88 | 2 |  |
+| fmin.d | FMIN FP64 | S | 3 | 0.36 | 1.88 | 2 |  |
+| flt.s | VMFLT FP32 | S | 6.01 | 0.18 | 0.53 | blocking | 4 |
+| flt.d | VMFLT FP64 | S | 6.01 | 0.18 | 0.53 | blocking | 4 |
+
+#### `SIMDFLOATCMPOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vfmax.vv | MAX FP32 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vfmax.vv | MAX FP64 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vfmax.vf | MAX FP32 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vfmax.vf | MAX FP64 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vfmin.vf | VFMIN SEW32 | V | 2.94 | 0.36 | 1.07 | 1 |  |
+| vfmin.vf | VFMIN SEW64 | V | 2.95 | 0.36 | 1.07 | 1 |  |
+| vfmin.vv | VFMIN FP32 | V | 2.96 | 0.36 | 1.07 | 1 |  |
+| vfmin.vv | VFMIN FP64 | V | 2.97 | 0.36 | 1.07 | 1 |  |
+| vmflt.vv | VMFLT FP32 | V | 4.02 | 0.27 | 0.53 | blocking | 2 |
+| vmflt.vv | VMFLT FP64 | V | 4.01 | 0.27 | 0.53 | blocking | 2 |
+
+#### `FLOATDIVOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fdiv.s | DIV FP32 | S | 9.01 | 0.12 | 0.12 | blocking | 1 |
+| fdiv.d | DIV FP64 | S | 9.01 | 0.12 | 0.12 | blocking | 1 |
+
+#### `SIMDFLOATDIVOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vfdiv.vv | DIV FP32 | V | 18.02 | 0.06 | 0.06 | blocking | 1 |
+| vfdiv.vv | DIV FP64 | V | 18.02 | 0.06 | 0.06 | blocking | 1 |
+
+#### `FLOATSQRTOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fsqrt.s | VFSQRT_V FP32 | S | 9.01 | 0.12 | 0.12 | blocking | 1 |
+| fsqrt.d | VFSQRT_V FP64 | S | 9.01 | 0.12 | 0.12 | blocking | 1 |
+
+#### `SIMDFLOATSQRTOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vfsqrt.v | VFSQRT_V FP32 | V | 18.02 | 0.06 | 0.06 | blocking | 1 |
+| vfsqrt.v | VFSQRT_V FP64 | V | 18.02 | 0.06 | 0.06 | blocking | 1 |
+
+#### `FLOATSUBOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fsub.s | SUB FP32 | S | 3 | 0.36 | 1.88 | 2 |  |
+| fsub.d | SUB FP64 | S | 3 | 0.36 | 1.88 | 2 |  |
+
+#### `SIMDFLOATSUBOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vfsub.vv | SUB FP32 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vfsub.vv | SUB FP64 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+
+#### `FLOATCVTOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fcvt.d.s | FCVT FP32 | S | 3 | 0.36 | 1.07 | 1 |  |
+| fcvt.d.s | FCVT FP64 | S | 3 | 0.36 | 1.07 | 1 |  |
+
+#### `SIMDFLOATCVTOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vfncvt.f.f.w | VFNCVT FP64 / FP64 | V | 5.01 | 0.21 | 0.27 | blocking | 1 |
+| vfwcvt.f.f.v | VFWCVT FP32 / FP64 | V | 4.01 | 0.27 | 0.27 | blocking | 0 |
+| vfcvt.x.f.v | FCVT FP32 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vfcvt.x.f.v | FCVT FP64 | V | 2.95 | 0.36 | 0.53 | blocking | 1 |
+| vfcvt.f.x.v | FCVT FP32 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vfcvt.f.x.v | FCVT FP64 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vfsgnjn.v.v | VFSGNJN FP32 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vfsgnjn.v.v | VFSGNJN FP44 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vfsgnjx.vv | VFSGNJN FP32 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vfsgnjx.vv | VFSGNJN FP44 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+
+#### `FLOATMISCOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fsgnjn.s | VFSGNJN FP32 | S | 3 | 0.36 | 1.07 | 1 |  |
+| fsgnjn.d | VFSGNJN FP64 | S | 3 | 0.36 | 1.07 | 1 |  |
+
+#### `SIMDMISCOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vmerge.vvm | VMERGE FP32 | V | 3 | 0.36 | 0.54 | blocking | 1 |
+| vmerge.vvm | VMERGE FP64 | V | 3 | 0.36 | 0.54 | blocking | 1 |
+| vfmerge.vfm | VMERGE FP32 | V | 3 | 0.36 | 0.54 | blocking | 1 |
+| vfmerge.vfm | VMERGE FP64 | V | 3 | 0.36 | 0.54 | blocking | 1 |
+| vfslide1up.vf | VFSLIDE1UP FP32 | V | 3 | 0.36 | 0.53 | blocking | 1 |
+| vfslide1up.vf | VFSLIDE1UP FP64 | V | 3 | 0.36 | 0.53 | blocking | 1 |
+| vfslide1down.vf | VFSLIDE1DOWN FP32 | V | 4 | 0.27 | 0.36 | blocking | 1 |
+| vfslide1down.vf | VFSLIDE1DOWN FP64 | V | 4 | 0.27 | 0.36 | blocking | 1 |
+
+</details>
+
+### Memory-related operations
+
+
+<details>
+<summary>Show full table (grouped by Type)</summary>
+
+#### `SIMDCONFIGOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vsetvli | VSETVL E32 | Conf. | 3.07 | 0.35 | 0.44 | blocking | 1 |
+| vsetvli | VSETVL E64 | Conf. | 3.07 | 0.35 | 0.44 | blocking | 1 |
+
+#### `SIMDMISCOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fmv.s | VMV FP32 | S. Move | 4.01 | 0.27 | 0.94 | 1 |  |
+| fmv.d | VMV FP64 | S. Move | 4.01 | 0.27 | 0.94 | 1 |  |
+| vmv.v.v | VMV SEW32 | Move | 4.01 | 0.27 | 0.53 | blocking | 2 |
+| vmv.v.v | VMV SEW64 | Move | 4.01 | 0.27 | 0.53 | blocking | 2 |
+| vfmv.f.s | VMV FP32 | Move | 4.01 | 0.27 | 0.76 | 1 |  |
+| vfmv.f.s | VMV FP64 | Move | 4.01 | 0.27 | 0.76 | 1 |  |
+| vfmv.v.f | VMV FP32 | Move | 4.01 | 0.27 | 0.53 | blocking | 2 |
+| vfmv.v.f | VMV FP64 | Move | 4.01 | 0.27 | 0.53 | blocking | 2 |
+| vmv.s.x | VMV SEW32 | Move | 4.02 | 0.27 | 1.07 | 1 |  |
+| vmv.s.x | VMV SEW64 | Move | 4.01 | 0.27 | 1.06 | 1 |  |
+| vmv1r.v | VMV VREG_WHOLE | Move | 4.01 | 0.27 | 0.53 | blocking | 2 |
+| vmv.v.i | VMV SEW32 | Move | 4.02 | 0.27 | 0.53 | blocking | 2 |
+| vmv.v.i | VMV SEW64 | Move | 4.01 | 0.27 | 0.53 | blocking | 2 |
+| vslideup.vx | VSLIDUP SEW32 | SLIDE | 3 | 0.36 | 0.53 | blocking | 1 |
+| vslideup.vx | VSLIDUP SEW64 | SLIDE | 3 | 0.36 | 0.53 | blocking | 1 |
+| vslideup.vi | VSLIDUP SEW32 | SLIDE | 3 | 0.36 | 0.53 | blocking | 1 |
+| vslideup.vi | VSLIDUP SEW64 | SLIDE | 3 | 0.36 | 0.53 | blocking | 1 |
+| vslidedown.vx | VSLIDOWN SEW32 | SLIDE | 3 | 0.36 | 0.36 | blocking | 0 |
+| vslidedown.vx | VSLIDOWN SEW64 | SLIDE | 3 | 0.36 | 0.36 | blocking | 0 |
+| vslidedown.vi | VSLIDOWN SEW32 | SLIDE | 3 | 0.36 | 0.36 | blocking | 0 |
+| vslidedown.vi | VSLIDOWN SEW64 | SLIDE | 3 | 0.36 | 0.36 | blocking | 0 |
+
+#### `FLOATMEMREAD`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| flw | LOAD FP32 | S | 1.25 | 0.85 | 0.85 | 1 |  |
+| fld | LOAD FP64 | S | 1.25 | 0.85 | 0.85 | 1 |  |
+
+#### `MEMREAD`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| lw | LOAD INT32 | S | 1 | 1.6 | 1.6 | 2 |  |
+| ld | LOAD INT64 | S | 1 | 1.6 | 1.6 | 2 |  |
+
+#### `SIMDUNITSTRIDELOADOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vle32.v | LOAD E32 | V | 3.02 | 0.36 | 0.53 | blocking | 1 |
+| vle64.v | LOAD E64 | V | 3 | 0.36 | 0.53 | blocking | 1 |
+
+#### `SIMDSTRIDEDLOADOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vlse32.v | LOAD STRIDED E32 | V | 8.01 | 0.13 | 0.13 | blocking | 0 |
+| vlse64.v | LOAD STRIDED E64 | V | 5.01 | 0.21 | 0.27 | blocking | 1 |
+
+#### `SIMDUNITSTRIDEFAULTONLYFIRSTLOADOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vle8ff.v | LOAD E8FF | V | 5.01 | 0.21 | 0.21 | blocking | 0 |
+
+#### `SIMDCMPOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vmsne.vv | VMSNE SEW32 | Mask | 3.87 | 0.28 | 0.53 | blocking | 2 |
+| vmsne.vv | VMSNE SEW64 | Mask | 3.87 | 0.28 | 0.53 | blocking | 2 |
+| vmseq.vi | VMSEQ SEW32 | Mask | 3.87 | 0.28 | 0.53 | blocking | 2 |
+| vmseq.vi | VMSEQ SEW32 | Mask | 3.87 | 0.28 | 0.53 | blocking | 2 |
+
+#### `SIMDALUOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vmseq.vi | VMOR SEW32 | Mask | 2.87 | 0.37 | 1.07 | 1 |  |
+| vmor.mm | VMOR SEW64 | Mask | 2.87 | 0.37 | 1.07 | 1 |  |
+
+#### `SIMDUNITSTRIDESTOREOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vse32.v | STORE E32 | V | 3 | 0.36 | 0.36 | blocking | 0 |
+| vse64.v | STORE E64 | V | 3.01 | 0.36 | 0.36 | blocking | 0 |
+
+#### `SIMDSTRIDEDSTOREOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vsse32.v | STORE STRIDED E32 | V | 8.01 | 0.13 | 0.13 | blocking | 0 |
+| vsse64.v | STORE STRIDED E64 | V | 4.67 | 0.23 | 0.23 | blocking | 0 |
+
+</details>
+
+### Integer operations
+
+
+<details>
+<summary>Show full table (grouped by Type)</summary>
+
+#### `MULTACCOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| mulw + addw | MACC INT32 | S | 4.27 | 0.48 | 0.62 | 1 |  |
+| mul + add | MACC INT64 | S | 6.28 | 0.33 | 0.53 | 1 |  |
+
+#### `SIMDMULTACCOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vmacc.vv | MACC INT32 | V | 3.81 | 0.28 | 1.07 | 1 |  |
+| vmacc.vv | MACC INT64 | V | 6.61 | 0.16 | 0.27 | blocking | 3 |
+
+#### `ADDOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| addw | ADD INT32 | S | 1 | 1.07 | 2 | 2 |  |
+| add | ADD INT64 | S | 1 | 1.07 | 1.91 | 2 |  |
+
+#### `SIMDADDOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vadd.vv | ADD INT32 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vadd.vv | ADD INT64 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vadd.vx | ADD INT32 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vadd.vx | ADD INT64 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+
+#### `MULTOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| mulw | MUL INT32 | S | 3 | 0.36 | 1.07 | 1 |  |
+| mul | MUL INT64 | S | 5.01 | 0.21 | 0.36 | blocking | 2 |
+
+#### `SIMDMULTOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vmul.vv | MUL INT32 | V | 3.8 | 0.28 | 1.07 | 1 |  |
+| vmul.vv | MUL INT64 | V | 6.61 | 0.16 | 0.27 | blocking | 3 |
+
+#### `REDUCEADDOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| addw | REDOSUM INT32 | S | 1.01 | 1.06 | 2 | 2 |  |
+| add | REDOSUM INT64 | S | 1.01 | 1.06 | 1.94 | 2 |  |
+
+#### `SIMDREDUCEADDOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vfredosum.vs | REDOSUM INT32 | V | 6.68 | 0.16 | 0.53 | blocking | 5 |
+| vfredosum.vs | REDOSUM INT64 | V | 6.67 | 0.16 | 0.53 | blocking | 5 |
+
+#### `CMPOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| maxw | MAX INT32 | S | 5.01 | 1.52 | 1.41 | 2 |  |
+| max | MAX INT64 | S | 3.37 | 1.66 | 1.62 | 2 |  |
+
+#### `SIMDCMPOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vmax.vv | MAX INT32 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vmax.vv | MAX INT64 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+
+#### `DIVOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| divw | DIV INT32 | S | 3 | 0.36 | 0.36 | blocking | 0 |
+| div | DIV INT64 | S | 3 | 0.36 | 0.36 | blocking | 0 |
+
+#### `SIMDDIVOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vdiv.vx | DIV INT32 | V | 19.09 | 0.05 | 0.05 | blocking | -1 |
+| vdiv.vx | DIV INT64 | V | 19.09 | 0.05 | 0.05 | blocking | -1 |
+
+#### `SHIFTOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| sllw | VSLL INT32 | S | 1 | 1.07 | 1.88 | 2 |  |
+| sll | VSLL INT64 | S | 1 | 1.07 | 1.88 | 2 |  |
+| slli | VSLL_VI INT32 | S | 1 | 1.07 | 1.88 | 2 |  |
+| slli | VSLL_VI INT64 | S | 1 | 1.07 | 1.88 | 2 |  |
+
+#### `SIMDSHIFTOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vsll.vv | VSLL INT32 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vsll.vv | VSLL INT64 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vsll.vi | VSLL_VI INT32 | V | 4 | 0.27 | 0.53 | blocking | 2 |
+| vsll.vi | VSLL_VI INT64 | V | 4 | 0.27 | 0.53 | blocking | 2 |
+
+#### `SUBOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| subw | SUB INT32 | S | 1 | 1.07 | 1.88 | 2 |  |
+| sub | SUB INT64 | S | 1 | 1.07 | 1.88 | 2 |  |
+
+#### `SIMDSUBOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vsub.vv | SUB INT32 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+| vsub.vv | SUB INT64 | V | 2.87 | 0.37 | 1.07 | 1 |  |
+
+#### `SIMDMISCOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vmerge.vvm | VMERGE INT32 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vmerge.vvm | VMERGE INT64 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vfirst.m | VFIRST INT32 | Mask | 6.41 | 0.18 | 0.53 | blocking | 5 |
+| vfirst.m | VFIRST INT64 | Mask | 6.01 | 0.18 | 0.53 | blocking | 4 |
+
+#### `ALUOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| and | AND INT32 | S | 1 | 1.07 | 2 | 2 |  |
+| and | AND INT32 | S | 1 | 1.07 | 2 | 2 |  |
+
+#### `SIMDALUOP`
+
+| Instruction | Data type | Arch | AvgLat | IPC | IPC peak | Func Unit | Pipeline cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vand.vv | AND INT32 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+| vand.vv | AND INT32 | V | 2.94 | 0.36 | 0.53 | blocking | 1 |
+
+</details>
 
 ## Extending the Suite
 

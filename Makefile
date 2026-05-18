@@ -233,11 +233,11 @@ OUT_DIR ?= $(OUT_DIR_PERF)
  	lat-flt-scalar-fp64   \
 # -------------------------- vmflt.vv -------------------------------
 # SIMDFLOATCMPOP
-# bmarks +=	\
-# 	peak-vmflt-vector-fp32  \
-# 	lat-vmflt-vector-fp32   \
-# 	peak-vmflt-vector-fp64  \
-# 	lat-vmflt-vector-fp64   \
+ bmarks +=	\
+ 	peak-vmflt-vector-fp32  \
+ 	lat-vmflt-vector-fp32   \
+ 	peak-vmflt-vector-fp64  \
+ 	lat-vmflt-vector-fp64   \
 
 # **************************** vfcvt ********************************
 # ------ Vector Floating-Point Convert (type conversion) ------------
@@ -277,77 +277,77 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # -------- Vector Floating-Point Minimum (vector–vector) ------------
 # --------------------- fmin.s / fmin.d -----------------------------
 # FLOATCMPOP
- bmarks +=	\
+# bmarks +=	\
  	peak-fmin-scalar-fp32  \
  	lat-fmin-scalar-fp32   \
  	peak-fmin-scalar-fp64  \
  	lat-fmin-scalar-fp64   \
 # ------------------------- vfmin.vf -------------------------------
 # SIMDFLOATCMPOP
-# bmarks +=	\
-# 	peak-vfmin-vector-sew32  \
-# 	lat-vfmin-vector-sew32   \
-# 	peak-vfmin-vector-sew64  \
-# 	lat-vfmin-vector-sew64   \
+ bmarks +=	\
+ 	peak-vfmin-vector-sew32  \
+ 	lat-vfmin-vector-sew32   \
+ 	peak-vfmin-vector-sew64  \
+ 	lat-vfmin-vector-sew64   \
 # --------------------------- vfmin.vv ------------------------------
 # SIMDFLOATCMPOP
-# bmarks +=	\
-# 	peak-vfmin-vector-fp32  \
-# 	lat-vfmin-vector-fp32   \
-# 	peak-vfmin-vector-fp64  \
-# 	lat-vfmin-vector-fp64   \
+ bmarks +=	\
+ 	peak-vfmin-vector-fp32  \
+ 	lat-vfmin-vector-fp32   \
+ 	peak-vfmin-vector-fp64  \
+ 	lat-vfmin-vector-fp64   \
 
 # ************************* vfslide1up.vf ***************************
 # ------------ Vector Floating-Point Slide Up by 1 ------------------
 #SIMDMISCOP
-# bmarks += \
-# 	peak-vfslide1up_vf-vector-fp32 \
-# 	lat-vfslide1up_vf-vector-fp32  \
-# 	peak-vfslide1up_vf-vector-fp64 \
-# 	lat-vfslide1up_vf-vector-fp64  \
+ bmarks += \
+ 	peak-vfslide1up_vf-vector-fp32 \
+ 	lat-vfslide1up_vf-vector-fp32  \
+ 	peak-vfslide1up_vf-vector-fp64 \
+ 	lat-vfslide1up_vf-vector-fp64  \
 
 # ************************ vfslide1down.vf **************************
 # -------------- Vector Floating-Point Slide Down by 1 --------------
 #SIMDMISCOP
-# bmarks += \
-# 	peak-vfslide1down_vf-vector-fp32 \
-# 	lat-vfslide1down_vf-vector-fp32  \
-# 	peak-vfslide1down_vf-vector-fp64 \
-# 	lat-vfslide1down_vf-vector-fp64  \
+ bmarks += \
+ 	peak-vfslide1down_vf-vector-fp32 \
+ 	lat-vfslide1down_vf-vector-fp32  \
+ 	peak-vfslide1down_vf-vector-fp64 \
+ 	lat-vfslide1down_vf-vector-fp64  \
 
 # ************************* vslideup ********************************
 # ------------ Vector Slide Up (by scalar offset) -------------------
 # ---------------------- vslideup.vx --------------------------------
 # SIMDMISCOP
-# bmarks +=	\
-# 	peak-vslideup_vx-vector-sew32  \
-# 	lat-vslideup_vx-vector-sew32   \
-# 	peak-vslideup_vx-vector-sew64  \
-# 	lat-vslideup_vx-vector-sew64   \
+ bmarks +=	\
+ 	peak-vslideup_vx-vector-sew32  \
+ 	lat-vslideup_vx-vector-sew32   \
+ 	peak-vslideup_vx-vector-sew64  \
+ 	lat-vslideup_vx-vector-sew64   \
 # ---------------------- vslideup.vi --------------------------------
 # SIMDMISCOP
-# bmarks +=	\
-# 	peak-vslideup_vi-vector-sew32  \
-# 	lat-vslideup_vi-vector-sew32   \
-# 	peak-vslideup_vi-vector-sew64  \
-# 	lat-vslideup_vi-vector-sew64   \
+ bmarks +=	\
+ 	peak-vslideup_vi-vector-sew32  \
+ 	lat-vslideup_vi-vector-sew32   \
+ 	peak-vslideup_vi-vector-sew64  \
+ 	lat-vslideup_vi-vector-sew64   \
 
 # ************************ vslidedown *******************************
 # ----------- Vector Slide Down (by scalar offset) ------------------
 # ---------------------- vslidedown.vx ------------------------------
 # SIMDMISCOP
-# bmarks +=	\
-# 	peak-vslidedown_vx-vector-sew32  \
-# 	lat-vslidedown_vx-vector-sew32 	 \
-# 	peak-vslidedown_vx-vector-sew64  \
-# 	lat-vslidedown_vx-vector-sew64   \
+ bmarks +=	\
+ 	peak-vslidedown_vx-vector-sew32  \
+ 	lat-vslidedown_vx-vector-sew32 	 \
+ 	peak-vslidedown_vx-vector-sew64  \
+ 	lat-vslidedown_vx-vector-sew64   \
 # ---------------------- vslidedown.vi ------------------------------
 # SIMDMISCOP
-# bmarks +=	\
-# 	peak-vslidedown_vi-vector-sew32  \
-# 	lat-vslidedown_vi-vector-sew32   \
-# 	peak-vslidedown_vi-vector-sew64  \
-# 	lat-vslidedown_vi-vector-sew64   \
+ bmarks +=	\
+ 	peak-vslidedown_vi-vector-sew32  \
+ 	lat-vslidedown_vi-vector-sew32   \
+ 	peak-vslidedown_vi-vector-sew64  \
+ 	lat-vslidedown_vi-vector-sew64   \
 
 # *************************** vfsqrt ********************************
 # -------- Vector Floating-Point Square Root ------------------------
@@ -601,11 +601,11 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # **************************** vmerge.vvm ***************************
 # -------- Vector Merge (mask, vector–vector) -----------------------
 # SIMDMISCOP
-# bmarks +=	\
-# 	peak-vmerge-vector-fp32  \
-# 	lat-vmerge-vector-fp32   \
-# 	peak-vmerge-vector-fp64  \
-# 	lat-vmerge-vector-fp64   \
+ bmarks +=	\
+ 	peak-vmerge-vector-fp32  \
+ 	lat-vmerge-vector-fp32   \
+ 	peak-vmerge-vector-fp64  \
+ 	lat-vmerge-vector-fp64   \
 # SIMDMISCOP
 # bmarks +=	\
  	peak-vmerge-vector-int32  \
@@ -613,11 +613,11 @@ OUT_DIR ?= $(OUT_DIR_PERF)
  	peak-vmerge-vector-int64  \
  	lat-vmerge-vector-int64   \
 # SIMDMISCOP
-# bmarks +=	\
-# 	peak-vmerge_vfm-vector-fp32  \
-# 	lat-vmerge_vfm-vector-fp32   \
-# 	peak-vmerge_vfm-vector-fp64  \
-# 	lat-vmerge_vfm-vector-fp64   \
+ bmarks +=	\
+ 	peak-vmerge_vfm-vector-fp32  \
+ 	lat-vmerge_vfm-vector-fp32   \
+ 	peak-vmerge_vfm-vector-fp64  \
+	lat-vmerge_vfm-vector-fp64   \
 
 # **************************** vfsub ********************************
 # -------- Vector Floating-Point Subtract (vector–vector) -----------
