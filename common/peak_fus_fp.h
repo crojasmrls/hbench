@@ -1,26 +1,13 @@
 #ifndef __PEAK_FUS_FP_H
 #define __PEAK_FUS_FP_H
 
-#ifdef __X86
-#include "asm_x86_fp.h"
-#include <immintrin.h>
-#elif defined(__RISCV)
 #include "asm_riscv_fp.h"
 #include <stddef.h>
 #ifdef USE_RVV
 #include <riscv_vector.h>
 #endif
-#endif
+
 #include "peak_mem.h"
-
-#include <stdint.h>
-
-#ifdef __PERF
-#define ITERATIONS 1000000000
-#else
-#define ITERATIONS 10000
-#endif
-
 #include <stdint.h>
 
 #ifdef __PERF

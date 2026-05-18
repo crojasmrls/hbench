@@ -1,12 +1,7 @@
 #ifndef __PEAK_FUS_INT_H
 #define __PEAK_FUS_INT_H
 
-#ifdef __X86
-#include "asm_x86_int.h"
-#elif defined(__RISCV)
 #include "asm_riscv_int.h"
-#endif
-
 #include <stdint.h>
 
 #ifndef ITERATIONS

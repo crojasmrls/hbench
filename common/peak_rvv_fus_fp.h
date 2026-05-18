@@ -645,36 +645,22 @@ static long peak_rvv_flw_single(long iterations) {
       56.0f, 57.0f, 58.0f, 59.0f, 60.0f, 61.0f, 62.0f, 63.0f};
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e32_("v1",  &data[0],  vl);
-    _RVV_vle_e32_("v2",  &data[1],  vl);
-    _RVV_vle_e32_("v3",  &data[2],  vl);
-    _RVV_vle_e32_("v4",  &data[3],  vl);
-    _RVV_vle_e32_("v5",  &data[4],  vl);
-    _RVV_vle_e32_("v6",  &data[5],  vl);
-    _RVV_vle_e32_("v7",  &data[6],  vl);
-    _RVV_vle_e32_("v8",  &data[7],  vl);
-    _RVV_vle_e32_("v9",  &data[8],  vl);
-    _RVV_vle_e32_("v10", &data[9],  vl);
-    _RVV_vle_e32_("v11", &data[10], vl);
-    _RVV_vle_e32_("v12", &data[11], vl);
-    _RVV_vle_e32_("v13", &data[12], vl);
-    _RVV_vle_e32_("v14", &data[13], vl);
+    _RVV_vle_e32_("v1",  &data[0],  vl); _RVV_vle_e32_("v2",  &data[1],  vl);
+    _RVV_vle_e32_("v3",  &data[2],  vl); _RVV_vle_e32_("v4",  &data[3],  vl);
+    _RVV_vle_e32_("v5",  &data[4],  vl); _RVV_vle_e32_("v6",  &data[5],  vl);
+    _RVV_vle_e32_("v7",  &data[6],  vl); _RVV_vle_e32_("v8",  &data[7],  vl);
+    _RVV_vle_e32_("v9",  &data[8],  vl); _RVV_vle_e32_("v10", &data[9],  vl);
+    _RVV_vle_e32_("v11", &data[10], vl); _RVV_vle_e32_("v12", &data[11], vl);
+    _RVV_vle_e32_("v13", &data[12], vl); _RVV_vle_e32_("v14", &data[13], vl);
     _RVV_vle_e32_("v15", &data[14], vl);
 
-    _RVV_vle_e32_("v1",  &data[0],  vl);
-    _RVV_vle_e32_("v2",  &data[1],  vl);
-    _RVV_vle_e32_("v3",  &data[2],  vl);
-    _RVV_vle_e32_("v4",  &data[3],  vl);
-    _RVV_vle_e32_("v5",  &data[4],  vl);
-    _RVV_vle_e32_("v6",  &data[5],  vl);
-    _RVV_vle_e32_("v7",  &data[6],  vl);
-    _RVV_vle_e32_("v8",  &data[7],  vl);
-    _RVV_vle_e32_("v9",  &data[8],  vl);
-    _RVV_vle_e32_("v10", &data[9],  vl);
-    _RVV_vle_e32_("v11", &data[10], vl);
-    _RVV_vle_e32_("v12", &data[11], vl);
-    _RVV_vle_e32_("v13", &data[12], vl);
-    _RVV_vle_e32_("v14", &data[13], vl);
+    _RVV_vle_e32_("v1",  &data[0],  vl); _RVV_vle_e32_("v2",  &data[1],  vl);
+    _RVV_vle_e32_("v3",  &data[2],  vl); _RVV_vle_e32_("v4",  &data[3],  vl);
+    _RVV_vle_e32_("v5",  &data[4],  vl); _RVV_vle_e32_("v6",  &data[5],  vl);
+    _RVV_vle_e32_("v7",  &data[6],  vl); _RVV_vle_e32_("v8",  &data[7],  vl);
+    _RVV_vle_e32_("v9",  &data[8],  vl); _RVV_vle_e32_("v10", &data[9],  vl);
+    _RVV_vle_e32_("v11", &data[10], vl); _RVV_vle_e32_("v12", &data[11], vl);
+    _RVV_vle_e32_("v13", &data[12], vl); _RVV_vle_e32_("v14", &data[13], vl);
     _RVV_vle_e32_("v15", &data[14], vl);
   }
   return 30;
@@ -695,36 +681,22 @@ static long peak_rvv_flw_double(long iterations) {
       56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
 
   for (long iter = 0; iter < iterations; ++iter) {
-    _RVV_vle_e64_("v1",  &data[0],  vl);
-    _RVV_vle_e64_("v2",  &data[1],  vl);
-    _RVV_vle_e64_("v3",  &data[2],  vl);
-    _RVV_vle_e64_("v4",  &data[3],  vl);
-    _RVV_vle_e64_("v5",  &data[4],  vl);
-    _RVV_vle_e64_("v6",  &data[5],  vl);
-    _RVV_vle_e64_("v7",  &data[6],  vl);
-    _RVV_vle_e64_("v8",  &data[7],  vl);
-    _RVV_vle_e64_("v9",  &data[8],  vl);
-    _RVV_vle_e64_("v10", &data[9],  vl);
-    _RVV_vle_e64_("v11", &data[10], vl);
-    _RVV_vle_e64_("v12", &data[11], vl);
-    _RVV_vle_e64_("v13", &data[12], vl);
-    _RVV_vle_e64_("v14", &data[13], vl);
+    _RVV_vle_e64_("v1",  &data[0],  vl); _RVV_vle_e64_("v2",  &data[1],  vl);
+    _RVV_vle_e64_("v3",  &data[2],  vl); _RVV_vle_e64_("v4",  &data[3],  vl);
+    _RVV_vle_e64_("v5",  &data[4],  vl); _RVV_vle_e64_("v6",  &data[5],  vl);
+    _RVV_vle_e64_("v7",  &data[6],  vl); _RVV_vle_e64_("v8",  &data[7],  vl);
+    _RVV_vle_e64_("v9",  &data[8],  vl); _RVV_vle_e64_("v10", &data[9],  vl);
+    _RVV_vle_e64_("v11", &data[10], vl); _RVV_vle_e64_("v12", &data[11], vl);
+    _RVV_vle_e64_("v13", &data[12], vl); _RVV_vle_e64_("v14", &data[13], vl);
     _RVV_vle_e64_("v15", &data[14], vl);
 
-    _RVV_vle_e64_("v1",  &data[0],  vl);
-    _RVV_vle_e64_("v2",  &data[1],  vl);
-    _RVV_vle_e64_("v3",  &data[2],  vl);
-    _RVV_vle_e64_("v4",  &data[3],  vl);
-    _RVV_vle_e64_("v5",  &data[4],  vl);
-    _RVV_vle_e64_("v6",  &data[5],  vl);
-    _RVV_vle_e64_("v7",  &data[6],  vl);
-    _RVV_vle_e64_("v8",  &data[7],  vl);
-    _RVV_vle_e64_("v9",  &data[8],  vl);
-    _RVV_vle_e64_("v10", &data[9],  vl);
-    _RVV_vle_e64_("v11", &data[10], vl);
-    _RVV_vle_e64_("v12", &data[11], vl);
-    _RVV_vle_e64_("v13", &data[12], vl);
-    _RVV_vle_e64_("v14", &data[13], vl);
+    _RVV_vle_e64_("v1",  &data[0],  vl); _RVV_vle_e64_("v2",  &data[1],  vl);
+    _RVV_vle_e64_("v3",  &data[2],  vl); _RVV_vle_e64_("v4",  &data[3],  vl);
+    _RVV_vle_e64_("v5",  &data[4],  vl); _RVV_vle_e64_("v6",  &data[5],  vl);
+    _RVV_vle_e64_("v7",  &data[6],  vl); _RVV_vle_e64_("v8",  &data[7],  vl);
+    _RVV_vle_e64_("v9",  &data[8],  vl); _RVV_vle_e64_("v10", &data[9],  vl);
+    _RVV_vle_e64_("v11", &data[10], vl); _RVV_vle_e64_("v12", &data[11], vl);
+    _RVV_vle_e64_("v13", &data[12], vl); _RVV_vle_e64_("v14", &data[13], vl);
     _RVV_vle_e64_("v15", &data[14], vl);
   }
   return 30;

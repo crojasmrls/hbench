@@ -3,20 +3,14 @@
 
 #include <stdint.h>
 #include "cache_lat_dataset.h"
-
-#if defined(__X86)
-#include "asm_x86_fp.h"
-#include "asm_x86_int.h"
-#include <immintrin.h>
-#elif defined(__RISCV)
 #include "asm_riscv_fp.h"
 #include "asm_riscv_int.h"
+
 #ifdef USE_RVV
 #include <riscv_vector.h>
 #endif
-#endif
 
-#if defined(__X86) || defined(__RISCV)
+#if defined(__RISCV)
 
 // vmv (FP32)
 static long lat_move_fp_single(long iterations) {
@@ -225,46 +219,7 @@ static long lat_load_vector_e32(long iterations, data_t *C) {
   register data_t address14 = C[13];
   register data_t address15 = C[14];
 
-#if defined(__X86)
-  __m256 dest = _mm256_setzero_ps();
-
-  for (long iter = 0; iter < iterations; ++iter) {
-    _AVX2_vle_e32_(dest, (const float *)address1);
-    _AVX2_vle_e32_(dest, (const float *)address2);
-    _AVX2_vle_e32_(dest, (const float *)address3);
-    _AVX2_vle_e32_(dest, (const float *)address4);
-    _AVX2_vle_e32_(dest, (const float *)address5);
-    _AVX2_vle_e32_(dest, (const float *)address6);
-    _AVX2_vle_e32_(dest, (const float *)address7);
-    _AVX2_vle_e32_(dest, (const float *)address8);
-    _AVX2_vle_e32_(dest, (const float *)address9);
-    _AVX2_vle_e32_(dest, (const float *)address10);
-    _AVX2_vle_e32_(dest, (const float *)address11);
-    _AVX2_vle_e32_(dest, (const float *)address12);
-    _AVX2_vle_e32_(dest, (const float *)address13);
-    _AVX2_vle_e32_(dest, (const float *)address14);
-    _AVX2_vle_e32_(dest, (const float *)address15);
-
-    _AVX2_vle_e32_(dest, (const float *)address1);
-    _AVX2_vle_e32_(dest, (const float *)address2);
-    _AVX2_vle_e32_(dest, (const float *)address3);
-    _AVX2_vle_e32_(dest, (const float *)address4);
-    _AVX2_vle_e32_(dest, (const float *)address5);
-    _AVX2_vle_e32_(dest, (const float *)address6);
-    _AVX2_vle_e32_(dest, (const float *)address7);
-    _AVX2_vle_e32_(dest, (const float *)address8);
-    _AVX2_vle_e32_(dest, (const float *)address9);
-    _AVX2_vle_e32_(dest, (const float *)address10);
-    _AVX2_vle_e32_(dest, (const float *)address11);
-    _AVX2_vle_e32_(dest, (const float *)address12);
-    _AVX2_vle_e32_(dest, (const float *)address13);
-    _AVX2_vle_e32_(dest, (const float *)address14);
-    _AVX2_vle_e32_(dest, (const float *)address15);
-  }
-  volatile __m256 sink = dest;
-  (void)sink;
-  return 30;
-#elif defined(__RISCV) && defined(USE_RVV)
+#if defined(__RISCV) && defined(USE_RVV)
   size_t vl;
   __asm__ volatile("vsetvli %0, zero, e32, m1, ta, ma" : "=r"(vl));
 
@@ -392,46 +347,7 @@ static long lat_load_vector_e64(long iterations, data_t *C) {
   register data_t address14 = C[13];
   register data_t address15 = C[14];
 
-  #if defined(__X86)
-  __m256d dest = _mm256_setzero_pd();
-
-  for (long iter = 0; iter < iterations; ++iter) {
-    _AVX2_vle_e64_(dest, (const double *)address1);
-    _AVX2_vle_e64_(dest, (const double *)address2);
-    _AVX2_vle_e64_(dest, (const double *)address3);
-    _AVX2_vle_e64_(dest, (const double *)address4);
-    _AVX2_vle_e64_(dest, (const double *)address5);
-    _AVX2_vle_e64_(dest, (const double *)address6);
-    _AVX2_vle_e64_(dest, (const double *)address7);
-    _AVX2_vle_e64_(dest, (const double *)address8);
-    _AVX2_vle_e64_(dest, (const double *)address9);
-    _AVX2_vle_e64_(dest, (const double *)address10);
-    _AVX2_vle_e64_(dest, (const double *)address11);
-    _AVX2_vle_e64_(dest, (const double *)address12);
-    _AVX2_vle_e64_(dest, (const double *)address13);
-    _AVX2_vle_e64_(dest, (const double *)address14);
-    _AVX2_vle_e64_(dest, (const double *)address15);
-
-    _AVX2_vle_e64_(dest, (const double *)address1);
-    _AVX2_vle_e64_(dest, (const double *)address2);
-    _AVX2_vle_e64_(dest, (const double *)address3);
-    _AVX2_vle_e64_(dest, (const double *)address4);
-    _AVX2_vle_e64_(dest, (const double *)address5);
-    _AVX2_vle_e64_(dest, (const double *)address6);
-    _AVX2_vle_e64_(dest, (const double *)address7);
-    _AVX2_vle_e64_(dest, (const double *)address8);
-    _AVX2_vle_e64_(dest, (const double *)address9);
-    _AVX2_vle_e64_(dest, (const double *)address10);
-    _AVX2_vle_e64_(dest, (const double *)address11);
-    _AVX2_vle_e64_(dest, (const double *)address12);
-    _AVX2_vle_e64_(dest, (const double *)address13);
-    _AVX2_vle_e64_(dest, (const double *)address14);
-    _AVX2_vle_e64_(dest, (const double *)address15);
-  }
-  volatile __m256d sink = dest;
-  (void)sink;
-  return 30;
-#elif defined(__RISCV) && defined(USE_RVV)
+  #if defined(__RISCV) && defined(USE_RVV)
   size_t vl;
   __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
 
@@ -896,197 +812,7 @@ static long lat_vsse64_vector_e64(long iterations, data_t *C) {
 #endif
 }
 
-#endif // __X86 || __RISCV
-
-#ifdef __X86
-
-static long lat_x86_vmv1r(long iterations) {
-  register __m256 src  = _mm256_set1_ps(3.14f);
-  register __m256 dest = _mm256_setzero_ps();
-
-  for (long i = 0; i < iterations; ++i) {
-    _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src);
-    _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src);
-    _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src);
-    _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src);
-    _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src);
-
-    _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src);
-    _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src);
-    _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src);
-    _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src);
-    _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src); _X86_vmv1r_(dest, src);
-  }
-  volatile float sink = dest[0];
-  (void)sink;
-  return 30;
-}
-
-static long lat_x86_vmv_sx_sew32(long iterations) {
-  float src = 2.5f;
-  register __m256 dest = _mm256_set1_ps(1.0f);
-
-  for (long i = 0; i < iterations; ++i) {
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src);
-
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src); _X86_vmv_s_x_sew32_(dest, src);
-    _X86_vmv_s_x_sew32_(dest, src);
-  }
-  volatile float sink = dest[0];
-  (void)sink;
-  return 30;
-}
-
-static long lat_x86_vmv_sx_sew64(long iterations) {
-  double src = 3.5;
-  register __m256d dest = _mm256_set1_pd(1.0);
-
-  for (long i = 0; i < iterations; ++i) {
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src);
-
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src); _X86_vmv_s_x_sew64_(dest, src);
-    _X86_vmv_s_x_sew64_(dest, src);
-  }
-  volatile double sink = dest[0];
-  (void)sink;
-  return 30;
-}
-
-static long lat_x86_vfmv_fs_single(long iterations) {
-  register __m256 src = _mm256_set1_ps(2.5f);
-  float dest = 0.0f;
-
-  for (long i = 0; i < iterations; ++i) {
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src);
-
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src); _X86_vfmv_f_s_fp_single_(dest, src);
-    _X86_vfmv_f_s_fp_single_(dest, src);
-  }
-  volatile float sink = dest;
-  (void)sink;
-  return 30;
-}
-
-static long lat_x86_vfmv_fs_double(long iterations) {
-  register __m256d src = _mm256_set1_pd(3.5);
-  double dest = 0.0;
-
-  for (long i = 0; i < iterations; ++i) {
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src);
-
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src); _X86_vfmv_f_s_fp_double_(dest, src);
-    _X86_vfmv_f_s_fp_double_(dest, src);
-  }
-  volatile double sink = dest;
-  (void)sink;
-  return 30;
-}
-
-static long lat_x86_vmv_single(long iterations) {
-  register __m256 src = _mm256_set1_ps(65456);
-  register __m256 dest  = _mm256_set1_ps(654);
-
-  for (long i = 0; i < iterations; ++i) {
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src);
-
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src); _X86_vmv_sew32_(dest, src);
-    _X86_vmv_sew32_(dest, src);
-  }
-  return 30;
-}
-
-static long lat_x86_vmv_double(long iterations) {
-  register __m256d src = _mm256_set1_pd(65456);
-  register __m256d dest  = _mm256_set1_pd(654);
-
-  for (long i = 0; i < iterations; ++i) {
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src);
-
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src); _X86_vmv_sew64_(dest, src);
-    _X86_vmv_sew64_(dest, src);
-  }
-  return 30;
-}
-
-#endif // __X86
+#endif //__RISCV
 
 #if defined(__RISCV) && defined(USE_RVV)
 

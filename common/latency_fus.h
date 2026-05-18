@@ -1,12 +1,7 @@
 #ifndef __LATENCY_FUS_H
 #define __LATENCY_FUS_H
 
-#ifdef __X86
-#include "asm_x86_fp.h"
-#include <immintrin.h>
-#elif defined(__RISCV)
 #include "asm_riscv_fp.h"
-#endif
 
 #ifndef ITERATIONS
 #ifdef __PERF

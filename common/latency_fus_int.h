@@ -1,12 +1,7 @@
 #ifndef __LAT_FUS_INT_H
 #define __LAT_FUS_INT_H
 
-#ifdef __X86
-#include "asm_x86_int.h"
-#elif defined(__RISCV)
 #include "asm_riscv_int.h"
-#endif
-
 #include <stdint.h>
 
 #ifndef ITERATIONS
@@ -19,6 +14,7 @@
 
 // slli (INT32)
 static long lat_slli_int32(long iterations) {
+
   for (long i = 0; i < iterations; ++i) {
     _slli_int32_("a1", "a0", 1);  _slli_int32_("a2", "a1", 3);
     _slli_int32_("a3", "a2", 5);  _slli_int32_("a4", "a3", 7);
@@ -43,6 +39,7 @@ static long lat_slli_int32(long iterations) {
 
 // slli (INT64)
 static long lat_slli_int64(long iterations) {
+
   for (long i = 0; i < iterations; ++i) {
     _slli_int64_("a1", "a0", 1);  _slli_int64_("a2", "a1", 3);
     _slli_int64_("a3", "a2", 5);  _slli_int64_("a4", "a3", 7);
