@@ -21,46 +21,6 @@
 
 // macc (FP32)
 static long peak_macc_single(long iterations) {
-#ifdef __X86
-  register __m128 src = _mm_set_ss(65456.0f);
-
-  register __m128 dest1  = _mm_set_ss(   654.0f);
-  register __m128 dest2  = _mm_set_ss(   456.0f);
-  register __m128 dest3  = _mm_set_ss(   123.0f);
-  register __m128 dest4  = _mm_set_ss(   852.0f);
-  register __m128 dest5  = _mm_set_ss(   478.0f);
-  register __m128 dest6  = _mm_set_ss(   196.0f);
-  register __m128 dest7  = _mm_set_ss(   798.0f);
-  register __m128 dest8  = _mm_set_ss(  4156.0f);
-  register __m128 dest9  = _mm_set_ss(  1223.0f);
-  register __m128 dest10 = _mm_set_ss(   789.0f);
-  register __m128 dest11 = _mm_set_ss(   457.0f);
-  register __m128 dest12 = _mm_set_ss(  7893.0f);
-  register __m128 dest13 = _mm_set_ss( 55651.0f);
-  register __m128 dest14 = _mm_set_ss(784893.0f);
-  register __m128 dest15 = _mm_set_ss(789365.0f);
-
-  for (long i = 0; i < iterations; ++i) {
-    _macc_fp_single_(dest1,  src, src); _macc_fp_single_(dest2,  src, src);
-    _macc_fp_single_(dest3,  src, src); _macc_fp_single_(dest4,  src, src);
-    _macc_fp_single_(dest5,  src, src); _macc_fp_single_(dest6,  src, src);
-    _macc_fp_single_(dest7,  src, src); _macc_fp_single_(dest8,  src, src);
-    _macc_fp_single_(dest9,  src, src); _macc_fp_single_(dest10, src, src);
-    _macc_fp_single_(dest11, src, src); _macc_fp_single_(dest12, src, src);
-    _macc_fp_single_(dest13, src, src); _macc_fp_single_(dest14, src, src);
-    _macc_fp_single_(dest15, src, src);
-
-    _macc_fp_single_(dest1,  src, src); _macc_fp_single_(dest2,  src, src);
-    _macc_fp_single_(dest3,  src, src); _macc_fp_single_(dest4,  src, src);
-    _macc_fp_single_(dest5,  src, src); _macc_fp_single_(dest6,  src, src);
-    _macc_fp_single_(dest7,  src, src); _macc_fp_single_(dest8,  src, src);
-    _macc_fp_single_(dest9,  src, src); _macc_fp_single_(dest10, src, src);
-    _macc_fp_single_(dest11, src, src); _macc_fp_single_(dest12, src, src);
-    _macc_fp_single_(dest13, src, src); _macc_fp_single_(dest14, src, src);
-    _macc_fp_single_(dest15, src, src);
-  }
-
-#else
   register float src = 65456;
 
   for (long i = 0; i < iterations; ++i) {
@@ -82,53 +42,11 @@ static long peak_macc_single(long iterations) {
     _macc_fp_single_("ft5", "fa0", src); _macc_fp_single_("ft6", "fa0", src);
     _macc_fp_single_("ft0", "fa0", src);
   }
-#endif
-
   return 30;
 }
 
 // macc (FP64)
 static long peak_macc_double(long iterations) {
-#ifdef __X86
-  register __m128d src = _mm_set_sd(65456.0);
-
-  register __m128d dest1  = _mm_set_sd(   654.0);
-  register __m128d dest2  = _mm_set_sd(   456.0);
-  register __m128d dest3  = _mm_set_sd(   123.0);
-  register __m128d dest4  = _mm_set_sd(   852.0);
-  register __m128d dest5  = _mm_set_sd(   478.0);
-  register __m128d dest6  = _mm_set_sd(   196.0);
-  register __m128d dest7  = _mm_set_sd(   798.0);
-  register __m128d dest8  = _mm_set_sd(  4156.0);
-  register __m128d dest9  = _mm_set_sd(  1223.0);
-  register __m128d dest10 = _mm_set_sd(   789.0);
-  register __m128d dest11 = _mm_set_sd(   457.0);
-  register __m128d dest12 = _mm_set_sd(  7893.0);
-  register __m128d dest13 = _mm_set_sd( 55651.0);
-  register __m128d dest14 = _mm_set_sd(784893.0);
-  register __m128d dest15 = _mm_set_sd(789365.0);
-
-  for (long i = 0; i < iterations; ++i) {
-    _macc_fp_double_(dest1,  src, src); _macc_fp_double_(dest2,  src, src);
-    _macc_fp_double_(dest3,  src, src); _macc_fp_double_(dest4,  src, src);
-    _macc_fp_double_(dest5,  src, src); _macc_fp_double_(dest6,  src, src);
-    _macc_fp_double_(dest7,  src, src); _macc_fp_double_(dest8,  src, src);
-    _macc_fp_double_(dest9,  src, src); _macc_fp_double_(dest10, src, src);
-    _macc_fp_double_(dest11, src, src); _macc_fp_double_(dest12, src, src);
-    _macc_fp_double_(dest13, src, src); _macc_fp_double_(dest14, src, src);
-    _macc_fp_double_(dest15, src, src);
-
-    _macc_fp_double_(dest1,  src, src); _macc_fp_double_(dest2,  src, src);
-    _macc_fp_double_(dest3,  src, src); _macc_fp_double_(dest4,  src, src);
-    _macc_fp_double_(dest5,  src, src); _macc_fp_double_(dest6,  src, src);
-    _macc_fp_double_(dest7,  src, src); _macc_fp_double_(dest8,  src, src);
-    _macc_fp_double_(dest9,  src, src); _macc_fp_double_(dest10, src, src);
-    _macc_fp_double_(dest11, src, src); _macc_fp_double_(dest12, src, src);
-    _macc_fp_double_(dest13, src, src); _macc_fp_double_(dest14, src, src);
-    _macc_fp_double_(dest15, src, src);
-  }
-
-#else
   register double src = 65456;
 
   for (long i = 0; i < iterations; ++i) {
@@ -150,54 +68,11 @@ static long peak_macc_double(long iterations) {
     _macc_fp_double_("ft5", "fa0", src); _macc_fp_double_("ft6", "fa0", src);
     _macc_fp_double_("ft0", "fa0", src);
   }
-
-#endif
-
   return 30;
 }
 
 // add (FP32)
 static long peak_add_single(long iterations) {
-#ifdef __X86
-  register __m128 src = _mm_set_ss(65456.0f);
-
-  register __m128 dest1  = _mm_set_ss(   654.0f);
-  register __m128 dest2  = _mm_set_ss(   456.0f);
-  register __m128 dest3  = _mm_set_ss(   123.0f);
-  register __m128 dest4  = _mm_set_ss(   852.0f);
-  register __m128 dest5  = _mm_set_ss(   478.0f);
-  register __m128 dest6  = _mm_set_ss(   196.0f);
-  register __m128 dest7  = _mm_set_ss(   798.0f);
-  register __m128 dest8  = _mm_set_ss(  4156.0f);
-  register __m128 dest9  = _mm_set_ss(  1223.0f);
-  register __m128 dest10 = _mm_set_ss(   789.0f);
-  register __m128 dest11 = _mm_set_ss(   457.0f);
-  register __m128 dest12 = _mm_set_ss(  7893.0f);
-  register __m128 dest13 = _mm_set_ss( 55651.0f);
-  register __m128 dest14 = _mm_set_ss(784893.0f);
-  register __m128 dest15 = _mm_set_ss(789365.0f);
-
-  for (long i = 0; i < iterations; ++i) {
-    _add_fp_single_(dest1,  dest1,  src);  _add_fp_single_(dest2,  dest2,  src);
-    _add_fp_single_(dest3,  dest3,  src);  _add_fp_single_(dest4,  dest4,  src);
-    _add_fp_single_(dest5,  dest5,  src);  _add_fp_single_(dest6,  dest6,  src);
-    _add_fp_single_(dest7,  dest7,  src);  _add_fp_single_(dest8,  dest8,  src);
-    _add_fp_single_(dest9,  dest9,  src);  _add_fp_single_(dest10, dest10, src);
-    _add_fp_single_(dest11, dest11, src);  _add_fp_single_(dest12, dest12, src);
-    _add_fp_single_(dest13, dest13, src);  _add_fp_single_(dest14, dest14, src);
-    _add_fp_single_(dest15, dest15, src);
-
-    _add_fp_single_(dest1,  dest1,  src);  _add_fp_single_(dest2,  dest2,  src);
-    _add_fp_single_(dest3,  dest3,  src);  _add_fp_single_(dest4,  dest4,  src);
-    _add_fp_single_(dest5,  dest5,  src);  _add_fp_single_(dest6,  dest6,  src);
-    _add_fp_single_(dest7,  dest7,  src);  _add_fp_single_(dest8,  dest8,  src);
-    _add_fp_single_(dest9,  dest9,  src);  _add_fp_single_(dest10, dest10, src);
-    _add_fp_single_(dest11, dest11, src);  _add_fp_single_(dest12, dest12, src);
-    _add_fp_single_(dest13, dest13, src);  _add_fp_single_(dest14, dest14, src);
-    _add_fp_single_(dest15, dest15, src);
-  }
-
-#else
   register float src = 65456;
 
   for (long i = 0; i < iterations; ++i) {
@@ -219,54 +94,11 @@ static long peak_add_single(long iterations) {
     _add_fp_single_("ft5", "fa0", src);  _add_fp_single_("ft6", "fa0", src);
     _add_fp_single_("ft0", "fa0", src);
   }
-
-#endif
-
   return 30;
 }
 
 // add (FP64)
 static long peak_add_double(long iterations) {
-#ifdef __X86
-  register __m128d src = _mm_set_sd(65456.0);
-
-  register __m128d dest1  = _mm_set_sd(   654.0);
-  register __m128d dest2  = _mm_set_sd(   456.0);
-  register __m128d dest3  = _mm_set_sd(   123.0);
-  register __m128d dest4  = _mm_set_sd(   852.0);
-  register __m128d dest5  = _mm_set_sd(   478.0);
-  register __m128d dest6  = _mm_set_sd(   196.0);
-  register __m128d dest7  = _mm_set_sd(   798.0);
-  register __m128d dest8  = _mm_set_sd(  4156.0);
-  register __m128d dest9  = _mm_set_sd(  1223.0);
-  register __m128d dest10 = _mm_set_sd(   789.0);
-  register __m128d dest11 = _mm_set_sd(   457.0);
-  register __m128d dest12 = _mm_set_sd(  7893.0);
-  register __m128d dest13 = _mm_set_sd( 55651.0);
-  register __m128d dest14 = _mm_set_sd(784893.0);
-  register __m128d dest15 = _mm_set_sd(789365.0);
-
-  for (long i = 0; i < iterations; ++i) {
-    _add_fp_double_(dest1,  dest1,  src);  _add_fp_double_(dest2,  dest2,  src);
-    _add_fp_double_(dest3,  dest3,  src);  _add_fp_double_(dest4,  dest4,  src);
-    _add_fp_double_(dest5,  dest5,  src);  _add_fp_double_(dest6,  dest6,  src);
-    _add_fp_double_(dest7,  dest7,  src);  _add_fp_double_(dest8,  dest8,  src);
-    _add_fp_double_(dest9,  dest9,  src);  _add_fp_double_(dest10, dest10, src);
-    _add_fp_double_(dest11, dest11, src);  _add_fp_double_(dest12, dest12, src);
-    _add_fp_double_(dest13, dest13, src);  _add_fp_double_(dest14, dest14, src);
-    _add_fp_double_(dest15, dest15, src);
-
-    _add_fp_double_(dest1,  dest1,  src);  _add_fp_double_(dest2,  dest2,  src);
-    _add_fp_double_(dest3,  dest3,  src);  _add_fp_double_(dest4,  dest4,  src);
-    _add_fp_double_(dest5,  dest5,  src);  _add_fp_double_(dest6,  dest6,  src);
-    _add_fp_double_(dest7,  dest7,  src);  _add_fp_double_(dest8,  dest8,  src);
-    _add_fp_double_(dest9,  dest9,  src);  _add_fp_double_(dest10, dest10, src);
-    _add_fp_double_(dest11, dest11, src);  _add_fp_double_(dest12, dest12, src);
-    _add_fp_double_(dest13, dest13, src);  _add_fp_double_(dest14, dest14, src);
-    _add_fp_double_(dest15, dest15, src);
-  }
-
-#else
   register double src = 65456;
 
   for (long i = 0; i < iterations; ++i) {
@@ -288,55 +120,11 @@ static long peak_add_double(long iterations) {
     _add_fp_double_("ft5", "fa0", src);  _add_fp_double_("ft6", "fa0", src);
     _add_fp_double_("ft0", "fa0", src);
   }
-
-#endif
-
   return 30;
 }
 
 // sub (FP32)
 static long peak_sub_single(long iterations) {
-
-#ifdef __X86
-  register __m128 src = _mm_set_ss(65456.0f);
-
-  register __m128 dest1  = _mm_set_ss(   654.0f);
-  register __m128 dest2  = _mm_set_ss(   456.0f);
-  register __m128 dest3  = _mm_set_ss(   123.0f);
-  register __m128 dest4  = _mm_set_ss(   852.0f);
-  register __m128 dest5  = _mm_set_ss(   478.0f);
-  register __m128 dest6  = _mm_set_ss(   196.0f);
-  register __m128 dest7  = _mm_set_ss(   798.0f);
-  register __m128 dest8  = _mm_set_ss(  4156.0f);
-  register __m128 dest9  = _mm_set_ss(  1223.0f);
-  register __m128 dest10 = _mm_set_ss(   789.0f);
-  register __m128 dest11 = _mm_set_ss(   457.0f);
-  register __m128 dest12 = _mm_set_ss(  7893.0f);
-  register __m128 dest13 = _mm_set_ss( 55651.0f);
-  register __m128 dest14 = _mm_set_ss(784893.0f);
-  register __m128 dest15 = _mm_set_ss(789365.0f);
-
-  for (long i = 0; i < iterations; ++i) {
-    _sub_fp_single_(dest1,  dest1,  src);  _sub_fp_single_(dest2,  dest2,  src);
-    _sub_fp_single_(dest3,  dest3,  src);  _sub_fp_single_(dest4,  dest4,  src);
-    _sub_fp_single_(dest5,  dest5,  src);  _sub_fp_single_(dest6,  dest6,  src);
-    _sub_fp_single_(dest7,  dest7,  src);  _sub_fp_single_(dest8,  dest8,  src);
-    _sub_fp_single_(dest9,  dest9,  src);  _sub_fp_single_(dest10, dest10, src);
-    _sub_fp_single_(dest11, dest11, src);  _sub_fp_single_(dest12, dest12, src);
-    _sub_fp_single_(dest13, dest13, src);  _sub_fp_single_(dest14, dest14, src);
-    _sub_fp_single_(dest15, dest15, src);
-
-    _sub_fp_single_(dest1,  dest1,  src);  _sub_fp_single_(dest2,  dest2,  src);
-    _sub_fp_single_(dest3,  dest3,  src);  _sub_fp_single_(dest4,  dest4,  src);
-    _sub_fp_single_(dest5,  dest5,  src);  _sub_fp_single_(dest6,  dest6,  src);
-    _sub_fp_single_(dest7,  dest7,  src);  _sub_fp_single_(dest8,  dest8,  src);
-    _sub_fp_single_(dest9,  dest9,  src);  _sub_fp_single_(dest10, dest10, src);
-    _sub_fp_single_(dest11, dest11, src);  _sub_fp_single_(dest12, dest12, src);
-    _sub_fp_single_(dest13, dest13, src);  _sub_fp_single_(dest14, dest14, src);
-    _sub_fp_single_(dest15, dest15, src);
-  }
-
-#else
   register float src = 65456;
 
   for (long i = 0; i < iterations; ++i) {
@@ -358,54 +146,11 @@ static long peak_sub_single(long iterations) {
     _sub_fp_single_("ft5", "fa0", src);  _sub_fp_single_("ft6", "fa0", src);
     _sub_fp_single_("ft0", "fa0", src);
   }
-
-#endif
-
   return 30;
 }
 
 // sub (FP64)
 static long peak_sub_double(long iterations) {
-#ifdef __X86
-  register __m128d src = _mm_set_sd(65456.0);
-
-  register __m128d dest1  = _mm_set_sd(   654.0);
-  register __m128d dest2  = _mm_set_sd(   456.0);
-  register __m128d dest3  = _mm_set_sd(   123.0);
-  register __m128d dest4  = _mm_set_sd(   852.0);
-  register __m128d dest5  = _mm_set_sd(   478.0);
-  register __m128d dest6  = _mm_set_sd(   196.0);
-  register __m128d dest7  = _mm_set_sd(   798.0);
-  register __m128d dest8  = _mm_set_sd(  4156.0);
-  register __m128d dest9  = _mm_set_sd(  1223.0);
-  register __m128d dest10 = _mm_set_sd(   789.0);
-  register __m128d dest11 = _mm_set_sd(   457.0);
-  register __m128d dest12 = _mm_set_sd(  7893.0);
-  register __m128d dest13 = _mm_set_sd( 55651.0);
-  register __m128d dest14 = _mm_set_sd(784893.0);
-  register __m128d dest15 = _mm_set_sd(789365.0);
-
-  for (long i = 0; i < iterations; ++i) {
-    _sub_fp_double_(dest1,  dest1,  src);  _sub_fp_double_(dest2,  dest2,  src);
-    _sub_fp_double_(dest3,  dest3,  src);  _sub_fp_double_(dest4,  dest4,  src);
-    _sub_fp_double_(dest5,  dest5,  src);  _sub_fp_double_(dest6,  dest6,  src);
-    _sub_fp_double_(dest7,  dest7,  src);  _sub_fp_double_(dest8,  dest8,  src);
-    _sub_fp_double_(dest9,  dest9,  src);  _sub_fp_double_(dest10, dest10, src);
-    _sub_fp_double_(dest11, dest11, src);  _sub_fp_double_(dest12, dest12, src);
-    _sub_fp_double_(dest13, dest13, src);  _sub_fp_double_(dest14, dest14, src);
-    _sub_fp_double_(dest15, dest15, src);
-
-    _sub_fp_double_(dest1,  dest1,  src);  _sub_fp_double_(dest2,  dest2,  src);
-    _sub_fp_double_(dest3,  dest3,  src);  _sub_fp_double_(dest4,  dest4,  src);
-    _sub_fp_double_(dest5,  dest5,  src);  _sub_fp_double_(dest6,  dest6,  src);
-    _sub_fp_double_(dest7,  dest7,  src);  _sub_fp_double_(dest8,  dest8,  src);
-    _sub_fp_double_(dest9,  dest9,  src);  _sub_fp_double_(dest10, dest10, src);
-    _sub_fp_double_(dest11, dest11, src);  _sub_fp_double_(dest12, dest12, src);
-    _sub_fp_double_(dest13, dest13, src);  _sub_fp_double_(dest14, dest14, src);
-    _sub_fp_double_(dest15, dest15, src);
-  }
-
-#else
   register double src = 65456;
 
   for (long i = 0; i < iterations; ++i) {
@@ -427,9 +172,6 @@ static long peak_sub_double(long iterations) {
     _sub_fp_double_("ft5", "fa0", src);  _sub_fp_double_("ft6", "fa0", src);
     _sub_fp_double_("ft0", "fa0", src);
   }
-
-#endif
-
   return 30;
 }
 
@@ -437,42 +179,6 @@ static long peak_sub_double(long iterations) {
 static long peak_mul_single(long iterations) {
   register float src = 65456;
 
-#ifdef __X86
-  register float dest1  = 654;
-  register float dest2  = 456;
-  register float dest3  = 123;
-  register float dest4  = 852;
-  register float dest5  = 478;
-  register float dest6  = 196;
-  register float dest7  = 798;
-  register float dest8  = 4156;
-  register float dest9  = 1223;
-  register float dest10 = 789;
-  register float dest11 = 457;
-  register float dest12 = 7893;
-  register float dest13 = 55651;
-  register float dest14 = 784893;
-  register float dest15 = 789365;
-
-  for (long i = 0; i < iterations; ++i) {
-    _mul_fp_single_(dest1,  src); _mul_fp_single_(dest2,  src);
-    _mul_fp_single_(dest3,  src); _mul_fp_single_(dest4,  src);
-    _mul_fp_single_(dest5,  src); _mul_fp_single_(dest6,  src);
-    _mul_fp_single_(dest7,  src); _mul_fp_single_(dest8,  src);
-    _mul_fp_single_(dest9,  src); _mul_fp_single_(dest10, src);
-    _mul_fp_single_(dest11, src); _mul_fp_single_(dest12, src);
-    _mul_fp_single_(dest13, src); _mul_fp_single_(dest14, src);
-    _mul_fp_single_(dest15, src);
-    _mul_fp_single_(dest1,  src); _mul_fp_single_(dest2,  src);
-    _mul_fp_single_(dest3,  src); _mul_fp_single_(dest4,  src);
-    _mul_fp_single_(dest5,  src); _mul_fp_single_(dest6,  src);
-    _mul_fp_single_(dest7,  src); _mul_fp_single_(dest8,  src);
-    _mul_fp_single_(dest9,  src); _mul_fp_single_(dest10, src);
-    _mul_fp_single_(dest11, src); _mul_fp_single_(dest12, src);
-    _mul_fp_single_(dest13, src); _mul_fp_single_(dest14, src);
-    _mul_fp_single_(dest15, src);
-  }
-#else
     for (long i = 0; i < iterations; ++i) {
     _mul_fp_single_("fa1", "fa0"); _mul_fp_single_("fa2", "fa0");
     _mul_fp_single_("fa3", "fa0"); _mul_fp_single_("fa4", "fa0");
@@ -492,7 +198,6 @@ static long peak_mul_single(long iterations) {
     _mul_fp_single_("ft5", "fa0"); _mul_fp_single_("ft6", "fa0");
     _mul_fp_single_("ft0", "fa0");
   }
-#endif
   return 30;
 }
 
@@ -500,42 +205,6 @@ static long peak_mul_single(long iterations) {
 static long peak_mul_double(long iterations) {
   register double src = 65456;
 
-#ifdef __X86
-  register double dest1  = 654;
-  register double dest2  = 456;
-  register double dest3  = 123;
-  register double dest4  = 852;
-  register double dest5  = 478;
-  register double dest6  = 196;
-  register double dest7  = 798;
-  register double dest8  = 4156;
-  register double dest9  = 1223;
-  register double dest10 = 789;
-  register double dest11 = 457;
-  register double dest12 = 7893;
-  register double dest13 = 55651;
-  register double dest14 = 784893;
-  register double dest15 = 789365;
-
-  for (long i = 0; i < iterations; ++i) {
-    _mul_fp_double_(dest1,  src); _mul_fp_double_(dest2,  src);
-    _mul_fp_double_(dest3,  src); _mul_fp_double_(dest4,  src);
-    _mul_fp_double_(dest5,  src); _mul_fp_double_(dest6,  src);
-    _mul_fp_double_(dest7,  src); _mul_fp_double_(dest8,  src);
-    _mul_fp_double_(dest9,  src); _mul_fp_double_(dest10, src);
-    _mul_fp_double_(dest11, src); _mul_fp_double_(dest12, src);
-    _mul_fp_double_(dest13, src); _mul_fp_double_(dest14, src);
-    _mul_fp_double_(dest15, src);
-    _mul_fp_double_(dest1,  src); _mul_fp_double_(dest2,  src);
-    _mul_fp_double_(dest3,  src); _mul_fp_double_(dest4,  src);
-    _mul_fp_double_(dest5,  src); _mul_fp_double_(dest6,  src);
-    _mul_fp_double_(dest7,  src); _mul_fp_double_(dest8,  src);
-    _mul_fp_double_(dest9,  src); _mul_fp_double_(dest10, src);
-    _mul_fp_double_(dest11, src); _mul_fp_double_(dest12, src);
-    _mul_fp_double_(dest13, src); _mul_fp_double_(dest14, src);
-    _mul_fp_double_(dest15, src);
-  }
-#else
   for (long i = 0; i < iterations; ++i) {
     _mul_fp_double_("fa1", "fa0"); _mul_fp_double_("fa2", "fa0");
     _mul_fp_double_("fa3", "fa0"); _mul_fp_double_("fa4", "fa0");
@@ -555,51 +224,11 @@ static long peak_mul_double(long iterations) {
     _mul_fp_double_("ft5", "fa0"); _mul_fp_double_("ft6", "fa0");
     _mul_fp_double_("ft0", "fa0");
   }
-#endif
   return 30;
 }
 
 // redosum (FP32)
 static long peak_redosum_single(long iterations) {
-#ifdef __X86
-  register __m128 src = _mm_set_ss(65456.0f);
-
-  register __m128 dest1  = _mm_set_ss(   654.0f);
-  register __m128 dest2  = _mm_set_ss(   456.0f);
-  register __m128 dest3  = _mm_set_ss(   123.0f);
-  register __m128 dest4  = _mm_set_ss(   852.0f);
-  register __m128 dest5  = _mm_set_ss(   478.0f);
-  register __m128 dest6  = _mm_set_ss(   196.0f);
-  register __m128 dest7  = _mm_set_ss(   798.0f);
-  register __m128 dest8  = _mm_set_ss(  4156.0f);
-  register __m128 dest9  = _mm_set_ss(  1223.0f);
-  register __m128 dest10 = _mm_set_ss(   789.0f);
-  register __m128 dest11 = _mm_set_ss(   457.0f);
-  register __m128 dest12 = _mm_set_ss(  7893.0f);
-  register __m128 dest13 = _mm_set_ss( 55651.0f);
-  register __m128 dest14 = _mm_set_ss(784893.0f);
-  register __m128 dest15 = _mm_set_ss(789365.0f);
-
-  for (long i = 0; i < iterations; ++i) {
-    _redosum_fp_single_(dest1,  src);  _redosum_fp_single_(dest2,  src);
-    _redosum_fp_single_(dest3,  src);  _redosum_fp_single_(dest4,  src);
-    _redosum_fp_single_(dest5,  src);  _redosum_fp_single_(dest6,  src);
-    _redosum_fp_single_(dest7,  src);  _redosum_fp_single_(dest8,  src);
-    _redosum_fp_single_(dest9,  src);  _redosum_fp_single_(dest10, src);
-    _redosum_fp_single_(dest11, src);  _redosum_fp_single_(dest12, src);
-    _redosum_fp_single_(dest13, src);  _redosum_fp_single_(dest14, src);
-    _redosum_fp_single_(dest15, src);
-
-    _redosum_fp_single_(dest1,  src);  _redosum_fp_single_(dest2,  src);
-    _redosum_fp_single_(dest3,  src);  _redosum_fp_single_(dest4,  src);
-    _redosum_fp_single_(dest5,  src);  _redosum_fp_single_(dest6,  src);
-    _redosum_fp_single_(dest7,  src);  _redosum_fp_single_(dest8,  src);
-    _redosum_fp_single_(dest9,  src);  _redosum_fp_single_(dest10, src);
-    _redosum_fp_single_(dest11, src);  _redosum_fp_single_(dest12, src);
-    _redosum_fp_single_(dest13, src);  _redosum_fp_single_(dest14, src);
-    _redosum_fp_single_(dest15, src);
-  }
-#else
 
   for (long i = 0; i < iterations; ++i) {
     _redosum_fp_single_("fa1", "fa0"); _redosum_fp_single_("fa2", "fa0");
@@ -620,51 +249,11 @@ static long peak_redosum_single(long iterations) {
     _redosum_fp_single_("ft5", "fa0"); _redosum_fp_single_("ft6", "fa0");
     _redosum_fp_single_("ft0", "fa0");
   }
-#endif
   return 30;
 }
 
 // redosum (FP64)
 static long peak_redosum_double(long iterations) {
-#ifdef __X86
-  register __m128d src = _mm_set_sd(65456.0);
-
-  register __m128d dest1  = _mm_set_sd(   654.0);
-  register __m128d dest2  = _mm_set_sd(   456.0);
-  register __m128d dest3  = _mm_set_sd(   123.0);
-  register __m128d dest4  = _mm_set_sd(   852.0);
-  register __m128d dest5  = _mm_set_sd(   478.0);
-  register __m128d dest6  = _mm_set_sd(   196.0);
-  register __m128d dest7  = _mm_set_sd(   798.0);
-  register __m128d dest8  = _mm_set_sd(  4156.0);
-  register __m128d dest9  = _mm_set_sd(  1223.0);
-  register __m128d dest10 = _mm_set_sd(   789.0);
-  register __m128d dest11 = _mm_set_sd(   457.0);
-  register __m128d dest12 = _mm_set_sd(  7893.0);
-  register __m128d dest13 = _mm_set_sd( 55651.0);
-  register __m128d dest14 = _mm_set_sd(784893.0);
-  register __m128d dest15 = _mm_set_sd(789365.0);
-
-  for (long i = 0; i < iterations; ++i) {
-    _redosum_fp_double_(dest1,  src);  _redosum_fp_double_(dest2,  src);
-    _redosum_fp_double_(dest3,  src);  _redosum_fp_double_(dest4,  src);
-    _redosum_fp_double_(dest5,  src);  _redosum_fp_double_(dest6,  src);
-    _redosum_fp_double_(dest7,  src);  _redosum_fp_double_(dest8,  src);
-    _redosum_fp_double_(dest9,  src);  _redosum_fp_double_(dest10, src);
-    _redosum_fp_double_(dest11, src);  _redosum_fp_double_(dest12, src);
-    _redosum_fp_double_(dest13, src);  _redosum_fp_double_(dest14, src);
-    _redosum_fp_double_(dest15, src);
-
-    _redosum_fp_double_(dest1,  src);  _redosum_fp_double_(dest2,  src);
-    _redosum_fp_double_(dest3,  src);  _redosum_fp_double_(dest4,  src);
-    _redosum_fp_double_(dest5,  src);  _redosum_fp_double_(dest6,  src);
-    _redosum_fp_double_(dest7,  src);  _redosum_fp_double_(dest8,  src);
-    _redosum_fp_double_(dest9,  src);  _redosum_fp_double_(dest10, src);
-    _redosum_fp_double_(dest11, src);  _redosum_fp_double_(dest12, src);
-    _redosum_fp_double_(dest13, src);  _redosum_fp_double_(dest14, src);
-    _redosum_fp_double_(dest15, src);
-  }
-#else
 
   for (long i = 0; i < iterations; ++i) {
     _redosum_fp_double_("fa1", "fa0"); _redosum_fp_double_("fa2", "fa0");
@@ -685,7 +274,6 @@ static long peak_redosum_double(long iterations) {
     _redosum_fp_double_("ft5", "fa0"); _redosum_fp_double_("ft6", "fa0");
     _redosum_fp_double_("ft0", "fa0");
   }
-#endif
   return 30;
 }
 
@@ -744,47 +332,6 @@ static long peak_div_double(long iterations) {
 // max (FP32)
 static long peak_max_single(long iterations) {
 
-#ifdef __X86
-  register float src = 65456;
-
-  register float dest1  = 654;
-  register float dest2  = 456;
-  register float dest3  = 123;
-  register float dest4  = 852;
-  register float dest5  = 478;
-  register float dest6  = 196;
-  register float dest7  = 798;
-  register float dest8  = 4156;
-  register float dest9  = 1223;
-  register float dest10 = 789;
-  register float dest11 = 457;
-  register float dest12 = 7893;
-  register float dest13 = 55651;
-  register float dest14 = 784893;
-  register float dest15 = 789365;
-
-  for (long i = 0; i < iterations; ++i) {
-    _max_fp_single_(dest1,  src); _max_fp_single_(dest2,  src);
-    _max_fp_single_(dest3,  src); _max_fp_single_(dest4,  src);
-    _max_fp_single_(dest5,  src); _max_fp_single_(dest6,  src);
-    _max_fp_single_(dest7,  src); _max_fp_single_(dest8,  src);
-    _max_fp_single_(dest9,  src); _max_fp_single_(dest10, src);
-    _max_fp_single_(dest11, src); _max_fp_single_(dest12, src);
-    _max_fp_single_(dest13, src); _max_fp_single_(dest14, src);
-    _max_fp_single_(dest15, src);
-
-    _max_fp_single_(dest1,  src); _max_fp_single_(dest2,  src);
-    _max_fp_single_(dest3,  src); _max_fp_single_(dest4,  src);
-    _max_fp_single_(dest5,  src); _max_fp_single_(dest6,  src);
-    _max_fp_single_(dest7,  src); _max_fp_single_(dest8,  src);
-    _max_fp_single_(dest9,  src); _max_fp_single_(dest10, src);
-    _max_fp_single_(dest11, src); _max_fp_single_(dest12, src);
-    _max_fp_single_(dest13, src); _max_fp_single_(dest14, src);
-    _max_fp_single_(dest15, src);
-  }
-
-#else
-
   for (long i = 0; i < iterations; ++i) {
     _max_fp_single_("fa1", "fa0"); _max_fp_single_("fa2", "fa0");
     _max_fp_single_("fa3", "fa0"); _max_fp_single_("fa4", "fa0");
@@ -804,54 +351,12 @@ static long peak_max_single(long iterations) {
     _max_fp_single_("ft5", "fa0"); _max_fp_single_("ft6", "fa0");
     _max_fp_single_("ft0", "fa0");
   }
-
-#endif
   return 30;
 }
 
 // max (FP64)
 static long peak_max_double(long iterations) {
 
-#ifdef __X86
-  register double src = 65456;
-
-  register double dest1  = 654;
-  register double dest2  = 456;
-  register double dest3  = 123;
-  register double dest4  = 852;
-  register double dest5  = 478;
-  register double dest6  = 196;
-  register double dest7  = 798;
-  register double dest8  = 4156;
-  register double dest9  = 1223;
-  register double dest10 = 789;
-  register double dest11 = 457;
-  register double dest12 = 7893;
-  register double dest13 = 55651;
-  register double dest14 = 784893;
-  register double dest15 = 789365;
-
-  for (long i = 0; i < iterations; ++i) {
-    _max_fp_double_(dest1,  src); _max_fp_double_(dest2,  src);
-    _max_fp_double_(dest3,  src); _max_fp_double_(dest4,  src);
-    _max_fp_double_(dest5,  src); _max_fp_double_(dest6,  src);
-    _max_fp_double_(dest7,  src); _max_fp_double_(dest8,  src);
-    _max_fp_double_(dest9,  src); _max_fp_double_(dest10, src);
-    _max_fp_double_(dest11, src); _max_fp_double_(dest12, src);
-    _max_fp_double_(dest13, src); _max_fp_double_(dest14, src);
-    _max_fp_double_(dest15, src);
-
-    _max_fp_double_(dest1,  src); _max_fp_double_(dest2,  src);
-    _max_fp_double_(dest3,  src); _max_fp_double_(dest4,  src);
-    _max_fp_double_(dest5,  src); _max_fp_double_(dest6,  src);
-    _max_fp_double_(dest7,  src); _max_fp_double_(dest8,  src);
-    _max_fp_double_(dest9,  src); _max_fp_double_(dest10, src);
-    _max_fp_double_(dest11, src); _max_fp_double_(dest12, src);
-    _max_fp_double_(dest13, src); _max_fp_double_(dest14, src);
-    _max_fp_double_(dest15, src);
-  }
-#else
-
   for (long i = 0; i < iterations; ++i) {
     _max_fp_double_("fa1", "fa0"); _max_fp_double_("fa2", "fa0");
     _max_fp_double_("fa3", "fa0"); _max_fp_double_("fa4", "fa0");
@@ -871,9 +376,6 @@ static long peak_max_double(long iterations) {
     _max_fp_double_("ft5", "fa0"); _max_fp_double_("ft6", "fa0");
     _max_fp_double_("ft0", "fa0");
   }
-
-#endif
-
   return 30;
 }
 
@@ -1049,59 +551,6 @@ static long peak_flt_double(long iterations) {
 
 // vfcvt_f_x_v (FP32)
 static long peak_vfcvt_single(long iterations) {
-#ifdef __X86
-  register float dest1  = 654;
-  register float dest2  = 456;
-  register float dest3  = 123;
-  register float dest4  = 852;
-  register float dest5  = 478;
-  register float dest6  = 196;
-  register float dest7  = 798;
-  register float dest8  = 4156;
-  register float dest9  = 1223;
-  register float dest10 = 789;
-  register float dest11 = 457;
-  register float dest12 = 7893;
-  register float dest13 = 55651;
-  register float dest14 = 784893;
-  register float dest15 = 789365;
-
-  register int src1  = 101;
-  register int src2  = 102;
-  register int src3  = 103;
-  register int src4  = 104;
-  register int src5  = 105;
-  register int src6  = 106;
-  register int src7  = 107;
-  register int src8  = 108;
-  register int src9  = 109;
-  register int src10 = 110;
-  register int src11 = 111;
-  register int src12 = 112;
-  register int src13 = 113;
-  register int src14 = 114;
-  register int src15 = 115;
-
-  for (long i = 0; i < iterations; ++i) {
-    _vfcvt_fp_single_(dest1,  src1);  _vfcvt_fp_single_(dest2,  src2);
-    _vfcvt_fp_single_(dest3,  src3);  _vfcvt_fp_single_(dest4,  src4);
-    _vfcvt_fp_single_(dest5,  src5);  _vfcvt_fp_single_(dest6,  src6);
-    _vfcvt_fp_single_(dest7,  src7);  _vfcvt_fp_single_(dest8,  src8);
-    _vfcvt_fp_single_(dest9,  src9);  _vfcvt_fp_single_(dest10, src10);
-    _vfcvt_fp_single_(dest11, src11); _vfcvt_fp_single_(dest12, src12);
-    _vfcvt_fp_single_(dest13, src13); _vfcvt_fp_single_(dest14, src14);
-    _vfcvt_fp_single_(dest15, src15);
-
-    _vfcvt_fp_single_(dest1,  src1);  _vfcvt_fp_single_(dest2,  src2);
-    _vfcvt_fp_single_(dest3,  src3);  _vfcvt_fp_single_(dest4,  src4);
-    _vfcvt_fp_single_(dest5,  src5);  _vfcvt_fp_single_(dest6,  src6);
-    _vfcvt_fp_single_(dest7,  src7);  _vfcvt_fp_single_(dest8,  src8);
-    _vfcvt_fp_single_(dest9,  src9);  _vfcvt_fp_single_(dest10, src10);
-    _vfcvt_fp_single_(dest11, src11); _vfcvt_fp_single_(dest12, src12);
-    _vfcvt_fp_single_(dest13, src13); _vfcvt_fp_single_(dest14, src14);
-    _vfcvt_fp_single_(dest15, src15);
-  }
-#else
 
   for (long i = 0; i < iterations; ++i) {
     _vfcvt_fp_single_("fa1", "fa0"); _vfcvt_fp_single_("fa2", "fa0");
@@ -1122,67 +571,11 @@ static long peak_vfcvt_single(long iterations) {
     _vfcvt_fp_single_("ft5", "fa0"); _vfcvt_fp_single_("ft6", "fa0");
     _vfcvt_fp_single_("ft0", "fa0");
   }
-#endif
-
   return 30;
 }
 
 // vfcvt_f_x_v (FP64)
 static long peak_vfcvt_double(long iterations) {
-#ifdef __X86
-  register double dest1  = 654;
-  register double dest2  = 456;
-  register double dest3  = 123;
-  register double dest4  = 852;
-  register double dest5  = 478;
-  register double dest6  = 196;
-  register double dest7  = 798;
-  register double dest8  = 4156;
-  register double dest9  = 1223;
-  register double dest10 = 789;
-  register double dest11 = 457;
-  register double dest12 = 7893;
-  register double dest13 = 55651;
-  register double dest14 = 784893;
-  register double dest15 = 789365;
-
-  register long long src1  = 1011LL;
-  register long long src2  = 1012LL;
-  register long long src3  = 1013LL;
-  register long long src4  = 1014LL;
-  register long long src5  = 1015LL;
-  register long long src6  = 1016LL;
-  register long long src7  = 1017LL;
-  register long long src8  = 1018LL;
-  register long long src9  = 1019LL;
-  register long long src10 = 1020LL;
-  register long long src11 = 1021LL;
-  register long long src12 = 1022LL;
-  register long long src13 = 1023LL;
-  register long long src14 = 1024LL;
-  register long long src15 = 1025LL;
-
-  for (long i = 0; i < iterations; ++i) {
-    _vfcvt_fp_double_(dest1,  src1);  _vfcvt_fp_double_(dest2,  src2);
-    _vfcvt_fp_double_(dest3,  src3);  _vfcvt_fp_double_(dest4,  src4);
-    _vfcvt_fp_double_(dest5,  src5);  _vfcvt_fp_double_(dest6,  src6);
-    _vfcvt_fp_double_(dest7,  src7);  _vfcvt_fp_double_(dest8,  src8);
-    _vfcvt_fp_double_(dest9,  src9);  _vfcvt_fp_double_(dest10, src10);
-    _vfcvt_fp_double_(dest11, src11); _vfcvt_fp_double_(dest12, src12);
-    _vfcvt_fp_double_(dest13, src13); _vfcvt_fp_double_(dest14, src14);
-    _vfcvt_fp_double_(dest15, src15);
-
-    _vfcvt_fp_double_(dest1,  src1);  _vfcvt_fp_double_(dest2,  src2);
-    _vfcvt_fp_double_(dest3,  src3);  _vfcvt_fp_double_(dest4,  src4);
-    _vfcvt_fp_double_(dest5,  src5);  _vfcvt_fp_double_(dest6,  src6);
-    _vfcvt_fp_double_(dest7,  src7);  _vfcvt_fp_double_(dest8,  src8);
-    _vfcvt_fp_double_(dest9,  src9);  _vfcvt_fp_double_(dest10, src10);
-    _vfcvt_fp_double_(dest11, src11); _vfcvt_fp_double_(dest12, src12);
-    _vfcvt_fp_double_(dest13, src13); _vfcvt_fp_double_(dest14, src14);
-    _vfcvt_fp_double_(dest15, src15);
-  }
-
-#else
 
   for (long i = 0; i < iterations; ++i) {
     _vfcvt_fp_double_("fa1", "fa0"); _vfcvt_fp_double_("fa2", "fa0");
@@ -1203,8 +596,6 @@ static long peak_vfcvt_double(long iterations) {
     _vfcvt_fp_double_("ft5", "fa0"); _vfcvt_fp_double_("ft6", "fa0");
     _vfcvt_fp_double_("ft0", "fa0");
   }
-#endif
-
   return 30;
 }
 

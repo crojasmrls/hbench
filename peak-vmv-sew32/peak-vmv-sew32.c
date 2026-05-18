@@ -37,10 +37,7 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-#ifdef __X86
-  vector_elements = 8;
-  n_asms = peak_x86_vmv_single(ITERATIONS); // X86
-#elif defined(__RISCV)
+#ifdef __RISCV
   vector_elements = 8;
   n_asms = peak_rv_vmv_sew32(ITERATIONS); // RISCV
 #else
@@ -49,9 +46,7 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "AVX2 SEW32-VMV";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "RVV SEW32-VMV";
   #else
     char op_name[] = "SEW32-VMV";

@@ -41,18 +41,7 @@ int main() {
 #ifdef __RISCV
   vector_elements = 8;
   n_asms = lat_rv_vmv1r(ITERATIONS);  // RISCV
-#elif defined(__X86)
-  vector_elements = 8;
-  n_asms = lat_x86_vmv1r(ITERATIONS); // X86
-#endif
-
-#ifdef __PERF
-  r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "X86 VREG_WHOLE-VMV1R.V";
-  #elif defined(__RISCV)
-    char op_name[] = "RV VREG_WHOLE-VMV1R.V";
-  #else
+#else
     char op_name[] = "VREG_WHOLE-VMV1R.V";
   #endif
 

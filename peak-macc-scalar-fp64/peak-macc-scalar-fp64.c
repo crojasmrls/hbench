@@ -3,7 +3,6 @@
 //--------------------------------------------------------------------------
 #include "peak_fus_fp.h"
 #include "peak_rvv_fus_fp.h"
-#include "peak_avx2_fus_fp.h"
 #include "magics.h"
 #include <stdio.h>
 

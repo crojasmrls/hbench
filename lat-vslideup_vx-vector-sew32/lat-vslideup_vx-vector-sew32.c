@@ -4,7 +4,6 @@
 //--------------------------------------------------------------------------
 #include "latency_fus_int.h"
 #include "latency_rvv_fus.h"
-#include "latency_avx2_fus_int.h"
 #include "magics.h"
 #include <stdio.h>
 

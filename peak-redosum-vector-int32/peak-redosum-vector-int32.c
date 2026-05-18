@@ -3,7 +3,6 @@
 //--------------------------------------------------------------------------
 #include "peak_fus_int.h"
 #include "peak_rvv_fus_int.h"
-#include "peak_avx2_fus_int.h"
 #include "magics.h"
 #include <stdio.h>
 
@@ -37,19 +36,14 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-#ifdef __X86
-  vector_elements = 8;
-  n_asms = peak_avx2_redosum_int32(ITERATIONS); // X86
-#elif defined(__RISCV)
+#ifdef __RISCV
   vector_elements = 8;
   n_asms = peak_rvv_redosum_int32(ITERATIONS); // RISCV
 #endif
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "AVX2 INT32-REDOSUM";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "RVV INT32-REDOSUM";
   #else
     char op_name[] = "INT32-REDOSUM";

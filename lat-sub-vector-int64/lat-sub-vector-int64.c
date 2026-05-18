@@ -4,7 +4,6 @@
 //--------------------------------------------------------------------------
 #include "latency_fus_int.h"
 #include "latency_rvv_fus_int.h"
-#include "latency_avx2_fus_int.h"
 #include "magics.h"
 #include <stdio.h>
 
@@ -38,19 +37,14 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-#ifdef __X86
-  vector_elements = 8;
-  n_asms = lat_avx2_sub_int64(ITERATIONS);// X86
-#elif defined(__RISCV)
+#ifdef __RISCV
   vector_elements = 8;
   n_asms = lat_rvv_sub_int64(ITERATIONS); // RISCV
 #endif
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "AVX2 INT64-SUB";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "RVV INT64-SUB";
   #else
     char op_name[] = "INT64-SUB";

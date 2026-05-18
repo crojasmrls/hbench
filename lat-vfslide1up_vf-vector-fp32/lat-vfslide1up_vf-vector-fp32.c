@@ -36,10 +36,7 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-#ifdef __X86
-  vector_elements = 8;
-  n_asms = 0; // No X86 implementation for vfslide1up.vf
-#elif defined(__RISCV)
+#ifdef __RISCV
   vector_elements = 8;
   n_asms = lat_rvv_vfslide1up_vf_single(ITERATIONS); // RISCV
 #else
@@ -48,9 +45,7 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "X86 FP32-VFSLIDE1UP.VF";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "RVV FP32-VFSLIDE1UP.VF";
   #else
     char op_name[] = "FP32-VFSLIDE1UP.VF";

@@ -37,10 +37,7 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-#ifdef __X86
-  vector_elements = 8;
-  n_asms = lat_avx2_vfcvt_xfv_double(ITERATIONS); // X86
-#elif defined(__RISCV)
+#ifdef __RISCV
   vector_elements = 8;
   n_asms = lat_rvv_vfcvt_xfv_double(ITERATIONS); // RISCV
 #else
@@ -49,9 +46,7 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "AVX2 FP64-VFCVT_XFV";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "RVV FP64-VFCVT_XFV";
   #else
     char op_name[] = "FP64-VFCVT_XFV";

@@ -35,7 +35,7 @@ def last_token(line: str) -> str:
 
 
 def parse_arch(line: str) -> str:
-    match = re.search(r"\b(AVX2|RVV|X86|RV)\b", line)
+    match = re.search(r"\b(RVV|RV)\b", line)
     return match.group(1) if match else ""
 
 

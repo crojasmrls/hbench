@@ -44,18 +44,14 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-#ifdef __X86
-  vector_elements = 4;
-#elif defined(__RISCV)
+#ifdef __RISCV
   vector_elements = 4;
 #endif
   n_asms = lat_load_vector_e64(ITERATIONS, results_data);
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Vector (X86) E64-LOAD";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Vector (RV) E64-LOAD";
   #else
     char op_name[] = "E64-LOAD";

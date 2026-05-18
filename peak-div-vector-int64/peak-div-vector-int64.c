@@ -3,7 +3,6 @@
 //--------------------------------------------------------------------------
 #include "peak_fus_int.h"
 #include "peak_rvv_fus_int.h"
-#include "peak_avx2_fus_int.h"
 #include "magics.h"
 #include <stdio.h>
 
@@ -48,8 +47,6 @@ int main() {
   char op_name[] =
 #if defined(__RISCV) && defined(USE_RVV)
     "Vector (RVV) INT64-DIV";
-#elif defined(__X86)
-    "Vector (X86) INT64-DIV (unsupported)";
 #else
     "INT64-DIV";
 #endif

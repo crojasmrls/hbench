@@ -4,7 +4,6 @@
 //--------------------------------------------------------------------------
 #include "peak_fus_int.h"
 #include "peak_rvv_fus_int.h"
-#include "peak_avx2_fus_int.h"
 #include "magics.h"
 #include <stdio.h>
 
@@ -38,19 +37,14 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-#ifdef __X86
-  vector_elements = 8;
-  n_asms = peak_avx2_vadd_vx_int64(ITERATIONS);// X86
-#elif defined(__RISCV)
+#ifdef __RISCV
   vector_elements = 8;
   n_asms = peak_rvv_vadd_vx_int64(ITERATIONS); // RISCV
 #endif
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "AVX2 INT64-VADD.VX";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "RVV INT64-VADD.VX";
   #else
     char op_name[] = "INT64-VADD.VX";

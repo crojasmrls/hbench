@@ -51,9 +51,7 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Vector (X86) VSE64-E64";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Vector (RV) VSE64-E64";
   #else
     char op_name[] = "VSE64-E64";

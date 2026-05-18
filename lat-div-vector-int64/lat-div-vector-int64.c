@@ -3,7 +3,6 @@
 //--------------------------------------------------------------------------
 #include "latency_fus_int.h"
 #include "latency_rvv_fus_int.h"
-#include "latency_avx2_fus_int.h"
 #include "magics.h"
 #include <stdio.h>
 
@@ -45,24 +44,7 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "AVX2 INT64-DIV (unsupported)";
-  #elif defined(__RISCV) && defined(USE_RVV)
-    char op_name[] = "RVV INT64-DIV";
-  #else
-    char op_name[] = "INT64-DIV";
-  #endif
-
-  print_counters(&r);
-  print_latency_operation(&r,
-                          n_asms * (long)ITERATIONS,
-                          op_name,
-                          false,
-                          vector_elements);
-  perf_close(&h);
-#elif defined(__GEM5)
-  m5_dump_stats(0, 0);
-#elif defined(__RISCV)
+  #ifdef __RISCV
   _sim_magic_2_();
 #endif //__PERF
 

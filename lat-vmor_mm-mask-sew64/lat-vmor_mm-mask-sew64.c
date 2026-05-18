@@ -3,7 +3,6 @@
 //--------------------------------------------------------------------------
 #include "latency_fus_int.h"
 #include "latency_rvv_fus_int.h"
-#include "latency_avx2_fus_int.h"
 #include "magics.h"
 #include <stdio.h>
 
@@ -37,10 +36,7 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-#ifdef __X86
-  vector_elements = 8;
-  n_asms = 0; // No X86 implementation for vmor.mm
-#elif defined(__RISCV)
+#ifdef __RISCV
   vector_elements = 8;
   n_asms = lat_rvv_vmor_mm_sew64(ITERATIONS); // RISCV
 #else
@@ -49,9 +45,7 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "X86 SEW64-VMOR.MM";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "RVV SEW64-VMOR.MM";
   #else
     char op_name[] = "SEW64-VMOR.MM";

@@ -37,17 +37,13 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-#ifdef __X86
-  n_asms = peak_x86_vmv_sx_sew64(ITERATIONS); // X86
-#elif defined(__RISCV)
+#ifdef __RISCV
   n_asms = peak_rv_vmv_sx_sew64(ITERATIONS);  // RISCV
 #endif
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "X86 SEW64-VMV.S.X";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "RV SEW64-VMV.S.X";
   #else
     char op_name[] = "SEW64-VMV.S.X";

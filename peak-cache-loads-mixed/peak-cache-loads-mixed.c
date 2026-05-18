@@ -15,9 +15,7 @@
 int main() {
   printf("\n   *** PEAK LOAD MIXED OPERATIONS PER CYCLE TEST ***\n\n");
   printf("Inst = PEAK LOAD INT64/FP64\n");
-#ifdef __X86
-  printf("intrinsic = movq\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = ld\n");//vmv.s.x vmv_v_v
 #else
   printf("intrinsic = n/a\n");

@@ -5,7 +5,6 @@
 #include "peak_fus_fp.h"
 #include "peak_fus.h"
 #include "peak_rvv_fus_fp.h"
-#include "peak_avx2_fus_fp.h"
 #include "magics.h"
 #include <stdio.h>
 
@@ -43,9 +42,7 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Config (X86) E64-VSETVL";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Config (RV) E64-VSETVL";
   #else
     char op_name[] = "E64-VSETVL";
