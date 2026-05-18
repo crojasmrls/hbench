@@ -650,7 +650,7 @@ OUT_DIR ?= $(OUT_DIR_PERF)
 # Build rules
 #--------------------------------------------------------------------
 #All custom defines start with double underscore
-#Select architecture, __X86 or __ARM or __RISC-V
+# Select architecture (RISC-V only in this branch)
 ARCH ?= __RISCV
 # canonical PERF target used by most of the Makefile
 #Select the method to count metrics, __PERF or __GEM5 or __SPIKE
@@ -683,59 +683,46 @@ ZBB_VEC_GCC_FLAGS = -march=rv64gcv_zbb -mabi=lp64d -static -DUSE_RVV
 NO_ZBB_GCC_FLAGS = -march=rv64gc -mabi=lp64d -static
 NO_ZBB_VEC_GCC_FLAGS = -march=rv64gcv -mabi=lp64d -static -DUSE_RVV
 
-ifeq ($(ARCH), __X86)
-	GCC = gcc
-	GCC_FLAGS = -mavx -mfma
-	VEC_GCC_FLAGS = -mavx -mfma
-	OBJDUMP = objdump
-	RUN =
-	PERF_STAT_CMD := perf stat -e L1-dcache-load-misses,L1-dcache-loads,LLC-load-misses,LLC-loads
-	LINK ?=
-	LINK_OPTS ?=
-	else ifeq ($(ARCH), __RISCV)
-	# Enable Zbb (max/maxw, etc.) by setting ZBB=1 on the make command line.
-	# If any max benchmarks are present, force Zbb regardless of ZBB.
-	GCC_FLAGS = $(if $(filter %-max-%,$(bmarks)),$(ZBB_GCC_FLAGS),$(if $(filter 1,$(ZBB)),$(ZBB_GCC_FLAGS),$(NO_ZBB_GCC_FLAGS)))
-	VEC_GCC_FLAGS = $(if $(filter %-max-%,$(bmarks)),$(ZBB_VEC_GCC_FLAGS),$(if $(filter 1,$(ZBB)),$(ZBB_VEC_GCC_FLAGS),$(NO_ZBB_VEC_GCC_FLAGS)))
-	OBJDUMP = $(RISCV_PREFIX)objdump
-        ifeq ($(PERF_TARGET), __PERF)
-                GCC = gcc
-                RUN =
-                PERF_STAT_CMD := perf stat -e l1d_load_miss,l1d_load_access,l2_miss,l2_access
-        else
-                RISCV_PREFIX ?= riscv$(XLEN)-unknown-linux-gnu-
-                GCC = $(RISCV_PREFIX)gcc
-        endif
-	ifeq ($(PERF_TARGET), __SPIKE)
-		RUN = spike -l --log=$(SPIKE_LOGFILE) pk
-		LINK =
-		LINK_OPTS =
-	else ifeq ($(PERF_TARGET), __GEM5)
-		RUN =
-		LINK =
-		LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5
-		incs += -I$(src_dir)/common/gem5/riscv/include
-		else ifeq ($(PERF_TARGET), __BLABBER)
-			# BLABBER path: run the benchmark through QEMU + Fisgon plugin only
-			RUN = $(QEMU) -L $(RISCV)/sysroot -cpu rv64,v=true,vlen=256,f=true,d=true -plugin $(LIBFISGON) -D $(BLABBER_OUT_FILE) -d plugin
-			LINK =
-			LINK_OPTS =
-			incs +=
-			BLABBER_MODE = 1
-			OUT_DIR = $(OUT_DIR_BLABBER)
-		else
-			RUN =
-			LINK =
-			LINK_OPTS =
-		endif
+ifneq ($(ARCH), __RISCV)
+$(error This branch supports only ARCH=__RISCV)
+endif
+
+# Enable Zbb (max/maxw, etc.) by setting ZBB=1 on the make command line.
+# If any max benchmarks are present, force Zbb regardless of ZBB.
+GCC_FLAGS = $(if $(filter %-max-%,$(bmarks)),$(ZBB_GCC_FLAGS),$(if $(filter 1,$(ZBB)),$(ZBB_GCC_FLAGS),$(NO_ZBB_GCC_FLAGS)))
+VEC_GCC_FLAGS = $(if $(filter %-max-%,$(bmarks)),$(ZBB_VEC_GCC_FLAGS),$(if $(filter 1,$(ZBB)),$(ZBB_VEC_GCC_FLAGS),$(NO_ZBB_VEC_GCC_FLAGS)))
+OBJDUMP = $(RISCV_PREFIX)objdump
+
+ifeq ($(PERF_TARGET), __PERF)
+GCC = gcc
+RUN =
+PERF_STAT_CMD := perf stat -e l1d_load_miss,l1d_load_access,l2_miss,l2_access
 else
-	GCC = gcc
-	GCC = objdump
-	GCC_FLAGS =
-	VEC_GCC_FLAGS =
-	RUN =
-	LINK =
-	LINK_OPTS =
+RISCV_PREFIX ?= riscv$(XLEN)-unknown-linux-gnu-
+GCC = $(RISCV_PREFIX)gcc
+endif
+
+ifeq ($(PERF_TARGET), __SPIKE)
+RUN = spike -l --log=$(SPIKE_LOGFILE) pk
+LINK =
+LINK_OPTS =
+else ifeq ($(PERF_TARGET), __GEM5)
+RUN =
+LINK =
+LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5
+incs += -I$(src_dir)/common/gem5/riscv/include
+else ifeq ($(PERF_TARGET), __BLABBER)
+# BLABBER path: run the benchmark through QEMU + Fisgon plugin only
+RUN = $(QEMU) -L $(RISCV)/sysroot -cpu rv64,v=true,vlen=256,f=true,d=true -plugin $(LIBFISGON) -D $(BLABBER_OUT_FILE) -d plugin
+LINK =
+LINK_OPTS =
+incs +=
+BLABBER_MODE = 1
+OUT_DIR = $(OUT_DIR_BLABBER)
+else
+RUN =
+LINK =
+LINK_OPTS =
 endif
 
 define compile_template
