@@ -43,18 +43,15 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_loads_mixed(ITERATIONS, results_data); // X86 & RISCV
+  n_asms = peak_loads_mixed(ITERATIONS, results_data); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) INT64/PF64-LOAD";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) INT64/FP64-LOAD";
   #else
     char op_name[] = "INT64/FP64-LOAD";
   #endif
-
   print_counters(&r);
   print_peak_operations(&r,
                         n_asms * (long)ITERATIONS,

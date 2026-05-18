@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** LAT LOAD BENCHMARK TEST ***\n\n");
   printf("Inst = LAT LOAD E8FF\n");
-#ifdef __X86
-  printf("intrinsic = n/a\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vle8ff.v\n");
 #else
   printf("intrinsic = n/a\n");

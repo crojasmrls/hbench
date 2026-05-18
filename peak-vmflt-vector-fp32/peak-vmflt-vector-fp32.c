@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK VMFLT BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VMFLT FP32\n");
-#ifdef __X86
-  printf("intrinsic = vcmpps\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vmflt.vv\n");
 #else
   printf("intrinsic = n/a\n");

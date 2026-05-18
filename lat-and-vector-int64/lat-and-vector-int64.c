@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** LAT AND BENCHMARK TEST ***\n\n");
   printf("Inst = LAT AND INT64\n");
-#ifdef __X86
-  printf("intrinsic = vpand\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vand.vv\n");
 #else
   printf("intrinsic = n/a\n");

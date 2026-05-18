@@ -4,7 +4,6 @@
 //--------------------------------------------------------------------------
 #include "latency_fus_fp.h"
 #include "latency_rvv_fus_fp.h"
-#include "latency_avx2_fus_fp.h"
 #include "magics.h"
 #include <stdio.h>
 
@@ -18,9 +17,7 @@
 int main() {
   printf("\n   *** LAT SUB BENCHMARK TEST ***\n\n");
   printf("Inst = LAT SUB FP32\n");
-#ifdef __X86
-  printf("intrinsic = subss\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = fsub.s\n");
 #else
   printf("intrinsic = n/a\n");
@@ -40,18 +37,15 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = lat_sub_single(ITERATIONS); // X86 & RISCV
+  n_asms = lat_sub_single(ITERATIONS); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) FP32-SUB";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) FP32-SUB";
   #else
     char op_name[] = "FP32-SUB";
   #endif
-
   print_counters(&r);
   print_latency_operation(&r,
                           n_asms * (long)ITERATIONS,

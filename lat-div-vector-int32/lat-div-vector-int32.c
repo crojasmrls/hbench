@@ -17,9 +17,7 @@
 int main() {
   printf("\n   *** LAT DIV VECTOR BENCHMARK TEST ***\n\n");
   printf("Inst = LAT DIV INT32\n");
-#ifdef __X86
-  printf("intrinsic = n/a (no AVX2 integer divide)\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vdiv.vx\n");
 #else
   printf("intrinsic = n/a\n");

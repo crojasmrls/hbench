@@ -4,7 +4,6 @@
 //--------------------------------------------------------------------------
 #include "latency_fus_fp.h"
 #include "latency_rvv_fus_fp.h"
-#include "latency_avx2_fus_fp.h"
 #include "magics.h"
 #include <stdio.h>
 
@@ -18,9 +17,7 @@
 int main() {
   printf("\n   *** LAT REDOSUM BENCHMARK TEST ***\n\n");
   printf("Inst = LAT REDOSUM FP32\n");
-#ifdef __X86
-  printf("intrinsic = vhaddps\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vfredsum.vs\n");
 #else
   printf("intrinsic = n/a\n");

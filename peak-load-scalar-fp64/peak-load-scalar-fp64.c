@@ -17,9 +17,7 @@
 int main() {
   printf("\n   *** PEAK LOAD BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK LOAD FP64\n");
-#ifdef __X86
-  printf("intrinsic = vmovsd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = fld\n");
 #else
   printf("intrinsic = n/a\n");
@@ -39,18 +37,15 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_load_fp_double(ITERATIONS); // X86 & RISCV
+  n_asms = peak_load_fp_double(ITERATIONS); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) LOAD-FP64";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) LOAD-FP64";
   #else
     char op_name[] = "LOAD-FP64";
   #endif
-
   print_counters(&r);
   print_peak_operations(&r,
                         n_asms * (long)ITERATIONS,

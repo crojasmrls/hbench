@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** LAT VSE64.V BENCHMARK TEST ***\n\n");
   printf("Inst = LAT VSE64 E64\n");
-#ifdef __X86
-  printf("intrinsic = n/a\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vse64.v\n");
 #else
   printf("intrinsic = n/a\n");

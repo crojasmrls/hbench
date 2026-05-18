@@ -17,9 +17,7 @@
 int main() {
   printf("\n   *** LAT VMSEQ.VI BENCHMARK TEST ***\n\n");
   printf("Inst = LAT VMSEQ.VI INT64\n");
-#ifdef __X86
-  printf("intrinsic = n/a\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vmseq.vi\n");
 #else
   printf("intrinsic = n/a\n");

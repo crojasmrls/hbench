@@ -17,9 +17,7 @@
 int main() {
   printf("\n   *** PEAK MACC BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK MACC FP64\n");
-#ifdef __X86
-  printf("intrinsic = vfmadd231sd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = fmadd.d\n");
 #else
   printf("intrinsic = n/a\n");
@@ -39,18 +37,15 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_macc_double(ITERATIONS); // X86 & RISCV
+  n_asms = peak_macc_double(ITERATIONS); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) FP64-MACC";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) FP64-MACC";
   #else
     char op_name[] = "FP64-MACC";
   #endif
-
   print_counters(&r);
   print_peak_operations(&r,
                         n_asms * (long)ITERATIONS,

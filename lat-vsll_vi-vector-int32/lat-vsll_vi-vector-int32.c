@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** LAT VSLL.VI BENCHMARK TEST ***\n\n");
   printf("Inst = LAT VSLL.VI INT32\n");
-#ifdef __X86
-  printf("intrinsic = vpslld\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vsll.vi\n");
 #else
   printf("intrinsic = n/a\n");

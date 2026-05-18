@@ -15,9 +15,7 @@
 int main() {
   printf("\n   *** LATENCIES CACHES WITH REGULAR PATTERN TEST ***\n\n");
   printf("Inst = LAT REGULAR-LOAD INT64\n");
-#ifdef __X86
-  printf("intrinsic = movq\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = ld\n");
 #else
   printf("intrinsic = n/a\n");
@@ -42,14 +40,11 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) REGULAR-LOAD";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) REGULAR-LOAD";
   #else
     char op_name[] = "REGULAR-LOAD";
   #endif
-
   print_counters(&r);
   print_latency_operation(&r,
                           n_asms * (long)ITERATIONS,

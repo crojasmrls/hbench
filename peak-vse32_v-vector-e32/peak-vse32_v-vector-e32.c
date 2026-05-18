@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK VSE32.V BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VSE32 E32\n");
-#ifdef __X86
-  printf("intrinsic = n/a\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vse32.v\n");
 #else
   printf("intrinsic = n/a\n");

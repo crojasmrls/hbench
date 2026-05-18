@@ -17,9 +17,7 @@
 int main() {
   printf("\n   *** PEAK MACC BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK MACC INT32\n");
-#ifdef __X86
-  printf("intrinsic = vpmulld+vpaddd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vmacc.vv\n");
 #else
   printf("intrinsic = n/a\n");

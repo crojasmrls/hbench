@@ -17,9 +17,7 @@
 int main() {
   printf("\n   *** LAT MAX BENCHMARK TEST ***\n\n");
   printf("Inst = LAT MAX INT32\n");
-#ifdef __X86
-  printf("intrinsic = vpmaxsd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vmax.vv\n");
 #else
   printf("intrinsic = n/a\n");

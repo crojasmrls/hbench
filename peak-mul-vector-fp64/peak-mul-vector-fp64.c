@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK MUL BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK MUL FP64\n");
-#ifdef __X86
-  printf("intrinsic = vmulpd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vfmul.vv\n");
 #else
   printf("intrinsic = n/a\n");

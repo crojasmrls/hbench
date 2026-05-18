@@ -4,7 +4,6 @@
 //--------------------------------------------------------------------------
 #include "latency_fus_fp.h"
 #include "latency_mem.h"
-#include "latency_avx2_fus_fp.h"
 #include "latency_mem.h"
 #include "magics.h"
 #include <stdio.h>
@@ -19,9 +18,7 @@
 int main() {
   printf("\n   *** LAT MOVE BENCHMARK TEST ***\n\n");
   printf("Inst = LAT MOVE FP32\n");
-#ifdef __X86
-  printf("intrinsic = movss\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = fsgnj.s\n");
 #else
   printf("intrinsic = n/a\n");
@@ -41,18 +38,15 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = lat_move_fp_single(ITERATIONS); // X86 & RISCV
+  n_asms = lat_move_fp_single(ITERATIONS); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) FP32-MOVE";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) FP32-MOVE";
   #else
     char op_name[] = "FP32-MOVE";
   #endif
-
   print_counters(&r);
   print_latency_operation(&r,
                           n_asms * (long)ITERATIONS,

@@ -22,14 +22,11 @@
 int main() {
   printf("\n   *** PEAK VSETVL BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VSETVL E32\n");
-#ifdef __X86
-  printf("intrinsic = vzeroupper\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vsetvli\n");
 #else
   printf("intrinsic = n/a\n");
 #endif
-
   printf("type = SIMDCONFIGOP\n");
   printf("implementation = Config\n");
   printf("ITERATIONS = %d\n", ITERATIONS);
@@ -45,7 +42,7 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_vsetvl_e32(ITERATIONS); // X86 & RISCV
+  n_asms = peak_vsetvl_e32(ITERATIONS); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);

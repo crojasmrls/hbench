@@ -17,9 +17,7 @@
 int main() {
   printf("\n   *** PEAK VFMV.F.S BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VFMV.F.S FP64\n");
-#ifdef __X86
-  printf("intrinsic = vmovsd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vfmv.f.s\n");
 #else
   printf("intrinsic = n/a\n");

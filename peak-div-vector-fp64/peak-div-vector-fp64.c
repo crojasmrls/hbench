@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK DIV BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK DIV FP64\n");
-#ifdef __X86
-  printf("intrinsic = vdivpd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vfdiv.vv\n");
 #else
   printf("intrinsic = n/a\n");

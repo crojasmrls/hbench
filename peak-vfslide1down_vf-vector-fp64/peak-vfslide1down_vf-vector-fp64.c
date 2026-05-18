@@ -17,9 +17,7 @@
 int main() {
   printf("\n   *** PEAK VFSLIDE1DOWN.VF BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VFSLIDE1DOWN.VF FP64\n");
-#ifdef __X86
-  printf("intrinsic = n/a\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vfslide1down.vf\n");
 #else
   printf("intrinsic = n/a\n");

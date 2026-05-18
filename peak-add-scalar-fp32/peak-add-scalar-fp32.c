@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK ADD BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK ADD FP32\n");
-#ifdef __X86
-  printf("intrinsic = addss\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = fadd.s\n");
 #else
   printf("intrinsic = n/a\n");
@@ -40,18 +38,15 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_add_single(ITERATIONS); // X86 & RISCV
+  n_asms = peak_add_single(ITERATIONS); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) FP32-ADD";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) FP32-ADD";
   #else
     char op_name[] = "FP32-ADD";
   #endif
-
   print_counters(&r);
   print_peak_operations(&r,
                         n_asms * (long)ITERATIONS,

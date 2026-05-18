@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK AND BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK AND INT32\n");
-#ifdef __X86
-  printf("intrinsic = vpand\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vand.vv\n");
 #else
   printf("intrinsic = n/a\n");

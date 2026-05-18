@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** LAT LOAD BENCHMARK TEST ***\n\n");
   printf("Inst = LAT LOAD E64\n");
-#ifdef __X86
-  printf("intrinsic = vmovupd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vle64.v\n");
 #else
   printf("intrinsic = n/a\n");

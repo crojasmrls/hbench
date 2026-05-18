@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** LAT MAX BENCHMARK TEST ***\n\n");
   printf("Inst = LAT MAX INT32\n");
-#ifdef __X86
-  printf("intrinsic = cmov\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = maxw\n");
 #else
   printf("intrinsic = n/a\n");
@@ -40,18 +38,15 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = lat_max_int32(ITERATIONS); // X86 & RISCV
+  n_asms = lat_max_int32(ITERATIONS); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) INT32-MAX";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) INT32-MAX";
   #else
     char op_name[] = "INT32-MAX";
   #endif
-
   print_counters(&r);
   print_latency_operation(&r,
                           n_asms * (long)ITERATIONS,

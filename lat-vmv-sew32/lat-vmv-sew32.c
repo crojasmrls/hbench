@@ -3,7 +3,6 @@
 //--------------------------------------------------------------------------
 #include "latency_fus_fp.h"
 #include "latency_mem.h"
-#include "latency_avx2_fus_fp.h"
 #include "latency_mem.h"
 #include "magics.h"
 #include <stdio.h>
@@ -18,9 +17,7 @@
 int main() {
   printf("\n   *** LAT VMV BENCHMARK TEST ***\n\n");
   printf("Inst = LAT VMV SEW32\n");
-#ifdef __X86
-  printf("intrinsic = vmovaps\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vmv.v.v\n");
 #else
   printf("intrinsic = n/a\n");

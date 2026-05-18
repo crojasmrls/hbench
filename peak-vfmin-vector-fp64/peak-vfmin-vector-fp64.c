@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK VFMIN BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VFMIN FP64\n");
-#ifdef __X86
-  printf("intrinsic = vminpd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vfmin.vv\n");
 #else
   printf("intrinsic = n/a\n");

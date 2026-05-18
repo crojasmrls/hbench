@@ -1,6 +1,6 @@
 <h2 align="center">HMAT Benchmark Suite</h2>
 
-HMAT Benchmark is a collection of micro-kernels that stress arithmetic, logical, and cache workloads for FP32/FP64 and INT32/INT64 data types across scalar and SIMD execution. The suite is intended for computer-architecture analysis: it exposes latency-vs-throughput behavior, highlights ISA utilization (e.g., AVX2 vs. scalar x86), and reports peak rates in architectural terms (operations per cycle, GFLOPS/GOPS, element width).
+HMAT Benchmark is a collection of micro-kernels that stress arithmetic, logical, and cache workloads for FP32/FP64 and INT32/INT64 data types across scalar and SIMD execution. The suite is intended for computer-architecture analysis: it exposes latency-vs-throughput behavior and reports peak rates in architectural terms (operations per cycle, GFLOPS/GOPS, element width).
 
 ## Key Capabilities
 
@@ -8,7 +8,7 @@ HMAT Benchmark is a collection of micro-kernels that stress arithmetic, logical,
 - Memory microbenchmarks: scalar loads (FP32/FP64/INT32/INT64), vector loads (E32/E64/E8FF), FP stores (FSW scalar/vector), and cache probes (`lat-cache-regular`, `lat-cache-irregular`, `peak-cache-loads-*`).
 - Vector move and mask/misc kernels (VMV, VFMV.F.S, VFMV.V.F, VMV.S.X, VMV.V.I, VMV1R, VFIRST.M, VMOR.MM, VMERGE.VVM/VMERGE.VFM).
 - RVV conversion, slide, and sign-inject families (VFCVT.{F.X.V,X.F.V}, VFCVT.XFV/VFCVT.FXV, VFMIN.{VF,VV}, VFMAX.VF, VFSQRT.V, VFSLIDE1UP/VFSLIDE1DOWN, VSLIDEUP/VSLIDEDOWN, VFSGNJN/VFSGNJX).
-- Supports multiple ISA back ends (x86 scalar, AVX2, and RISC-V vector as the default targets).
+- Supports RISC-V scalar and vector execution paths (default target).
 - Uses `perf` to capture architectural counters (instructions, cycles, IPC, LLC activity, runtime, avg frequency).
 - Ships a Python post-processing script (`common/parse_perf_output.py`) that converts raw console logs into a CSV, making it easy to ingest results in spreadsheet or plotting tools.
 
@@ -62,14 +62,6 @@ To compile and run with perf on RISC-V:
 
 ```bash
 make run -j1
-```
-
-**x86**
-
-To compile and run on x86, override the default architecture:
-
-```bash
-make ARCH=__X86 run -j1
 ```
 
 ## Running HMAT in BLABBER (local QEMU)
@@ -193,7 +185,7 @@ Per-benchmark binaries live in directories such as `lat-add-scalar-fp32/`, `peak
 
 ## Output and Analysis Workflow
 
-The harness prints a table and writes a CSV via `common/parse_perf_output.py` (x86/perf runs) or `common/parse_blabber_output.py` (BLABBER/Gem5 runs). `make results` writes parsed CSV files into the active output directory:
+The harness prints a table and writes a CSV via `common/parse_perf_output.py` (`perf` runs) or `common/parse_blabber_output.py` (BLABBER/Gem5 runs). `make results` writes parsed CSV files into the active output directory:
 - `output_perf/perf_parsed.csv` for `PERF_TARGET=__PERF`
 - `output_blabber/blabber_parsed.csv` for `PERF_TARGET=__BLABBER`
 
@@ -209,9 +201,9 @@ Elem/op, GFLOPS/GOPS
 
 - **Type** identifies the math operation family (e.g., `SIMDFLOATADDOP`, `SIMDFLOATMULTACCOP`, `SIMDALUOP`, `SIMDFLOATMULTOP`, `SIMDFLOATREDUCEADDOP`, `SIMDFLOATDIVOP`, `SIMDFLOATCMPOP`, `SIMDCONFIGOP`).
 - **Instruction** conveys the benchmark (e.g., `LAT ADD FP32`, `PEAK MACC FP64`).
-- **Intrinsic** records the exact intrinsic or helper used in that run (e.g., `_mm_fmadd_ss`, `_mm256_fmadd_pd`) so you can cross-reference the emitted opcode in the `.dump`.
+- **Intrinsic** records the exact intrinsic or helper used in that run so you can cross-reference the emitted opcode in the `.dump`.
 - **Implementation** shows scalar vs. vector kernel flavor.
-- **Arch** tags the ISA path actually exercised (Scalar, AVX2, RVV, etc.).
+- **Arch** tags the ISA path actually exercised (Scalar, RVV, etc.).
 - **Inst** counts retired instructions, sourced from `perf`’s `instructions` event; useful for correlating compiler/code structure with IPC.
 - **Cycles** captures total core cycles, enabling CPI/IPC derivations and frequency-sensitive comparisons.
 - **IPC** is `Inst/Cycles`, a first-order indicator of how well the kernel keeps the backend busy (<= issue width).
@@ -780,22 +772,15 @@ Each workload prints `Type = …` and `Instruction = …` so you can filter CSV 
 ```
 hmat-benchmark/
 ├─ common/                 # Shared kernels, asm shims, perf utilities
-│  ├─ asm_x86.h            # x86 config + memory/data-move macros (scalar/AVX2)
-│  ├─ asm_x86_fp.h         # x86 scalar + AVX2 FP intrinsics/macros
-│  ├─ asm_x86_int.h        # x86 scalar + AVX2 integer intrinsics/macros
 │  ├─ asm_riscv.h          # RISC-V config + memory/data-move macros (scalar/RVV)
 │  ├─ asm_riscv_fp.h       # RISC-V scalar + RVV FP macros
 │  ├─ asm_riscv_int.h      # RISC-V scalar + RVV integer macros
-│  ├─ peak_mem.h           # Shared peak move kernels (x86 + RVV guarded)
-│  ├─ latency_mem.h        # Shared latency move kernels (x86 + RVV guarded)
+│  ├─ peak_mem.h           # Shared peak move kernels
+│  ├─ latency_mem.h        # Shared latency move kernels
 │  ├─ peak_fus_fp.h        # Scalar FP helper loops for PEAK tests
 │  ├─ peak_fus_int.h       # Scalar integer helper loops for PEAK tests
 │  ├─ latency_fus_fp.h     # Scalar FP helper loops for LAT tests
 │  ├─ latency_fus_int.h    # Scalar integer helper loops for LAT tests
-│  ├─ peak_avx2_fus_fp.h   # AVX2 FP helper loops for PEAK tests
-│  ├─ peak_avx2_fus_int.h  # AVX2 integer helper loops for PEAK tests
-│  ├─ latency_avx2_fus_fp.h# AVX2 FP helper loops for LAT tests
-│  ├─ latency_avx2_fus_int.h# AVX2 integer helper loops for LAT tests
 │  ├─ peak_rvv_fus_fp.h    # RVV FP helper loops for PEAK tests
 │  ├─ peak_rvv_fus_int.h   # RVV integer helper loops for PEAK tests
 │  ├─ latency_rvv_fus_fp.h # RVV FP helper loops for LAT tests

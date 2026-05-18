@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK VFMAX BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VFMAX FP32\n");
-#ifdef __X86
-  printf("intrinsic = vmaxps\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vfmax.vf\n");
 #else
   printf("intrinsic = n/a\n");

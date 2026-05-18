@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK VFSGNJN BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VFSGNJN FP32\n");
-#ifdef __X86
-  printf("intrinsic = bitwise sign-inject (C)\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = fsgnjn.s\n");
 #else
   printf("intrinsic = n/a\n");
@@ -40,18 +38,15 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_vfsgnjn_single(ITERATIONS); // X86 & RISCV
+  n_asms = peak_vfsgnjn_single(ITERATIONS); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) FP32-VFSGNJN";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) FP32-VFSGNJN";
   #else
     char op_name[] = "FP32-VFSGNJN";
   #endif
-
   print_counters(&r);
   print_peak_operations(&r,
                         n_asms * (long)ITERATIONS,

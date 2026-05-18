@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK MAX BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK MAX FP64\n");
-#ifdef __X86
-  printf("intrinsic = maxsd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = fmax.d\n");
 #else
   printf("intrinsic = n/a\n");
@@ -40,18 +38,15 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_max_double(ITERATIONS); // X86 & RISCV
+  n_asms = peak_max_double(ITERATIONS); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) FP64-MAX";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) FP64-MAX";
   #else
     char op_name[] = "FP64-MAX";
   #endif
-
   print_counters(&r);
   print_peak_operations(&r,
                         n_asms * (long)ITERATIONS,

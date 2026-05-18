@@ -6,7 +6,6 @@
 #include "latency_fus_int.h"
 #include "latency_rvv_fus_fp.h"
 #include "latency_rvv_fus_int.h"
-#include "latency_avx2_fus_fp.h"
 #include "latency_avx2_fus_int.h"
 #include "magics.h"
 #include <stdio.h>
@@ -21,9 +20,7 @@
 int main() {
   printf("\n   *** LAT VFMIN BENCHMARK TEST ***\n\n");
   printf("Inst = LAT VFMIN FP32\n");
-#ifdef __X86
-  printf("intrinsic = vminps\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vfmin.vv\n");
 #else
   printf("intrinsic = n/a\n");

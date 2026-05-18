@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK VMERGE_VFM BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK VMERGE_VFM FP64\n");
-#ifdef __X86
-  printf("intrinsic = vblendvpd\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vmerge.vfm\n");
 #else
   printf("intrinsic = n/a\n");

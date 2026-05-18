@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** LAT SUB BENCHMARK TEST ***\n\n");
   printf("Inst = LAT SUB INT64\n");
-#ifdef __X86
-  printf("intrinsic = vpsubq\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vsub.vv\n");
 #else
   printf("intrinsic = n/a\n");

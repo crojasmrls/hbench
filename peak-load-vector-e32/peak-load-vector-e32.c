@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK LOAD BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK LOAD E32\n");
-#ifdef __X86
-  printf("intrinsic = vmovups\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vle32.v\n");
 #else
   printf("intrinsic = n/a\n");

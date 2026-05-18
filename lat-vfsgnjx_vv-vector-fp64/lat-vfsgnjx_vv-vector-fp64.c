@@ -6,7 +6,6 @@
 #include "latency_fus_int.h"
 #include "latency_rvv_fus_fp.h"
 #include "latency_rvv_fus_int.h"
-#include "latency_avx2_fus_fp.h"
 #include "latency_avx2_fus_int.h"
 #include "magics.h"
 #include <stdio.h>
@@ -21,9 +20,7 @@
 int main() {
   printf("\n   *** LAT VFSGNJX BENCHMARK TEST ***\n\n");
   printf("Inst = LAT VFSGNJX FP64\n");
-#ifdef __X86
-  printf("intrinsic = bitwise sign-inject (AVX2)\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = vfsgnjx.vv\n");
 #else
   printf("intrinsic = n/a\n");

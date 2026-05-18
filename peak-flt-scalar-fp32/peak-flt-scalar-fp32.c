@@ -18,9 +18,7 @@
 int main() {
   printf("\n   *** PEAK FLT BENCHMARK TEST ***\n\n");
   printf("Inst = PEAK FLT FP32\n");
-#ifdef __X86
-  printf("intrinsic = compare (C)\n");
-#elif defined(__RISCV)
+#ifdef __RISCV
   printf("intrinsic = flt.s\n");
 #else
   printf("intrinsic = n/a\n");
@@ -40,18 +38,15 @@ int main() {
 #elif defined(__RISCV)
   _sim_magic_1_();
 #endif //__PERF
-  n_asms = peak_flt_single(ITERATIONS); // X86 & RISCV
+  n_asms = peak_flt_single(ITERATIONS); //RISCV
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __X86
-    char op_name[] = "Scalar (X86) FP32-FLT";
-  #elif defined(__RISCV)
+  #ifdef __RISCV
     char op_name[] = "Scalar (RV) FP32-FLT";
   #else
     char op_name[] = "FP32-FLT";
   #endif
-
   print_counters(&r);
   print_peak_operations(&r,
                         n_asms * (long)ITERATIONS,
