@@ -11,7 +11,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fadd.s " destination ", "source_1", %[src2] \n\t"                     \
-        : /*[dest] "=fp"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -22,7 +22,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfadd.vv " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -33,7 +33,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfadd.vf " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -44,7 +44,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fsub.s " destination ", "source_1", %[src2] \n\t"                     \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "f"(source_2)                                                 \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -55,7 +55,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfsub.vv " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -66,8 +66,8 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fadd.s " destination ", " destination ", "source_1" \n\t"             \
-        : /*[dest] "+fp"(destination)*/                                        \
-        : /*[src1] "fp"(source_1)*/                                            \
+        :                                                                      \
+        :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -77,7 +77,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfredosum.vs " destination ", "source_1", " destination " \n\t"       \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -88,7 +88,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fsgnjn.s " destination ", "source_1", %[src2] \n\t"                   \
-        : /*[dest] "=fp"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -99,7 +99,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfsgnjn.vv " destination ", " source_1 ", %[src2] \n\t"               \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -110,7 +110,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfsgnjx.vv " destination ", " source_1 ", %[src2] \n\t"               \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -122,7 +122,7 @@
     (void)(source_1);                                                          \
     __asm__ __volatile__(                                                      \
         "fdiv.s " destination ", " source_1 ", %[src2] \n\t"                   \
-        : /*[dest] "+fp"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -133,7 +133,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfdiv.vv " destination ", "source_1 ", %[src2] \n\t"                  \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -144,7 +144,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fsqrt.s " destination ", " source_1 " \n\t"                           \
-        : /*[dest] "+fp"(destination)*/                                        \
+        :                                                                      \
         :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -155,7 +155,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfsqrt.v " destination ", " source_1 " \n\t"                          \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -166,7 +166,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "flw " destination ", 0(%[src]) \n\t"                                  \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src] "r"(source_1)                                                  \
         : "memory",                                                            \
           "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
@@ -178,7 +178,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fsw %[src], 0(%[dest]) \n\t"                                          \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [dest] "r"(destination), [src] "f"(source_1)                         \
         : "memory");                                                           \
   })
@@ -188,7 +188,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vse32.v %[src1], (%[dest]) \n\t"                                      \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [dest] "r"(destination), [src1] "vr"(source_1)                       \
         : "memory");                                                           \
   })
@@ -198,8 +198,8 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fcvt.d.s " destination ", "source_1" \n\t"                            \
-        : /*[dest] "+fp"(destination)*/                                        \
-        : /*[src] "fp"(source_1)*/                                             \
+        :                                                                      \
+        :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -213,7 +213,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfwcvt.f.f.v "destination", "source_1" \n\t"                          \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1",  "v2",  "v3",  "v4",  "v5",  "v6",  "v7",  "v8",               \
           "v9",  "v10", "v11", "v12", "v13", "v14", "v15", "v16",              \
@@ -226,7 +226,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfcvt.x.f.v "destination", "source_1" \n\t"                           \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -237,7 +237,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfcvt.f.x.v "destination", "source_1" \n\t"                           \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -248,8 +248,8 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fmax.s " destination ", " destination ", "source_1" \n\t"             \
-        : /*[dest] "+fp"(destination)*/                                        \
-        : /*[src1] "fp"(source_1)*/                                            \
+        :                                                                      \
+        :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -259,8 +259,8 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fmin.s " destination ", " destination ", "source_1" \n\t"             \
-        : /*[dest] "+fp"(destination)*/                                        \
-        : /*[src1] "fp"(source_1)*/                                            \
+        :                                                                      \
+        :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -270,7 +270,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "flt.s " destination ", "source_1", %[src2] \n\t"                      \
-        : /*[dest] "+r"(destination)*/                                         \
+        :                                                                      \
         : [src2] "fp"(source_2)                                                \
         : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
           "t0", "t1", "t2", "t3", "t4", "t5", "t6",                            \
@@ -283,7 +283,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmax.vv " destination ", " destination ", "source_1" \n\t"           \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -294,7 +294,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmin.vf " destination ", "source_1", %[src2] \n\t"                   \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16",               \
@@ -307,7 +307,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmul.vf " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -318,7 +318,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmax.vf " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -329,7 +329,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmin.vv "destination", "source_1", %[src2] \n\t"                     \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -340,7 +340,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmflt.vv "destination", "source_1", %[src2] \n\t"                     \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -351,7 +351,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfslide1up.vf "destination", "source_1", %[src2] \n\t"                \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -362,7 +362,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfslide1down.vf "destination", "source_1", %[src2] \n\t"              \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -373,7 +373,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmerge.vvm "destination", "source_1", %[src2], %[mask] \n\t"          \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "vr"(source_2), [mask] "vm"(mask),                            \
           "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
@@ -385,7 +385,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmerge.vfm "destination", "source_1", %[src2], %[mask] \n\t"         \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "f"(source_2), [mask] "vm"(mask)                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -396,7 +396,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fmadd.s " destination ", "source_1", %[src2], %[src2]  \n\t"          \
-        : /*[dest] "+fp"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -407,7 +407,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmacc.vv " destination ", "source_1", %[src2] \n\t"                  \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -418,7 +418,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmadd.vv " destination ", "source_1", %[src2] \n\t"                  \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -429,8 +429,8 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fmul.s " destination ", " destination ", "source_1" \n\t"             \
-        : /*[dest] "+fp"(destination)*/                                        \
-        : /*[src1] "fp"(source_1)*/                                            \
+        :                                                                      \
+        :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -440,7 +440,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmul.vv " destination ", " destination ", " source_1 " \n\t"         \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -454,7 +454,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fadd.d " destination ", "source_1", %[src2] \n\t"                     \
-        : /*[dest] "=fp"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -465,7 +465,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfadd.vv " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -476,7 +476,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfadd.vf " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -487,7 +487,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fsub.d " destination ", "source_1", %[src2] \n\t"                     \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "f"(source_2)                                                 \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -498,7 +498,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfsub.vv " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -509,8 +509,8 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fadd.d " destination ", " destination ", "source_1" \n\t"             \
-        : /*[dest] "+fp"(destination)*/                                        \
-        : /*[src1] "fp"(source_1)*/                                            \
+        :                                                                      \
+        :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -520,7 +520,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfredosum.vs " destination ", "source_1", " destination " \n\t"       \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -531,7 +531,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fsgnjn.d " destination ", "source_1", %[src2] \n\t"                   \
-        : /*[dest] "=fp"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -542,7 +542,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfsgnjn.vv " destination ", " source_1 ", %[src2] \n\t"               \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -553,7 +553,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfsgnjx.vv " destination ", " source_1 ", %[src2] \n\t"               \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -564,7 +564,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmacc.vf " destination ", %[src2],  "source_1" \n\t"                 \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -575,7 +575,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmacc.vf " destination ", %[src2],  "source_1" \n\t"                 \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -587,7 +587,7 @@
     (void)(source_1);                                                          \
     __asm__ __volatile__(                                                      \
         "fdiv.d " destination ", " source_1 ", %[src2] \n\t"                   \
-        : /*[dest] "+fp"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -598,7 +598,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfdiv.vv " destination ", "source_1 ", %[src2] \n\t"                  \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -609,7 +609,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fsqrt.d " destination ", " source_1 " \n\t"                           \
-        : /*[dest] "+fp"(destination)*/                                        \
+        :                                                                      \
         :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -620,7 +620,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfsqrt.v " destination ", " source_1 " \n\t"                          \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -631,7 +631,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fld " destination ", 0(%[src]) \n\t"                                  \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src] "r"(source_1)                                                  \
         : "memory",                                                            \
           "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
@@ -643,7 +643,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fsd %[src], 0(%[dest]) \n\t"                                          \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [dest] "r"(destination), [src] "f"(source_1)                         \
         : "memory");                                                           \
   })
@@ -653,7 +653,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vse64.v %[src1], (%[dest]) \n\t"                                      \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [dest] "r"(destination), [src1] "vr"(source_1)                       \
         : "memory");                                                           \
   })
@@ -663,8 +663,8 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fcvt.s.d " destination ", "source_1" \n\t"                            \
-        : /*[dest] "+fp"(destination)*/                                        \
-        : /*[src] "fp"(source_1)*/                                             \
+        :                                                                      \
+        :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -678,7 +678,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfncvt.f.f.w "destination", "source_1" \n\t"                          \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1",  "v2",  "v3",  "v4",  "v5",  "v6",  "v7",  "v8",               \
           "v9",  "v10", "v11", "v12", "v13", "v14", "v15", "v16",              \
@@ -691,7 +691,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfcvt.x.f.v "destination", "source_1" \n\t"                           \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -702,7 +702,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfcvt.f.x.v "destination", "source_1" \n\t"                           \
-        : /*[dest] "=vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -713,8 +713,8 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fmax.d " destination ", " destination ", "source_1" \n\t"             \
-        : /*[dest] "+fp"(destination)*/                                        \
-        : /*[src1] "fp"(source_1)*/                                            \
+        :                                                                      \
+        :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -724,8 +724,8 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fmin.d " destination ", " destination ", "source_1" \n\t"             \
-        : /*[dest] "+fp"(destination)*/                                        \
-        : /*[src1] "fp"(source_1)*/                                            \
+        :                                                                      \
+        :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -735,7 +735,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "flt.d " destination ", "source_1", %[src2] \n\t"                      \
-        : /*[dest] "+r"(destination)*/                                         \
+        :                                                                      \
         : [src2] "fp"(source_2)                                                \
         : "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",                      \
           "t0", "t1", "t2", "t3", "t4", "t5", "t6",                            \
@@ -748,7 +748,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmax.vv " destination ", " destination ", "source_1" \n\t"           \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -759,7 +759,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmin.vf " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16",               \
@@ -772,7 +772,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmul.vf " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -783,7 +783,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmax.vf " destination ", " source_1 ", %[src2] \n\t"                 \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -794,7 +794,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmin.vv "destination", "source_1", %[src2] \n\t"                     \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -805,7 +805,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmflt.vv "destination", "source_1", %[src2] \n\t"                     \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -816,7 +816,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfslide1up.vf "destination", "source_1", %[src2] \n\t"                \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -827,7 +827,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfslide1down.vf "destination", "source_1", %[src2] \n\t"              \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "f"(source_2), "r"(vl)                                        \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -838,7 +838,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vmerge.vvm "destination", "source_1", %[src2], %[mask] \n\t"          \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "vr"(source_2), [mask] "vm"(mask),                            \
           "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
@@ -850,7 +850,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmerge.vfm "destination", "source_1", %[src2], %[mask] \n\t"         \
-        : /*[dest] "=f"(destination)*/                                         \
+        :                                                                      \
         : [src2] "f"(source_2), [mask] "vm"(mask)                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -861,7 +861,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fmadd.d " destination ", "source_1", %[src2], %[src2]  \n\t"          \
-        : /*[dest] "+fp"(destination)*/                                        \
+        :                                                                      \
         : [src2] "fp"(source_2)                                                \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
@@ -872,7 +872,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmacc.vv " destination ", "source_1", %[src2] \n\t"                  \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -883,7 +883,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmadd.vv " destination ", "source_1", %[src2] \n\t"                  \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : [src2] "vr"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
@@ -894,9 +894,9 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fld %[dest], 0(%[src1]) \n\t"                                         \
-        : [dest] "+fp"(destination)                         /* output     */   \
-        : [src1] "r"(source_1) /* [src3] "fp"  (source_3)*/ /* input      */   \
-        :);                                                 /* clobbered  */   \
+        : [dest] "+fp"(destination)                                            \
+        : [src1] "r"(source_1)                                                 \
+        :);                                                                    \
   })
 
 // *********** Mul (scalar implementation, fp64): dest = dest * src1 ***********
@@ -904,8 +904,8 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "fmul.d " destination ", " destination ", "source_1" \n\t"             \
-        : /*[dest] "+fp"(destination)*/                                        \
-        : /*[src1] "fp"(source_1)*/                                            \
+        :                                                                      \
+        :                                                                      \
         : "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
           "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
@@ -915,7 +915,7 @@
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmul.vv " destination ", " destination ", " source_1 " \n\t"         \
-        : /*[dest] "+vr"(destination)*/                                        \
+        :                                                                      \
         : "r"(vl)                                                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \

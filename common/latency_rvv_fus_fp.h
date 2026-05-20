@@ -1481,19 +1481,19 @@ static long lat_rvv_redosum_double(long iterations) {
   __asm__ volatile("vsetvli %0, zero, e64, m1, ta, ma" : "=r"(vl));
 
   for (long i = 0; i < iterations; ++i) {
-    _RVV_redosum_fp_double_("v2",   "v1", vl); _RVV_redosum_fp_double_("v3", "v2", vl);
-    _RVV_redosum_fp_double_("v4",   "v3", vl); _RVV_redosum_fp_double_("v5", "v4", vl);
-    _RVV_redosum_fp_double_("v6",   "v5", vl); _RVV_redosum_fp_double_("v7", "v6", vl);
-    _RVV_redosum_fp_double_("v8",   "v7", vl); _RVV_redosum_fp_double_("v9", "v8", vl);
+    _RVV_redosum_fp_double_("v2",   "v1", vl); _RVV_redosum_fp_double_("v3",   "v2", vl);
+    _RVV_redosum_fp_double_("v4",   "v3", vl); _RVV_redosum_fp_double_("v5",   "v4", vl);
+    _RVV_redosum_fp_double_("v6",   "v5", vl); _RVV_redosum_fp_double_("v7",   "v6", vl);
+    _RVV_redosum_fp_double_("v8",   "v7", vl); _RVV_redosum_fp_double_("v9",   "v8", vl);
     _RVV_redosum_fp_double_("v10",  "v9", vl); _RVV_redosum_fp_double_("v11", "v10", vl);
     _RVV_redosum_fp_double_("v12", "v11", vl); _RVV_redosum_fp_double_("v13", "v12", vl);
     _RVV_redosum_fp_double_("v14", "v13", vl); _RVV_redosum_fp_double_("v15", "v14", vl);
     _RVV_redosum_fp_double_("v16", "v15", vl);
   
-    _RVV_redosum_fp_double_("v2",   "v1", vl); _RVV_redosum_fp_double_("v3", "v2", vl);
-    _RVV_redosum_fp_double_("v4",   "v3", vl); _RVV_redosum_fp_double_("v5", "v4", vl);
-    _RVV_redosum_fp_double_("v6",   "v5", vl); _RVV_redosum_fp_double_("v7", "v6", vl);
-    _RVV_redosum_fp_double_("v8",   "v7", vl); _RVV_redosum_fp_double_("v9", "v8", vl);
+    _RVV_redosum_fp_double_("v2",   "v1", vl); _RVV_redosum_fp_double_("v3",   "v2", vl);
+    _RVV_redosum_fp_double_("v4",   "v3", vl); _RVV_redosum_fp_double_("v5",   "v4", vl);
+    _RVV_redosum_fp_double_("v6",   "v5", vl); _RVV_redosum_fp_double_("v7",   "v6", vl);
+    _RVV_redosum_fp_double_("v8",   "v7", vl); _RVV_redosum_fp_double_("v9",   "v8", vl);
     _RVV_redosum_fp_double_("v10",  "v9", vl); _RVV_redosum_fp_double_("v11", "v10", vl);
     _RVV_redosum_fp_double_("v12", "v11", vl); _RVV_redosum_fp_double_("v13", "v12", vl);
     _RVV_redosum_fp_double_("v14", "v13", vl); _RVV_redosum_fp_double_("v15", "v14", vl);

@@ -44,7 +44,22 @@ int main() {
 
 #ifdef __PERF
   r = perf_stop(&h);
-  #ifdef __RISCV
+  char op_name[] =
+#if defined(__RISCV) && defined(USE_RVV)
+    "Vector (RVV) INT64-DIV";
+#else
+    "INT64-DIV";
+#endif
+  print_counters(&r);
+  print_latency_operation(&r,
+                          n_asms * (long)ITERATIONS,
+                          op_name,
+                          true,
+                          vector_elements);
+  perf_close(&h);
+#elif defined(__GEM5)
+  m5_dump_stats(0, 0);
+#elif defined(__RISCV)
   _sim_magic_2_();
 #endif //__PERF
 

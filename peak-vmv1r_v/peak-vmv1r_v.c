@@ -42,6 +42,14 @@ int main() {
   vector_elements = 8;
   n_asms = peak_rv_vmv1r(ITERATIONS); // RISCV
 #else
+  n_asms = 0;
+#endif
+
+#ifdef __PERF
+  r = perf_stop(&h);
+  #ifdef __RISCV
+    char op_name[] = "RVV VREG_WHOLE-VMV1R.V";
+  #else
     char op_name[] = "VREG_WHOLE-VMV1R.V";
   #endif
 
