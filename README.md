@@ -64,93 +64,32 @@ To compile and run with perf on RISC-V:
 make run -j1
 ```
 
-## Running HMAT in BLABBER (local QEMU)
+## Run HMAT in QEMU
 
-Use this flow when you want to exercise the benchmarks inside QEMU user mode while instrumenting the execution with the Blabber/Fisgon plugin. Repeat the following exports once per shell session (adjust the paths for your own tree):
-
-```bash
-## Run HBENCH in BLABBER (local QEMU)
-
-Use this flow when you want to exercise every benchmark inside QEMU user mode while Blabber/Fisgon instruments the execution. Repeat these exports once per shell session (adjust the paths for your own tree):
+Use this flow when you want to exercise every benchmark inside QEMU user mode.
 
 ```bash
 # RISC-V toolchain and sysroot
 export RISCV="/your_path/riscv/toolchain"
-export CC=$RISCV/bin/riscv64-unknown-linux-gnu-gcc
-export CXX=$RISCV/bin/riscv64-unknown-linux-gnu-g++
-export PATH="$RISCV/bin:$PATH"
 
-# QEMU user-mode binary with plugin support
+# QEMU user-mode binary
 export QEMU="/your_path/bin/qemu-riscv64"
 ```
 
-The harness assumes a single-issue pipeline with `VESTVLI = 10` and seven stages. Two `LIBFISGON` presets let you toggle the MESS subsystem while keeping latencies and cache sizes fixed:
-
-```bash
-# Supescalar with 2 arith, 1 mem, 1 vec, MESS disabled (L1lat=2, L2lat=3, memlat=4)
-export LIBFISGON="/your_path/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=3,memlat=4,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,superscalar=true,fu_arith=2,fu_mem=1,fu_vec=1,lat_config=/your_path/fisgon-blabber/config_example/bpif3_config"
-
-# Single-issue, MESS disabled (L1lat=2, L2lat=3, memlat=4)
-export LIBFISGON="/your_path/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=3,memlat=4,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,lat_config=/your_path/fisgon-blabber/config_example,mess_config=/your_path/fisgon-blabber/mess/mess_config_disabled.json"
-
-# Single-issue, MESS enabled (L1lat=2, L2lat=40, memlat=416)
-export LIBFISGON="/your_path/fisgon-blabber/build/libfisgon.so,print_trace=off,perf_model=on,ilat=0,dlat=2,l2lat=40,memlat=416,i_ways=4,d_ways=4,l2_ways=8,ikBsize=16,dkBsize=32,l2kBsize=512,iBl_size=256,dBl_size=256,l2Bl_size=512,config=/your_path/fisgon-blabber/config.json,mess_config=/your_path/fisgon-blabber/mess/mess_config.json"
-```
-
-### Compile in QEMU and run in BLABBER
+### Compile and run in QEMU
 
 ```bash
 make clean
-export ARCH=__RISCV PERF_TARGET=__BLABBER
-make run -j$(nproc)
-make results -j$(nproc)
+make results -j"$(nproc)" \
+  GCC="$RISCV/bin/riscv64-unknown-linux-gnu-gcc" \
+  OBJDUMP="$RISCV/bin/riscv64-unknown-linux-gnu-objdump" \
+  RUN="$QEMU -L $RISCV/sysroot -cpu rv64,v=true,vlen=256,f=true,d=true"
 ```
 
-`make run -j$(nproc)` rebuilds every benchmark (via the `exe` target, which depends on the generated disassemblies) and then executes each kernel in parallel. For `PERF_TARGET=__BLABBER`, logs are written to `output_blabber/`; for `PERF_TARGET=__PERF`, logs are written to `output_perf/`. `make results -j$(nproc)` reruns `run`, prints the selected output folder, and parses logs in that folder.
+`make run -j$(nproc)` rebuilds every benchmark (via the `exe` target, which depends on the generated disassemblies) and then executes each kernel in parallel. Logs are written to `output_perf/`. `make results -j$(nproc)` includes `run`, prints the selected output folder, and parses logs in that folder.
 
-## Compile HBENCH in BananaPi F3 and Run BLABBER
 
-Copy the repository from your QEMU host and log into the cluster:
-
-```bash
-cd risc-v-examples
-scp -r hmat-benchmark/ user@ssh.hca.bsc.es:/home/user/hmat-benchmark
-
-ssh user@ssh.hca.bsc.es
-salloc -p bananaf3 -N1 -t 00:15:00
-ssh bananaf3-5
-```
-
-Run these exports once per session so `make` points to the cluster tools:
-
-```bash
-export RISCV_PREFIX=riscv64-linux-gnu-
-export PATH="/apps/riscv/ubuntu/perf/bananaf3/bin/:$PATH"
-export CC=gcc
-export CXX=g++
-```
-
-```bash
-# builds the project with specific architecture and performance variables
-make clean
-export ARCH=__RISCV PERF_TARGET=__BLABBER
-make -j$(nproc)
-```
-
-`make -j$(nproc)` builds every benchmark via `exe` and `$(bmarks_dump)` before executing via the `$(bmarks_out)` dependency, so the run target produces all `.out` logs in the selected output folder (`output_blabber/` or `output_perf/`).
-
-After the build finishes, copy the `build/` tree back to your QEMU host and rerun parsing if needed:
-
-```bash
-scp -r user@ssh.hca.bsc.es:/your_path/hmat-benchmark/build/ ./build/
-```
-### Run in BLABBER:
-
-```bash
-# runs the run target
-make results -j$(nproc)
-```
-## Run HBENCH on BananaPi F3 (`_PERF`)
+## Run HBENCH on BananaPi F3
 
 - To copy repository to BPiF3 (from qemu)
 ```bash
@@ -168,26 +107,26 @@ ssh bananaf3-5
 - do once:
 ```bash
 export RISCV_PREFIX=riscv64-linux-gnu-
-PATH="/apps/riscv/ubuntu/perf/bananaf3/bin/:$PATH"
-export CC=gcc
-export CXX=g++
+export PATH="/apps/riscv/ubuntu/perf/bananaf3/bin/:$PATH"
 ```
 
-- Builds and run:
+- Build and run:
 ```bash
 make clean
 export ARCH=__RISCV PERF_TARGET=__PERF
-make run -j$(nproc)
-make results -j$(nproc)
+
+make results -j"$(nproc)" \
+  GCC=gcc \
+  OBJDUMP=objdump \
+  RUN=
 ```
 
 Per-benchmark binaries live in directories such as `lat-add-scalar-fp32/`, `peak-macc-vector-fp64/`, etc. Each folder contains the corresponding `main`, the compiled ELF, and its `.dump`.
 
 ## Output and Analysis Workflow
 
-The harness prints a table and writes a CSV via `common/parse_perf_output.py` (`perf` runs) or `common/parse_blabber_output.py` (BLABBER/Gem5 runs). `make results` writes parsed CSV files into the active output directory:
+The harness prints a table and writes a CSV via `common/parse_perf_output.py`. `make results` writes parsed CSV files into the active output directory:
 - `output_perf/perf_parsed.csv` for `PERF_TARGET=__PERF`
-- `output_blabber/blabber_parsed.csv` for `PERF_TARGET=__BLABBER`
 
 `build/outputs` is deprecated and no longer used by the current Makefile flow.
 
@@ -215,18 +154,12 @@ Elem/op, GFLOPS/GOPS
 - **Elem/op** states how many data elements feed each math instruction (1 for scalar, >1 for SIMD lanes).
 - **GFLOPS/GOPS** captures the sustained throughput converted into billions of operations per second—GFLOPS for floating-point kernels and GOPS for logical/integer kernels (e.g., AND).
 
-Because the Python script sorts rows by `Type`, the CSV groups similar workloads, enabling quick comparison between scalar and SIMD realizations. You can further post-process `output_perf/*.csv` or `output_blabber/*.csv` in Python, R, or spreadsheet tools to plot roofline-style graphs or track regressions.
+Because the Python script sorts rows by `Type`, the CSV groups similar workloads, enabling quick comparison between scalar and SIMD realizations. You can further post-process `output_perf/*.csv` in Python, R, or spreadsheet tools to plot roofline-style graphs or track regressions.
 
 To regenerate CSVs manually:
 
 ```bash
 PERF_OUTPUT_DIR=output_perf python3 common/parse_perf_output.py
-```
-
-You can parse every BLABBER log in `output_blabber/` with:
-
-```
-BLABBER_OUTPUT_DIR=output_blabber python3 common/parse_blabber_output.py
 ```
 
 Sample output (columns: `Type`, `Instruction`, `Intrinsic`, `Implementation`, `cycles`, `n_insn`, `IPC = n_insn/cycles`, `Lat = cycles/n_insn`, `AvgLat = cycles/n_vector`):
@@ -788,8 +721,7 @@ hmat-benchmark/
 ├─ peak-*/                 # Each PEAK benchmark (one directory per instruction/flavor)
 ├─ lat-*/                  # Each LAT benchmark (mirrors PEAK layout)
 ├─ build/                  # Generated binaries and dumps
-├─ output_perf/           # Runtime logs + CSVs for PERF/Banana Pi runs
-├─ output_blabber/         # Runtime logs + CSVs for BLABBER runs
+├─ output_perf/            # Runtime logs + CSVs for PERF runs (QEMU/Banana Pi)
 └─ common/parse_perf_output.py # Python script that converts PERF logs → CSV
 ```
 

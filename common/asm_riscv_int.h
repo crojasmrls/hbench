@@ -567,8 +567,6 @@
   })
 
 // ************* VFIRST (mask implementation, fixed dest reg + clobbers) ******
-/*Fixed it by adding GPR clobbers to the fixed‑dest vfirst.m asm so the compiler
- doesn’t reuse those registers.*/
 #define _RVV_vfirst_m_(destination, source_1)                                  \
   ({                                                                           \
     __asm__ __volatile__(                                                      \

@@ -6,7 +6,6 @@ src_dir = .
 
 build_dir = $(src_dir)/build
 OUT_DIR_PERF ?= output_perf
-OUT_DIR_BLABBER ?= output_blabber
 OUT_DIR ?= $(OUT_DIR_PERF)
 
 #--------------------------------------------------------------------
@@ -711,14 +710,6 @@ RUN =
 LINK =
 LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5
 incs += -I$(src_dir)/common/gem5/riscv/include
-else ifeq ($(PERF_TARGET), __BLABBER)
-# BLABBER path: run the benchmark through QEMU + Fisgon plugin only
-RUN = $(QEMU) -L $(RISCV)/sysroot -cpu rv64,v=true,vlen=256,f=true,d=true -plugin $(LIBFISGON) -D $(BLABBER_OUT_FILE) -d plugin
-LINK =
-LINK_OPTS =
-incs +=
-BLABBER_MODE = 1
-OUT_DIR = $(OUT_DIR_BLABBER)
 else
 RUN =
 LINK =
@@ -793,10 +784,8 @@ $(bmarks_dump): %.dump: %
 	$(OBJDUMP) $(OBJDUMP_OPTS) $< > $@
 
 %.out: SPIKE_LOGFILE = ./$(OUT_DIR)/$(notdir $*).ref.sig
-%.out: BLABBER_OUT_FILE = ./$(OUT_DIR)/blabber_$(notdir $*)_metrics.txt
 $(build_dir)/lat-cache-%: RUN += $(PERF_STAT_CMD)
 
-# BLABBER runs rely on QEMU + plugin, so LOG_FILE already points into the shared output tree
 $(bmarks_out): %.out: %
 	mkdir -p $(OUT_DIR)
 ifeq ($(strip $(PERF_STAT_CMD)),)
@@ -837,4 +826,4 @@ clean-all:
 
 results: run 
 	@echo "== Resultados en $(OUT_DIR)/ =="
-	@$(if $(BLABBER_MODE),BLABBER_OUTPUT_DIR=$(OUT_DIR) python3 common/parse_blabber_output.py,PERF_OUTPUT_DIR=$(OUT_DIR) python3 common/parse_perf_output.py)
+	@PERF_OUTPUT_DIR=$(OUT_DIR) python3 common/parse_perf_output.py
