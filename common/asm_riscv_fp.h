@@ -290,14 +290,16 @@
   })
 
 // ******** Min (vector-scalar implementation, fp32): dest = min(dest, src1) ***
-#define _RVV_min_vf_fp_single_(destination, source_1, vl)                      \
+#define _RVV_min_vf_fp_single_(destination, source_1, source_2, vl)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmin.vf " destination ", " destination ", "source_1" \n\t"           \
+        "vfmin.vf " destination ", "source_1", %[src2] \n\t"                   \
         : /*[dest] "+vr"(destination)*/                                        \
-        : "r"(vl)                                                              \
+        : [src2] "fp"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16",               \
+          "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ******** Mul (vector-scalar implementation, fp32): dest = dest * src1 *******
@@ -379,13 +381,12 @@
   })
 
 // ******** Merge (vector implementation, fp32): dest = merge(src1, fsrc) *****
-#define _RVV_vfmerge_vfm_fp_single_(destination, source_1, source_2, mask, vl) \
+#define _RVV_vfmerge_vfm_fp_single_(destination, source_1, source_2, mask)     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmerge.vfm "destination", "source_1", %[src2], %[mask] \n\t"         \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src2] "f"(source_2), [mask] "vm"(mask),                             \
-          "r"(vl)                                                              \
+        : [src2] "f"(source_2), [mask] "vm"(mask)                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
@@ -754,14 +755,16 @@
   })
 
 // ******** Min (vector-scalar implementation, fp64): dest = min(dest, src1) ***
-#define _RVV_min_vf_fp_double_(destination, source_1, vl)                      \
+#define _RVV_min_vf_fp_double_(destination, source_1, source_2, vl)                      \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
-        "vfmin.vf " destination ", " destination ", "source_1" \n\t"           \
+        "vfmin.vf " destination ", " source_1 ", %[src2] \n\t"                 \
         : /*[dest] "+vr"(destination)*/                                        \
-        : "r"(vl)                                                              \
+        : [src2] "fp"(source_2), "r"(vl)                                       \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
-          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
+          "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16",               \
+          "fa0", "fa1", "fa2", "fa3", "fa4", "fa5", "fa6", "fa7",              \
+          "ft0", "ft1", "ft2", "ft3", "ft4", "ft5", "ft6");                    \
   })
 
 // ******** Mul (vector-scalar implementation, fp64): dest = dest * src1 *******
@@ -843,13 +846,12 @@
   })
 
 // ******** Merge (vector implementation, fp64): dest = merge(src1, fsrc) *****
-#define _RVV_vfmerge_vfm_fp_double_(destination, source_1, source_2, mask, vl) \
+#define _RVV_vfmerge_vfm_fp_double_(destination, source_1, source_2, mask)     \
   ({                                                                           \
     __asm__ __volatile__(                                                      \
         "vfmerge.vfm "destination", "source_1", %[src2], %[mask] \n\t"         \
         : /*[dest] "=f"(destination)*/                                         \
-        : [src2] "f"(source_2), [mask] "vm"(mask),                             \
-          "r"(vl)                                                              \
+        : [src2] "f"(source_2), [mask] "vm"(mask)                              \
         : "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8",                      \
           "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16");              \
   })
