@@ -654,6 +654,7 @@ ARCH ?= __RISCV
 # canonical PERF target used by most of the Makefile
 #Select the method to count metrics, __PERF or __GEM5 or __SPIKE
 PERF_TARGET ?= __PERF
+GEM5_PATH ?= $(src_dir)/common/gem5/riscv
 ifeq ($(strip $(PERF)),)
 PERF := __PERF
 endif
@@ -708,8 +709,8 @@ LINK_OPTS =
 else ifeq ($(PERF_TARGET), __GEM5)
 RUN =
 LINK =
-LINK_OPTS = -L $(src_dir)/common/gem5/riscv/out -lm5
-incs += -I$(src_dir)/common/gem5/riscv/include
+LINK_OPTS = -L $(GEM5_PATH)/out -lm5
+incs += -I$(GEM5_PATH)/include
 else
 RUN =
 LINK =
