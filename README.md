@@ -1,6 +1,6 @@
-<h2 align="center">HMAT Benchmark Suite</h2>
+<h2 align="center">HBENCH Suite</h2>
 
-HMAT Benchmark is a collection of micro-kernels that stress arithmetic, logical, and cache workloads for FP32/FP64 and INT32/INT64 data types across scalar and SIMD execution. The suite is intended for computer-architecture analysis: it exposes latency-vs-throughput behavior and reports peak rates in architectural terms (operations per cycle, GFLOPS/GOPS, element width).
+HBENCH is a collection of micro-kernels that stress arithmetic, logical, and cache workloads for FP32/FP64 and INT32/INT64 data types across scalar and SIMD execution. The suite is intended for computer-architecture analysis: it exposes latency-vs-throughput behavior and reports peak rates in architectural terms (operations per cycle, GFLOPS/GOPS, element width).
 
 ## Key Capabilities
 
@@ -64,7 +64,7 @@ To compile and run with perf on RISC-V:
 make run -j1
 ```
 
-## Run HMAT in QEMU
+## Run HBENCH in QEMU
 
 Use this flow when you want to exercise every benchmark inside QEMU user mode.
 
@@ -91,23 +91,13 @@ make results -j"$(nproc)" \
 
 ## Run HBENCH on BananaPi F3
 
-- To copy repository to BPiF3 (from qemu)
-```bash
-cd risc-v-examples
-scp -r hmat-benchmark/[_kernel] user@ssh.hca.bsc.es:/home/to/hmat-benchmark
-```
 
 - Access to bpif3:
-```bash
-ssh user@ssh.hca.bsc.es
-salloc -p bananaf3 -N1 -t 00:15:00
-ssh bananaf3-5
-```
 
-- do once:
+- Export the RISC-V compiler prefix and the compiler path to the `PATH` variable:
 ```bash
 export RISCV_PREFIX=riscv64-linux-gnu-
-export PATH="/apps/riscv/ubuntu/perf/bananaf3/bin/:$PATH"
+export PATH="/your_path/bin/:$PATH"
 ```
 
 - Build and run:
@@ -218,7 +208,7 @@ python3 common/extract_fp64_latencies.py
 
 This script reads `output_perf/perf_parsed.csv`, extracts the `AvgPeakCyc/AvgLat` values for rows whose `Instruction` starts with `LAT` and contains `FP64`, groups them by `Type`, and writes the resulting latency values into the matching groups in `output_perf/config.json`.
 
-The file `output_perf/config.json` stores representative latency values per GEM5 instruction group. These latencies can be used by GEM5 or by any other simulator that wants to replicate the performance model of the processor characterized with HMAT-BENCHMARK.
+The file `output_perf/config.json` stores representative latency values per GEM5 instruction group. These latencies can be used by GEM5 or by any other simulator that wants to replicate the performance model of the processor characterized with HBENCH.
 
 Example output:
 
@@ -703,7 +693,7 @@ Each workload prints `Type = …` and `Instruction = …` so you can filter CSV 
 ## Repository Layout
 
 ```
-hmat-benchmark/
+hbench-benchmark/
 ├─ common/                 # Shared kernels, asm shims, perf utilities
 │  ├─ asm_riscv.h          # RISC-V config + memory/data-move macros (scalar/RVV)
 │  ├─ asm_riscv_fp.h       # RISC-V scalar + RVV FP macros
